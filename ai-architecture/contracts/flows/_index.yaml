@@ -1,0 +1,20 @@
+# Mục lục toàn bộ Power Automate Cloud Flows trong ITHelpDeskSolution
+flows_directory: product/ITHelpDeskSolution/src/Workflows
+
+active_flows:
+  - id: 9d1f5efe-62e9-f111-84ec-00224818f28b
+    name: Get Detail IT Support Ticket
+    group_contract: ai-architecture/contracts/flows/ticket-lifecycle.yaml
+    trigger_type: Automated (SharePoint GetOnNewItems)
+    status: Active
+
+planned_flow_groups:
+  - group: ticket-lifecycle
+    contract_file: ai-architecture/contracts/flows/ticket-lifecycle.yaml
+    description: Khởi tạo mã TicketID, tính hạn SLA ban đầu, sinh gợi ý AIResolution khi tạo mới hoặc đổi trạng thái Ticket.
+  - group: sla-escalation
+    contract_file: ai-architecture/contracts/flows/sla-escalation.yaml
+    description: Quét định kỳ các Ticket đang mở để cập nhật trạng thái Warning/Breached và gửi cảnh báo leo thang.
+  - group: notifications
+    contract_file: ai-architecture/contracts/flows/notifications.yaml
+    description: Gửi Email và Teams Adaptive Card thông báo cho Requester, IT Agent và Approver.

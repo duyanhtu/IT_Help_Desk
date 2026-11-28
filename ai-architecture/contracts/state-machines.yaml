@@ -1,0 +1,57 @@
+# Luật chuyển trạng thái xuyên suốt (State Machines)
+
+ticket_lifecycle:
+  field_name: Status
+  initial_state: New
+  states:
+    - New: Ticket vừa được tạo, chờ phân công hoặc chờ phê duyệt (nếu danh mục yêu cầu).
+    - Pending Approval: Đang chờ cấp quản lý phê duyệt trước khi giao cho IT thực thi.
+    - Assigned: Đã gán chuyên viên phụ trách (AssignedTo), chưa bắt đầu xử lý.
+    - In Progress: IT Agent đang kiểm tra và khắc phục sự cố.
+    - Pending User: Đang chờ người gửi bổ sung thông tin hoặc xác nhận (tạm dừng đếm giờ SLA nếu có quy định).
+    - Resolved: IT Agent đã hoàn tất xử lý và ghi nhận Resolution, chờ người gửi nghiệm thu.
+    - Closed: Ticket đã hoàn tất hoàn toàn (do người gửi xác nhận hoặc tự động đóng sau N ngày ở trạng thái Resolved).
+    - Rejected: Bị từ chối ở bước phê duyệt.
+    - Cancelled: Người gửi tự hủy khi chưa xử lý hoặc trùng lặp yêu cầu.
+
+  allowed_transitions:
+    - from: New
+      to: [Pending Approval, Assigned, In Progress, Cancelled]
+      actor: [SystemFlow, ITLead, ITAgent, Requester]
+    - from: Pending Approval
+      to: [Assigned, Rejected, Cancelled]
+      actor: [Approver, SystemFlow, Requester]
+    - from: Assigned
+      to: [In Progress, Pending User, Cancelled]
+      actor: [ITAgent, ITLead]
+    - from: In Progress
+      to: [Pending User, Resolved, Assigned]
+      actor: [ITAgent, ITLead]
+    - from: Pending User
+      to: [In Progress, Resolved, Cancelled]
+      actor: [Requester, ITAgent, SystemFlow]
+    - from: Resolved
+      to: [Closed, In Progress]
+      actor: [Requester, SystemFlow, ITLead]
+      note: Chuyển về In Progress khi Requester báo chưa khắc phục triệt để (Reopen).
+
+assignment_sla_lifecycle:
+  field_name: AssignmentSLAStatus
+  due_field: AssignmentDueAt
+  completed_at_field: AssignedAt
+  states:
+    - On Track: Hiện tại còn cách AssignmentDueAt trên ngưỡng cảnh báo và chưa gán người.
+    - Warning: Sắp chạm hạn AssignmentDueAt (ví dụ còn <= 25% quỹ thời gian).
+    - Met: Đã gán AssignedTo đúng hạn (AssignedAt <= AssignmentDueAt).
+    - Breached: Quá hạn AssignmentDueAt khi chưa gán hoặc AssignedAt > AssignmentDueAt.
+
+resolution_sla_lifecycle:
+  field_name: ResolutionSLAStatus
+  start_field: SLAStartAt
+  due_field: ResolutionDueAt
+  completed_at_field: ResolvedAt
+  states:
+    - On Track: Đang trong thời gian xử lý cam kết.
+    - Warning: Còn <= 20% thời gian trước mốc ResolutionDueAt mà chưa Resolved.
+    - Met: Hoàn tất xử lý đúng hạn (ResolvedAt <= ResolutionDueAt).
+    - Breached: Vượt quá mốc ResolutionDueAt mà chưa Resolved hoặc ResolvedAt > ResolutionDueAt.

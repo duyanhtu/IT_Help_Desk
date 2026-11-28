@@ -1,0 +1,13 @@
+Screen1 As screen:
+    ContentLanguage: =""
+    CopilotContext: |-
+        ={ ScreenName: Self.Name }
+    CopilotPromptSuggestions: =[]
+    Fill: =If(cmpSideBarDemo.IsDarkMode, RGBA(15, 18, 26, 1), RGBA(255, 255, 255, 1))
+
+    cmpSideBarDemo As cmpSideBar:
+        Fill: =RGBA(0, 0, 0, 0)
+        OnMenuSelect: =Set(varDemoSelectedId, Self.SelectedMenu)
+        OnThemeToggle: =Set(varDemoTheme, Self.SelectedColorMode)
+        ZIndex: =1
+

@@ -1,0 +1,25 @@
+# Build & Solution export artifacts
+*.zip
+*.binlog
+bin/
+obj/
+
+# Temporary Canvas Authoring MCP workspace
+canvas-authoring-work/
+
+# Logs & temporary files
+*.log
+*.tmp
+*.bak
+~$*
+
+# Secrets / local env overrides
+.env
+.env.*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

@@ -1,0 +1,317 @@
+<widget xmlns="http://openajax.org/metadata" xmlns:appMagic="http://schemas.microsoft.com/appMagic" spec="1.0" id="http://microsoft.com/appmagic/modernPersona" name="modernPersona" jsClass="AppMagic.Controls.ModernPersonaControl" version="1.2.2" styleable="true" runtimeCost="1" enabledForFeatureGate="Controls.ModernPersonaControl">
+  <author name="Microsoft AppMagic" />
+  <license type="text/html"><![CDATA[<p>Copyright (C) Microsoft Corporation. All rights reserved.</p>]]></license>
+  <description><![CDATA[Modern persona control using Fluent UI v9 Persona. Displays a person's avatar, name, caption, and details with optional presence.]]></description>
+  <requires>
+    <require type="javascript" src="/openSource/modified/pcfplatformlibs/fluent_9_4_0.js" />
+    <require type="javascript" src="/ctrllib/shared/js/PowerAppsControlsFluentIcons.js" />
+    <require type="javascript" src="js/modernPersona.js" />
+  </requires>
+  <appMagic:capabilities contextualViewsEnabled="true" autoDisabledViewState="true" isVersionFlexible="true" />
+  <appMagic:accessibilityChecks controlIsInteractive="true" />
+  <content><![CDATA[]]></content>
+  <properties>
+    <!-- Persona-specific properties. Defaults match the feature spec
+         (src/AppMagic/js/controls/ModernPersona/specs/feature-spec.md): fresh inserts
+         show the current user's identity out of the box. -->
+    <property name="Name" localizedName="Name" datatype="String" defaultValue="User().FullName" isExpr="true" direction="in" isPrimaryInputProperty="true" showInFloatie="true" showInCommandBar="true">
+      <title>##persona_Name_DisplayName##</title>
+      <appMagic:category>data</appMagic:category>
+      <appMagic:displayName>##persona_Name_DisplayName##</appMagic:displayName>
+      <appMagic:tooltip>##persona_Name_Tooltip##</appMagic:tooltip>
+    </property>
+    <property name="Caption" localizedName="Caption" datatype="String" defaultValue="User().Email" isExpr="true" direction="in">
+      <title>##persona_Caption_DisplayName##</title>
+      <appMagic:category>data</appMagic:category>
+      <appMagic:displayName>##persona_Caption_DisplayName##</appMagic:displayName>
+      <appMagic:tooltip>##persona_Caption_Tooltip##</appMagic:tooltip>
+    </property>
+    <property name="Details" localizedName="Details" datatype="String" defaultValue="&quot;&quot;" isExpr="true" direction="in">
+      <title>##persona_Details_DisplayName##</title>
+      <appMagic:category>data</appMagic:category>
+      <appMagic:displayName>##persona_Details_DisplayName##</appMagic:displayName>
+      <appMagic:tooltip>##persona_Details_Tooltip##</appMagic:tooltip>
+    </property>
+    <property name="Image" localizedName="Image" datatype="Image" defaultValue="User().Image" converter="encodeImageUrl" isExpr="true" direction="in" showInFloatie="true" showInCommandBar="true">
+      <title>##persona_Image_DisplayName##</title>
+      <appMagic:category>data</appMagic:category>
+      <appMagic:displayName>##persona_Image_DisplayName##</appMagic:displayName>
+      <appMagic:tooltip>##persona_Image_Tooltip##</appMagic:tooltip>
+    </property>
+    <property name="Presence" localizedName="Presence" datatype="PresenceBadge" defaultValue="%PresenceBadge.RESERVED%.None" isExpr="true" direction="in">
+      <title>##persona_Presence_DisplayName##</title>
+      <appMagic:category>design</appMagic:category>
+      <appMagic:displayName>##persona_Presence_DisplayName##</appMagic:displayName>
+      <appMagic:tooltip>##persona_Presence_Tooltip##</appMagic:tooltip>
+    </property>
+    <property name="OutOfOffice" localizedName="OutOfOffice" datatype="Boolean" defaultValue="false" isExpr="true" direction="in">
+      <title>##persona_OutOfOffice_DisplayName##</title>
+      <appMagic:category>design</appMagic:category>
+      <appMagic:displayName>##persona_OutOfOffice_DisplayName##</appMagic:displayName>
+      <appMagic:tooltip>##persona_OutOfOffice_Tooltip##</appMagic:tooltip>
+    </property>
+    <property name="Appearance" localizedName="Appearance" datatype="AvatarColor" defaultValue="%AvatarColor.RESERVED%.Brand" isExpr="true" direction="in">
+      <title>##persona_Appearance_DisplayName##</title>
+      <appMagic:category>design</appMagic:category>
+      <appMagic:displayName>##persona_Appearance_DisplayName##</appMagic:displayName>
+      <appMagic:tooltip>##persona_Appearance_Tooltip##</appMagic:tooltip>
+    </property>
+    <property name="Shape" localizedName="Shape" datatype="AvatarShape" defaultValue="%AvatarShape.RESERVED%.Circular" isExpr="true" direction="in">
+      <title>##persona_Shape_DisplayName##</title>
+      <appMagic:category>design</appMagic:category>
+      <appMagic:displayName>##persona_Shape_DisplayName##</appMagic:displayName>
+      <appMagic:tooltip>##persona_Shape_Tooltip##</appMagic:tooltip>
+    </property>
+    <property name="TextPosition" localizedName="TextPosition" datatype="PersonaTextPosition" defaultValue="%PersonaTextPosition.RESERVED%.After" isExpr="true" direction="in">
+      <title>##persona_TextPosition_DisplayName##</title>
+      <appMagic:category>design</appMagic:category>
+      <appMagic:displayName>##persona_TextPosition_DisplayName##</appMagic:displayName>
+      <appMagic:tooltip>##persona_TextPosition_Tooltip##</appMagic:tooltip>
+    </property>
+    <property name="TextAlignment" localizedName="TextAlignment" datatype="PersonaTextAlignment" defaultValue="%PersonaTextAlignment.RESERVED%.Center" isExpr="true" direction="in">
+      <title>##persona_TextAlignment_DisplayName##</title>
+      <appMagic:category>design</appMagic:category>
+      <appMagic:displayName>##persona_TextAlignment_DisplayName##</appMagic:displayName>
+      <appMagic:tooltip>##persona_TextAlignment_Tooltip##</appMagic:tooltip>
+    </property>
+    <!-- Frame alignment retains the shared property types, input/output direction,
+         helper UIs and Persona's Left/Middle defaults. Tooltips belong on the native
+         property declarations; display metadata does not support tooltip overrides. -->
+    <property name="Align" localizedName="Align" datatype="Align" defaultValue="%Align.RESERVED%.Left" isExpr="true">
+      <title>align</title>
+      <appMagic:category>design</appMagic:category>
+      <appMagic:helperUI>align</appMagic:helperUI>
+      <appMagic:displayName>##CommonProperties_Align_DisplayName##</appMagic:displayName>
+      <appMagic:tooltip>##persona_Align_Tooltip##</appMagic:tooltip>
+    </property>
+    <property name="VerticalAlign" localizedName="VerticalAlign" datatype="VerticalAlign" defaultValue="%VerticalAlign.RESERVED%.Middle" isExpr="true">
+      <title>VerticalAlign</title>
+      <appMagic:category>design</appMagic:category>
+      <appMagic:helperUI>verticalAlign</appMagic:helperUI>
+      <appMagic:displayName>##CommonProperties_VerticalAlign_DisplayName##</appMagic:displayName>
+      <appMagic:tooltip>##persona_VerticalAlign_Tooltip##</appMagic:tooltip>
+    </property>
+    <!-- Per-line text styling. Desktop/tablet follow Modern Card's hierarchy (16/14/12);
+         phone defaults use the user-approved Emily screenshot's 24/16/16 hierarchy.
+         The line properties here are named Name/Caption/Details rather than
+         Modern Card's Title/Subtitle/Description. Colors default blank so they inherit
+         the shared Color include until the maker overrides an individual line. -->
+    <property name="NameColor" localizedName="NameColor" datatype="Color" defaultValue="" nullDefault="" isExpr="true" direction="in" isResettableToManifestDefault="true" isLinkableToParentTheme="true" converter="argbConverter">
+      <title>##persona_NameColor_DisplayName##</title>
+      <appMagic:category>design</appMagic:category>
+      <appMagic:helperUI>color</appMagic:helperUI>
+      <appMagic:displayName>##persona_NameColor_DisplayName##</appMagic:displayName>
+      <appMagic:tooltip>##persona_NameColor_Tooltip##</appMagic:tooltip>
+    </property>
+    <property name="NameSize" localizedName="NameSize" datatype="Number" defaultValue="16" phoneDefaultValue="24" minimum="1" isExpr="true" direction="in">
+      <title>##persona_NameSize_DisplayName##</title>
+      <appMagic:category>design</appMagic:category>
+      <appMagic:displayName>##persona_NameSize_DisplayName##</appMagic:displayName>
+      <appMagic:tooltip>##persona_NameSize_Tooltip##</appMagic:tooltip>
+    </property>
+    <property name="CaptionColor" localizedName="CaptionColor" datatype="Color" defaultValue="" nullDefault="" isExpr="true" direction="in" isResettableToManifestDefault="true" isLinkableToParentTheme="true" converter="argbConverter">
+      <title>##persona_CaptionColor_DisplayName##</title>
+      <appMagic:category>design</appMagic:category>
+      <appMagic:helperUI>color</appMagic:helperUI>
+      <appMagic:displayName>##persona_CaptionColor_DisplayName##</appMagic:displayName>
+      <appMagic:tooltip>##persona_CaptionColor_Tooltip##</appMagic:tooltip>
+    </property>
+    <property name="CaptionSize" localizedName="CaptionSize" datatype="Number" defaultValue="14" phoneDefaultValue="16" minimum="1" isExpr="true" direction="in">
+      <title>##persona_CaptionSize_DisplayName##</title>
+      <appMagic:category>design</appMagic:category>
+      <appMagic:displayName>##persona_CaptionSize_DisplayName##</appMagic:displayName>
+      <appMagic:tooltip>##persona_CaptionSize_Tooltip##</appMagic:tooltip>
+    </property>
+    <property name="DetailsColor" localizedName="DetailsColor" datatype="Color" defaultValue="" nullDefault="" isExpr="true" direction="in" isResettableToManifestDefault="true" isLinkableToParentTheme="true" converter="argbConverter">
+      <title>##persona_DetailsColor_DisplayName##</title>
+      <appMagic:category>design</appMagic:category>
+      <appMagic:helperUI>color</appMagic:helperUI>
+      <appMagic:displayName>##persona_DetailsColor_DisplayName##</appMagic:displayName>
+      <appMagic:tooltip>##persona_DetailsColor_Tooltip##</appMagic:tooltip>
+    </property>
+    <property name="DetailsSize" localizedName="DetailsSize" datatype="Number" defaultValue="12" phoneDefaultValue="16" minimum="1" isExpr="true" direction="in">
+      <title>##persona_DetailsSize_DisplayName##</title>
+      <appMagic:category>design</appMagic:category>
+      <appMagic:displayName>##persona_DetailsSize_DisplayName##</appMagic:displayName>
+      <appMagic:tooltip>##persona_DetailsSize_Tooltip##</appMagic:tooltip>
+    </property>
+  </properties>
+  <appMagic:includeProperties>
+    <!-- Data -->
+    <appMagic:includeProperty name="ContentLanguage" />
+    <appMagic:includeProperty name="DisplayMode" />
+    <appMagic:includeProperty name="OnSelect" direction="in" isPrimaryBehaviorProperty="true" />
+    <!-- Font (for text lines) -->
+    <appMagic:includeProperty name="FontWeight" defaultValue="" nullDefault="" isExpr="true" isResettableToManifestDefault="true" isLinkableToParentTheme="true" />
+    <appMagic:includeProperty name="Font" defaultValue="" nullDefault="" isExpr="false" isResettableToManifestDefault="true" isLinkableToParentTheme="true" />
+    <appMagic:includeProperty name="Size" defaultValue="0" isResettableToManifestDefault="true" isLinkableToParentTheme="true" />
+    <appMagic:includeProperty name="Italic" defaultValue="false" />
+    <appMagic:includeProperty name="Underline" defaultValue="false" />
+    <appMagic:includeProperty name="Strikethrough" defaultValue="false" />
+    <!-- LineHeight sits after the Italic/Underline/Strikethrough style group, matching the
+         Font/FontStyle-then-LineHeight ordering established by Modern Radio and Modern Spinner.
+         Persona stacks up to three text lines, so this governs the spacing between them. -->
+    <appMagic:includeProperty name="LineHeight" defaultValue="" nullDefault="" isExpr="true" isResettableToManifestDefault="true" isLinkableToParentTheme="true" />
+    <appMagic:includeProperty name="Color" defaultValue="" nullDefault="" isExpr="true" isResettableToManifestDefault="true" isLinkableToParentTheme="true" />
+    <!-- Design - Border. Added per the 2026-09-10 design review: Persona now paints a
+         box so a maker can outline the card-like surface. Names and attributes copy the
+         Modern Text Input border group verbatim. -->
+    <appMagic:includeProperty name="BorderColor" defaultValue="" isExpr="true" />
+    <appMagic:includeProperty name="BorderStyle" defaultValue="" isExpr="false" />
+    <appMagic:includeProperty name="BorderThickness" defaultValue="" nullDefault="" isExpr="true" />
+    <!-- Design - Border Radius -->
+    <appMagic:includeProperty name="RadiusTopLeft" defaultValue="" nullDefault="" isExpr="true" isResettableToManifestDefault="true" isLinkableToParentTheme="true" />
+    <appMagic:includeProperty name="RadiusTopRight" defaultValue="" nullDefault="" isExpr="true" isResettableToManifestDefault="true" isLinkableToParentTheme="true" />
+    <appMagic:includeProperty name="RadiusBottomLeft" defaultValue="" nullDefault="" isExpr="true" isResettableToManifestDefault="true" isLinkableToParentTheme="true" />
+    <appMagic:includeProperty name="RadiusBottomRight" defaultValue="" nullDefault="" isExpr="true" isResettableToManifestDefault="true" isLinkableToParentTheme="true" />
+    <!-- Design - Padding. -->
+    <appMagic:includeProperty name="PaddingTop" defaultValue="8" phoneDefaultValue="0" nullDefault="" isExpr="true" />
+    <appMagic:includeProperty name="PaddingRight" defaultValue="8" phoneDefaultValue="8" nullDefault="" isExpr="true" />
+    <appMagic:includeProperty name="PaddingBottom" defaultValue="8" phoneDefaultValue="0" nullDefault="" isExpr="true" />
+    <appMagic:includeProperty name="PaddingLeft" defaultValue="8" phoneDefaultValue="8" nullDefault="" isExpr="true" />
+    <!-- Position and Size -->
+    <appMagic:includeProperty name="X" />
+    <appMagic:includeProperty name="Y" />
+    <appMagic:includeProperty name="Width" defaultValue="220" phoneDefaultValue="560" />
+    <!-- Phone grows both frame axes so existing automatic sizing selects a 48px avatar
+         with 8px horizontal and zero vertical padding; desktop/tablet stay unchanged. -->
+    <appMagic:includeProperty name="Height" defaultValue="75" phoneDefaultValue="96" />
+    <appMagic:includeProperty name="Visible" />
+    <!-- Accessibility -->
+    <appMagic:includeProperty name="AccessibleLabel" />
+    <!-- Tooltip -->
+    <appMagic:includeProperty name="Tooltip" />
+    <!-- Hidden properties -->
+    <appMagic:includeProperty name="BasePaletteColor" isResettableToManifestDefault="true" isLinkableToParentTheme="true" />
+    <appMagic:includeProperty name="maximumHeight" defaultValue="768" />
+    <appMagic:includeProperty name="maximumWidth" defaultValue="1366" />
+    <appMagic:includeProperty name="minimumHeight" defaultValue="75" />
+    <appMagic:includeProperty name="minimumWidth" defaultValue="48" />
+  </appMagic:includeProperties>
+  <!-- Property Dependencies -->
+  <appMagic:propertyDependencies />
+  <appMagic:insertMetadata isInPreview="true">
+    <appMagic:category name="Display" priority="10" />
+  </appMagic:insertMetadata>
+  <!-- Display metadata -->
+  <appMagic:displayMetadata>
+    <!-- General section. The 2026-09-10 design review moved Presence up into Display: it was
+         already implemented but was buried, so makers could not find it. TextPosition and the
+         colour palette were moved here too at the time, but were relocated again 2026-09-18 to
+         Size and Position and the bottom of Style, respectively, once makers said they expected
+         placement/layout controls there instead. -->
+    <appMagic:section type="GeneralSection">
+      <appMagic:property name="Name" />
+      <appMagic:property name="Caption" />
+      <appMagic:property name="Details" />
+      <appMagic:property name="Image" />
+      <appMagic:property name="Presence" />
+      <!-- AccessibleLabel is intentionally omitted from Display;
+           unlisted properties surface on the Advanced tab. -->
+    </appMagic:section>
+    <!-- Behavior section -->
+    <appMagic:section type="BehaviorSection">
+      <appMagic:property name="DisplayMode" />
+      <appMagic:property name="Visible" />
+    </appMagic:section>
+    <!-- Size and Position section -->
+    <appMagic:section type="SizeAndPositioningSection">
+      <appMagic:property name="Align" displayType="EnumButtons" itemsOrder="Left;Center;Right;Justify" labelOverride="##persona_Align_DisplayName##" showInFloatie="true" floatieDisplayType="FaceplateIconEnum" showInCommandBar="true" />
+      <appMagic:property name="VerticalAlign" displayType="EnumIcon" itemsOrder="Top;Middle;Bottom" labelOverride="##persona_VerticalAlign_DisplayName##" />
+      <!-- Moved from General 2026-09-18: text placement relative to the avatar belongs with
+           the other placement/alignment controls in this section. -->
+      <appMagic:property name="TextPosition" itemsOrder="After;Before;Below" />
+      <appMagic:property name="TextAlignment" itemsOrder="Start;Center" />
+      <appMagic:propertyGroup name="Position">
+        <appMagic:property name="X" />
+        <appMagic:property name="Y" />
+      </appMagic:propertyGroup>
+      <appMagic:propertyGroup name="Size">
+        <appMagic:property name="Width" />
+        <appMagic:property name="Height" />
+      </appMagic:propertyGroup>
+      <appMagic:propertyGroup name="Padding">
+        <appMagic:property name="PaddingTop" labelOverride="##Padding_Top_Title##" />
+        <appMagic:property name="PaddingRight" labelOverride="##Padding_Right_Title##" />
+        <appMagic:property name="PaddingBottom" labelOverride="##Padding_Bottom_Title##" />
+        <appMagic:property name="PaddingLeft" labelOverride="##Padding_Left_Title##" />
+      </appMagic:propertyGroup>
+    </appMagic:section>
+    <!-- Style and Theme section. Per-line colour/size replace the old global
+         Color/Size + SecondaryColor model, matching Modern Card. OutOfOffice stays
+         out of this list deliberately so it falls through to Advanced. -->
+    <appMagic:section type="StyleAndThemeSection">
+      <appMagic:property name="Appearance" />
+      <appMagic:property name="Shape" itemsOrder="Circular;Rounded;Square" />
+      <appMagic:property name="Font" displayType="FontEnum" showInFloatie="true" showInCommandBar="true" />
+      <appMagic:property name="FontWeight" displayType="EnumIcon" itemsOrder="Bold;Semibold;Normal;Lighter" />
+      <appMagic:propertyGroup name="Style">
+        <appMagic:property name="Italic" displayType="ToggleButton" />
+        <appMagic:property name="Underline" displayType="ToggleButton" />
+        <appMagic:property name="Strikethrough" displayType="ToggleButton" />
+      </appMagic:propertyGroup>
+      <appMagic:property name="LineHeight" />
+      <appMagic:property name="NameColor" />
+      <appMagic:property name="NameSize" />
+      <appMagic:property name="CaptionColor" />
+      <appMagic:property name="CaptionSize" />
+      <appMagic:property name="DetailsColor" />
+      <appMagic:property name="DetailsSize" />
+      <appMagic:propertyGroup name="Border">
+        <appMagic:property name="BorderStyle" />
+        <appMagic:property name="BorderThickness" />
+        <appMagic:property name="BorderColor" />
+      </appMagic:propertyGroup>
+      <appMagic:propertyGroup name="Radius">
+        <appMagic:property name="RadiusTopLeft" labelOverride="##Radius_TopLeft_Title##" />
+        <appMagic:property name="RadiusTopRight" labelOverride="##Radius_TopRight_Title##" />
+        <appMagic:property name="RadiusBottomLeft" labelOverride="##Radius_BottomLeft_Title##" />
+        <appMagic:property name="RadiusBottomRight" labelOverride="##Radius_BottomRight_Title##" />
+      </appMagic:propertyGroup>
+      <!-- Moved from General 2026-09-18: grouped with other appearance/theme controls,
+           at the bottom per design review. -->
+      <appMagic:property name="BasePaletteColor" displayType="ColorPalette" />
+    </appMagic:section>
+  </appMagic:displayMetadata>
+  <appMagic:conversion from="1.0.0" to="1.1.0">
+    <appMagic:conversionAction type="rename" name="PrimaryText" newName="Title" />
+    <appMagic:conversionAction type="rename" name="SecondaryText" newName="Subtitle" />
+    <appMagic:conversionAction type="rename" name="TertiaryText" newName="Description" />
+    <appMagic:conversionAction type="remove" name="QuaternaryText" />
+    <appMagic:conversionAction type="remove" name="Initials" />
+    <appMagic:conversionAction type="remove" name="Icon" />
+    <appMagic:conversionAction type="remove" name="AvatarSize" />
+    <appMagic:conversionAction type="remove" name="PersonaSize" />
+    <appMagic:conversionAction type="remove" name="SecondaryColor" />
+    <appMagic:conversionAction type="add" name="TitleColor" />
+    <appMagic:conversionAction type="add" name="TitleSize" />
+    <appMagic:conversionAction type="add" name="SubtitleColor" />
+    <appMagic:conversionAction type="add" name="SubtitleSize" />
+    <appMagic:conversionAction type="add" name="DescriptionColor" />
+    <appMagic:conversionAction type="add" name="DescriptionSize" />
+    <appMagic:conversionAction type="add" name="BorderColor" />
+    <appMagic:conversionAction type="add" name="BorderStyle" />
+    <appMagic:conversionAction type="add" name="BorderThickness" />
+    <appMagic:conversionAction type="add" name="RadiusTopLeft" />
+    <appMagic:conversionAction type="add" name="RadiusTopRight" />
+    <appMagic:conversionAction type="add" name="RadiusBottomLeft" />
+    <appMagic:conversionAction type="add" name="RadiusBottomRight" />
+  </appMagic:conversion>
+  <appMagic:conversion from="1.1.0" to="1.2.0">
+    <appMagic:conversionAction type="rename" name="Title" newName="Name" />
+    <appMagic:conversionAction type="rename" name="Subtitle" newName="Caption" />
+    <appMagic:conversionAction type="rename" name="Description" newName="Details" />
+    <appMagic:conversionAction type="rename" name="TitleColor" newName="NameColor" />
+    <appMagic:conversionAction type="rename" name="TitleSize" newName="NameSize" />
+    <appMagic:conversionAction type="rename" name="SubtitleColor" newName="CaptionColor" />
+    <appMagic:conversionAction type="rename" name="SubtitleSize" newName="CaptionSize" />
+    <appMagic:conversionAction type="rename" name="DescriptionColor" newName="DetailsColor" />
+    <appMagic:conversionAction type="rename" name="DescriptionSize" newName="DetailsSize" />
+  </appMagic:conversion>
+  <appMagic:conversion from="1.2.0" to="1.2.1">
+    <!-- Updated padding and height defaults apply to new instances only. -->
+  </appMagic:conversion>
+  <appMagic:conversion from="1.2.1" to="1.2.2">
+    <!-- Phone default metadata changes only; no stored rules are rewritten. -->
+  </appMagic:conversion>
+</widget>

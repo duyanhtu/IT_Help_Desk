@@ -1,0 +1,732 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  scrCreateTicket:
+    Properties:
+      Fill: =If(gblAppColorMode = "dark", RGBA(11, 13, 17, 1), RGBA(248, 249, 250, 1))
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+      OnVisible: |-
+        =Set(varCurrentModule, "CreateTicket");
+        Set(varIsLoading, false);
+        If(IsBlank(varCreatePresetCategory), Set(varCreatePresetCategory, "Network"))
+    Children:
+      - cmpSideBar_Create:
+          Control: CanvasComponent
+          ComponentName: cmpSideBar
+          ComponentLibraryUniqueName: ithd_library_5732b
+          Properties:
+            AccentColor: =Coalesce(gblAccentColor, RGBA(245, 184, 46, 1))
+            AccentHex: =Coalesce(gblAccentHex, "#F5B82E")
+            AppColorMode: =Coalesce(gblAppColorMode, "light")
+            BrandTitle: =Coalesce(gblBrandTitle, "WESS")
+            CollapsedWidth: =70
+            DefaultExpanded: =false
+            ExpandedWidth: =160
+            Fill: =Color.Transparent
+            Height: =App.Height
+            HoverFill: =RGBA(148, 163, 184, 0.14)
+            MenuItems: |-
+              =Table(
+                  {
+                      Id: 1,
+                      MenuName: "Dashboard",
+                      Screen: scrHome,
+                      ActiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><rect x='3' y='3' width='8' height='8' rx='2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/><rect x='13' y='3' width='8' height='5' rx='2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/><rect x='13' y='10' width='8' height='11' rx='2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/><rect x='3' y='13' width='8' height='8' rx='2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/></svg>",
+                      InactiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><rect x='3' y='3' width='8' height='8' rx='2' stroke='COLOR_TOKEN' stroke-width='1.6'/><rect x='13' y='3' width='8' height='5' rx='2' stroke='COLOR_TOKEN' stroke-width='1.6'/><rect x='13' y='10' width='8' height='11' rx='2' stroke='COLOR_TOKEN' stroke-width='1.6'/><rect x='3' y='13' width='8' height='8' rx='2' stroke='COLOR_TOKEN' stroke-width='1.6'/></svg>"
+                  },
+                  {
+                      Id: 2,
+                      MenuName: "Tickets",
+                      Screen: scrTicketList,
+                      ActiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M12 2L3 7v10l9 5 9-5V7l-9-5z' fill='COLOR_TOKEN' fill-opacity='0.22' stroke='COLOR_TOKEN' stroke-width='1.8' stroke-linejoin='round'/><path d='M3 7l9 5 9-5M12 12v10' stroke='COLOR_TOKEN' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>",
+                      InactiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M12 2L3 7v10l9 5 9-5V7l-9-5z' stroke='COLOR_TOKEN' stroke-width='1.6' stroke-linejoin='round'/><path d='M3 7l9 5 9-5M12 12v10' stroke='COLOR_TOKEN' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>"
+                  },
+                  {
+                      Id: 3,
+                      MenuName: "Knowledge",
+                      Screen: scrKnowledge,
+                      ActiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5z' fill='COLOR_TOKEN' fill-opacity='0.22' stroke='COLOR_TOKEN' stroke-width='1.8'/><path d='M8 7h8M8 11h6' stroke='COLOR_TOKEN' stroke-width='1.8' stroke-linecap='round'/></svg>",
+                      InactiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5z' stroke='COLOR_TOKEN' stroke-width='1.6'/><path d='M8 7h8M8 11h6' stroke='COLOR_TOKEN' stroke-width='1.6' stroke-linecap='round'/></svg>"
+                  },
+                  {
+                      Id: 4,
+                      MenuName: "Admin",
+                      Screen: scrAdmin,
+                      ActiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><circle cx='12' cy='12' r='3.2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z' stroke='COLOR_TOKEN' stroke-width='1.7'/></svg>",
+                      InactiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><circle cx='12' cy='12' r='3.2' stroke='COLOR_TOKEN' stroke-width='1.6'/><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z' stroke='COLOR_TOKEN' stroke-width='1.5'/></svg>"
+                  }
+              )
+            NavBG: =RGBA(245, 246, 248, 1)
+            OnMenuSelect: |-
+              =Set(varCurrentModule, Self.SelectedMenuItem.MenuName);
+              Navigate(Self.SelectedScreen, ScreenTransition.None)
+            OnThemeToggle: =Set(gblAppColorMode, Self.SelectedColorMode)
+            PressedFill: =RGBA(148, 163, 184, 0.24)
+            SelectedMenuId: =2
+            TextColor: =RGBA(30, 41, 59, 1)
+            Width: =If(Self.IsExpanded, 160, 70)
+      - conCrtMain:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =Color.Transparent
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            Width: =Parent.Width - If(cmpSideBar_Create.Width > 0, cmpSideBar_Create.Width, 70)
+            X: =If(cmpSideBar_Create.Width > 0, cmpSideBar_Create.Width, 70)
+          Children:
+            - conCrtHeader:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  BorderColor: =If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(229, 231, 235, 1))
+                  BorderThickness: =1
+                  DropShadow: =DropShadow.None
+                  Fill: =If(gblAppColorMode = "dark", RGBA(24, 27, 34, 1), RGBA(255, 255, 255, 1))
+                  FillPortions: =0
+                  Height: =62
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                  LayoutMinHeight: =62
+                  PaddingLeft: =24
+                  PaddingRight: =24
+                Children:
+                  - conCrtTitleWrap:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Fill: =Color.Transparent
+                        Height: =46
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =2
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                        LayoutMinHeight: =46
+                        LayoutMinWidth: =240
+                      Children:
+                        - lblCrtCrumb:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              Color: =If(gblAppColorMode = "dark", RGBA(148, 163, 184, 1), RGBA(107, 114, 128, 1))
+                              FontWeight: =FontWeight.Semibold
+                              Height: =20
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =11
+                              Text: ="IT Help Desk  /  Tickets  /  Create New Ticket"
+                              Width: =420
+                        - lblCrtTitle:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              Color: =If(gblAppColorMode = "dark", RGBA(247, 248, 248, 1), RGBA(17, 24, 39, 1))
+                              FontWeight: =FontWeight.Bold
+                              Height: =24
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =18
+                              Text: ="Tạo mới Yêu cầu Hỗ trợ CNTT"
+                              Width: =420
+                  - bdgCrtSLAPreview:
+                      Control: ModernBadge@1.0.0
+                      Properties:
+                        AccessibleLabel: ="Cam kết SLA dự kiến"
+                        Content: |-
+                          =With(
+                              { sla: LookUp(colSLAMatrix, Severity = Coalesce(drpCrtSeverity.Selected.Value, "Medium")) },
+                              "SLA Target: " & Coalesce(Text(sla.AssignmentMins), "60") & "m Assign / " & Coalesce(Text(Round(sla.ResolutionMins / 60, 0)), "24") & "h Resolve"
+                          )
+                        Height: =28
+                        Intent: =BadgeIntent.Informative
+                        Width: =260
+            - conCrtBody:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =Color.Transparent
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =16
+                  LayoutMinHeight: =0
+                  PaddingBottom: =16
+                  PaddingLeft: =24
+                  PaddingRight: =24
+                  PaddingTop: =16
+                Children:
+                  - conCrtFormCard:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        BorderColor: =If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(229, 231, 235, 1))
+                        BorderThickness: =1
+                        Fill: =If(gblAppColorMode = "dark", RGBA(24, 27, 34, 1), RGBA(255, 255, 255, 1))
+                        FillPortions: =3
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =12
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =480
+                        LayoutOverflowY: =LayoutOverflow.Scroll
+                        PaddingBottom: =18
+                        PaddingLeft: =22
+                        PaddingRight: =22
+                        PaddingTop: =16
+                        RadiusBottomLeft: =gblCardRadius
+                        RadiusBottomRight: =gblCardRadius
+                        RadiusTopLeft: =gblCardRadius
+                        RadiusTopRight: =gblCardRadius
+                      Children:
+                        - conCrtRow1:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              Fill: =Color.Transparent
+                              FillPortions: =0
+                              Height: =64
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =14
+                              LayoutMinHeight: =64
+                            Children:
+                              - conCrtFldReq:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    Fill: =Color.Transparent
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =4
+                                    LayoutMinWidth: =150
+                                  Children:
+                                    - lblCrtReq:
+                                        Control: ModernText@1.0.0
+                                        Properties:
+                                          Color: =If(gblAppColorMode = "dark", RGBA(226, 232, 240, 1), RGBA(17, 24, 39, 1))
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =12
+                                          Text: ="Requester"
+                                    - txtCrtRequester:
+                                        Control: ModernTextInput@1.1.2
+                                        Properties:
+                                          AccessibleLabel: ="Người gửi yêu cầu"
+                                          Default: =Coalesce(varCurrentUser.FullName, User().FullName) & " (" & Coalesce(varCurrentUserEmail, User().Email) & ")"
+                                          DisplayMode: =DisplayMode.View
+                                          Height: =36
+                              - conCrtFldDept:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    Fill: =Color.Transparent
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =4
+                                    LayoutMinWidth: =130
+                                  Children:
+                                    - lblCrtDept:
+                                        Control: ModernText@1.0.0
+                                        Properties:
+                                          Color: =If(gblAppColorMode = "dark", RGBA(226, 232, 240, 1), RGBA(17, 24, 39, 1))
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =12
+                                          Text: ="Department"
+                                    - txtCrtDept:
+                                        Control: ModernTextInput@1.1.2
+                                        Properties:
+                                          AccessibleLabel: ="Phòng ban"
+                                          Appearance: =Appearance.Outline
+                                          Default: ="Khối Công nghệ"
+                                          Height: =36
+                                          Placeholder: ="Nhập tên phòng ban..."
+                              - conCrtFldLoc:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    Fill: =Color.Transparent
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =4
+                                    LayoutMinWidth: =150
+                                  Children:
+                                    - lblCrtLoc:
+                                        Control: ModernText@1.0.0
+                                        Properties:
+                                          Color: =If(gblAppColorMode = "dark", RGBA(226, 232, 240, 1), RGBA(17, 24, 39, 1))
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =12
+                                          Text: ="Location"
+                                    - drpCrtLocation:
+                                        Control: ModernDropdown@1.0.3
+                                        Properties:
+                                          AccessibleLabel: ="Vị trí làm việc"
+                                          Appearance: =Appearance.Outline
+                                          Default: =First(colLocations)
+                                          Height: =36
+                                          ItemDisplayText: =ThisItem.Name
+                                          Items: =colLocations
+                        - conCrtRow2:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              Fill: =Color.Transparent
+                              FillPortions: =0
+                              Height: =64
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =14
+                              LayoutMinHeight: =64
+                            Children:
+                              - conCrtFldCat:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    Fill: =Color.Transparent
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =4
+                                    LayoutMinWidth: =140
+                                  Children:
+                                    - lblCrtCat:
+                                        Control: ModernText@1.0.0
+                                        Properties:
+                                          Color: =If(gblAppColorMode = "dark", RGBA(226, 232, 240, 1), RGBA(17, 24, 39, 1))
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =12
+                                          Text: ="Category *"
+                                    - drpCrtCategory:
+                                        Control: ModernDropdown@1.0.3
+                                        Properties:
+                                          AccessibleLabel: ="Danh mục sự cố"
+                                          Appearance: =Appearance.Outline
+                                          Default: =Coalesce(LookUp(colCategories, Name = varCreatePresetCategory), First(colCategories))
+                                          Height: =36
+                                          ItemDisplayText: =ThisItem.Name
+                                          Items: =Filter(colCategories, IsActive)
+                              - conCrtFldType:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    Fill: =Color.Transparent
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =4
+                                    LayoutMinWidth: =140
+                                  Children:
+                                    - lblCrtType:
+                                        Control: ModernText@1.0.0
+                                        Properties:
+                                          Color: =If(gblAppColorMode = "dark", RGBA(226, 232, 240, 1), RGBA(17, 24, 39, 1))
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =12
+                                          Text: ="Ticket Type *"
+                                    - drpCrtType:
+                                        Control: ModernDropdown@1.0.3
+                                        Properties:
+                                          AccessibleLabel: ="Loại yêu cầu"
+                                          Appearance: =Appearance.Outline
+                                          Default: |-
+                                            ={ Value: "Incident" }
+                                          Height: =36
+                                          ItemDisplayText: =ThisItem.Value
+                                          Items: |-
+                                            =Table({ Value: "Service Request" }, { Value: "Incident" }, { Value: "Security Incident" })
+                              - conCrtFldSev:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    Fill: =Color.Transparent
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =4
+                                    LayoutMinWidth: =130
+                                  Children:
+                                    - lblCrtSev:
+                                        Control: ModernText@1.0.0
+                                        Properties:
+                                          Color: =If(gblAppColorMode = "dark", RGBA(226, 232, 240, 1), RGBA(17, 24, 39, 1))
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =12
+                                          Text: ="Severity *"
+                                    - drpCrtSeverity:
+                                        Control: ModernDropdown@1.0.3
+                                        Properties:
+                                          AccessibleLabel: ="Mức độ nghiêm trọng"
+                                          Appearance: =Appearance.Outline
+                                          Default: =First(Choices('IT Support Ticket'.Severity))
+                                          Height: =36
+                                          ItemDisplayText: =ThisItem.Value
+                                          Items: =Choices('IT Support Ticket'.Severity)
+                        - conCrtFldSubj:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              Fill: =Color.Transparent
+                              FillPortions: =0
+                              Height: =64
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =4
+                              LayoutMinHeight: =64
+                            Children:
+                              - lblCrtSubj:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Color: =If(gblAppColorMode = "dark", RGBA(226, 232, 240, 1), RGBA(17, 24, 39, 1))
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =22
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =12
+                                    Text: ="Subject (Tiêu đề Ticket) *"
+                              - txtCrtSubject:
+                                  Control: ModernTextInput@1.1.2
+                                  Properties:
+                                    AccessibleLabel: ="Tiêu đề Ticket"
+                                    Appearance: =Appearance.Outline
+                                    Height: =36
+                                    Placeholder: |-
+                                      ="Ví dụ: Printer cannot connect at Floor 5 / Xin cấp quyền VPN..."
+                        - conCrtFldDesc:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              Fill: =Color.Transparent
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =4
+                              LayoutMinHeight: =120
+                            Children:
+                              - lblCrtDesc:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Color: =If(gblAppColorMode = "dark", RGBA(226, 232, 240, 1), RGBA(17, 24, 39, 1))
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =22
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =12
+                                    Text: ="Description (Mô tả chi tiết) *"
+                              - txtCrtDescription:
+                                  Control: ModernTextInput@1.1.2
+                                  Properties:
+                                    AccessibleLabel: ="Mô tả chi tiết"
+                                    Appearance: =Appearance.Outline
+                                    FillPortions: =1
+                                    LayoutMinHeight: =94
+                                    Placeholder: ="Mô tả triệu chứng, mã lỗi, ảnh hưởng công việc và các bước bạn đã thử..."
+                                    Type: =TextInputType.Multiline
+                        - conCrtActions:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              Fill: =Color.Transparent
+                              FillPortions: =0
+                              Height: =44
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                              LayoutMinHeight: =44
+                            Children:
+                              - btnCrtCancel:
+                                  Control: ModernButton@1.0.0
+                                  Properties:
+                                    AccessibleLabel: ="Hủy tạo Ticket"
+                                    Appearance: =ButtonAppearance.Subtle
+                                    Height: =36
+                                    OnSelect: =Navigate(scrHome, ScreenTransition.None)
+                                    Text: ="← Quay lại Dashboard"
+                                    Width: =175
+                              - conCrtSubmitBtns:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    Fill: =Color.Transparent
+                                    FillPortions: =0
+                                    Height: =38
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutGap: =10
+                                    LayoutMinHeight: =38
+                                    LayoutMinWidth: =320
+                                    Width: =330
+                                  Children:
+                                    - btnCrtDraft:
+                                        Control: ModernButton@1.0.0
+                                        Properties:
+                                          AccessibleLabel: ="Lưu nháp"
+                                          Appearance: =ButtonAppearance.Secondary
+                                          DisplayMode: =If(!varIsLoading, DisplayMode.Edit, DisplayMode.Disabled)
+                                          Height: =36
+                                          OnSelect: |-
+                                            =If(
+                                                IsBlank(Trim(txtCrtSubject.Text)),
+                                                Notify("Vui lòng nhập Subject trước khi lưu tạm.", NotificationType.Warning),
+                                                Set(varIsLoading, true);
+                                                IfError(
+                                                    Set(
+                                                        varCreatedTicket,
+                                                        Patch(
+                                                            'IT Support Ticket',
+                                                            Defaults('IT Support Ticket'),
+                                                            {
+                                                                Title: Trim(txtCrtSubject.Text),
+                                                                Description: "[" & Coalesce(drpCrtType.Selected.Value, "Incident") & "] " & txtCrtDescription.Text,
+                                                                Category: Coalesce(drpCrtCategory.Selected.Name, "Other"),
+                                                                Department: Trim(txtCrtDept.Text),
+                                                                Location: Coalesce(drpCrtLocation.Selected.Name, "HPT Tower"),
+                                                                Severity: drpCrtSeverity.Selected,
+                                                                CreatedDate: Now(),
+                                                                Status: { Value: "Draft" }
+                                                            }
+                                                        )
+                                                    );
+                                                    Set(varSelectedTicket, varCreatedTicket);
+                                                    Set(varTicketDetailTab, "Overview");
+                                                    Reset(txtCrtSubject);
+                                                    Reset(txtCrtDescription);
+                                                    Set(varIsLoading, false);
+                                                    Notify("Đã lưu tạm Ticket thành công!", NotificationType.Success);
+                                                    Navigate(scrTicketDetail, ScreenTransition.None),
+                                                    Set(varIsLoading, false);
+                                                    Notify("Lỗi khi lưu tạm Ticket: " & FirstError.Message, NotificationType.Error)
+                                                )
+                                            )
+                                          Text: ="Save Draft"
+                                          Width: =135
+                                    - btnCrtSubmit:
+                                        Control: ModernButton@1.0.0
+                                        Properties:
+                                          AccessibleLabel: ="Gửi Ticket hỗ trợ"
+                                          BasePaletteColor: =Coalesce(gblPrimaryColor, RGBA(94, 106, 210, 1))
+                                          DisplayMode: =If(!varIsLoading, DisplayMode.Edit, DisplayMode.Disabled)
+                                          Height: =36
+                                          OnSelect: |-
+                                            =If(
+                                                IsBlank(Trim(txtCrtSubject.Text)) || IsBlank(Trim(txtCrtDescription.Text)),
+                                                Notify("Vui lòng nhập đầy đủ Subject và Description.", NotificationType.Warning),
+                                                Set(varIsLoading, true);
+                                                With(
+                                                    {
+                                                        needsApproval: Coalesce(LookUp(colCategories, Name = drpCrtCategory.Selected.Name).RequiresApproval, false)
+                                                    },
+                                                    IfError(
+                                                        Set(
+                                                            varCreatedTicket,
+                                                            Patch(
+                                                                'IT Support Ticket',
+                                                                Defaults('IT Support Ticket'),
+                                                                {
+                                                                    Title: Trim(txtCrtSubject.Text),
+                                                                    Description: "[" & Coalesce(drpCrtType.Selected.Value, "Incident") & "] " & Trim(txtCrtDescription.Text),
+                                                                    Category: Coalesce(drpCrtCategory.Selected.Name, "Other"),
+                                                                    Department: Trim(txtCrtDept.Text),
+                                                                    Location: Coalesce(drpCrtLocation.Selected.Name, "HPT Tower"),
+                                                                    Severity: drpCrtSeverity.Selected,
+                                                                    CreatedDate: Now(),
+                                                                    SLAStartAt: Now(),
+                                                                    Status: { Value: If(needsApproval, "Pending Approval", "New") }
+                                                                }
+                                                            )
+                                                        );
+                                                        Set(varSelectedTicket, varCreatedTicket);
+                                                        Set(varTicketDetailTab, "Overview");
+                                                        Reset(txtCrtSubject);
+                                                        Reset(txtCrtDescription);
+                                                        Set(varIsLoading, false);
+                                                        Notify("Đã tạo Ticket thành công! Đang mở chi tiết...", NotificationType.Success);
+                                                        Navigate(scrTicketDetail, ScreenTransition.None),
+                                                        Set(varIsLoading, false);
+                                                        Notify("Lỗi khi tạo Ticket: " & FirstError.Message, NotificationType.Error)
+                                                    )
+                                                )
+                                            )
+                                          Text: ="Submit Ticket →"
+                                          Width: =180
+                  - conCrtSideInfo:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        BorderColor: =If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(229, 231, 235, 1))
+                        BorderThickness: =1
+                        Fill: =If(gblAppColorMode = "dark", RGBA(24, 27, 34, 1), RGBA(255, 255, 255, 1))
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =12
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =240
+                        PaddingBottom: =18
+                        PaddingLeft: =18
+                        PaddingRight: =18
+                        PaddingTop: =16
+                        RadiusBottomLeft: =gblCardRadius
+                        RadiusBottomRight: =gblCardRadius
+                        RadiusTopLeft: =gblCardRadius
+                        RadiusTopRight: =gblCardRadius
+                      Children:
+                        - lblCrtSideHead:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              Color: =Coalesce(gblPrimaryColor, RGBA(94, 106, 210, 1))
+                              FontWeight: =FontWeight.Bold
+                              Height: =22
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =11
+                              Text: ="ROUTING & SLA PREVIEW"
+                        - lblCrtSideRoute:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              Color: =If(gblAppColorMode = "dark", RGBA(226, 232, 240, 1), RGBA(55, 65, 81, 1))
+                              Height: =90
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =12
+                              Text: |-
+                                =With(
+                                    {
+                                        cat: LookUp(colCategories, Name = drpCrtCategory.Selected.Name),
+                                        rule: LookUp(colAssignmentRules, Category = drpCrtCategory.Selected.Name)
+                                    },
+                                    "Nhóm tiếp nhận: " & Coalesce(rule.DefaultGroup, "Service Desk") & Char(10) &
+                                    "Tầng xử lý: " & Coalesce(rule.TargetTier, "Tier1") & Char(10) &
+                                    "Phê duyệt: " & If(Coalesce(cat.RequiresApproval, false), "Cần quản lý duyệt (Pending Approval)", "Tự động mở (New)")
+                                )
+                        - lblCrtAttachHead:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              Color: =Coalesce(gblPrimaryColor, RGBA(94, 106, 210, 1))
+                              FontWeight: =FontWeight.Bold
+                              Height: =22
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =11
+                              Text: ="ATTACHMENTS & SELF-SERVICE"
+                        - lblCrtAttachInfo:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              Color: =If(gblAppColorMode = "dark", RGBA(148, 163, 184, 1), RGBA(107, 114, 128, 1))
+                              Height: =72
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =12
+                              Text: |-
+                                ="Giới hạn tệp đính kèm: " & Coalesce(LookUp(colAppConfig, Key = "MaxAttachmentMB").Value, "25") & " MB trên SharePoint List. Sau khi Submit, bạn sẽ được chuyển thẳng tới scrTicketDetail."
+                        - btnCrtCheckKB:
+                            Control: ModernButton@1.0.0
+                            Properties:
+                              AccessibleLabel: ="Xem Knowledge Base"
+                              Appearance: =ButtonAppearance.Secondary
+                              Height: =34
+                              OnSelect: |-
+                                =Set(varCurrentModule, "Knowledge");
+                                Navigate(scrKnowledge, ScreenTransition.None)
+                              Text: ="Tra cứu Knowledge Base"
+      - conCrtLoadingOverlay:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =RGBA(15, 23, 42, 0.35)
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutJustifyContent: =LayoutJustifyContent.Center
+            Visible: =varIsLoading
+            Width: =Parent.Width
+          Children:
+            - conCrtLoadingCard:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  BorderColor: =If(gblAppColorMode = "dark", RGBA(51, 65, 85, 1), RGBA(229, 231, 235, 1))
+                  BorderThickness: =1
+                  Fill: =If(gblAppColorMode = "dark", RGBA(24, 27, 34, 1), RGBA(255, 255, 255, 1))
+                  FillPortions: =0
+                  Height: =74
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =12
+                  LayoutJustifyContent: =LayoutJustifyContent.Center
+                  LayoutMinHeight: =74
+                  PaddingLeft: =24
+                  PaddingRight: =24
+                  RadiusBottomLeft: =12
+                  RadiusBottomRight: =12
+                  RadiusTopLeft: =12
+                  RadiusTopRight: =12
+                  Width: =300
+                Children:
+                  - bdgCrtLoadingPill:
+                      Control: ModernBadge@1.0.0
+                      Properties:
+                        AccessibleLabel: ="Đang tạo Ticket"
+                        Content: ="⏳ Đang gửi Ticket lên SharePoint..."
+                        Height: =30
+                        Intent: =BadgeIntent.Informative
+                        Width: =250

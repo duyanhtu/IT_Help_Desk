@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<CanvasApp xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Name>ithd_library_5732b</Name>
+  <AppVersion>2026-11-28T01:57:16Z</AppVersion>
+  <Status>Ready</Status>
+  <CreatedByClientVersion>3.26103.35.0</CreatedByClientVersion>
+  <MinClientVersion>3.26103.35.0</MinClientVersion>
+  <Tags>{"primaryDeviceWidth":"70","primaryDeviceHeight":"1136","supportsPortrait":"true","supportsLandscape":"true","primaryFormFactor":"Phone","showStatusBar":"false","publisherVersion":"3.26103.35","minimumRequiredApiVersion":"2.2.0","hasComponent":"true","hasUnlockedComponent":"true","isUnifiedRootApp":"false","m365CopilotSettingValue":"0","coauthoringEnabled":"true","multipleWritersEnabled":"true","acceptedCoauthoringTerms":"true","sienaVersion":"20261127T034432Z-3.26103.35.0"}</Tags>
+  <IsCdsUpgraded>0</IsCdsUpgraded>
+  <GalleryItemId xsi:nil="true"></GalleryItemId>
+  <BackgroundColor>RGBA(251,101,60,1)</BackgroundColor>
+  <DisplayName>Library</DisplayName>
+  <Description>Publish Cmpt_Side_Bar
+version v1.0.0.0 - 27/11/2026 11:10
+- Sửa DelayItemLoading trong MenuItems_Gallery bằng false</Description>
+  <CommitMessage>Save app with description provided in publish dialog.</CommitMessage>
+  <Publisher></Publisher>
+  <AuthorizationReferences>[]</AuthorizationReferences>
+  <ConnectionReferences>{}</ConnectionReferences>
+  <DatabaseReferences>{}</DatabaseReferences>
+  <AppComponents>[{"appComponentName":"ec27f3fc1f2c4b63a540051c8b1fddbf","displayName":"cmpSideBar","description":"Modern Collapsible Side Menu (Tolu Victor design) with SVG icons, adaptive Light/Dark pill switch, user profile, and reusable Input/Output/Event properties.","appVersion":"2026-11-27T04:10:14Z","appComponentLibraryLogicalName":"ithd_library_5732b","environmentName":"7d248233-3275-e1e7-b360-eb7b2991719b","allowCustomization":true,"createdOn":"2026-11-25T07:44:34.964Z","lastModifiedOn":"2026-11-27T04:09:56.386Z","connectionReferences":{},"databaseReferences":{}}]</AppComponents>
+  <AppComponentDependencies>[]</AppComponentDependencies>
+  <CanConsumeAppPass>1</CanConsumeAppPass>
+  <CanvasAppType>1</CanvasAppType>
+  <BypassConsent>0</BypassConsent>
+  <AdminControlBypassConsent>0</AdminControlBypassConsent>
+  <EmbeddedApp xsi:nil="true"></EmbeddedApp>
+  <IntroducedVersion>1.0</IntroducedVersion>
+  <CdsDependencies>{"cdsdependencies":[]}</CdsDependencies>
+  <IsCustomizable>1</IsCustomizable>
+  <BackgroundImageUri>/CanvasApps/ithd_library_5732b_BackgroundImageUri</BackgroundImageUri>
+  <DocumentUri>/CanvasApps/ithd_library_5732b_DocumentUri.msapp</DocumentUri>
+  <AdditionalUris>
+    <AdditionalUri>/CanvasApps/ithd_library_5732b_AdditionalUris0_identity.json</AdditionalUri>
+  </AdditionalUris>
+</CanvasApp>

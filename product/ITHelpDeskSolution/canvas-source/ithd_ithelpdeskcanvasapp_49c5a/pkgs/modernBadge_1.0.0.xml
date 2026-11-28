@@ -1,0 +1,165 @@
+<widget xmlns="http://openajax.org/metadata" xmlns:appMagic="http://schemas.microsoft.com/appMagic" spec="1.0" id="http://microsoft.com/appmagic/modernBadge" name="modernBadge" jsClass="AppMagic.Controls.ModernBadgeControl" version="1.0.0" styleable="true" runtimeCost="1" enabledForFeatureGate="Controls.ModernBadgeControl">
+  <author name="Microsoft AppMagic" />
+  <license type="text/html"><![CDATA[<p>Copyright (C) Microsoft Corporation. All rights reserved.</p>]]></license>
+  <description><![CDATA[Modern badge control using Fluent UI v9 Badge. Displays a short status indicator with configurable appearance, shape, intent color, and an optional icon.]]></description>
+  <requires>
+    <require type="javascript" src="/openSource/modified/pcfplatformlibs/fluent_9_4_0.js" />
+    <require type="javascript" src="/ctrllib/shared/js/PowerAppsControlsFluentIcons.js" />
+    <require type="javascript" src="js/modernBadge.js" />
+  </requires>
+  <appMagic:capabilities contextualViewsEnabled="true" autoDisabledViewState="true" isVersionFlexible="true" />
+  <appMagic:accessibilityChecks controlIsInteractive="true" />
+  <content><![CDATA[]]></content>
+  <properties>
+    <!-- Badge-specific properties -->
+    <property name="Content" localizedName="Content" datatype="String" defaultValue="&quot;AB&quot;" isExpr="true" direction="in" isPrimaryInputProperty="true" showInFloatie="true" showInCommandBar="true">
+      <title>Content</title>
+      <appMagic:category>data</appMagic:category>
+      <appMagic:displayName>##badge_Content_DisplayName##</appMagic:displayName>
+      <appMagic:tooltip>##badge_Content_Tooltip##</appMagic:tooltip>
+    </property>
+    <property name="Appearance" localizedName="Appearance" datatype="BadgeAppearance" defaultValue="%BadgeAppearance.RESERVED%.Tint" isExpr="true" direction="in">
+      <title>Appearance</title>
+      <appMagic:category>design</appMagic:category>
+      <appMagic:displayName>##badge_Appearance_DisplayName##</appMagic:displayName>
+      <appMagic:tooltip>##badge_Appearance_Tooltip##</appMagic:tooltip>
+    </property>
+    <property name="Shape" localizedName="Shape" datatype="BadgeShape" defaultValue="%BadgeShape.RESERVED%.Circular" isExpr="true" direction="in">
+      <title>Shape</title>
+      <appMagic:category>design</appMagic:category>
+      <appMagic:displayName>##badge_Shape_DisplayName##</appMagic:displayName>
+      <appMagic:tooltip>##badge_Shape_Tooltip##</appMagic:tooltip>
+    </property>
+    <property name="Icon" localizedName="Icon" datatype="String" defaultValue="&quot;&quot;" isExpr="true" direction="in">
+      <title>Icon</title>
+      <appMagic:category>design</appMagic:category>
+      <appMagic:displayName>##badge_Icon_DisplayName##</appMagic:displayName>
+      <appMagic:tooltip>##badge_Icon_Tooltip##</appMagic:tooltip>
+    </property>
+    <property name="IconPosition" localizedName="IconPosition" datatype="BadgeIconPosition" defaultValue="%BadgeIconPosition.RESERVED%.Before" isExpr="true" direction="in">
+      <title>Icon position</title>
+      <appMagic:category>design</appMagic:category>
+      <appMagic:displayName>##badge_IconPosition_DisplayName##</appMagic:displayName>
+      <appMagic:tooltip>##badge_IconPosition_Tooltip##</appMagic:tooltip>
+    </property>
+    <property name="Intent" localizedName="Intent" datatype="BadgeIntent" defaultValue="%BadgeIntent.RESERVED%.Positive" isExpr="true" direction="in">
+      <title>Intent</title>
+      <appMagic:category>design</appMagic:category>
+      <appMagic:displayName>##badge_Intent_DisplayName##</appMagic:displayName>
+      <appMagic:tooltip>##badge_Intent_Tooltip##</appMagic:tooltip>
+    </property>
+  </properties>
+  <appMagic:includeProperties>
+    <!-- Data -->
+    <appMagic:includeProperty name="ContentLanguage" />
+    <appMagic:includeProperty name="DisplayMode" />
+    <appMagic:includeProperty name="OnSelect" direction="in" isPrimaryBehaviorProperty="true" />
+    <!-- Font -->
+    <appMagic:includeProperty name="FontWeight" defaultValue="" nullDefault="" isResettableToManifestDefault="true" isLinkableToParentTheme="true" />
+    <appMagic:includeProperty name="Font" defaultValue="" nullDefault="" isExpr="false" isResettableToManifestDefault="true" isLinkableToParentTheme="true" />
+    <appMagic:includeProperty name="Size" defaultValue="" phoneDefaultValue="24" isResettableToManifestDefault="true" isLinkableToParentTheme="true" />
+    <appMagic:includeProperty name="Italic" defaultValue="false" />
+    <appMagic:includeProperty name="Underline" defaultValue="false" />
+    <appMagic:includeProperty name="Strikethrough" defaultValue="false" />
+    <appMagic:includeProperty name="Align" defaultValue="%Align.RESERVED%.Center" isExpr="true" />
+    <appMagic:includeProperty name="VerticalAlign" defaultValue="%VerticalAlign.RESERVED%.Middle" isExpr="true" />
+    <appMagic:includeProperty name="Color" defaultValue="" isExpr="true" isResettableToManifestDefault="true" isLinkableToParentTheme="true" />
+    <!-- Design - Fill and Border -->
+    <appMagic:includeProperty name="Fill" defaultValue="" isExpr="true" isResettableToManifestDefault="true" isLinkableToParentTheme="true" />
+    <appMagic:includeProperty name="BorderStyle" defaultValue="" isExpr="false" />
+    <appMagic:includeProperty name="BorderThickness" defaultValue="" nullDefault="" isExpr="true" />
+    <appMagic:includeProperty name="BorderColor" defaultValue="" isExpr="true" />
+    <!-- Design - Radius -->
+    <appMagic:includeProperty name="RadiusTopLeft" defaultValue="" nullDefault="" isExpr="true" isResettableToManifestDefault="true" isLinkableToParentTheme="true" />
+    <appMagic:includeProperty name="RadiusTopRight" defaultValue="" nullDefault="" isExpr="true" isResettableToManifestDefault="true" isLinkableToParentTheme="true" />
+    <appMagic:includeProperty name="RadiusBottomLeft" defaultValue="" nullDefault="" isExpr="true" isResettableToManifestDefault="true" isLinkableToParentTheme="true" />
+    <appMagic:includeProperty name="RadiusBottomRight" defaultValue="" nullDefault="" isExpr="true" isResettableToManifestDefault="true" isLinkableToParentTheme="true" />
+    <!-- Design - Padding -->
+    <appMagic:includeProperty name="PaddingTop" defaultValue="" nullDefault="" isExpr="true" />
+    <appMagic:includeProperty name="PaddingRight" defaultValue="" nullDefault="" isExpr="true" />
+    <appMagic:includeProperty name="PaddingBottom" defaultValue="" nullDefault="" isExpr="true" />
+    <appMagic:includeProperty name="PaddingLeft" defaultValue="" nullDefault="" isExpr="true" />
+    <!-- Position and Size -->
+    <appMagic:includeProperty name="X" />
+    <appMagic:includeProperty name="Y" />
+    <appMagic:includeProperty name="Width" defaultValue="64" phoneDefaultValue="88" />
+    <appMagic:includeProperty name="Height" defaultValue="32" phoneDefaultValue="44" />
+    <appMagic:includeProperty name="Visible" />
+    <!-- Accessibility -->
+    <appMagic:includeProperty name="AccessibleLabel" />
+    <!-- Tooltip -->
+    <appMagic:includeProperty name="Tooltip" />
+    <!-- Hidden properties -->
+    <appMagic:includeProperty name="BasePaletteColor" isResettableToManifestDefault="true" isLinkableToParentTheme="true" />
+    <appMagic:includeProperty name="maximumHeight" defaultValue="768" />
+    <appMagic:includeProperty name="maximumWidth" defaultValue="1366" />
+    <appMagic:includeProperty name="minimumHeight" defaultValue="10" />
+    <appMagic:includeProperty name="minimumWidth" defaultValue="10" />
+  </appMagic:includeProperties>
+  <!-- Property Dependencies -->
+  <appMagic:propertyDependencies />
+  <appMagic:insertMetadata>
+    <appMagic:category name="Display" priority="10" />
+  </appMagic:insertMetadata>
+  <!-- Display metadata -->
+  <appMagic:displayMetadata>
+    <!-- General section -->
+    <appMagic:section type="GeneralSection">
+      <appMagic:property name="Content" />
+      <appMagic:property name="Icon" displayType="FluentIcon" />
+      <appMagic:property name="IconPosition" itemsOrder="Before;After" />
+    </appMagic:section>
+    <!-- Behavior section -->
+    <appMagic:section type="BehaviorSection">
+      <appMagic:property name="DisplayMode" />
+      <appMagic:property name="Visible" />
+    </appMagic:section>
+    <!-- Size and Position section -->
+    <appMagic:section type="SizeAndPositioningSection">
+      <appMagic:property name="Align" displayType="EnumButtons" itemsOrder="Left;Center;Right;Justify" labelOverride="##FontAlign_Property##" showInFloatie="true" floatieDisplayType="FaceplateIconEnum" showInCommandBar="true" />
+      <appMagic:property name="VerticalAlign" displayType="EnumIcon" itemsOrder="Top;Middle;Bottom" />
+      <appMagic:propertyGroup name="Position">
+        <appMagic:property name="X" />
+        <appMagic:property name="Y" />
+      </appMagic:propertyGroup>
+      <appMagic:propertyGroup name="Size">
+        <appMagic:property name="Width" />
+        <appMagic:property name="Height" />
+      </appMagic:propertyGroup>
+      <appMagic:propertyGroup name="Padding">
+        <appMagic:property name="PaddingTop" labelOverride="##Padding_Top_Title##" />
+        <appMagic:property name="PaddingRight" labelOverride="##Padding_Right_Title##" />
+        <appMagic:property name="PaddingBottom" labelOverride="##Padding_Bottom_Title##" />
+        <appMagic:property name="PaddingLeft" labelOverride="##Padding_Left_Title##" />
+      </appMagic:propertyGroup>
+    </appMagic:section>
+    <!-- Style and Theme section -->
+    <appMagic:section type="StyleAndThemeSection">
+      <appMagic:property name="Appearance" />
+      <appMagic:property name="Shape" />
+      <appMagic:property name="Intent" />
+      <appMagic:property name="BasePaletteColor" displayType="ColorPalette" />
+      <appMagic:property name="Font" displayType="FontEnum" showInFloatie="true" showInCommandBar="true" />
+      <appMagic:property name="Size" labelOverride="##FontSize_Property##" showInFloatie="true" showInCommandBar="true" />
+      <appMagic:property name="Color" showInFloatie="true" showInCommandBar="true" />
+      <appMagic:property name="FontWeight" displayType="EnumIcon" itemsOrder="Bold;Semibold;Normal;Lighter" />
+      <appMagic:propertyGroup name="Style">
+        <appMagic:property name="Italic" displayType="ToggleButton" />
+        <appMagic:property name="Underline" displayType="ToggleButton" />
+        <appMagic:property name="Strikethrough" displayType="ToggleButton" />
+      </appMagic:propertyGroup>
+      <appMagic:property name="Fill" showInFloatie="true" showInCommandBar="true" />
+      <appMagic:propertyGroup name="Border">
+        <appMagic:property name="BorderStyle" />
+        <appMagic:property name="BorderThickness" />
+        <appMagic:property name="BorderColor" />
+      </appMagic:propertyGroup>
+      <appMagic:propertyGroup name="Radius">
+        <appMagic:property name="RadiusTopLeft" labelOverride="##Radius_TopLeft_Title##" />
+        <appMagic:property name="RadiusTopRight" labelOverride="##Radius_TopRight_Title##" />
+        <appMagic:property name="RadiusBottomLeft" labelOverride="##Radius_BottomLeft_Title##" />
+        <appMagic:property name="RadiusBottomRight" labelOverride="##Radius_BottomRight_Title##" />
+      </appMagic:propertyGroup>
+    </appMagic:section>
+  </appMagic:displayMetadata>
+</widget>

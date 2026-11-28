@@ -1,0 +1,87 @@
+# Hợp đồng Component Library: ithd_library_5732b
+library:
+  logical_name: ithd_library_5732b
+  app_id: 76771c67-ae57-436e-ba44-965902987b9a
+  source_dir: product/ITHelpDeskSolution/canvas-source/ithd_library_5732b/Src/Components
+
+components:
+  - name: cmpSideBar
+    file: cmpSideBar.fx.yaml
+    purpose: Thanh điều hướng dọc bên trái màn hình hỗ trợ đóng/mở gọn, đổi chế độ Sáng/Tối và hiển thị hồ sơ người dùng đăng nhập.
+
+    input_properties:
+      - name: AccentColor
+        type: Color
+        default: "RGBA(245, 184, 46, 1)"
+      - name: AccentHex
+        type: Text
+        default: '"#F5B82E"'
+        note: Được thay thế vào chuỗi COLOR_TOKEN bên trong icon SVG của MenuItems.
+      - name: AppColorMode
+        type: Text
+        default: '"light"'
+        allowed_values: ["light", "dark"]
+      - name: BrandTitle
+        type: Text
+        default: '"WESS"'
+      - name: CollapsedWidth
+        type: Number
+        default: 70
+      - name: ExpandedWidth
+        type: Number
+        default: 160
+      - name: DefaultExpanded
+        type: Boolean
+        default: false
+      - name: NavBG
+        type: Color
+        default: "RGBA(245, 246, 248, 1)"
+      - name: TextColor
+        type: Color
+        default: "RGBA(30, 41, 59, 1)"
+      - name: HoverFill
+        type: Color
+        default: "RGBA(148, 163, 184, 0.14)"
+      - name: PressedFill
+        type: Color
+        default: "RGBA(148, 163, 184, 0.24)"
+      - name: SelectedMenuId
+        type: Number
+        default: 1
+      - name: MenuItems
+        type: Table
+        schema:
+          Id: Number
+          MenuName: Text
+          Screen: Screen
+          ActiveIconSVG: Text
+          InactiveIconSVG: Text
+
+    output_properties:
+      - name: NavWidth
+        type: Number
+        description: Chiều rộng thực tế hiện tại của Sidebar (70 hoặc 160). Mọi container nội dung chính trên màn hình nên đặt X = cmpSideBar_x.Width và Width = Parent.Width - cmpSideBar_x.Width.
+      - name: IsExpanded
+        type: Boolean
+        description: Trạng thái Sidebar đang mở rộng hay thu gọn.
+      - name: IsDarkMode
+        type: Boolean
+        description: Trạng thái giao diện tối đang bật hay tắt.
+      - name: SelectedColorMode
+        type: Text
+        description: Trả về "light" hoặc "dark" để đồng bộ màu nền màn hình chứa nó.
+      - name: SelectedMenu
+        type: Number
+        description: Id của mục menu hiện đang chọn.
+      - name: SelectedMenuItem
+        type: Record
+        description: Bản ghi đầy đủ của mục menu đang chọn.
+      - name: SelectedScreen
+        type: Screen
+        description: Đối tượng màn hình đích tương ứng với menu được chọn.
+
+    behavior_events:
+      - name: OnMenuSelect
+        description: Kích hoạt khi người dùng bấm chọn một dòng menu trên Sidebar (dùng để điều hướng Navigate(Self.SelectedScreen)).
+      - name: OnThemeToggle
+        description: Kích hoạt khi người dùng bấm nút chuyển chế độ Sáng/Tối trên Sidebar (dùng để đồng bộ biến gblColorMode toàn App).

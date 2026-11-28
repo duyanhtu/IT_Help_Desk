@@ -1,0 +1,59 @@
+# Schema thiết kế chuẩn cho SharePoint List: IT Categories SLA (Phase 2)
+list_metadata:
+  display_name: IT Categories SLA
+  site_env_var: ithd_env_site
+  list_env_var: ithd_env_categories_sla
+  status: Planned
+
+columns:
+  - internal_name: Title
+    display_name: Category Name
+    powerfx_type: String
+    required: true
+    indexed: true
+    description: "Tên danh mục chuẩn (ví dụ Hardware, Network, Software, Account & Access)."
+
+  - internal_name: CategoryCode
+    display_name: Category Code
+    powerfx_type: String
+    required: true
+    indexed: true
+    description: "Mã viết tắt danh mục (HW, NET, SW, ACC)."
+
+  - internal_name: DefaultSeverity
+    display_name: Default Severity
+    powerfx_type: Record
+    sharepoint_type: Choice
+    record_fields:
+      Value: String
+    allowed_values:
+      - Critical
+      - High
+      - Medium
+      - Low
+
+  - internal_name: RequiresApproval
+    display_name: Requires Approval
+    powerfx_type: Boolean
+    default: false
+    description: "Xác định Ticket thuộc danh mục này có bắt buộc qua bước Pending Approval hay không."
+
+  - internal_name: AssignmentSLAMinutes
+    display_name: Assignment SLA (Minutes)
+    powerfx_type: Number
+    description: "Số phút tối đa cho phép từ lúc tạo Ticket đến lúc phân công Agent."
+
+  - internal_name: ResolutionSLAMinutes
+    display_name: Resolution SLA (Minutes)
+    powerfx_type: Number
+    description: "Số phút tối đa cho phép để xử lý dứt điểm Ticket."
+
+  - internal_name: DefaultOwnerEmail
+    display_name: Default Owner Email
+    powerfx_type: String
+    description: "Email nhóm hoặc chuyên viên mặc định phụ trách danh mục này."
+
+  - internal_name: IsActive
+    display_name: Is Active
+    powerfx_type: Boolean
+    default: true

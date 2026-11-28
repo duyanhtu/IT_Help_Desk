@@ -1,0 +1,39 @@
+{
+  "b580be83-62a1-4fee-a1bd-3444408bde85": {
+    "appActions": [
+      "providers/PowerPlatform.Governance/Operations/Read",
+      "providers/PowerPlatform.Governance/Operations/Write"
+    ],
+    "connectionRef": {
+      "apiTier": "Standard",
+      "displayName": "SharePoint",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1834/1.0.1834.5089/sharepointonline/icon.png",
+      "id": "/providers/microsoft.powerapps/apis/shared_sharepointonline",
+      "parameterHints": {},
+      "parameterHintsV2": {}
+    },
+    "datasets": {
+      "https://hptvn.sharepoint.com/teams/Research_Agent_ithd_env_site": {
+        "datasetOverride": {
+          "environmentVariableName": "ithd_env_site",
+          "name": "https://hptvn.sharepoint.com/teams/Research_Agent"
+        },
+        "dataSources": {
+          "IT Support Ticket": {
+            "tableName": "e2a18a27-1f16-4bfd-8c0a-7c3508334f30",
+            "tableNameOverride": {
+              "environmentVariableName": "ithd_env_it_support_ticket",
+              "name": "e2a18a27-1f16-4bfd-8c0a-7c3508334f30"
+            }
+          }
+        }
+      }
+    },
+    "dataSources": [
+      "IT Support Ticket"
+    ],
+    "dependencies": {},
+    "dependents": [],
+    "id": "b580be83-62a1-4fee-a1bd-3444408bde85"
+  }
+}

@@ -1,0 +1,580 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+ComponentDefinitions:
+  cmpSideBar:
+    DefinitionType: CanvasComponent
+    Description: Modern Collapsible Side Menu (Tolu Victor design) with SVG icons, adaptive Light/Dark pill switch, user profile, and reusable Input/Output/Event properties.
+    AllowCustomization: true
+    CustomProperties:
+      AccentColor:
+        PropertyKind: Input
+        DisplayName: AccentColor
+        Description: Active menu indicator bar color
+        DataType: Color
+        Default: =RGBA(245, 184, 46, 1)
+      AccentHex:
+        PropertyKind: Input
+        DisplayName: AccentHex
+        Description: Hex color code injected into active SVG icons
+        DataType: Text
+        Default: ="#F5B82E"
+      AppColorMode:
+        PropertyKind: Input
+        DisplayName: AppColorMode
+        Description: "Initial or external theme mode: 'light' or 'dark'"
+        RaiseOnReset: true
+        DataType: Text
+        Default: ="light"
+      BrandTitle:
+        PropertyKind: Input
+        DisplayName: BrandTitle
+        Description: Brand text displayed next to the logo icon when expanded
+        DataType: Text
+        Default: ="WESS"
+      CollapsedWidth:
+        PropertyKind: Input
+        DisplayName: CollapsedWidth
+        Description: Width of sidebar when collapsed (px)
+        DataType: Number
+        Default: =70
+      DefaultExpanded:
+        PropertyKind: Input
+        DisplayName: DefaultExpanded
+        Description: Whether sidebar starts in expanded state
+        RaiseOnReset: true
+        DataType: Boolean
+        Default: =false
+      ExpandedWidth:
+        PropertyKind: Input
+        DisplayName: ExpandedWidth
+        Description: Width of sidebar when expanded (px)
+        DataType: Number
+        Default: =160
+      HoverFill:
+        PropertyKind: Input
+        DisplayName: HoverFill
+        Description: Hover fill color for interactive buttons
+        DataType: Color
+        Default: =RGBA(148, 163, 184, 0.14)
+      IsDarkMode:
+        PropertyKind: Output
+        DisplayName: IsDarkMode
+        Description: True when Dark mode is active
+        DataType: Boolean
+      IsExpanded:
+        PropertyKind: Output
+        DisplayName: IsExpanded
+        Description: True when the sidebar is expanded, false when collapsed
+        DataType: Boolean
+      MenuItems:
+        PropertyKind: Input
+        DisplayName: MenuItems
+        Description: 'Navigation items table: Id (Number 1,2,3,...), MenuName, Screen, ActiveIconSVG, InactiveIconSVG'
+        DataType: Table
+        Default: |-
+          =Table(
+              {
+                  Id: 1,
+                  MenuName: "Products",
+                  Screen: App.ActiveScreen,
+                  ActiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M12 2L3 7v10l9 5 9-5V7l-9-5z' fill='COLOR_TOKEN' fill-opacity='0.22' stroke='COLOR_TOKEN' stroke-width='1.8' stroke-linejoin='round'/><path d='M3 7l9 5 9-5M12 12v10' stroke='COLOR_TOKEN' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>",
+                  InactiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M12 2L3 7v10l9 5 9-5V7l-9-5z' stroke='COLOR_TOKEN' stroke-width='1.6' stroke-linejoin='round'/><path d='M3 7l9 5 9-5M12 12v10' stroke='COLOR_TOKEN' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>"
+              },
+              {
+                  Id: 2,
+                  MenuName: "Appointments",
+                  Screen: App.ActiveScreen,
+                  ActiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><rect x='3' y='4' width='18' height='17' rx='3' fill='COLOR_TOKEN' fill-opacity='0.22' stroke='COLOR_TOKEN' stroke-width='1.8'/><path d='M8 2v4M16 2v4M3 9h18' stroke='COLOR_TOKEN' stroke-width='1.8' stroke-linecap='round'/><circle cx='8.5' cy='13.5' r='1.2' fill='COLOR_TOKEN'/><circle cx='12' cy='13.5' r='1.2' fill='COLOR_TOKEN'/><circle cx='15.5' cy='13.5' r='1.2' fill='COLOR_TOKEN'/><circle cx='8.5' cy='17' r='1.2' fill='COLOR_TOKEN'/><circle cx='12' cy='17' r='1.2' fill='COLOR_TOKEN'/></svg>",
+                  InactiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><rect x='3' y='4' width='18' height='17' rx='3' stroke='COLOR_TOKEN' stroke-width='1.6'/><path d='M8 2v4M16 2v4M3 9h18' stroke='COLOR_TOKEN' stroke-width='1.6' stroke-linecap='round'/><circle cx='8.5' cy='13.5' r='1' fill='COLOR_TOKEN'/><circle cx='12' cy='13.5' r='1' fill='COLOR_TOKEN'/><circle cx='15.5' cy='13.5' r='1' fill='COLOR_TOKEN'/></svg>"
+              },
+              {
+                  Id: 3,
+                  MenuName: "Managers",
+                  Screen: App.ActiveScreen,
+                  ActiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><circle cx='9' cy='8' r='3.5' fill='COLOR_TOKEN' fill-opacity='0.22' stroke='COLOR_TOKEN' stroke-width='1.8'/><path d='M3 19c0-3.1 2.7-5.5 6-5.5s6 2.4 6 5.5' fill='COLOR_TOKEN' fill-opacity='0.22' stroke='COLOR_TOKEN' stroke-width='1.8' stroke-linecap='round'/><circle cx='16.5' cy='9' r='2.5' stroke='COLOR_TOKEN' stroke-width='1.7'/><path d='M16.5 14c2.5 0 4.5 1.8 4.5 4.5' stroke='COLOR_TOKEN' stroke-width='1.7' stroke-linecap='round'/></svg>",
+                  InactiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><circle cx='9' cy='8' r='3.5' stroke='COLOR_TOKEN' stroke-width='1.6'/><path d='M3 19c0-3.1 2.7-5.5 6-5.5s6 2.4 6 5.5' stroke='COLOR_TOKEN' stroke-width='1.6' stroke-linecap='round'/><circle cx='16.5' cy='9' r='2.5' stroke='COLOR_TOKEN' stroke-width='1.5'/><path d='M16.5 14c2.5 0 4.5 1.8 4.5 4.5' stroke='COLOR_TOKEN' stroke-width='1.5' stroke-linecap='round'/></svg>"
+              },
+              {
+                  Id: 4,
+                  MenuName: "Settings",
+                  Screen: App.ActiveScreen,
+                  ActiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><circle cx='12' cy='12' r='3.2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z' stroke='COLOR_TOKEN' stroke-width='1.7'/></svg>",
+                  InactiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><circle cx='12' cy='12' r='3.2' stroke='COLOR_TOKEN' stroke-width='1.6'/><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z' stroke='COLOR_TOKEN' stroke-width='1.5'/></svg>"
+              }
+          )
+      NavBG:
+        PropertyKind: Input
+        DisplayName: NavBG
+        Description: Sidebar background color (overrides default light background when customized)
+        DataType: Color
+        Default: =RGBA(245, 246, 248, 1)
+      NavWidth:
+        PropertyKind: Output
+        DisplayName: NavWidth
+        Description: Dynamic width of the sidebar (bind Component.Width = Self.NavWidth)
+        DataType: Number
+      OnMenuSelect:
+        PropertyKind: Event
+        DisplayName: OnMenuSelect
+        Description: Fires when a user clicks a menu item in the sidebar
+        ReturnType: None
+        Default: =false
+      OnThemeToggle:
+        PropertyKind: Event
+        DisplayName: OnThemeToggle
+        Description: Fires when a user toggles the Light/Dark mode switch
+        ReturnType: None
+        Default: =false
+      PressedFill:
+        PropertyKind: Input
+        DisplayName: PressedFill
+        Description: Pressed fill color for interactive buttons
+        DataType: Color
+        Default: =RGBA(148, 163, 184, 0.24)
+      SelectedColorMode:
+        PropertyKind: Output
+        DisplayName: SelectedColorMode
+        Description: Current color mode ('light' or 'dark') selected via the Sun/Moon toggle
+        DataType: Text
+      SelectedMenu:
+        PropertyKind: Output
+        DisplayName: SelectedMenu
+        Description: Numeric Id (1, 2, 3, ...) of the selected menu item
+        DataType: Number
+      SelectedMenuId:
+        PropertyKind: Input
+        DisplayName: SelectedMenuId
+        Description: Numeric Id (1, 2, 3, ...) of the active menu item on the current screen
+        RaiseOnReset: true
+        DataType: Number
+        Default: =1
+      SelectedMenuItem:
+        PropertyKind: Output
+        DisplayName: SelectedMenuItem
+        Description: Full record of the selected menu item
+        DataType: Record
+      SelectedScreen:
+        PropertyKind: Output
+        DisplayName: SelectedScreen
+        Description: Target Screen of the selected menu item for Navigate()
+        DataType: Screen
+      TextColor:
+        PropertyKind: Input
+        DisplayName: TextColor
+        Description: Primary text and icon color
+        DataType: Color
+        Default: =RGBA(30, 41, 59, 1)
+    Properties:
+      Fill: =Color.Transparent
+      Height: =App.Height
+      IsDarkMode: |-
+        =(If(
+            locHasToggledTheme,
+            locColorMode,
+            Lower(cmpSideBar.AppColorMode)
+        ) = "dark")
+      IsExpanded: |-
+        =If(
+            locHasToggledExpand,
+            locIsExpanded,
+            cmpSideBar.DefaultExpanded
+        )
+      NavWidth: =MainSideNav_Container.Width
+      OnReset: |-
+        =Set(locHasToggledExpand, false);
+        Set(locIsExpanded, cmpSideBar.DefaultExpanded);
+        Set(locHasToggledTheme, false);
+        Set(locColorMode, Lower(cmpSideBar.AppColorMode));
+        Set(locSelectedItem, Blank())
+      SelectedColorMode: |-
+        =If(
+            locHasToggledTheme,
+            locColorMode,
+            Lower(cmpSideBar.AppColorMode)
+        )
+      SelectedMenu: |-
+        =Coalesce(
+            locSelectedItem.Id,
+            LookUp(
+                cmpSideBar.MenuItems,
+                Id = cmpSideBar.SelectedMenuId
+            ).Id,
+            First(cmpSideBar.MenuItems).Id
+        )
+      SelectedMenuItem: |-
+        =Coalesce(
+            locSelectedItem,
+            LookUp(
+                cmpSideBar.MenuItems,
+                Id = cmpSideBar.SelectedMenuId
+            ),
+            First(cmpSideBar.MenuItems)
+        )
+      SelectedScreen: |-
+        =Coalesce(
+            locSelectedItem.Screen,
+            LookUp(
+                cmpSideBar.MenuItems,
+                Id = cmpSideBar.SelectedMenuId
+            ).Screen,
+            First(cmpSideBar.MenuItems).Screen
+        )
+      Width: =Self.NavWidth
+    Children:
+      - MainSideNav_Container:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: |-
+              =If(
+                  If(locHasToggledTheme, locColorMode, Lower(cmpSideBar.AppColorMode)) = "dark" && cmpSideBar.NavBG = RGBA(245, 246, 248, 1),
+                  RGBA(23, 25, 35, 1),
+                  cmpSideBar.NavBG
+              )
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =10
+            PaddingBottom: =14
+            PaddingTop: =16
+            Width: =If(If(locHasToggledExpand, locIsExpanded, cmpSideBar.DefaultExpanded), cmpSideBar.ExpandedWidth, cmpSideBar.CollapsedWidth)
+          Children:
+            - Logo_Container:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.SetByContainer
+                  DropShadow: =DropShadow.None
+                  Fill: =Color.Transparent
+                  FillPortions: =0
+                  Height: =36
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutJustifyContent: =If(If(locHasToggledExpand, locIsExpanded, cmpSideBar.DefaultExpanded), LayoutJustifyContent.Start, LayoutJustifyContent.Center)
+                  LayoutMinHeight: =36
+                  LayoutMinWidth: =0
+                  PaddingLeft: =If(If(locHasToggledExpand, locIsExpanded, cmpSideBar.DefaultExpanded), 16, 0)
+                Children:
+                  - imgBrandLogo:
+                      Control: Image@2.2.3
+                      Properties:
+                        AccessibleLabel: =cmpSideBar.BrandTitle
+                        Height: =32
+                        Image: |-
+                          ="data:image/svg+xml;utf8, " & EncodeUrl(
+                              If(
+                                  If(locHasToggledExpand, locIsExpanded, cmpSideBar.DefaultExpanded),
+                                  "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 32'><circle cx='8' cy='7' r='3' fill='" & cmpSideBar.AccentHex & "'/><path d='M5 26L15 8' stroke='#2563EB' stroke-width='4.2' stroke-linecap='round'/><path d='M14 26L22 12' stroke='" & cmpSideBar.AccentHex & "' stroke-width='4.2' stroke-linecap='round'/><text x='28' y='24' font-family='Segoe UI, Arial, sans-serif' font-size='15' font-weight='800' letter-spacing='0.6' fill='" & If(If(locHasToggledTheme, locColorMode, Lower(cmpSideBar.AppColorMode)) = "dark", "#F8FAFC", "#1E3A8A") & "'>" & cmpSideBar.BrandTitle & "</text></svg>",
+                                  "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 32'><circle cx='10' cy='7' r='3' fill='" & cmpSideBar.AccentHex & "'/><path d='M7 26L17 8' stroke='#2563EB' stroke-width='4.2' stroke-linecap='round'/><path d='M16 26L24 12' stroke='" & cmpSideBar.AccentHex & "' stroke-width='4.2' stroke-linecap='round'/></svg>"
+                              )
+                          )
+                        Width: =If(If(locHasToggledExpand, locIsExpanded, cmpSideBar.DefaultExpanded), cmpSideBar.ExpandedWidth - 28, 34)
+            - HamburgerWrapper_Container:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.SetByContainer
+                  DropShadow: =DropShadow.None
+                  Fill: =Color.Transparent
+                  FillPortions: =0
+                  Height: =38
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutJustifyContent: =If(If(locHasToggledExpand, locIsExpanded, cmpSideBar.DefaultExpanded), LayoutJustifyContent.Start, LayoutJustifyContent.Center)
+                  LayoutMinHeight: =38
+                  LayoutMinWidth: =0
+                  PaddingLeft: =If(If(locHasToggledExpand, locIsExpanded, cmpSideBar.DefaultExpanded), 14, 0)
+                Children:
+                  - MenuToggle_Container:
+                      Control: GroupContainer@1.5.0
+                      Variant: ManualLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Fill: =Color.Transparent
+                        FillPortions: =0
+                        Height: =35
+                        LayoutMinHeight: =0
+                        RadiusBottomLeft: =10
+                        RadiusBottomRight: =10
+                        RadiusTopLeft: =10
+                        RadiusTopRight: =10
+                        Width: =35
+                      Children:
+                        - imgHamburger:
+                            Control: Image@2.2.3
+                            Properties:
+                              Height: =Parent.Height
+                              Image: |-
+                                ="data:image/svg+xml;utf8, " & EncodeUrl(
+                                    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M4 7h16M4 12h16M4 17h16' stroke='" & If(If(locHasToggledTheme, locColorMode, Lower(cmpSideBar.AppColorMode)) = "dark", "#CBD5E1", "#475569") & "' stroke-width='2' stroke-linecap='round'/></svg>"
+                                )
+                              PaddingBottom: =8
+                              PaddingLeft: =8
+                              PaddingRight: =8
+                              PaddingTop: =8
+                              Width: =Parent.Width
+                        - btnHamburgerOverlay:
+                            Control: Classic/Button@2.2.0
+                            Properties:
+                              BorderStyle: =BorderStyle.None
+                              Fill: =Color.Transparent
+                              Height: =Parent.Height
+                              HoverFill: =cmpSideBar.HoverFill
+                              OnSelect: |-
+                                =Set(locIsExpanded, !If(locHasToggledExpand, locIsExpanded, cmpSideBar.DefaultExpanded));
+                                Set(locHasToggledExpand, true)
+                              PressedFill: =cmpSideBar.PressedFill
+                              Text: =""
+                              Tooltip: =If(If(locHasToggledExpand, locIsExpanded, cmpSideBar.DefaultExpanded), "Collapse menu", "Expand menu")
+                              Width: =Parent.Width
+            - MenuItems_Gallery:
+                Control: Gallery@2.15.0
+                Variant: Vertical
+                Properties:
+                  AlignInContainer: =AlignInContainer.SetByContainer
+                  DelayItemLoading: =false
+                  Fill: =Color.Transparent
+                  Items: =cmpSideBar.MenuItems
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  ShowScrollbar: =false
+                  TemplatePadding: =4
+                  TemplateSize: =46
+                Children:
+                  - conMenuRowPill:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Fill: |-
+                          =If(
+                              ThisItem.Id = Coalesce(locSelectedItem.Id, cmpSideBar.SelectedMenuId),
+                              If(
+                                  If(locHasToggledTheme, locColorMode, Lower(cmpSideBar.AppColorMode)) = "dark",
+                                  RGBA(38, 43, 58, 1),
+                                  RGBA(255, 255, 255, 1)
+                              ),
+                              Color.Transparent
+                          )
+                        Height: =38
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =10
+                        LayoutJustifyContent: =If(If(locHasToggledExpand, locIsExpanded, cmpSideBar.DefaultExpanded), LayoutJustifyContent.Start, LayoutJustifyContent.Center)
+                        PaddingLeft: =If(If(locHasToggledExpand, locIsExpanded, cmpSideBar.DefaultExpanded), 10, 0)
+                        PaddingRight: =If(If(locHasToggledExpand, locIsExpanded, cmpSideBar.DefaultExpanded), 8, 0)
+                        RadiusBottomLeft: =10
+                        RadiusBottomRight: =10
+                        RadiusTopLeft: =10
+                        RadiusTopRight: =10
+                        Width: =If(If(locHasToggledExpand, locIsExpanded, cmpSideBar.DefaultExpanded), Parent.TemplateWidth - 20, 38)
+                        X: =If(If(locHasToggledExpand, locIsExpanded, cmpSideBar.DefaultExpanded), 10, (Parent.TemplateWidth - 38) / 2)
+                        Y: =(Parent.TemplateHeight - 38) / 2
+                      Children:
+                        - imgMenuIcon:
+                            Control: Image@2.2.3
+                            Properties:
+                              Height: =20
+                              Image: |-
+                                ="data:image/svg+xml;utf8, " & EncodeUrl(
+                                    If(
+                                        ThisItem.Id = Coalesce(locSelectedItem.Id, cmpSideBar.SelectedMenuId),
+                                        Substitute(ThisItem.ActiveIconSVG, "COLOR_TOKEN", cmpSideBar.AccentHex),
+                                        Substitute(
+                                            ThisItem.InactiveIconSVG,
+                                            "COLOR_TOKEN",
+                                            If(If(locHasToggledTheme, locColorMode, Lower(cmpSideBar.AppColorMode)) = "dark", "#94A3B8", "#64748B")
+                                        )
+                                    )
+                                )
+                              Width: =20
+                        - lblMenuName:
+                            Control: Label@2.5.1
+                            Properties:
+                              Color: |-
+                                =If(
+                                    If(locHasToggledTheme, locColorMode, Lower(cmpSideBar.AppColorMode)) = "dark" && cmpSideBar.TextColor = RGBA(30, 41, 59, 1),
+                                    If(ThisItem.Id = Coalesce(locSelectedItem.Id, cmpSideBar.SelectedMenuId), RGBA(248, 250, 252, 1), RGBA(203, 213, 225, 1)),
+                                    cmpSideBar.TextColor
+                                )
+                              FillPortions: =1
+                              Font: =Font.Lato
+                              FontWeight: =If(ThisItem.Id = Coalesce(locSelectedItem.Id, cmpSideBar.SelectedMenuId), FontWeight.Bold, FontWeight.Semibold)
+                              Height: =34
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =9.5
+                              Text: =ThisItem.MenuName
+                              Visible: =If(locHasToggledExpand, locIsExpanded, cmpSideBar.DefaultExpanded)
+                              Wrap: =false
+                  - conActiveLeftBar:
+                      Control: GroupContainer@1.5.0
+                      Variant: ManualLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Fill: =cmpSideBar.AccentColor
+                        Height: =28
+                        RadiusBottomLeft: =0
+                        RadiusTopLeft: =0
+                        Visible: =(ThisItem.Id = Coalesce(locSelectedItem.Id, cmpSideBar.SelectedMenuId))
+                        Width: =4
+                        Y: =(Parent.TemplateHeight - Self.Height) / 2
+                  - btnMenuRowOverlay:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderStyle: =BorderStyle.None
+                        Fill: =Color.Transparent
+                        Height: =38
+                        HoverFill: =cmpSideBar.HoverFill
+                        OnSelect: |-
+                          =Set(locSelectedItem, ThisItem);
+                          cmpSideBar.OnMenuSelect()
+                        PressedFill: =cmpSideBar.PressedFill
+                        Text: =""
+                        Tooltip: =ThisItem.MenuName
+                        Width: =If(If(locHasToggledExpand, locIsExpanded, cmpSideBar.DefaultExpanded), Parent.TemplateWidth - 20, 38)
+                        X: =If(If(locHasToggledExpand, locIsExpanded, cmpSideBar.DefaultExpanded), 10, (Parent.TemplateWidth - 38) / 2)
+                        Y: =(Parent.TemplateHeight - 38) / 2
+            - ThemeToggleWrapper_Container:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.Center
+                  DropShadow: =DropShadow.None
+                  Fill: =Color.Transparent
+                  FillPortions: =0
+                  Height: =If(If(locHasToggledExpand, locIsExpanded, cmpSideBar.DefaultExpanded), 36, 62)
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutJustifyContent: =If(If(locHasToggledExpand, locIsExpanded, cmpSideBar.DefaultExpanded), LayoutJustifyContent.Start, LayoutJustifyContent.Center)
+                  LayoutMinHeight: =36
+                  LayoutMinWidth: =0
+                  PaddingLeft: =If(If(locHasToggledExpand, locIsExpanded, cmpSideBar.DefaultExpanded), 14, 0)
+                  Width: =Parent.Width
+                Children:
+                  - ThemeTogglePill_Container:
+                      Control: GroupContainer@1.5.0
+                      Variant: ManualLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.SetByContainer
+                        DropShadow: =DropShadow.None
+                        Fill: =Color.Transparent
+                        FillPortions: =0
+                        Height: =If(If(locHasToggledExpand, locIsExpanded, cmpSideBar.DefaultExpanded), 30, 58)
+                        RadiusBottomLeft: =20
+                        RadiusBottomRight: =20
+                        RadiusTopLeft: =20
+                        RadiusTopRight: =20
+                        Width: =If(If(locHasToggledExpand, locIsExpanded, cmpSideBar.DefaultExpanded), 58, 30)
+                      Children:
+                        - imgThemeToggleSVG:
+                            Control: Image@2.2.3
+                            Properties:
+                              Height: =Parent.Height
+                              Image: |-
+                                ="data:image/svg+xml;utf8, " & EncodeUrl(
+                                    If(
+                                        If(locHasToggledExpand, locIsExpanded, cmpSideBar.DefaultExpanded),
+                                        If(
+                                            If(locHasToggledTheme, locColorMode, Lower(cmpSideBar.AppColorMode)) = "dark",
+                                            "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 58 30'><rect width='58' height='30' rx='15' fill='#334155'/><circle cx='43' cy='15' r='11.5' fill='#0F172A'/><circle cx='15' cy='15' r='4' stroke='#CBD5E1' stroke-width='1.5' fill='none'/><path d='M15 7v2M15 21v2M7 15h2M21 15h2M9.5 9.5l1.4 1.4M19.1 19.1l1.4 1.4M19.1 10.9l1.4-1.4M9.5 20.5l1.4-1.4' stroke='#CBD5E1' stroke-width='1.4' stroke-linecap='round'/><path d='M46.5 17.8A5.2 5.2 0 0 1 40.2 11.5a5.2 5.2 0 1 0 6.3 6.3z' fill='#F5B82E'/></svg>",
+                                            "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 58 30'><rect width='58' height='30' rx='15' fill='#7B8AA0'/><circle cx='15' cy='15' r='11.5' fill='#FFFFFF'/><circle cx='15' cy='15' r='4' stroke='#475569' stroke-width='1.6' fill='none'/><path d='M15 7v2M15 21v2M7 15h2M21 15h2M9.5 9.5l1.4 1.4M19.1 19.1l1.4 1.4M19.1 10.9l1.4-1.4M9.5 20.5l1.4-1.4' stroke='#475569' stroke-width='1.4' stroke-linecap='round'/><path d='M46.5 17.8A5.2 5.2 0 0 1 40.2 11.5a5.2 5.2 0 1 0 6.3 6.3z' fill='#F8FAFC'/></svg>"
+                                        ),
+                                        If(
+                                            If(locHasToggledTheme, locColorMode, Lower(cmpSideBar.AppColorMode)) = "dark",
+                                            "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 58'><rect width='30' height='58' rx='15' fill='#334155'/><circle cx='15' cy='43' r='11.5' fill='#0F172A'/><circle cx='15' cy='15' r='4' stroke='#CBD5E1' stroke-width='1.5' fill='none'/><path d='M15 7v2M15 21v2M7 15h2M21 15h2M9.5 9.5l1.4 1.4M19.1 19.1l1.4 1.4M19.1 10.9l1.4-1.4M9.5 20.5l1.4-1.4' stroke='#CBD5E1' stroke-width='1.4' stroke-linecap='round'/><path d='M18.5 45.8A5.2 5.2 0 0 1 12.2 39.5a5.2 5.2 0 1 0 6.3 6.3z' fill='#F5B82E'/></svg>",
+                                            "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 58'><rect width='30' height='58' rx='15' fill='#7B8AA0'/><circle cx='15' cy='15' r='11.5' fill='#FFFFFF'/><circle cx='15' cy='15' r='4' stroke='#475569' stroke-width='1.6' fill='none'/><path d='M15 7v2M15 21v2M7 15h2M21 15h2M9.5 9.5l1.4 1.4M19.1 19.1l1.4 1.4M19.1 10.9l1.4-1.4M9.5 20.5l1.4-1.4' stroke='#475569' stroke-width='1.4' stroke-linecap='round'/><path d='M18.5 45.8A5.2 5.2 0 0 1 12.2 39.5a5.2 5.2 0 1 0 6.3 6.3z' fill='#F8FAFC'/></svg>"
+                                        )
+                                    )
+                                )
+                              Width: =Parent.Width
+                        - btnThemeToggleOverlay:
+                            Control: Classic/Button@2.2.0
+                            Properties:
+                              BorderStyle: =BorderStyle.None
+                              Fill: =Color.Transparent
+                              Height: =Parent.Height
+                              HoverFill: =cmpSideBar.HoverFill
+                              OnSelect: |-
+                                =Set(
+                                    locColorMode,
+                                    If(If(locHasToggledTheme, locColorMode, Lower(cmpSideBar.AppColorMode)) = "dark", "light", "dark")
+                                );
+                                Set(locHasToggledTheme, true);
+                                cmpSideBar.OnThemeToggle()
+                              PressedFill: =cmpSideBar.PressedFill
+                              RadiusBottomLeft: =20
+                              RadiusBottomRight: =20
+                              RadiusTopLeft: =20
+                              RadiusTopRight: =20
+                              Text: =""
+                              Tooltip: =If(If(locHasToggledTheme, locColorMode, Lower(cmpSideBar.AppColorMode)) = "dark", "Switch to Light Mode", "Switch to Dark Mode")
+                              Width: =Parent.Width
+            - Profile_Container:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.SetByContainer
+                  DropShadow: =DropShadow.None
+                  Fill: =Color.Transparent
+                  FillPortions: =0
+                  Height: =40
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =8
+                  LayoutJustifyContent: =If(If(locHasToggledExpand, locIsExpanded, cmpSideBar.DefaultExpanded), LayoutJustifyContent.Start, LayoutJustifyContent.Center)
+                  LayoutMinHeight: =40
+                  LayoutMinWidth: =0
+                  PaddingLeft: =If(If(locHasToggledExpand, locIsExpanded, cmpSideBar.DefaultExpanded), 14, 0)
+                  PaddingRight: =If(If(locHasToggledExpand, locIsExpanded, cmpSideBar.DefaultExpanded), 8, 0)
+                Children:
+                  - imgUserProfile:
+                      Control: Image@2.2.3
+                      Properties:
+                        AccessibleLabel: =User().FullName
+                        Height: =32
+                        Image: |-
+                          =If(
+                              !IsBlank(User().Image),
+                              User().Image,
+                              "data:image/svg+xml;utf8, " & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><circle cx='20' cy='20' r='20' fill='#334155'/><circle cx='20' cy='15' r='6.5' fill='#E2E8F0'/><path d='M8 35c2.2-6.5 7.5-9.5 12-9.5s9.8 3 12 9.5' fill='#E2E8F0'/></svg>")
+                          )
+                        ImagePosition: =ImagePosition.Fill
+                        RadiusBottomLeft: =16
+                        RadiusBottomRight: =16
+                        RadiusTopLeft: =16
+                        RadiusTopRight: =16
+                        Width: =32
+                  - lblUserFullName:
+                      Control: Label@2.5.1
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Color: |-
+                          =If(
+                              If(locHasToggledTheme, locColorMode, Lower(cmpSideBar.AppColorMode)) = "dark" && cmpSideBar.TextColor = RGBA(30, 41, 59, 1),
+                              RGBA(241, 245, 249, 1),
+                              cmpSideBar.TextColor
+                          )
+                        FillPortions: =1
+                        Font: =Font.Lato
+                        FontWeight: =FontWeight.Semibold
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =8.5
+                        Text: =User().FullName
+                        Visible: =If(locHasToggledExpand, locIsExpanded, cmpSideBar.DefaultExpanded)

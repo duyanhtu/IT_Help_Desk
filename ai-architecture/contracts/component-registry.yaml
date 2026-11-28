@@ -1,0 +1,73 @@
+# Danh bạ tổng quản toàn bộ thành phần trong ITHelpDeskSolution
+solution:
+  unique_name: ITHelpDeskSolution
+  display_name: IT Help Desk Solution
+  version: "1.0"
+  publisher:
+    unique_name: ITHelpDesk
+    customization_prefix: ithd
+    option_value_prefix: 36518
+
+components:
+  canvas_apps:
+    - logical_name: ithd_ithelpdeskcanvasapp_49c5a
+      app_id: da05b1e0-52eb-46e1-8fca-94283b73c74f
+      display_name: IT Help Desk Canvas App
+      form_factor: Tablet (1527x629)
+      architecture_pattern: Hybrid SPA-like (6 Business Context Screens + Dynamic Tab Containers)
+      screens:
+        - scrHome
+        - scrTicketList
+        - scrTicketDetail
+        - scrCreateTicket
+        - scrKnowledge
+        - scrAdmin
+      source_path: product/ITHelpDeskSolution/src/CanvasApps/ithd_ithelpdeskcanvasapp_49c5a_DocumentUri.msapp
+      unpacked_path: product/ITHelpDeskSolution/canvas-source/ithd_ithelpdeskcanvasapp_49c5a
+      depends_on:
+        component_libraries:
+          - ithd_library_5732b
+        environment_variables:
+          - ithd_env_site
+          - ithd_env_it_support_ticket
+        data_sources:
+          - IT Support Ticket
+
+  component_libraries:
+    - logical_name: ithd_library_5732b
+      app_id: 76771c67-ae57-436e-ba44-965902987b9a
+      display_name: IT Help Desk Component Library
+      source_path: product/ITHelpDeskSolution/src/CanvasApps/ithd_library_5732b_DocumentUri.msapp
+      unpacked_path: product/ITHelpDeskSolution/canvas-source/ithd_library_5732b
+      exported_components:
+        - cmpSideBar
+
+  workflows:
+    - workflow_id: 9d1f5efe-62e9-f111-84ec-00224818f28b
+      display_name: Get Detail IT Support Ticket
+      category: CloudFlow (5)
+      state: Activated
+      source_path: product/ITHelpDeskSolution/src/Workflows/GetDetailITSupportTicket-9D1F5EFE-62E9-F111-84EC-00224818F28B.json
+      depends_on:
+        connection_references:
+          - ithd_env_sharepoint_connector
+        environment_variables:
+          - ithd_env_site
+          - ithd_env_it_support_ticket
+
+  environment_variables:
+    - schema_name: ithd_env_site
+      display_name: env_site
+      parameter_key: dataset
+      source_path: product/ITHelpDeskSolution/src/environmentvariabledefinitions/ithd_env_site
+    - schema_name: ithd_env_it_support_ticket
+      display_name: env_it_support_ticket
+      parameter_key: table
+      parent_schema_name: ithd_env_site
+      source_path: product/ITHelpDeskSolution/src/environmentvariabledefinitions/ithd_env_it_support_ticket
+
+  connection_references:
+    - logical_name: ithd_env_sharepoint_connector
+      display_name: env_sharepoint_connector
+      connector_id: /providers/Microsoft.PowerApps/apis/shared_sharepointonline
+      defined_in: product/ITHelpDeskSolution/src/Other/Customizations.xml

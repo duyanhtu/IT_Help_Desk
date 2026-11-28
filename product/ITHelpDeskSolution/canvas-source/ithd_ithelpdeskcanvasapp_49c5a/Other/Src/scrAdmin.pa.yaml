@@ -1,0 +1,1136 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  scrAdmin:
+    Properties:
+      Fill: =If(gblAppColorMode = "dark", RGBA(11, 13, 17, 1), RGBA(248, 249, 250, 1))
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+      OnVisible: |-
+        =Set(varCurrentModule, "Admin");
+        If(IsBlank(varAdminTab), Set(varAdminTab, "SLAMatrix"));
+        If(IsBlank(varSelectedAssignment), Set(varSelectedAssignment, First(colAssignmentRules)));
+        UpdateContext({ locSelectedSLA: Coalesce(locSelectedSLA, First(colSLAMatrix)) })
+    Children:
+      - cmpSideBar_Admin:
+          Control: CanvasComponent
+          ComponentName: cmpSideBar
+          ComponentLibraryUniqueName: ithd_library_5732b
+          Properties:
+            AccentColor: =Coalesce(gblAccentColor, RGBA(245, 184, 46, 1))
+            AccentHex: =Coalesce(gblAccentHex, "#F5B82E")
+            AppColorMode: =Coalesce(gblAppColorMode, "light")
+            BrandTitle: =Coalesce(gblBrandTitle, "WESS")
+            CollapsedWidth: =70
+            DefaultExpanded: =false
+            ExpandedWidth: =160
+            Fill: =Color.Transparent
+            Height: =App.Height
+            HoverFill: =RGBA(148, 163, 184, 0.14)
+            MenuItems: |-
+              =Table(
+                  {
+                      Id: 1,
+                      MenuName: "Dashboard",
+                      Screen: scrHome,
+                      ActiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><rect x='3' y='3' width='8' height='8' rx='2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/><rect x='13' y='3' width='8' height='5' rx='2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/><rect x='13' y='10' width='8' height='11' rx='2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/><rect x='3' y='13' width='8' height='8' rx='2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/></svg>",
+                      InactiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><rect x='3' y='3' width='8' height='8' rx='2' stroke='COLOR_TOKEN' stroke-width='1.6'/><rect x='13' y='3' width='8' height='5' rx='2' stroke='COLOR_TOKEN' stroke-width='1.6'/><rect x='13' y='10' width='8' height='11' rx='2' stroke='COLOR_TOKEN' stroke-width='1.6'/><rect x='3' y='13' width='8' height='8' rx='2' stroke='COLOR_TOKEN' stroke-width='1.6'/></svg>"
+                  },
+                  {
+                      Id: 2,
+                      MenuName: "Tickets",
+                      Screen: scrTicketList,
+                      ActiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M12 2L3 7v10l9 5 9-5V7l-9-5z' fill='COLOR_TOKEN' fill-opacity='0.22' stroke='COLOR_TOKEN' stroke-width='1.8' stroke-linejoin='round'/><path d='M3 7l9 5 9-5M12 12v10' stroke='COLOR_TOKEN' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>",
+                      InactiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M12 2L3 7v10l9 5 9-5V7l-9-5z' stroke='COLOR_TOKEN' stroke-width='1.6' stroke-linejoin='round'/><path d='M3 7l9 5 9-5M12 12v10' stroke='COLOR_TOKEN' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>"
+                  },
+                  {
+                      Id: 3,
+                      MenuName: "Knowledge",
+                      Screen: scrKnowledge,
+                      ActiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5z' fill='COLOR_TOKEN' fill-opacity='0.22' stroke='COLOR_TOKEN' stroke-width='1.8'/><path d='M8 7h8M8 11h6' stroke='COLOR_TOKEN' stroke-width='1.8' stroke-linecap='round'/></svg>",
+                      InactiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5z' stroke='COLOR_TOKEN' stroke-width='1.6'/><path d='M8 7h8M8 11h6' stroke='COLOR_TOKEN' stroke-width='1.6' stroke-linecap='round'/></svg>"
+                  },
+                  {
+                      Id: 4,
+                      MenuName: "Admin",
+                      Screen: scrAdmin,
+                      ActiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><circle cx='12' cy='12' r='3.2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z' stroke='COLOR_TOKEN' stroke-width='1.7'/></svg>",
+                      InactiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><circle cx='12' cy='12' r='3.2' stroke='COLOR_TOKEN' stroke-width='1.6'/><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z' stroke='COLOR_TOKEN' stroke-width='1.5'/></svg>"
+                  }
+              )
+            NavBG: =RGBA(245, 246, 248, 1)
+            OnMenuSelect: |-
+              =Set(varCurrentModule, Self.SelectedMenuItem.MenuName);
+              Navigate(Self.SelectedScreen, ScreenTransition.None)
+            OnThemeToggle: =Set(gblAppColorMode, Self.SelectedColorMode)
+            PressedFill: =RGBA(148, 163, 184, 0.24)
+            SelectedMenuId: =4
+            TextColor: =RGBA(30, 41, 59, 1)
+            Width: =If(Self.IsExpanded, 160, 70)
+      - conAdmMain:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =Color.Transparent
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            Width: =Parent.Width - If(cmpSideBar_Admin.Width > 0, cmpSideBar_Admin.Width, 70)
+            X: =If(cmpSideBar_Admin.Width > 0, cmpSideBar_Admin.Width, 70)
+          Children:
+            - conAdmHeader:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  BorderColor: =If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(229, 231, 235, 1))
+                  BorderThickness: =1
+                  DropShadow: =DropShadow.None
+                  Fill: =If(gblAppColorMode = "dark", RGBA(24, 27, 34, 1), RGBA(255, 255, 255, 1))
+                  FillPortions: =0
+                  Height: =62
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                  LayoutMinHeight: =62
+                  PaddingLeft: =24
+                  PaddingRight: =24
+                Children:
+                  - conAdmTitleWrap:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Fill: =Color.Transparent
+                        Height: =46
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =2
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                        LayoutMinHeight: =46
+                        LayoutMinWidth: =240
+                      Children:
+                        - lblAdmCrumb:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              Color: =If(gblAppColorMode = "dark", RGBA(148, 163, 184, 1), RGBA(107, 114, 128, 1))
+                              FontWeight: =FontWeight.Semibold
+                              Height: =20
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =11
+                              Text: ="IT Help Desk  /  Admin  /  " & varAdminTab
+                              Width: =380
+                        - lblAdmTitle:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              Color: =If(gblAppColorMode = "dark", RGBA(247, 248, 248, 1), RGBA(17, 24, 39, 1))
+                              FontWeight: =FontWeight.Bold
+                              Height: =24
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =18
+                              Text: ="Quản trị Cấu hình Hệ thống (Single Screen)"
+                              Width: =460
+                  - bdgAdmRoleStatus:
+                      Control: ModernBadge@1.0.0
+                      Properties:
+                        AccessibleLabel: ="Trạng thái quyền quản trị"
+                        Content: =If(varUserRole = "Manager", "Manager (Full Control)", "Read-Only (" & varUserRole & ")")
+                        Height: =28
+                        Intent: =If(varUserRole = "Manager", BadgeIntent.Positive, BadgeIntent.Caution)
+                        Width: =195
+            - conAdmTabWrap:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  BorderColor: =If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(229, 231, 235, 1))
+                  BorderThickness: =1
+                  DropShadow: =DropShadow.None
+                  Fill: =If(gblAppColorMode = "dark", RGBA(20, 23, 30, 1), RGBA(255, 255, 255, 1))
+                  FillPortions: =0
+                  Height: =48
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                  LayoutMinHeight: =48
+                  PaddingLeft: =24
+                  PaddingRight: =24
+                Children:
+                  - tabAdmTabs:
+                      Control: ModernTabList@1.0.2
+                      Properties:
+                        AccessibleLabel: ="Tab quản trị hệ thống"
+                        Appearance: =TabListAppearance.Subtle
+                        Default: |-
+                          =Switch(
+                              varAdminTab,
+                              "AssignmentRules", { Label: "Assignment Rules", Key: "AssignmentRules" },
+                              "Categories", { Label: "Categories", Key: "Categories" },
+                              "Configuration", { Label: "Configuration", Key: "Configuration" },
+                              { Label: "SLA Matrix", Key: "SLAMatrix" }
+                          )
+                        FillPortions: =1
+                        Height: =38
+                        ItemDisplayText: =ThisItem.Label
+                        Items: |-
+                          =Table(
+                              { Label: "SLA Matrix", Key: "SLAMatrix" },
+                              { Label: "Assignment Rules", Key: "AssignmentRules" },
+                              { Label: "Categories", Key: "Categories" },
+                              { Label: "Configuration", Key: "Configuration" }
+                          )
+                        LayoutMinWidth: =440
+                        OnChange: =Set(varAdminTab, Self.Selected.Key)
+                        TabSize: =TabSize.Medium
+            - conAdmDynamicArea:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =Color.Transparent
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutMinHeight: =0
+                  PaddingBottom: =16
+                  PaddingLeft: =24
+                  PaddingRight: =24
+                  PaddingTop: =14
+                Children:
+                  - conSLAMatrix:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Fill: =Color.Transparent
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =16
+                        LayoutMinHeight: =0
+                        Visible: =varAdminTab = "SLAMatrix"
+                      Children:
+                        - conAdmSLAListCard:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderColor: =If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(229, 231, 235, 1))
+                              BorderThickness: =1
+                              Fill: =If(gblAppColorMode = "dark", RGBA(24, 27, 34, 1), RGBA(255, 255, 255, 1))
+                              FillPortions: =3
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =360
+                              RadiusBottomLeft: =gblCardRadius
+                              RadiusBottomRight: =gblCardRadius
+                              RadiusTopLeft: =gblCardRadius
+                              RadiusTopRight: =gblCardRadius
+                            Children:
+                              - galAdmSLA:
+                                  Control: Gallery@2.15.0
+                                  Variant: Vertical
+                                  Properties:
+                                    AccessibleLabel: ="Bảng SLA Matrix"
+                                    BorderStyle: =BorderStyle.None
+                                    Fill: =Color.Transparent
+                                    Items: =colSLAMatrix
+                                    LayoutMinHeight: =180
+                                    TabIndex: =0
+                                    TemplateFill: =Color.Transparent
+                                    TemplatePadding: =4
+                                    TemplateSize: =74
+                                  Children:
+                                    - conAdmSLARow:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          BorderColor: =If(ThisItem.Id = locSelectedSLA.Id, Coalesce(gblPrimaryColor, RGBA(94, 106, 210, 1)), If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(241, 245, 249, 1)))
+                                          BorderThickness: =1
+                                          DropShadow: =DropShadow.None
+                                          Fill: =If(ThisItem.Id = locSelectedSLA.Id, If(gblAppColorMode = "dark", RGBA(30, 35, 54, 1), RGBA(238, 242, 255, 1)), If(gblAppColorMode = "dark", RGBA(24, 27, 34, 1), RGBA(255, 255, 255, 1)))
+                                          Height: =Parent.TemplateHeight
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutGap: =12
+                                          PaddingLeft: =16
+                                          PaddingRight: =16
+                                          RadiusBottomLeft: =8
+                                          RadiusBottomRight: =8
+                                          RadiusTopLeft: =8
+                                          RadiusTopRight: =8
+                                          Width: =Parent.TemplateWidth
+                                        Children:
+                                          - bdgAdmSLASev:
+                                              Control: ModernBadge@1.0.0
+                                              Properties:
+                                                AccessibleLabel: ="Severity"
+                                                Content: =ThisItem.Severity
+                                                Height: =24
+                                                Intent: |-
+                                                  =Switch(
+                                                      ThisItem.Severity,
+                                                      "Critical", BadgeIntent.Urgent,
+                                                      "High", BadgeIntent.Caution,
+                                                      "Low", BadgeIntent.Neutral,
+                                                      BadgeIntent.Informative
+                                                  )
+                                                Width: =88
+                                          - conAdmSLAInfo:
+                                              Control: GroupContainer@1.5.0
+                                              Variant: AutoLayout
+                                              Properties:
+                                                DropShadow: =DropShadow.None
+                                                Fill: =Color.Transparent
+                                                Height: =50
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                LayoutGap: =2
+                                                LayoutJustifyContent: =LayoutJustifyContent.Center
+                                                LayoutMinHeight: =50
+                                                LayoutMinWidth: =180
+                                              Children:
+                                                - lblAdmSLATimes:
+                                                    Control: ModernText@1.0.0
+                                                    Properties:
+                                                      Color: =If(gblAppColorMode = "dark", RGBA(247, 248, 248, 1), RGBA(17, 24, 39, 1))
+                                                      FontWeight: =FontWeight.Semibold
+                                                      Height: =24
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      PaddingTop: =0
+                                                      Size: =13
+                                                      Text: |-
+                                                        ="Assign: " & Text(ThisItem.AssignmentMins) & " phút  •  Resolve: " & Text(ThisItem.ResolutionMins) & " phút  •  Escalate: " & ThisItem.EscalationTier
+                                                - lblAdmSLADesc:
+                                                    Control: ModernText@1.0.0
+                                                    Properties:
+                                                      Color: =If(gblAppColorMode = "dark", RGBA(148, 163, 184, 1), RGBA(107, 114, 128, 1))
+                                                      Height: =22
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      PaddingTop: =0
+                                                      Size: =11
+                                                      Text: =ThisItem.Description
+                                          - btnAdmSLASelect:
+                                              Control: ModernButton@1.0.0
+                                              Properties:
+                                                AccessibleLabel: ="Chọn mức SLA"
+                                                Appearance: =ButtonAppearance.Secondary
+                                                Height: =30
+                                                OnSelect: |-
+                                                  =UpdateContext({ locSelectedSLA: ThisItem })
+                                                Text: ="Chọn"
+                                                Width: =74
+                        - conAdmSLAEditCard:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderColor: =If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(229, 231, 235, 1))
+                              BorderThickness: =1
+                              Fill: =If(gblAppColorMode = "dark", RGBA(24, 27, 34, 1), RGBA(255, 255, 255, 1))
+                              FillPortions: =2
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =10
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =280
+                              PaddingBottom: =18
+                              PaddingLeft: =20
+                              PaddingRight: =20
+                              PaddingTop: =16
+                              RadiusBottomLeft: =gblCardRadius
+                              RadiusBottomRight: =gblCardRadius
+                              RadiusTopLeft: =gblCardRadius
+                              RadiusTopRight: =gblCardRadius
+                            Children:
+                              - lblAdmSLAEditHead:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Color: =If(gblAppColorMode = "dark", RGBA(247, 248, 248, 1), RGBA(17, 24, 39, 1))
+                                    FontWeight: =FontWeight.Bold
+                                    Height: =22
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =14
+                                    Text: |-
+                                      ="Edit SLA Target: " & Coalesce(locSelectedSLA.Severity, "Critical")
+                              - lblAdmSLAAssignLbl:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Color: =If(gblAppColorMode = "dark", RGBA(226, 232, 240, 1), RGBA(17, 24, 39, 1))
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =22
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =12
+                                    Text: ="Assignment SLA (Minutes)"
+                              - txtAdmSLAAssignMins:
+                                  Control: ModernTextInput@1.1.2
+                                  Properties:
+                                    AccessibleLabel: ="Số phút Assignment SLA"
+                                    Appearance: =Appearance.Outline
+                                    Default: =Text(Coalesce(locSelectedSLA.AssignmentMins, 60))
+                                    DisplayMode: =If(varUserRole = "Manager", DisplayMode.Edit, DisplayMode.View)
+                                    Height: =36
+                              - lblAdmSLAResLbl:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Color: =If(gblAppColorMode = "dark", RGBA(226, 232, 240, 1), RGBA(17, 24, 39, 1))
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =22
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =12
+                                    Text: ="Resolution SLA (Minutes)"
+                              - txtAdmSLAResMins:
+                                  Control: ModernTextInput@1.1.2
+                                  Properties:
+                                    AccessibleLabel: ="Số phút Resolution SLA"
+                                    Appearance: =Appearance.Outline
+                                    Default: =Text(Coalesce(locSelectedSLA.ResolutionMins, 1440))
+                                    DisplayMode: =If(varUserRole = "Manager", DisplayMode.Edit, DisplayMode.View)
+                                    Height: =36
+                              - lblAdmSLAEscLbl:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Color: =If(gblAppColorMode = "dark", RGBA(226, 232, 240, 1), RGBA(17, 24, 39, 1))
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =22
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =12
+                                    Text: ="Escalation Tier"
+                              - drpAdmSLAEscTier:
+                                  Control: ModernDropdown@1.0.3
+                                  Properties:
+                                    AccessibleLabel: ="Tầng Escalation"
+                                    Appearance: =Appearance.Outline
+                                    Default: |-
+                                      ={ Value: Coalesce(locSelectedSLA.EscalationTier, "Tier2") }
+                                    DisplayMode: =If(varUserRole = "Manager", DisplayMode.Edit, DisplayMode.View)
+                                    Height: =36
+                                    ItemDisplayText: =ThisItem.Value
+                                    Items: |-
+                                      =Table({ Value: "Tier1" }, { Value: "Tier2" }, { Value: "Manager" })
+                              - btnAdmSLASave:
+                                  Control: ModernButton@1.0.0
+                                  Properties:
+                                    AccessibleLabel: ="Lưu cấu hình SLA"
+                                    BasePaletteColor: =Coalesce(gblPrimaryColor, RGBA(94, 106, 210, 1))
+                                    DisplayMode: =If(varUserRole = "Manager", DisplayMode.Edit, DisplayMode.Disabled)
+                                    Height: =36
+                                    OnSelect: |-
+                                      =IfError(
+                                          UpdateContext({
+                                              locSelectedSLA: Patch(
+                                                  colSLAMatrix,
+                                                  LookUp(colSLAMatrix, Id = locSelectedSLA.Id),
+                                                  {
+                                                      AssignmentMins: Value(txtAdmSLAAssignMins.Text),
+                                                      ResolutionMins: Value(txtAdmSLAResMins.Text),
+                                                      EscalationTier: drpAdmSLAEscTier.Selected.Value
+                                                  }
+                                              )
+                                          });
+                                          Notify("Đã cập nhật định mức SLA cho " & locSelectedSLA.Severity, NotificationType.Success),
+                                          Notify("Lỗi cập nhật SLA: " & FirstError.Message, NotificationType.Error)
+                                      )
+                                    Text: ="Lưu định mức SLA"
+                  - conAssignmentRules:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Fill: =Color.Transparent
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =16
+                        LayoutMinHeight: =0
+                        Visible: =varAdminTab = "AssignmentRules"
+                      Children:
+                        - conAdmRulesListCard:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderColor: =If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(229, 231, 235, 1))
+                              BorderThickness: =1
+                              Fill: =If(gblAppColorMode = "dark", RGBA(24, 27, 34, 1), RGBA(255, 255, 255, 1))
+                              FillPortions: =3
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =360
+                              RadiusBottomLeft: =gblCardRadius
+                              RadiusBottomRight: =gblCardRadius
+                              RadiusTopLeft: =gblCardRadius
+                              RadiusTopRight: =gblCardRadius
+                            Children:
+                              - galAdmRules:
+                                  Control: Gallery@2.15.0
+                                  Variant: Vertical
+                                  Properties:
+                                    AccessibleLabel: ="Danh sách quy tắc phân công"
+                                    BorderStyle: =BorderStyle.None
+                                    Fill: =Color.Transparent
+                                    Items: =colAssignmentRules
+                                    LayoutMinHeight: =180
+                                    TabIndex: =0
+                                    TemplateFill: =Color.Transparent
+                                    TemplatePadding: =4
+                                    TemplateSize: =68
+                                  Children:
+                                    - conAdmRuleRow:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          BorderColor: =If(ThisItem.RuleId = varSelectedAssignment.RuleId, Coalesce(gblPrimaryColor, RGBA(94, 106, 210, 1)), If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(241, 245, 249, 1)))
+                                          BorderThickness: =1
+                                          DropShadow: =DropShadow.None
+                                          Fill: =If(ThisItem.RuleId = varSelectedAssignment.RuleId, If(gblAppColorMode = "dark", RGBA(30, 35, 54, 1), RGBA(238, 242, 255, 1)), If(gblAppColorMode = "dark", RGBA(24, 27, 34, 1), RGBA(255, 255, 255, 1)))
+                                          Height: =Parent.TemplateHeight
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutGap: =12
+                                          PaddingLeft: =16
+                                          PaddingRight: =16
+                                          RadiusBottomLeft: =8
+                                          RadiusBottomRight: =8
+                                          RadiusTopLeft: =8
+                                          RadiusTopRight: =8
+                                          Width: =Parent.TemplateWidth
+                                        Children:
+                                          - conAdmRuleInfo:
+                                              Control: GroupContainer@1.5.0
+                                              Variant: AutoLayout
+                                              Properties:
+                                                DropShadow: =DropShadow.None
+                                                Fill: =Color.Transparent
+                                                Height: =44
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                LayoutGap: =2
+                                                LayoutJustifyContent: =LayoutJustifyContent.Center
+                                                LayoutMinHeight: =44
+                                                LayoutMinWidth: =200
+                                              Children:
+                                                - lblAdmRuleTitle:
+                                                    Control: ModernText@1.0.0
+                                                    Properties:
+                                                      Color: =If(gblAppColorMode = "dark", RGBA(247, 248, 248, 1), RGBA(17, 24, 39, 1))
+                                                      FontWeight: =FontWeight.Semibold
+                                                      Height: =24
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      PaddingTop: =0
+                                                      Size: =13
+                                                      Text: =ThisItem.RuleId & "  •  " & ThisItem.Category & " → " & ThisItem.DefaultGroup
+                                                - lblAdmRuleSub:
+                                                    Control: ModernText@1.0.0
+                                                    Properties:
+                                                      Color: =If(gblAppColorMode = "dark", RGBA(148, 163, 184, 1), RGBA(107, 114, 128, 1))
+                                                      Height: =20
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      PaddingTop: =0
+                                                      Size: =11
+                                                      Text: |-
+                                                        ="Type: " & ThisItem.TicketType & "  •  Tier: " & ThisItem.TargetTier & "  •  Auto: " & If(ThisItem.AutoAssign, "Enabled", "Manual")
+                                          - btnAdmRuleSelect:
+                                              Control: ModernButton@1.0.0
+                                              Properties:
+                                                AccessibleLabel: ="Chọn quy tắc phân công"
+                                                Appearance: =ButtonAppearance.Secondary
+                                                Height: =30
+                                                OnSelect: =Set(varSelectedAssignment, ThisItem)
+                                                Text: ="Sửa"
+                                                Width: =72
+                        - conAdmRuleEditCard:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderColor: =If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(229, 231, 235, 1))
+                              BorderThickness: =1
+                              Fill: =If(gblAppColorMode = "dark", RGBA(24, 27, 34, 1), RGBA(255, 255, 255, 1))
+                              FillPortions: =2
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =10
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =280
+                              PaddingBottom: =18
+                              PaddingLeft: =20
+                              PaddingRight: =20
+                              PaddingTop: =16
+                              RadiusBottomLeft: =gblCardRadius
+                              RadiusBottomRight: =gblCardRadius
+                              RadiusTopLeft: =gblCardRadius
+                              RadiusTopRight: =gblCardRadius
+                            Children:
+                              - lblAdmRuleEditHead:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Color: =If(gblAppColorMode = "dark", RGBA(247, 248, 248, 1), RGBA(17, 24, 39, 1))
+                                    FontWeight: =FontWeight.Bold
+                                    Height: =22
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =14
+                                    Text: |-
+                                      ="Edit Rule: " & Coalesce(varSelectedAssignment.RuleId, "AR-01")
+                              - lblAdmRuleGrpLbl:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Color: =If(gblAppColorMode = "dark", RGBA(226, 232, 240, 1), RGBA(17, 24, 39, 1))
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =22
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =12
+                                    Text: ="Default Support Group"
+                              - txtAdmRuleGroup:
+                                  Control: ModernTextInput@1.1.2
+                                  Properties:
+                                    AccessibleLabel: ="Nhóm hỗ trợ mặc định"
+                                    Appearance: =Appearance.Outline
+                                    Default: =Coalesce(varSelectedAssignment.DefaultGroup, "")
+                                    DisplayMode: =If(varUserRole = "Manager", DisplayMode.Edit, DisplayMode.View)
+                                    Height: =36
+                              - lblAdmRuleTierLbl:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Color: =If(gblAppColorMode = "dark", RGBA(226, 232, 240, 1), RGBA(17, 24, 39, 1))
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =22
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =12
+                                    Text: ="Target Tier"
+                              - drpAdmRuleTier:
+                                  Control: ModernDropdown@1.0.3
+                                  Properties:
+                                    AccessibleLabel: ="Tầng hỗ trợ mục tiêu"
+                                    Appearance: =Appearance.Outline
+                                    Default: |-
+                                      ={ Value: Coalesce(varSelectedAssignment.TargetTier, "Tier1") }
+                                    DisplayMode: =If(varUserRole = "Manager", DisplayMode.Edit, DisplayMode.View)
+                                    Height: =36
+                                    ItemDisplayText: =ThisItem.Value
+                                    Items: |-
+                                      =Table({ Value: "Tier1" }, { Value: "Tier2" }, { Value: "Manager" })
+                              - btnAdmRuleSave:
+                                  Control: ModernButton@1.0.0
+                                  Properties:
+                                    AccessibleLabel: ="Lưu quy tắc phân công"
+                                    BasePaletteColor: =Coalesce(gblPrimaryColor, RGBA(94, 106, 210, 1))
+                                    DisplayMode: =If(varUserRole = "Manager" && !IsBlank(Trim(txtAdmRuleGroup.Text)), DisplayMode.Edit, DisplayMode.Disabled)
+                                    Height: =36
+                                    OnSelect: |-
+                                      =Set(
+                                          varSelectedAssignment,
+                                          Patch(
+                                              colAssignmentRules,
+                                              LookUp(colAssignmentRules, RuleId = varSelectedAssignment.RuleId),
+                                              {
+                                                  DefaultGroup: Trim(txtAdmRuleGroup.Text),
+                                                  TargetTier: drpAdmRuleTier.Selected.Value
+                                              }
+                                          )
+                                      );
+                                      Notify("Đã cập nhật quy tắc " & varSelectedAssignment.RuleId, NotificationType.Success)
+                                    Text: ="Lưu Assignment Rule"
+                  - conCategories:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Fill: =Color.Transparent
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =16
+                        LayoutMinHeight: =0
+                        Visible: =varAdminTab = "Categories"
+                      Children:
+                        - conAdmCatListCard:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderColor: =If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(229, 231, 235, 1))
+                              BorderThickness: =1
+                              Fill: =If(gblAppColorMode = "dark", RGBA(24, 27, 34, 1), RGBA(255, 255, 255, 1))
+                              FillPortions: =3
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =360
+                              RadiusBottomLeft: =gblCardRadius
+                              RadiusBottomRight: =gblCardRadius
+                              RadiusTopLeft: =gblCardRadius
+                              RadiusTopRight: =gblCardRadius
+                            Children:
+                              - galAdmCategories:
+                                  Control: Gallery@2.15.0
+                                  Variant: Vertical
+                                  Properties:
+                                    AccessibleLabel: ="Danh sách danh mục"
+                                    BorderStyle: =BorderStyle.None
+                                    Fill: =Color.Transparent
+                                    Items: =colCategories
+                                    LayoutMinHeight: =180
+                                    TabIndex: =0
+                                    TemplateFill: =Color.Transparent
+                                    TemplatePadding: =4
+                                    TemplateSize: =60
+                                  Children:
+                                    - conAdmCatRow:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          BorderColor: =If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(241, 245, 249, 1))
+                                          BorderThickness: =1
+                                          DropShadow: =DropShadow.None
+                                          Fill: =If(gblAppColorMode = "dark", RGBA(24, 27, 34, 1), RGBA(255, 255, 255, 1))
+                                          Height: =Parent.TemplateHeight
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutGap: =12
+                                          PaddingLeft: =16
+                                          PaddingRight: =16
+                                          RadiusBottomLeft: =8
+                                          RadiusBottomRight: =8
+                                          RadiusTopLeft: =8
+                                          RadiusTopRight: =8
+                                          Width: =Parent.TemplateWidth
+                                        Children:
+                                          - bdgAdmCatCode:
+                                              Control: ModernBadge@1.0.0
+                                              Properties:
+                                                AccessibleLabel: ="Mã danh mục"
+                                                Content: =ThisItem.Code
+                                                Height: =24
+                                                Intent: =BadgeIntent.Informative
+                                                Width: =68
+                                          - lblAdmCatName:
+                                              Control: ModernText@1.0.0
+                                              Properties:
+                                                Color: =If(gblAppColorMode = "dark", RGBA(247, 248, 248, 1), RGBA(17, 24, 39, 1))
+                                                FillPortions: =1
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =24
+                                                LayoutMinWidth: =140
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Size: =13
+                                                Text: =ThisItem.Name & "  (" & ThisItem.DefaultSeverity & ")"
+                                          - bdgAdmCatApr:
+                                              Control: ModernBadge@1.0.0
+                                              Properties:
+                                                AccessibleLabel: ="Yêu cầu phê duyệt"
+                                                Content: =If(ThisItem.RequiresApproval, "Approval Req", "Direct")
+                                                Height: =24
+                                                Intent: =If(ThisItem.RequiresApproval, BadgeIntent.Caution, BadgeIntent.Positive)
+                                                Width: =110
+                        - conAdmCatAddCard:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderColor: =If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(229, 231, 235, 1))
+                              BorderThickness: =1
+                              Fill: =If(gblAppColorMode = "dark", RGBA(24, 27, 34, 1), RGBA(255, 255, 255, 1))
+                              FillPortions: =2
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =10
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =280
+                              PaddingBottom: =18
+                              PaddingLeft: =20
+                              PaddingRight: =20
+                              PaddingTop: =16
+                              RadiusBottomLeft: =gblCardRadius
+                              RadiusBottomRight: =gblCardRadius
+                              RadiusTopLeft: =gblCardRadius
+                              RadiusTopRight: =gblCardRadius
+                            Children:
+                              - lblAdmCatAddHead:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Color: =If(gblAppColorMode = "dark", RGBA(247, 248, 248, 1), RGBA(17, 24, 39, 1))
+                                    FontWeight: =FontWeight.Bold
+                                    Height: =22
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =14
+                                    Text: ="Thêm Danh mục mới (colCategories)"
+                              - lblAdmCatCodeLbl:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Color: =If(gblAppColorMode = "dark", RGBA(226, 232, 240, 1), RGBA(17, 24, 39, 1))
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =22
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =12
+                                    Text: ="Category Code *"
+                              - txtAdmNewCatCode:
+                                  Control: ModernTextInput@1.1.2
+                                  Properties:
+                                    AccessibleLabel: ="Mã danh mục mới"
+                                    Appearance: =Appearance.Outline
+                                    DisplayMode: =If(varUserRole = "Manager", DisplayMode.Edit, DisplayMode.View)
+                                    Height: =36
+                                    Placeholder: |-
+                                      ="Ví dụ: CLD"
+                              - lblAdmCatNameLbl:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Color: =If(gblAppColorMode = "dark", RGBA(226, 232, 240, 1), RGBA(17, 24, 39, 1))
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =22
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =12
+                                    Text: ="Category Name *"
+                              - txtAdmNewCatName:
+                                  Control: ModernTextInput@1.1.2
+                                  Properties:
+                                    AccessibleLabel: ="Tên danh mục mới"
+                                    Appearance: =Appearance.Outline
+                                    DisplayMode: =If(varUserRole = "Manager", DisplayMode.Edit, DisplayMode.View)
+                                    Height: =36
+                                    Placeholder: |-
+                                      ="Ví dụ: Cloud Infrastructure"
+                              - lblAdmCatSevLbl:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Color: =If(gblAppColorMode = "dark", RGBA(226, 232, 240, 1), RGBA(17, 24, 39, 1))
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =22
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =12
+                                    Text: ="Default Severity"
+                              - drpAdmNewCatSev:
+                                  Control: ModernDropdown@1.0.3
+                                  Properties:
+                                    AccessibleLabel: ="Mức độ mặc định"
+                                    Appearance: =Appearance.Outline
+                                    Default: |-
+                                      ={ Value: "Medium" }
+                                    DisplayMode: =If(varUserRole = "Manager", DisplayMode.Edit, DisplayMode.View)
+                                    Height: =36
+                                    ItemDisplayText: =ThisItem.Value
+                                    Items: |-
+                                      =Table({ Value: "Critical" }, { Value: "High" }, { Value: "Medium" }, { Value: "Low" })
+                              - btnAdmAddCat:
+                                  Control: ModernButton@1.0.0
+                                  Properties:
+                                    AccessibleLabel: ="Thêm danh mục"
+                                    BasePaletteColor: =Coalesce(gblPrimaryColor, RGBA(94, 106, 210, 1))
+                                    DisplayMode: =If(varUserRole = "Manager" && !IsBlank(Trim(txtAdmNewCatCode.Text)) && !IsBlank(Trim(txtAdmNewCatName.Text)), DisplayMode.Edit, DisplayMode.Disabled)
+                                    Height: =36
+                                    OnSelect: |-
+                                      =Collect(
+                                          colCategories,
+                                          {
+                                              Code: Upper(Trim(txtAdmNewCatCode.Text)),
+                                              Name: Trim(txtAdmNewCatName.Text),
+                                              DefaultSeverity: drpAdmNewCatSev.Selected.Value,
+                                              RequiresApproval: false,
+                                              IsActive: true
+                                          }
+                                      );
+                                      Reset(txtAdmNewCatCode);
+                                      Reset(txtAdmNewCatName);
+                                      Notify("Đã thêm danh mục mới!", NotificationType.Success)
+                                    Text: ="+ Thêm Danh mục"
+                  - conConfiguration:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Fill: =Color.Transparent
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =16
+                        LayoutMinHeight: =0
+                        Visible: =varAdminTab = "Configuration"
+                      Children:
+                        - conAdmCfgListCard:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderColor: =If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(229, 231, 235, 1))
+                              BorderThickness: =1
+                              Fill: =If(gblAppColorMode = "dark", RGBA(24, 27, 34, 1), RGBA(255, 255, 255, 1))
+                              FillPortions: =3
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =360
+                              RadiusBottomLeft: =gblCardRadius
+                              RadiusBottomRight: =gblCardRadius
+                              RadiusTopLeft: =gblCardRadius
+                              RadiusTopRight: =gblCardRadius
+                            Children:
+                              - galAdmAppConfig:
+                                  Control: Gallery@2.15.0
+                                  Variant: Vertical
+                                  Properties:
+                                    AccessibleLabel: ="Danh sách tham số cấu hình"
+                                    BorderStyle: =BorderStyle.None
+                                    Fill: =Color.Transparent
+                                    Items: =colAppConfig
+                                    LayoutMinHeight: =180
+                                    TabIndex: =0
+                                    TemplateFill: =Color.Transparent
+                                    TemplatePadding: =4
+                                    TemplateSize: =64
+                                  Children:
+                                    - conAdmCfgRow:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          BorderColor: =If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(241, 245, 249, 1))
+                                          BorderThickness: =1
+                                          DropShadow: =DropShadow.None
+                                          Fill: =If(gblAppColorMode = "dark", RGBA(24, 27, 34, 1), RGBA(255, 255, 255, 1))
+                                          Height: =Parent.TemplateHeight
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutGap: =12
+                                          PaddingLeft: =16
+                                          PaddingRight: =16
+                                          RadiusBottomLeft: =8
+                                          RadiusBottomRight: =8
+                                          RadiusTopLeft: =8
+                                          RadiusTopRight: =8
+                                          Width: =Parent.TemplateWidth
+                                        Children:
+                                          - conAdmCfgInfo:
+                                              Control: GroupContainer@1.5.0
+                                              Variant: AutoLayout
+                                              Properties:
+                                                DropShadow: =DropShadow.None
+                                                Fill: =Color.Transparent
+                                                Height: =44
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                LayoutGap: =2
+                                                LayoutJustifyContent: =LayoutJustifyContent.Center
+                                                LayoutMinHeight: =44
+                                                LayoutMinWidth: =200
+                                              Children:
+                                                - lblAdmCfgKey:
+                                                    Control: ModernText@1.0.0
+                                                    Properties:
+                                                      Color: =If(gblAppColorMode = "dark", RGBA(247, 248, 248, 1), RGBA(17, 24, 39, 1))
+                                                      FontWeight: =FontWeight.Semibold
+                                                      Height: =24
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      PaddingTop: =0
+                                                      Size: =13
+                                                      Text: =ThisItem.Key & "  [" & ThisItem.Category & "]"
+                                                - lblAdmCfgDesc:
+                                                    Control: ModernText@1.0.0
+                                                    Properties:
+                                                      Color: =If(gblAppColorMode = "dark", RGBA(148, 163, 184, 1), RGBA(107, 114, 128, 1))
+                                                      Height: =20
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      PaddingTop: =0
+                                                      Size: =11
+                                                      Text: =ThisItem.Description
+                                          - bdgAdmCfgVal:
+                                              Control: ModernBadge@1.0.0
+                                              Properties:
+                                                AccessibleLabel: ="Giá trị cấu hình"
+                                                Content: =ThisItem.Value
+                                                Height: =24
+                                                Intent: =BadgeIntent.Neutral
+                                                Width: =135
+                        - conAdmThemeCard:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderColor: =If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(229, 231, 235, 1))
+                              BorderThickness: =1
+                              Fill: =If(gblAppColorMode = "dark", RGBA(24, 27, 34, 1), RGBA(255, 255, 255, 1))
+                              FillPortions: =2
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =10
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =280
+                              LayoutOverflowY: =LayoutOverflow.Scroll
+                              PaddingBottom: =18
+                              PaddingLeft: =20
+                              PaddingRight: =20
+                              PaddingTop: =16
+                              RadiusBottomLeft: =gblCardRadius
+                              RadiusBottomRight: =gblCardRadius
+                              RadiusTopLeft: =gblCardRadius
+                              RadiusTopRight: =gblCardRadius
+                            Children:
+                              - lblAdmThemeHead:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Color: =If(gblAppColorMode = "dark", RGBA(247, 248, 248, 1), RGBA(17, 24, 39, 1))
+                                    FontWeight: =FontWeight.Bold
+                                    Height: =22
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =14
+                                    Text: ="Theme, Branding & Role Simulation"
+                              - lblAdmModeLbl:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Color: =If(gblAppColorMode = "dark", RGBA(226, 232, 240, 1), RGBA(17, 24, 39, 1))
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =22
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =12
+                                    Text: ="App Color Mode"
+                              - drpAdmColorMode:
+                                  Control: ModernDropdown@1.0.3
+                                  Properties:
+                                    AccessibleLabel: ="Chế độ giao diện Sáng Tối"
+                                    Appearance: =Appearance.Outline
+                                    Default: |-
+                                      ={ Value: Coalesce(gblAppColorMode, "light") }
+                                    Height: =36
+                                    ItemDisplayText: =ThisItem.Value
+                                    Items: |-
+                                      =Table({ Value: "light" }, { Value: "dark" })
+                                    OnChange: =Set(gblAppColorMode, Self.Selected.Value)
+                              - lblAdmRoleSimLbl:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Color: =If(gblAppColorMode = "dark", RGBA(226, 232, 240, 1), RGBA(17, 24, 39, 1))
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =22
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =12
+                                    Text: ="Active User Role (varUserRole)"
+                              - drpAdmRoleSim:
+                                  Control: ModernDropdown@1.0.3
+                                  Properties:
+                                    AccessibleLabel: ="Vai trò mô phỏng"
+                                    Appearance: =Appearance.Outline
+                                    Default: |-
+                                      ={ Value: Coalesce(varUserRole, "Manager") }
+                                    Height: =36
+                                    ItemDisplayText: =ThisItem.Value
+                                    Items: |-
+                                      =Table({ Value: "Employee" }, { Value: "Tier1" }, { Value: "Tier2" }, { Value: "Manager" })
+                                    OnChange: =Set(varUserRole, Self.Selected.Value)
+                              - lblAdmColorPresetLbl:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Color: =If(gblAppColorMode = "dark", RGBA(226, 232, 240, 1), RGBA(17, 24, 39, 1))
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =22
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =12
+                                    Text: ="Primary Accent Palette"
+                              - conAdmColorBtns:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    Fill: =Color.Transparent
+                                    FillPortions: =0
+                                    Height: =36
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutGap: =8
+                                    LayoutMinHeight: =36
+                                  Children:
+                                    - btnAdmClrIndigo:
+                                        Control: ModernButton@1.0.0
+                                        Properties:
+                                          AccessibleLabel: ="Màu Indigo"
+                                          BasePaletteColor: =RGBA(94, 106, 210, 1)
+                                          FillPortions: =1
+                                          Height: =34
+                                          OnSelect: =Set(gblPrimaryColor, RGBA(94, 106, 210, 1))
+                                          Text: ="Indigo"
+                                    - btnAdmClrBlue:
+                                        Control: ModernButton@1.0.0
+                                        Properties:
+                                          AccessibleLabel: ="Màu Blue"
+                                          BasePaletteColor: =RGBA(37, 99, 235, 1)
+                                          FillPortions: =1
+                                          Height: =34
+                                          OnSelect: =Set(gblPrimaryColor, RGBA(37, 99, 235, 1))
+                                          Text: ="Blue"
+                                    - btnAdmClrEmerald:
+                                        Control: ModernButton@1.0.0
+                                        Properties:
+                                          AccessibleLabel: ="Màu Emerald"
+                                          BasePaletteColor: =RGBA(5, 150, 105, 1)
+                                          FillPortions: =1
+                                          Height: =34
+                                          OnSelect: =Set(gblPrimaryColor, RGBA(5, 150, 105, 1))
+                                          Text: ="Emerald"
+                              - lblAdmSecurityNote:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Color: =If(gblAppColorMode = "dark", RGBA(148, 163, 184, 1), RGBA(107, 114, 128, 1))
+                                    Height: =44
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =11
+                                    Text: |-
+                                      ="Lưu ý bảo mật: varUserRole điều khiển hiển thị UI; phân quyền dữ liệu thực tế vẫn được enforce tại SharePoint List & Power Automate Flow."

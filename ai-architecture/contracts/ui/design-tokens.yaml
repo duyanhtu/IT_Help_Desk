@@ -1,0 +1,61 @@
+# Design Tokens chuẩn dùng chung giữa Canvas Apps và Component Library
+# Đồng bộ 1-1 với DESIGN.md v2.0 (VoltAgent awesome-design-md: Linear + Cal.com + Power Apps Fluent)
+brand:
+  name: HPT IT Help Desk
+  primary_hex: "#5E6AD2"
+  primary_rgba: "RGBA(94, 106, 210, 1)"
+  ink_cta_hex: "#111827"
+  ink_cta_rgba: "RGBA(17, 24, 39, 1)"
+  accent_hex: "#F5B82E"
+  accent_rgba: "RGBA(245, 184, 46, 1)"
+
+themes:
+  linear_cal_hybrid:
+    mode_key: "light"
+    sidebar_canvas: "RGBA(245, 246, 248, 1)"    # #F5F6F8 (cmpSideBar.NavBG)
+    sidebar_surface: "RGBA(255, 255, 255, 1)"   # #FFFFFF (conMenuRowPill Active)
+    sidebar_hairline: "RGBA(229, 231, 235, 1)"  # #E5E7EB
+    sidebar_ink: "RGBA(30, 41, 59, 1)"          # #1E293B (cmpSideBar.TextColor)
+    sidebar_muted: "RGBA(100, 116, 139, 1)"     # #64748B
+    app_background: "RGBA(248, 249, 250, 1)"    # #F8F9FA
+    surface_card_bg: "RGBA(255, 255, 255, 1)"   # #FFFFFF
+    surface_subtle: "RGBA(243, 244, 246, 1)"    # #F3F4F6
+    text_primary: "RGBA(17, 24, 39, 1)"         # #111827
+    text_secondary: "RGBA(107, 114, 128, 1)"    # #6B7280
+    border_hairline: "RGBA(229, 231, 235, 1)"   # #E5E7EB
+    border_soft: "RGBA(241, 245, 249, 1)"       # #F1F5F9
+
+  dark:
+    mode_key: "dark"
+    app_background: "RGBA(15, 23, 42, 1)"       # #0F172A
+    surface_nav_bg: "RGBA(23, 25, 35, 1)"       # #171923 (cmpSideBar Dark Fill)
+    surface_card_bg: "RGBA(38, 43, 58, 1)"      # #262B3A (conMenuRowPill Dark Active)
+    text_primary: "RGBA(248, 250, 252, 1)"      # #F8FAFC
+    text_secondary: "RGBA(148, 163, 184, 1)"    # #94A3B8
+    border_hairline: "RGBA(51, 65, 85, 1)"      # #334155
+
+semantic_status_colors:
+  draft_bg: "RGBA(243, 244, 246, 1)"
+  draft_fg: "RGBA(75, 85, 99, 1)"
+  pending_bg: "RGBA(254, 243, 199, 1)"
+  pending_fg: "RGBA(180, 83, 9, 1)"
+  assigned_bg: "RGBA(238, 242, 255, 1)"
+  assigned_fg: "RGBA(67, 56, 202, 1)"
+  success_bg: "RGBA(220, 252, 231, 1)"
+  success_fg: "RGBA(21, 128, 61, 1)"
+  danger_bg: "RGBA(254, 226, 226, 1)"
+  danger_fg: "RGBA(185, 28, 28, 1)"
+
+layout_metrics:
+  canvas_width: 1527
+  canvas_height: 629
+  sidebar_expanded_width: 160
+  sidebar_collapsed_width: 70
+  header_height: 60
+  content_padding_x: 28
+  content_padding_y: 18
+  control_border_radius: 8
+  card_border_radius: 12
+  pill_border_radius: 9999
+  button_height_default: 36
+  font_family: "Segoe UI"

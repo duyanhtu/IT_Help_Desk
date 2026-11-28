@@ -1,0 +1,27 @@
+# Mục lục toàn bộ SharePoint Lists và mối quan hệ tham chiếu
+sharepoint_site:
+  env_variable: ithd_env_site
+  dev_site_url: "https://hptvn.sharepoint.com/teams/Research_Agent"
+
+lists:
+  - key: sp-tickets
+    display_name: IT Support Ticket
+    env_variable: ithd_env_it_support_ticket
+    dev_list_guid: "e2a18a27-1f16-4bfd-8c0a-7c3508334f30"
+    status: Active
+    contract_file: ai-architecture/contracts/sharepoint/sp-tickets.yaml
+    role: Bảng giao dịch trung tâm lưu trữ toàn bộ vòng đời yêu cầu hỗ trợ CNTT và chỉ số SLA.
+
+  - key: sp-categories-sla
+    display_name: IT Categories SLA
+    env_variable: ithd_env_categories_sla
+    status: Planned (Phase 2)
+    contract_file: ai-architecture/contracts/sharepoint/sp-categories-sla.yaml
+    role: Bảng danh mục chuẩn hóa Category, Severity và định mức phút phản hồi/xử lý SLA.
+
+relationships:
+  - from_list: IT Support Ticket
+    from_column: Category
+    to_list: IT Categories SLA
+    to_column: Title
+    relation_type: LogicalReference (Text key để đảm bảo 100% Delegatable trong Power Fx Filter)

@@ -1,0 +1,830 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  scrTicketList:
+    Properties:
+      Fill: =If(gblAppColorMode = "dark", RGBA(11, 13, 17, 1), RGBA(248, 249, 250, 1))
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+      OnVisible: |-
+        =Set(varCurrentModule, "Tickets");
+        If(IsBlank(varTicketView), Set(varTicketView, "MyTickets"));
+        If(IsBlank(varFilterStatus), Set(varFilterStatus, "All"));
+        If(IsBlank(varFilterSeverity), Set(varFilterSeverity, "All"));
+        If(IsBlank(varFilterCategory), Set(varFilterCategory, "All"));
+        UpdateContext({ locLstViewMode: Coalesce(locLstViewMode, "list") })
+    Children:
+      - cmpSideBar_List:
+          Control: CanvasComponent
+          ComponentName: cmpSideBar
+          ComponentLibraryUniqueName: ithd_library_5732b
+          Properties:
+            AccentColor: =Coalesce(gblAccentColor, RGBA(245, 184, 46, 1))
+            AccentHex: =Coalesce(gblAccentHex, "#F5B82E")
+            AppColorMode: =Coalesce(gblAppColorMode, "light")
+            BrandTitle: =Coalesce(gblBrandTitle, "WESS")
+            CollapsedWidth: =70
+            DefaultExpanded: =false
+            ExpandedWidth: =160
+            Fill: =Color.Transparent
+            Height: =App.Height
+            HoverFill: =RGBA(148, 163, 184, 0.14)
+            MenuItems: |-
+              =Table(
+                  {
+                      Id: 1,
+                      MenuName: "Dashboard",
+                      Screen: scrHome,
+                      ActiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><rect x='3' y='3' width='8' height='8' rx='2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/><rect x='13' y='3' width='8' height='5' rx='2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/><rect x='13' y='10' width='8' height='11' rx='2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/><rect x='3' y='13' width='8' height='8' rx='2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/></svg>",
+                      InactiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><rect x='3' y='3' width='8' height='8' rx='2' stroke='COLOR_TOKEN' stroke-width='1.6'/><rect x='13' y='3' width='8' height='5' rx='2' stroke='COLOR_TOKEN' stroke-width='1.6'/><rect x='13' y='10' width='8' height='11' rx='2' stroke='COLOR_TOKEN' stroke-width='1.6'/><rect x='3' y='13' width='8' height='8' rx='2' stroke='COLOR_TOKEN' stroke-width='1.6'/></svg>"
+                  },
+                  {
+                      Id: 2,
+                      MenuName: "Tickets",
+                      Screen: scrTicketList,
+                      ActiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M12 2L3 7v10l9 5 9-5V7l-9-5z' fill='COLOR_TOKEN' fill-opacity='0.22' stroke='COLOR_TOKEN' stroke-width='1.8' stroke-linejoin='round'/><path d='M3 7l9 5 9-5M12 12v10' stroke='COLOR_TOKEN' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>",
+                      InactiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M12 2L3 7v10l9 5 9-5V7l-9-5z' stroke='COLOR_TOKEN' stroke-width='1.6' stroke-linejoin='round'/><path d='M3 7l9 5 9-5M12 12v10' stroke='COLOR_TOKEN' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>"
+                  },
+                  {
+                      Id: 3,
+                      MenuName: "Knowledge",
+                      Screen: scrKnowledge,
+                      ActiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5z' fill='COLOR_TOKEN' fill-opacity='0.22' stroke='COLOR_TOKEN' stroke-width='1.8'/><path d='M8 7h8M8 11h6' stroke='COLOR_TOKEN' stroke-width='1.8' stroke-linecap='round'/></svg>",
+                      InactiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5z' stroke='COLOR_TOKEN' stroke-width='1.6'/><path d='M8 7h8M8 11h6' stroke='COLOR_TOKEN' stroke-width='1.6' stroke-linecap='round'/></svg>"
+                  },
+                  {
+                      Id: 4,
+                      MenuName: "Admin",
+                      Screen: scrAdmin,
+                      ActiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><circle cx='12' cy='12' r='3.2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z' stroke='COLOR_TOKEN' stroke-width='1.7'/></svg>",
+                      InactiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><circle cx='12' cy='12' r='3.2' stroke='COLOR_TOKEN' stroke-width='1.6'/><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z' stroke='COLOR_TOKEN' stroke-width='1.5'/></svg>"
+                  }
+              )
+            NavBG: =RGBA(245, 246, 248, 1)
+            OnMenuSelect: |-
+              =Set(varCurrentModule, Self.SelectedMenuItem.MenuName);
+              Navigate(Self.SelectedScreen, ScreenTransition.None)
+            OnThemeToggle: =Set(gblAppColorMode, Self.SelectedColorMode)
+            PressedFill: =RGBA(148, 163, 184, 0.24)
+            SelectedMenuId: =2
+            TextColor: =RGBA(30, 41, 59, 1)
+            Width: =If(Self.IsExpanded, 160, 70)
+      - conLstMain:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =Color.Transparent
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            Width: =Parent.Width - If(cmpSideBar_List.Width > 0, cmpSideBar_List.Width, 70)
+            X: =If(cmpSideBar_List.Width > 0, cmpSideBar_List.Width, 70)
+          Children:
+            - conLstHeader:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  BorderColor: =If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(229, 231, 235, 1))
+                  BorderThickness: =1
+                  DropShadow: =DropShadow.None
+                  Fill: =If(gblAppColorMode = "dark", RGBA(24, 27, 34, 1), RGBA(255, 255, 255, 1))
+                  FillPortions: =0
+                  Height: =62
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                  LayoutMinHeight: =62
+                  PaddingLeft: =24
+                  PaddingRight: =24
+                Children:
+                  - conLstTitleWrap:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Fill: =Color.Transparent
+                        Height: =46
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =2
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                        LayoutMinHeight: =46
+                        LayoutMinWidth: =220
+                      Children:
+                        - lblLstCrumb:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              Color: =If(gblAppColorMode = "dark", RGBA(148, 163, 184, 1), RGBA(107, 114, 128, 1))
+                              FontWeight: =FontWeight.Semibold
+                              Height: =20
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =11
+                              Text: ="IT Help Desk  /  " & Coalesce(varCurrentModule, "Tickets") & "  /  " & varTicketView
+                              Width: =380
+                        - lblLstTitle:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =If(gblAppColorMode = "dark", RGBA(247, 248, 248, 1), RGBA(17, 24, 39, 1))
+                              FontWeight: =FontWeight.Bold
+                              Height: =25
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =18
+                              Text: |-
+                                =Switch(
+                                    varTicketView,
+                                    "MyTickets", "My Tickets",
+                                    "AssignedToMe", "Assigned to Me",
+                                    "TeamTickets", "Team Tickets",
+                                    "All Tickets"
+                                )
+                              Width: =380
+                  - conLstHdrRight:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Fill: =Color.Transparent
+                        FillPortions: =0
+                        Height: =38
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =8
+                        LayoutJustifyContent: =LayoutJustifyContent.End
+                        LayoutMinHeight: =38
+                        LayoutMinWidth: =340
+                        Width: =520
+                      Children:
+                        - bdgLstRole:
+                            Control: ModernBadge@1.0.0
+                            Properties:
+                              AccessibleLabel: ="Vai trò hiện tại"
+                              Content: |-
+                                ="Role: " & varUserRole
+                              FillPortions: =1
+                              Height: =26
+                              Intent: =BadgeIntent.Informative
+                              LayoutMaxWidth: =130
+                              LayoutMinWidth: =0
+                              Width: =130
+                        - PersonaLstAvatar:
+                            Control: ModernPersona@1.2.2
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              FillPortions: =1
+                              LayoutMaxWidth: =220
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =0
+                        - btnLstCreate:
+                            Control: ModernButton@1.0.0
+                            Properties:
+                              AccessibleLabel: =Self.Text
+                              BasePaletteColor: =Coalesce(gblPrimaryColor, RGBA(94, 106, 210, 1))
+                              FillPortions: =1
+                              Height: =36
+                              LayoutMaxWidth: =155
+                              LayoutMinWidth: =0
+                              OnSelect: |-
+                                =Set(varSelectedTicket, Blank());
+                                Set(varCurrentModule, "CreateTicket");
+                                Navigate(scrCreateTicket, ScreenTransition.None)
+                              Text: ="+ Create Ticket"
+                              Width: =150
+            - conLstBody:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =Color.Transparent
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =12
+                  LayoutMinHeight: =0
+                  PaddingBottom: =16
+                  PaddingLeft: =24
+                  PaddingRight: =24
+                  PaddingTop: =14
+                Children:
+                  - conLstTabBar:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        BorderColor: =If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(229, 231, 235, 1))
+                        BorderThickness: =1
+                        Fill: =If(gblAppColorMode = "dark", RGBA(24, 27, 34, 1), RGBA(255, 255, 255, 1))
+                        FillPortions: =0
+                        Height: =52
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =12
+                        LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                        LayoutMinHeight: =52
+                        PaddingLeft: =16
+                        PaddingRight: =16
+                        RadiusBottomLeft: =gblCardRadius
+                        RadiusBottomRight: =gblCardRadius
+                        RadiusTopLeft: =gblCardRadius
+                        RadiusTopRight: =gblCardRadius
+                      Children:
+                        - tabLstTicketView:
+                            Control: ModernTabList@1.0.2
+                            Properties:
+                              AccessibleLabel: ="Chế độ danh sách Ticket"
+                              Appearance: =TabListAppearance.SubtleCircular
+                              Default: |-
+                                =Switch(
+                                    varTicketView,
+                                    "AssignedToMe", { Label: "Assigned to Me", Key: "AssignedToMe" },
+                                    "TeamTickets", { Label: "Team Tickets", Key: "TeamTickets" },
+                                    "AllTickets", { Label: "All Tickets", Key: "AllTickets" },
+                                    { Label: "My Tickets", Key: "MyTickets" }
+                                )
+                              FillPortions: =1
+                              Height: =36
+                              ItemDisplayText: =ThisItem.Label
+                              Items: |-
+                                =Table(
+                                    { Label: "My Tickets", Key: "MyTickets" },
+                                    { Label: "Assigned to Me", Key: "AssignedToMe" },
+                                    { Label: "Team Tickets", Key: "TeamTickets" },
+                                    { Label: "All Tickets", Key: "AllTickets" }
+                                )
+                              LayoutMinWidth: =420
+                              OnChange: =Set(varTicketView, Self.Selected.Key)
+                              TabSize: =TabSize.Small
+                        - conLstViewToggle:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              Fill: =Color.Transparent
+                              FillPortions: =0
+                              Height: =34
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =8
+                              LayoutMinHeight: =34
+                              LayoutMinWidth: =280
+                              Width: =295
+                            Children:
+                              - bdgLstCount:
+                                  Control: ModernBadge@1.0.0
+                                  Properties:
+                                    AccessibleLabel: ="Số lượng Ticket"
+                                    Content: =Text(galTickets.AllItemsCount) & " tickets"
+                                    Height: =24
+                                    Intent: =BadgeIntent.Neutral
+                                    Width: =100
+                              - btnLstModeList:
+                                  Control: ModernButton@1.0.0
+                                  Properties:
+                                    AccessibleLabel: ="Chế độ bảng"
+                                    Appearance: =If(locLstViewMode = "list", ButtonAppearance.Primary, ButtonAppearance.Secondary)
+                                    BasePaletteColor: =Coalesce(gblPrimaryColor, RGBA(94, 106, 210, 1))
+                                    OnSelect: |-
+                                      =UpdateContext({ locLstViewMode: "list" })
+                                    Text: ="☰ Bảng"
+                                    Width: =86
+                              - btnLstModeCard:
+                                  Control: ModernButton@1.0.0
+                                  Properties:
+                                    AccessibleLabel: ="Chế độ thẻ"
+                                    Appearance: =If(locLstViewMode = "card", ButtonAppearance.Primary, ButtonAppearance.Secondary)
+                                    BasePaletteColor: =Coalesce(gblPrimaryColor, RGBA(94, 106, 210, 1))
+                                    OnSelect: |-
+                                      =UpdateContext({ locLstViewMode: "card" })
+                                    Text: ="⊞ Thẻ"
+                                    Width: =86
+                  - conLstFilterBar:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        BorderColor: =If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(229, 231, 235, 1))
+                        BorderThickness: =1
+                        Fill: =If(gblAppColorMode = "dark", RGBA(24, 27, 34, 1), RGBA(255, 255, 255, 1))
+                        FillPortions: =0
+                        Height: =52
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =10
+                        LayoutMinHeight: =52
+                        PaddingLeft: =16
+                        PaddingRight: =16
+                        RadiusBottomLeft: =gblCardRadius
+                        RadiusBottomRight: =gblCardRadius
+                        RadiusTopLeft: =gblCardRadius
+                        RadiusTopRight: =gblCardRadius
+                      Children:
+                        - txtLstSearch:
+                            Control: ModernTextInput@1.1.2
+                            Properties:
+                              AccessibleLabel: ="Tìm kiếm Ticket theo tiêu đề"
+                              Appearance: =Appearance.Outline
+                              FillPortions: =2
+                              Height: =34
+                              LayoutMinWidth: =180
+                              Placeholder: ="Tìm tiêu đề Ticket (StartsWith - Delegatable)..."
+                        - drpLstStatus:
+                            Control: ModernDropdown@1.0.3
+                            Properties:
+                              AccessibleLabel: ="Lọc trạng thái"
+                              Appearance: =Appearance.Outline
+                              Default: |-
+                                ={ Value: Coalesce(varFilterStatus, "All") }
+                              FillPortions: =1
+                              Height: =34
+                              ItemDisplayText: =ThisItem.Value
+                              Items: |-
+                                =Table({ Value: "All" }, { Value: "New" }, { Value: "Draft" }, { Value: "Pending Approval" }, { Value: "Assigned" }, { Value: "In Progress" }, { Value: "Pending User" }, { Value: "Resolved" }, { Value: "Closed" }, { Value: "Rejected" }, { Value: "Cancelled" })
+                              LayoutMinWidth: =135
+                              OnChange: =Set(varFilterStatus, Self.Selected.Value)
+                        - drpLstSeverity:
+                            Control: ModernDropdown@1.0.3
+                            Properties:
+                              AccessibleLabel: ="Lọc mức độ"
+                              Appearance: =Appearance.Outline
+                              Default: |-
+                                ={ Value: Coalesce(varFilterSeverity, "All") }
+                              FillPortions: =1
+                              Height: =34
+                              ItemDisplayText: =ThisItem.Value
+                              Items: |-
+                                =Table({ Value: "All" }, { Value: "Critical" }, { Value: "High" }, { Value: "Medium" }, { Value: "Low" })
+                              LayoutMinWidth: =115
+                              OnChange: =Set(varFilterSeverity, Self.Selected.Value)
+                        - drpLstCategory:
+                            Control: ModernDropdown@1.0.3
+                            Properties:
+                              AccessibleLabel: ="Lọc danh mục"
+                              Appearance: =Appearance.Outline
+                              Default: |-
+                                ={ Value: Coalesce(varFilterCategory, "All") }
+                              FillPortions: =1
+                              Height: =34
+                              ItemDisplayText: =ThisItem.Value
+                              Items: |-
+                                =Table({ Value: "All" }, { Value: "Network" }, { Value: "Hardware" }, { Value: "Software" }, { Value: "Access & Account" }, { Value: "Security" }, { Value: "Other" })
+                              LayoutMinWidth: =135
+                              OnChange: =Set(varFilterCategory, Self.Selected.Value)
+                        - btnLstReset:
+                            Control: ModernButton@1.0.0
+                            Properties:
+                              AccessibleLabel: ="Đặt lại bộ lọc"
+                              Appearance: =ButtonAppearance.Subtle
+                              Height: =34
+                              OnSelect: |-
+                                =Set(varFilterStatus, "All");
+                                Set(varFilterSeverity, "All");
+                                Set(varFilterCategory, "All");
+                                Reset(txtLstSearch)
+                              Text: ="Reset"
+                              Width: =80
+                  - conLstTableCard:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        BorderColor: =If(locLstViewMode = "card", Color.Transparent, If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(229, 231, 235, 1)))
+                        BorderThickness: =If(locLstViewMode = "card", 0, 1)
+                        DropShadow: =If(locLstViewMode = "card", DropShadow.None, DropShadow.Light)
+                        Fill: =If(locLstViewMode = "card", Color.Transparent, If(gblAppColorMode = "dark", RGBA(24, 27, 34, 1), RGBA(255, 255, 255, 1)))
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutMinHeight: =180
+                        RadiusBottomLeft: =gblCardRadius
+                        RadiusBottomRight: =gblCardRadius
+                        RadiusTopLeft: =gblCardRadius
+                        RadiusTopRight: =gblCardRadius
+                      Children:
+                        - conLstTableHdr:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderColor: =If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(229, 231, 235, 1))
+                              BorderThickness: =1
+                              DropShadow: =DropShadow.None
+                              Fill: =If(gblAppColorMode = "dark", RGBA(15, 17, 21, 1), RGBA(248, 249, 250, 1))
+                              FillPortions: =0
+                              Height: =36
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =12
+                              LayoutMinHeight: =36
+                              PaddingLeft: =18
+                              PaddingRight: =18
+                              Visible: =locLstViewMode = "list"
+                            Children:
+                              - lblLstColId:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Color: =If(gblAppColorMode = "dark", RGBA(148, 163, 184, 1), RGBA(107, 114, 128, 1))
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =22
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =11
+                                    Text: ="MÃ TICKET"
+                                    Width: =106
+                              - lblLstColTitle:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Color: =If(gblAppColorMode = "dark", RGBA(148, 163, 184, 1), RGBA(107, 114, 128, 1))
+                                    FillPortions: =1
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =22
+                                    LayoutMinWidth: =200
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =11
+                                    Text: ="TIÊU ĐỀ • DANH MỤC • NGƯỜI GỬI"
+                              - lblLstColAssignee:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Color: =If(gblAppColorMode = "dark", RGBA(148, 163, 184, 1), RGBA(107, 114, 128, 1))
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =22
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =11
+                                    Text: ="PHỤ TRÁCH"
+                                    Width: =130
+                              - lblLstColSev:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Color: =If(gblAppColorMode = "dark", RGBA(148, 163, 184, 1), RGBA(107, 114, 128, 1))
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =22
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =11
+                                    Text: ="MỨC ĐỘ"
+                                    Width: =88
+                              - lblLstColStatus:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Color: =If(gblAppColorMode = "dark", RGBA(148, 163, 184, 1), RGBA(107, 114, 128, 1))
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =22
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =11
+                                    Text: ="TRẠNG THÁI"
+                                    Width: =132
+                              - lblLstColAction:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Align: =Align.Right
+                                    Color: =If(gblAppColorMode = "dark", RGBA(148, 163, 184, 1), RGBA(107, 114, 128, 1))
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =22
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =11
+                                    Text: ="CHI TIẾT"
+                                    Width: =104
+                        - galTickets:
+                            Control: Gallery@2.15.0
+                            Variant: Vertical
+                            Properties:
+                              AccessibleLabel: ="Danh sách Ticket"
+                              BorderStyle: =BorderStyle.None
+                              Fill: =Color.Transparent
+                              Items: |-
+                                =Switch(
+                                    varTicketView,
+                                    "MyTickets",
+                                    SortByColumns(
+                                        Filter(
+                                            'IT Support Ticket',
+                                            Author.Email = varCurrentUserEmail &&
+                                            (varFilterStatus = "All" || Status.Value = varFilterStatus) &&
+                                            (varFilterSeverity = "All" || Severity.Value = varFilterSeverity) &&
+                                            (varFilterCategory = "All" || Category = varFilterCategory) &&
+                                            (IsBlank(Trim(txtLstSearch.Text)) || StartsWith(Title, Trim(txtLstSearch.Text)))
+                                        ),
+                                        "ID",
+                                        SortOrder.Descending
+                                    ),
+                                    "AssignedToMe",
+                                    SortByColumns(
+                                        Filter(
+                                            'IT Support Ticket',
+                                            AssignedTo.Email = varCurrentUserEmail &&
+                                            (varFilterStatus = "All" || Status.Value = varFilterStatus) &&
+                                            (varFilterSeverity = "All" || Severity.Value = varFilterSeverity) &&
+                                            (varFilterCategory = "All" || Category = varFilterCategory) &&
+                                            (IsBlank(Trim(txtLstSearch.Text)) || StartsWith(Title, Trim(txtLstSearch.Text)))
+                                        ),
+                                        "ID",
+                                        SortOrder.Descending
+                                    ),
+                                    "TeamTickets",
+                                    SortByColumns(
+                                        Filter(
+                                            'IT Support Ticket',
+                                            (Status.Value = "New" || Status.Value = "Pending Approval" || Status.Value = "Assigned" || Status.Value = "In Progress" || Status.Value = "Pending User") &&
+                                            (varFilterStatus = "All" || Status.Value = varFilterStatus) &&
+                                            (varFilterSeverity = "All" || Severity.Value = varFilterSeverity) &&
+                                            (varFilterCategory = "All" || Category = varFilterCategory) &&
+                                            (IsBlank(Trim(txtLstSearch.Text)) || StartsWith(Title, Trim(txtLstSearch.Text)))
+                                        ),
+                                        "ID",
+                                        SortOrder.Descending
+                                    ),
+                                    SortByColumns(
+                                        Filter(
+                                            'IT Support Ticket',
+                                            (varFilterStatus = "All" || Status.Value = varFilterStatus) &&
+                                            (varFilterSeverity = "All" || Severity.Value = varFilterSeverity) &&
+                                            (varFilterCategory = "All" || Category = varFilterCategory) &&
+                                            (IsBlank(Trim(txtLstSearch.Text)) || StartsWith(Title, Trim(txtLstSearch.Text)))
+                                        ),
+                                        "ID",
+                                        SortOrder.Descending
+                                    )
+                                )
+                              LayoutMinHeight: =140
+                              TabIndex: =0
+                              TemplateFill: =Color.Transparent
+                              TemplatePadding: =If(locLstViewMode = "card", 8, 0)
+                              TemplateSize: =If(locLstViewMode = "card", 160, 64)
+                              WrapCount: =If(locLstViewMode = "card", 3, 1)
+                            Children:
+                              - conLstRow:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    BorderColor: =If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(241, 245, 249, 1))
+                                    BorderThickness: =1
+                                    DropShadow: =DropShadow.None
+                                    Fill: =If(gblAppColorMode = "dark", RGBA(24, 27, 34, 1), RGBA(255, 255, 255, 1))
+                                    Height: =Parent.TemplateHeight
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutGap: =12
+                                    PaddingLeft: =18
+                                    PaddingRight: =18
+                                    Visible: =locLstViewMode = "list"
+                                    Width: =Parent.TemplateWidth
+                                  Children:
+                                    - lblLstRowId:
+                                        Control: ModernText@1.0.0
+                                        Properties:
+                                          Color: =Coalesce(gblPrimaryColor, RGBA(94, 106, 210, 1))
+                                          FontWeight: =FontWeight.Bold
+                                          Height: =24
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =12
+                                          Text: =Coalesce(ThisItem.TicketID, "INC-" & Text(ThisItem.ID, "000000"))
+                                          Width: =106
+                                    - conLstRowInfo:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          DropShadow: =DropShadow.None
+                                          Fill: =Color.Transparent
+                                          Height: =44
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =2
+                                          LayoutJustifyContent: =LayoutJustifyContent.Center
+                                          LayoutMinHeight: =44
+                                          LayoutMinWidth: =180
+                                        Children:
+                                          - lblLstRowTitle:
+                                              Control: ModernText@1.0.0
+                                              Properties:
+                                                Color: =If(gblAppColorMode = "dark", RGBA(247, 248, 248, 1), RGBA(17, 24, 39, 1))
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =24
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Size: =13
+                                                Text: =ThisItem.Title
+                                          - lblLstRowSub:
+                                              Control: ModernText@1.0.0
+                                              Properties:
+                                                Color: =If(gblAppColorMode = "dark", RGBA(148, 163, 184, 1), RGBA(107, 114, 128, 1))
+                                                Height: =20
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Size: =11
+                                                Text: =Coalesce(ThisItem.Category, "General") & " • " & Coalesce(ThisItem.Author.DisplayName, "Nhân viên") & " • " & Coalesce(ThisItem.Location, "HPT")
+                                    - lblLstRowAssignee:
+                                        Control: ModernText@1.0.0
+                                        Properties:
+                                          Color: =If(gblAppColorMode = "dark", RGBA(203, 213, 225, 1), RGBA(55, 65, 81, 1))
+                                          Height: =24
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =12
+                                          Text: =Coalesce(ThisItem.AssignedTo.DisplayName, "Unassigned")
+                                          Width: =130
+                                    - bdgLstRowSev:
+                                        Control: ModernBadge@1.0.0
+                                        Properties:
+                                          AccessibleLabel: ="Severity"
+                                          Content: =Coalesce(ThisItem.Severity.Value, "Medium")
+                                          Height: =24
+                                          Intent: |-
+                                            =Switch(
+                                                ThisItem.Severity.Value,
+                                                "Critical", BadgeIntent.Urgent,
+                                                "High", BadgeIntent.Caution,
+                                                "Low", BadgeIntent.Neutral,
+                                                BadgeIntent.Informative
+                                            )
+                                          Width: =88
+                                    - bdgLstRowStatus:
+                                        Control: ModernBadge@1.0.0
+                                        Properties:
+                                          AccessibleLabel: ="Status"
+                                          Content: =Coalesce(ThisItem.Status.Value, "New")
+                                          Height: =26
+                                          Intent: |-
+                                            =Switch(
+                                                ThisItem.Status.Value,
+                                                "Closed", BadgeIntent.Positive,
+                                                "Resolved", BadgeIntent.Positive,
+                                                "Rejected", BadgeIntent.Urgent,
+                                                "Cancelled", BadgeIntent.Neutral,
+                                                "Pending Approval", BadgeIntent.Caution,
+                                                "Pending User", BadgeIntent.Caution,
+                                                "Assigned", BadgeIntent.Informative,
+                                                "In Progress", BadgeIntent.Informative,
+                                                BadgeIntent.Neutral
+                                            )
+                                          Width: =132
+                                    - btnLstRowOpen:
+                                        Control: ModernButton@1.0.0
+                                        Properties:
+                                          AccessibleLabel: ="Mở Ticket"
+                                          Appearance: =ButtonAppearance.Secondary
+                                          OnSelect: |-
+                                            =Set(varSelectedTicket, ThisItem);
+                                            Set(varTicketDetailTab, "Overview");
+                                            Set(varIsEditMode, false);
+                                            Navigate(scrTicketDetail, ScreenTransition.None)
+                                          Text: ="Chi tiết →"
+                                          Width: =104
+                              - conLstCard:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    BorderColor: =If(ThisItem.IsSelected, Coalesce(gblPrimaryColor, RGBA(94, 106, 210, 1)), If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(229, 231, 235, 1)))
+                                    BorderThickness: =1
+                                    Fill: =If(gblAppColorMode = "dark", RGBA(24, 27, 34, 1), RGBA(255, 255, 255, 1))
+                                    Height: =Parent.TemplateHeight
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =8
+                                    PaddingBottom: =12
+                                    PaddingLeft: =14
+                                    PaddingRight: =14
+                                    PaddingTop: =12
+                                    RadiusBottomLeft: =gblCardRadius
+                                    RadiusBottomRight: =gblCardRadius
+                                    RadiusTopLeft: =gblCardRadius
+                                    RadiusTopRight: =gblCardRadius
+                                    Visible: =locLstViewMode = "card"
+                                    Width: =Parent.TemplateWidth
+                                  Children:
+                                    - conLstCardTop:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          DropShadow: =DropShadow.None
+                                          Fill: =Color.Transparent
+                                          FillPortions: =0
+                                          Height: =24
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                                          LayoutMinHeight: =24
+                                        Children:
+                                          - lblLstCardId:
+                                              Control: ModernText@1.0.0
+                                              Properties:
+                                                Color: =Coalesce(gblPrimaryColor, RGBA(94, 106, 210, 1))
+                                                FontWeight: =FontWeight.Bold
+                                                Height: =24
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Size: =12
+                                                Text: =Coalesce(ThisItem.TicketID, "INC-" & Text(ThisItem.ID, "000000"))
+                                                Width: =108
+                                          - bdgLstCardSev:
+                                              Control: ModernBadge@1.0.0
+                                              Properties:
+                                                AccessibleLabel: ="Severity"
+                                                Content: =Coalesce(ThisItem.Severity.Value, "Medium")
+                                                Height: =22
+                                                Intent: |-
+                                                  =Switch(
+                                                      ThisItem.Severity.Value,
+                                                      "Critical", BadgeIntent.Urgent,
+                                                      "High", BadgeIntent.Caution,
+                                                      "Low", BadgeIntent.Neutral,
+                                                      BadgeIntent.Informative
+                                                  )
+                                                Width: =82
+                                    - lblLstCardTitle:
+                                        Control: ModernText@1.0.0
+                                        Properties:
+                                          Color: =If(gblAppColorMode = "dark", RGBA(247, 248, 248, 1), RGBA(17, 24, 39, 1))
+                                          FontWeight: =FontWeight.Bold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =13
+                                          Text: =ThisItem.Title
+                                    - lblLstCardDesc:
+                                        Control: ModernText@1.0.0
+                                        Properties:
+                                          Color: =If(gblAppColorMode = "dark", RGBA(148, 163, 184, 1), RGBA(107, 114, 128, 1))
+                                          FillPortions: =1
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =11
+                                          Text: =Coalesce(ThisItem.Description, "Không có mô tả bổ sung.") & Char(10) & Coalesce(ThisItem.Category, "General") & " • " & Coalesce(ThisItem.AssignedTo.DisplayName, "Unassigned")
+                                          Wrap: =false
+                                    - conLstCardFoot:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          DropShadow: =DropShadow.None
+                                          Fill: =Color.Transparent
+                                          FillPortions: =0
+                                          Height: =32
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                                          LayoutMinHeight: =32
+                                        Children:
+                                          - bdgLstCardStatus:
+                                              Control: ModernBadge@1.0.0
+                                              Properties:
+                                                AccessibleLabel: ="Status"
+                                                Content: =Coalesce(ThisItem.Status.Value, "New")
+                                                Height: =24
+                                                Intent: |-
+                                                  =Switch(
+                                                      ThisItem.Status.Value,
+                                                      "Closed", BadgeIntent.Positive,
+                                                      "Resolved", BadgeIntent.Positive,
+                                                      "Rejected", BadgeIntent.Urgent,
+                                                      "Pending Approval", BadgeIntent.Caution,
+                                                      "Assigned", BadgeIntent.Informative,
+                                                      BadgeIntent.Neutral
+                                                  )
+                                                Width: =124
+                                          - btnLstCardOpen:
+                                              Control: ModernButton@1.0.0
+                                              Properties:
+                                                AccessibleLabel: ="Mở Ticket"
+                                                BasePaletteColor: =Coalesce(gblPrimaryColor, RGBA(94, 106, 210, 1))
+                                                Height: =30
+                                                OnSelect: |-
+                                                  =Set(varSelectedTicket, ThisItem);
+                                                  Set(varTicketDetailTab, "Overview");
+                                                  Set(varIsEditMode, false);
+                                                  Navigate(scrTicketDetail, ScreenTransition.None)
+                                                Text: ="Mở →"
+                                                Width: =82

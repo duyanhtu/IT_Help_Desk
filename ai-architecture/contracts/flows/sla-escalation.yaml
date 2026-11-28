@@ -1,0 +1,35 @@
+# Hợp đồng nhóm Flow quét hạn và cảnh báo SLA (SLA Escalation Flows)
+planned_flows:
+  - proposed_name: "[ITHD] SLA - Scheduled Breach & Warning Scanner"
+    status: Planned (Phase 2)
+    trigger:
+      type: Recurrence
+      interval: 15
+      frequency: Minute
+      time_zone: SE Asia Standard Time
+    connection_references:
+      - ithd_env_sharepoint_connector
+      - ithd_env_teams_connector
+      - ithd_env_outlook_connector
+    environment_variables:
+      - ithd_env_site
+      - ithd_env_it_support_ticket
+    input_filter_odata: >-
+      Status ne 'Resolved' and Status ne 'Closed' and Status ne 'Cancelled' and Status ne 'Rejected'
+    processing_rules:
+      assignment_check:
+        condition: AssignedTo is null
+        transitions:
+          - when: utcNow() > AssignmentDueAt and AssignmentSLAStatus != 'Breached'
+            update: { AssignmentSLAStatus: "Breached" }
+            action: Gửi cảnh báo leo thang cho IT Lead.
+          - when: remaining_time <= 25% and AssignmentSLAStatus == 'On Track'
+            update: { AssignmentSLAStatus: "Warning" }
+      resolution_check:
+        transitions:
+          - when: utcNow() > ResolutionDueAt and ResolutionSLAStatus != 'Breached'
+            update: { ResolutionSLAStatus: "Breached" }
+            action: Gửi cảnh báo leo thang cho AssignedTo và IT Lead.
+          - when: remaining_time <= 20% and ResolutionSLAStatus == 'On Track'
+            update: { ResolutionSLAStatus: "Warning" }
+            action: Nhắc hạn cho AssignedTo trên Teams.

@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<CanvasApp xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Name>ithd_ithelpdeskcanvasapp_49c5a</Name>
+  <AppVersion>2026-11-28T02:33:28Z</AppVersion>
+  <Status>Ready</Status>
+  <CreatedByClientVersion>3.26103.35.0</CreatedByClientVersion>
+  <MinClientVersion>3.26103.35.0</MinClientVersion>
+  <Tags>{"primaryDeviceWidth":"1527","primaryDeviceHeight":"629","supportsPortrait":"true","supportsLandscape":"true","primaryFormFactor":"Tablet","showStatusBar":"false","publisherVersion":"3.26103.35","minimumRequiredApiVersion":"2.2.0","hasComponent":"true","hasUnlockedComponent":"false","isUnifiedRootApp":"false","m365CopilotSettingValue":"0","coauthoringEnabled":"true","multipleWritersEnabled":"true","acceptedCoauthoringTerms":"true","sienaVersion":"20261127T034434Z-3.26103.35.0"}</Tags>
+  <IsCdsUpgraded>0</IsCdsUpgraded>
+  <GalleryItemId xsi:nil="true"></GalleryItemId>
+  <BackgroundColor>RGBA(0,176,240,1)</BackgroundColor>
+  <DisplayName>IT Help Desk Canvas App</DisplayName>
+  <Description>Published IT_Help_Desk_Canvas_App 
+Version 1.0.0.0 - 28/11/2026 09:33
+- Thiết kế lại 6 màn hình theo Hybrid Screen</Description>
+  <CommitMessage>Save app with description provided in publish dialog.</CommitMessage>
+  <Publisher></Publisher>
+  <AuthorizationReferences>[]</AuthorizationReferences>
+  <ConnectionReferences>{"b580be83-62a1-4fee-a1bd-3444408bde85":{"id":"/providers/microsoft.powerapps/apis/shared_sharepointonline","displayName":"SharePoint","iconUri":"https://static.powerapps.com/resource/ppcr/releases/v1.0.1834/1.0.1834.5089/sharepointonline/icon.png","dataSources":["IT Support Ticket"],"dependencies":[],"dependents":[],"parameterHints":{},"parameterHintsV2":{},"isOnPremiseConnection":false,"bypassConsent":false,"dataSets":{"https://hptvn.sharepoint.com/teams/Research_Agent_ithd_env_site":{"datasetOverride":{"name":"https://hptvn.sharepoint.com/teams/Research_Agent","environmentVariableName":"ithd_env_site"},"dataSources":{"IT Support Ticket":{"tableName":"e2a18a27-1f16-4bfd-8c0a-7c3508334f30","tableNameOverride":{"name":"e2a18a27-1f16-4bfd-8c0a-7c3508334f30","environmentVariableName":"ithd_env_it_support_ticket"}}}}},"apiTier":"Standard","actions":["providers/PowerPlatform.Governance/Operations/Read","providers/PowerPlatform.Governance/Operations/Write"]}}</ConnectionReferences>
+  <DatabaseReferences>{}</DatabaseReferences>
+  <AppComponents>[]</AppComponents>
+  <AppComponentDependencies>[{"appComponentName":"ec27f3fc1f2c4b63a540051c8b1fddbf","appName":"da05b1e0-52eb-46e1-8fca-94283b73c74f","appComponentLibraryName":"76771c67-ae57-436e-ba44-965902987b9a","appComponentLibraryVersion":"2026-11-27T04:10:14Z","appComponentLibraryLogicalName":"ithd_library_5732b","tenantId":"e16cf9e4-41d9-4ad2-8f58-dc3de9f67f3c","environmentName":"7d248233-3275-e1e7-b360-eb7b2991719b"}]</AppComponentDependencies>
+  <CanConsumeAppPass>1</CanConsumeAppPass>
+  <CanvasAppType>0</CanvasAppType>
+  <BypassConsent>0</BypassConsent>
+  <AdminControlBypassConsent>0</AdminControlBypassConsent>
+  <EmbeddedApp xsi:nil="true"></EmbeddedApp>
+  <IntroducedVersion>1.0</IntroducedVersion>
+  <CdsDependencies>{"cdsdependencies":[{"logicalname":"ithd_env_site","componenttype":380,"componenttypeplatformname":"EnvironmentVariableDefinition"},{"logicalname":"ithd_env_it_support_ticket","componenttype":380,"componenttypeplatformname":"EnvironmentVariableDefinition"},{"logicalname":"ithd_library_5732b","componenttype":300,"componenttypeplatformname":"CanvasApp"}]}</CdsDependencies>
+  <IsCustomizable>1</IsCustomizable>
+  <BackgroundImageUri>/CanvasApps/ithd_ithelpdeskcanvasapp_49c5a_BackgroundImageUri</BackgroundImageUri>
+  <DocumentUri>/CanvasApps/ithd_ithelpdeskcanvasapp_49c5a_DocumentUri.msapp</DocumentUri>
+  <AdditionalUris>
+    <AdditionalUri>/CanvasApps/ithd_ithelpdeskcanvasapp_49c5a_AdditionalUris0_identity.json</AdditionalUri>
+  </AdditionalUris>
+</CanvasApp>

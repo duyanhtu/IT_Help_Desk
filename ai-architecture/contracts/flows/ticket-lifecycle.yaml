@@ -1,0 +1,34 @@
+# Hợp đồng nhóm Flow xử lý vòng đời Ticket (Ticket Lifecycle Flows)
+flows:
+  - workflow_id: 9d1f5efe-62e9-f111-84ec-00224818f28b
+    display_name: Get Detail IT Support Ticket
+    json_file: product/ITHelpDeskSolution/src/Workflows/GetDetailITSupportTicket-9D1F5EFE-62E9-F111-84EC-00224818F28B.json
+    status: Implemented
+    connection_references:
+      - ithd_env_sharepoint_connector
+    parameters:
+      - name: "env_site (ithd_env_site)"
+        schema_name: ithd_env_site
+        type: String
+      - name: "env_it_support_ticket (ithd_env_it_support_ticket)"
+        schema_name: ithd_env_it_support_ticket
+        type: String
+    trigger:
+      name: When_an_item_is_created
+      connector: shared_sharepointonline
+      operation_id: GetOnNewItems
+      recurrence: Every 3 minutes
+      split_on: "@triggerOutputs()?['body/value']"
+    actions:
+      - name: Compose
+        type: Compose
+        inputs: "@triggerOutputs()?['body/ID']"
+        purpose: Lấy ID số nguyên của SharePoint Item vừa được tạo.
+      - name: Compose_Item_JSON
+        type: Compose
+        run_after: Compose (Succeeded)
+        inputs: "@triggerOutputs()?['body']"
+        purpose: Lấy toàn bộ đối tượng JSON chi tiết của Ticket mới tạo để sẵn sàng chuyển tiếp cho bước tính SLA / AI / thông báo.
+    next_planned_extensions:
+      - Sinh mã TicketID theo định dạng ITHD-YYYYMMDD-{ID padded 4} và cập nhật ngược lại Item.
+      - Tra cứu bảng IT Categories SLA để gán AssignmentDueAt, ResolutionDueAt, AssignmentSLAStatus = On Track, ResolutionSLAStatus = On Track.

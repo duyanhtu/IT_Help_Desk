@@ -1,0 +1,92 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_sharepointonline": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "ithd_env_sharepoint_connector"
+        },
+        "api": {
+          "name": "shared_sharepointonline"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "env_site (ithd_env_site)": {
+          "defaultValue": "https://hptvn.sharepoint.com/teams/Research_Agent",
+          "type": "String",
+          "metadata": {
+            "schemaName": "ithd_env_site"
+          }
+        },
+        "env_it_support_ticket (ithd_env_it_support_ticket)": {
+          "defaultValue": "e2a18a27-1f16-4bfd-8c0a-7c3508334f30",
+          "type": "String",
+          "metadata": {
+            "schemaName": "ithd_env_it_support_ticket"
+          }
+        }
+      },
+      "triggers": {
+        "When_an_item_is_created": {
+          "recurrence": {
+            "interval": 3,
+            "frequency": "Minute"
+          },
+          "splitOn": "@triggerOutputs()?['body/value']",
+          "metadata": {
+            "operationMetadataId": "b1bd9209-edc6-4fd7-8bae-5b7b85a0eb7d"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_sharepointonline",
+              "operationId": "GetOnNewItems",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+            },
+            "parameters": {
+              "dataset": "@parameters('env_site (ithd_env_site)')",
+              "table": "@parameters('env_it_support_ticket (ithd_env_it_support_ticket)')"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Compose": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "79446fcb-d1ba-402e-a398-61820df00db3"
+          },
+          "type": "Compose",
+          "inputs": "@triggerOutputs()?['body/ID']"
+        },
+        "Compose_Item_JSON": {
+          "runAfter": {
+            "Compose": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d"
+          },
+          "type": "Compose",
+          "inputs": "@triggerOutputs()?['body']"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

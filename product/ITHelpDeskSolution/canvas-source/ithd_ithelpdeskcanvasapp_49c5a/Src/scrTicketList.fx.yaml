@@ -1,0 +1,1036 @@
+scrTicketList As screen:
+    ContentLanguage: =""
+    CopilotContext: |-
+        ={ ScreenName: Self.Name }
+    CopilotPromptSuggestions: =[]
+    Fill: =If(gblAppColorMode = "dark", RGBA(11, 13, 17, 1), RGBA(248, 249, 250, 1))
+    LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+    OnVisible: |-
+        =Set(varCurrentModule, "Tickets");
+        If(IsBlank(varTicketView), Set(varTicketView, "MyTickets"));
+        If(IsBlank(varFilterStatus), Set(varFilterStatus, "All"));
+        If(IsBlank(varFilterSeverity), Set(varFilterSeverity, "All"));
+        If(IsBlank(varFilterCategory), Set(varFilterCategory, "All"));
+        UpdateContext({ locLstViewMode: Coalesce(locLstViewMode, "list") })
+
+    cmpSideBar_List As cmpSideBar:
+        AccentColor: =Coalesce(gblAccentColor, RGBA(245, 184, 46, 1))
+        AccentHex: |-
+            =Coalesce(gblAccentHex, "#F5B82E")
+        AppColorMode: =Coalesce(gblAppColorMode, "light")
+        BrandTitle: =Coalesce(gblBrandTitle, "WESS")
+        MenuItems: |-
+            =Table(
+                {
+                    Id: 1,
+                    MenuName: "Dashboard",
+                    Screen: scrHome,
+                    ActiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><rect x='3' y='3' width='8' height='8' rx='2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/><rect x='13' y='3' width='8' height='5' rx='2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/><rect x='13' y='10' width='8' height='11' rx='2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/><rect x='3' y='13' width='8' height='8' rx='2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/></svg>",
+                    InactiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><rect x='3' y='3' width='8' height='8' rx='2' stroke='COLOR_TOKEN' stroke-width='1.6'/><rect x='13' y='3' width='8' height='5' rx='2' stroke='COLOR_TOKEN' stroke-width='1.6'/><rect x='13' y='10' width='8' height='11' rx='2' stroke='COLOR_TOKEN' stroke-width='1.6'/><rect x='3' y='13' width='8' height='8' rx='2' stroke='COLOR_TOKEN' stroke-width='1.6'/></svg>"
+                },
+                {
+                    Id: 2,
+                    MenuName: "Tickets",
+                    Screen: scrTicketList,
+                    ActiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M12 2L3 7v10l9 5 9-5V7l-9-5z' fill='COLOR_TOKEN' fill-opacity='0.22' stroke='COLOR_TOKEN' stroke-width='1.8' stroke-linejoin='round'/><path d='M3 7l9 5 9-5M12 12v10' stroke='COLOR_TOKEN' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>",
+                    InactiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M12 2L3 7v10l9 5 9-5V7l-9-5z' stroke='COLOR_TOKEN' stroke-width='1.6' stroke-linejoin='round'/><path d='M3 7l9 5 9-5M12 12v10' stroke='COLOR_TOKEN' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>"
+                },
+                {
+                    Id: 3,
+                    MenuName: "Knowledge",
+                    Screen: scrKnowledge,
+                    ActiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5z' fill='COLOR_TOKEN' fill-opacity='0.22' stroke='COLOR_TOKEN' stroke-width='1.8'/><path d='M8 7h8M8 11h6' stroke='COLOR_TOKEN' stroke-width='1.8' stroke-linecap='round'/></svg>",
+                    InactiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5z' stroke='COLOR_TOKEN' stroke-width='1.6'/><path d='M8 7h8M8 11h6' stroke='COLOR_TOKEN' stroke-width='1.6' stroke-linecap='round'/></svg>"
+                },
+                {
+                    Id: 4,
+                    MenuName: "Admin",
+                    Screen: scrAdmin,
+                    ActiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><circle cx='12' cy='12' r='3.2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z' stroke='COLOR_TOKEN' stroke-width='1.7'/></svg>",
+                    InactiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><circle cx='12' cy='12' r='3.2' stroke='COLOR_TOKEN' stroke-width='1.6'/><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z' stroke='COLOR_TOKEN' stroke-width='1.5'/></svg>"
+                }
+            )
+        OnMenuSelect: |-
+            =Set(varCurrentModule, Self.SelectedMenuItem.MenuName);
+            Navigate(Self.SelectedScreen, ScreenTransition.None)
+        OnThemeToggle: =Set(gblAppColorMode, Self.SelectedColorMode)
+        SelectedMenuId: =2
+        Width: =If(Self.IsExpanded, 160, 70)
+        ZIndex: =1
+
+    conLstMain As groupContainer.horizontalAutoLayoutContainer:
+        DropShadow: =DropShadow.None
+        Fill: =Color.Transparent
+        Height: =Parent.Height
+        LayoutAlignItems: =LayoutAlignItems.Stretch
+        LayoutDirection: =LayoutDirection.Vertical
+        LayoutGridColumnMinWidth: =0
+        LayoutGridColumns: =6
+        LayoutGridRowMinHeight: =0
+        LayoutGridRows: =6
+        LayoutMode: =LayoutMode.Auto
+        Width: =Parent.Width - If(cmpSideBar_List.Width > 0, cmpSideBar_List.Width, 70)
+        X: =If(cmpSideBar_List.Width > 0, cmpSideBar_List.Width, 70)
+        ZIndex: =2
+
+        conLstHeader As groupContainer.horizontalAutoLayoutContainer:
+            BorderColor: =If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(229, 231, 235, 1))
+            BorderThickness: =1
+            DropShadow: =DropShadow.None
+            Fill: =If(gblAppColorMode = "dark", RGBA(24, 27, 34, 1), RGBA(255, 255, 255, 1))
+            FillPortions: =0
+            Height: =62
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutGridColumnMinWidth: =0
+            LayoutGridColumns: =6
+            LayoutGridRowMinHeight: =0
+            LayoutGridRows: =6
+            LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+            LayoutMaxHeight: =0
+            LayoutMaxWidth: =0
+            LayoutMinHeight: =62
+            LayoutMinWidth: =250
+            LayoutMode: =LayoutMode.Auto
+            PaddingLeft: =24
+            PaddingRight: =24
+            ZIndex: =1
+
+            conLstTitleWrap As groupContainer.horizontalAutoLayoutContainer:
+                DropShadow: =DropShadow.None
+                Fill: =Color.Transparent
+                Height: =46
+                LayoutDirection: =LayoutDirection.Vertical
+                LayoutGap: =2
+                LayoutGridColumnMinWidth: =0
+                LayoutGridColumns: =6
+                LayoutGridRowMinHeight: =0
+                LayoutGridRows: =6
+                LayoutJustifyContent: =LayoutJustifyContent.Center
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =46
+                LayoutMinWidth: =220
+                LayoutMode: =LayoutMode.Auto
+                ZIndex: =1
+
+                lblLstCrumb As modernText:
+                    BorderStyle: =""
+                    Color: =If(gblAppColorMode = "dark", RGBA(148, 163, 184, 1), RGBA(107, 114, 128, 1))
+                    Font: =""
+                    FontWeight: =FontWeight.Semibold
+                    Height: =20
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    PaddingBottom: =0
+                    PaddingLeft: =0
+                    PaddingRight: =0
+                    PaddingTop: =0
+                    Size: =11
+                    Text: ="IT Help Desk  /  " & Coalesce(varCurrentModule, "Tickets") & "  /  " & varTicketView
+                    Width: =380
+                    ZIndex: =1
+
+                lblLstTitle As modernText:
+                    AlignInContainer: =AlignInContainer.Stretch
+                    BorderStyle: =""
+                    Color: =If(gblAppColorMode = "dark", RGBA(247, 248, 248, 1), RGBA(17, 24, 39, 1))
+                    Font: =""
+                    FontWeight: =FontWeight.Bold
+                    Height: =25
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    PaddingBottom: =0
+                    PaddingLeft: =0
+                    PaddingRight: =0
+                    PaddingTop: =0
+                    Size: =18
+                    Text: |-
+                        =Switch(
+                            varTicketView,
+                            "MyTickets", "My Tickets",
+                            "AssignedToMe", "Assigned to Me",
+                            "TeamTickets", "Team Tickets",
+                            "All Tickets"
+                        )
+                    Width: =380
+                    ZIndex: =2
+
+            conLstHdrRight As groupContainer.horizontalAutoLayoutContainer:
+                DropShadow: =DropShadow.None
+                Fill: =Color.Transparent
+                FillPortions: =0
+                Height: =38
+                LayoutAlignItems: =LayoutAlignItems.Center
+                LayoutGap: =8
+                LayoutGridColumnMinWidth: =0
+                LayoutGridColumns: =6
+                LayoutGridRowMinHeight: =0
+                LayoutGridRows: =6
+                LayoutJustifyContent: =LayoutJustifyContent.End
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =38
+                LayoutMinWidth: =340
+                LayoutMode: =LayoutMode.Auto
+                Width: =520
+                ZIndex: =2
+
+                bdgLstRole As modernBadge:
+                    AccessibleLabel: ="Vai trò hiện tại"
+                    BorderStyle: =""
+                    Content: |-
+                        ="Role: " & varUserRole
+                    FillPortions: =1
+                    Font: =""
+                    Height: =26
+                    Intent: =BadgeIntent.Informative
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =130
+                    LayoutMinWidth: =0
+                    Size: =0
+                    Width: =130
+                    ZIndex: =1
+
+                PersonaLstAvatar As modernPersona:
+                    AlignInContainer: =AlignInContainer.Stretch
+                    BorderStyle: =""
+                    FillPortions: =1
+                    Font: =""
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =220
+                    LayoutMinHeight: =16
+                    LayoutMinWidth: =0
+                    ZIndex: =2
+
+                btnLstCreate As modernButton:
+                    AccessibleLabel: =Self.Text
+                    BasePaletteColor: =Coalesce(gblPrimaryColor, RGBA(94, 106, 210, 1))
+                    BorderStyle: =""
+                    FillPortions: =1
+                    Font: =""
+                    Height: =36
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =155
+                    LayoutMinWidth: =0
+                    OnSelect: |-
+                        =Set(varSelectedTicket, Blank());
+                        Set(varCurrentModule, "CreateTicket");
+                        Navigate(scrCreateTicket, ScreenTransition.None)
+                    Size: =0
+                    Text: ="+ Create Ticket"
+                    Width: =150
+                    ZIndex: =4
+
+        conLstBody As groupContainer.horizontalAutoLayoutContainer:
+            DropShadow: =DropShadow.None
+            Fill: =Color.Transparent
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =12
+            LayoutGridColumnMinWidth: =0
+            LayoutGridColumns: =6
+            LayoutGridRowMinHeight: =0
+            LayoutGridRows: =6
+            LayoutMaxHeight: =0
+            LayoutMaxWidth: =0
+            LayoutMinHeight: =0
+            LayoutMinWidth: =250
+            LayoutMode: =LayoutMode.Auto
+            PaddingBottom: =16
+            PaddingLeft: =24
+            PaddingRight: =24
+            PaddingTop: =14
+            ZIndex: =2
+
+            conLstTabBar As groupContainer.horizontalAutoLayoutContainer:
+                BorderColor: =If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(229, 231, 235, 1))
+                BorderThickness: =1
+                Fill: =If(gblAppColorMode = "dark", RGBA(24, 27, 34, 1), RGBA(255, 255, 255, 1))
+                FillPortions: =0
+                Height: =52
+                LayoutAlignItems: =LayoutAlignItems.Center
+                LayoutGap: =12
+                LayoutGridColumnMinWidth: =0
+                LayoutGridColumns: =6
+                LayoutGridRowMinHeight: =0
+                LayoutGridRows: =6
+                LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =52
+                LayoutMinWidth: =250
+                LayoutMode: =LayoutMode.Auto
+                PaddingLeft: =16
+                PaddingRight: =16
+                RadiusBottomLeft: =gblCardRadius
+                RadiusBottomRight: =gblCardRadius
+                RadiusTopLeft: =gblCardRadius
+                RadiusTopRight: =gblCardRadius
+                ZIndex: =1
+
+                tabLstTicketView As modernTabList:
+                    AccessibleLabel: ="Chế độ danh sách Ticket"
+                    Appearance: =TabListAppearance.SubtleCircular
+                    Default: |-
+                        =Switch(
+                            varTicketView,
+                            "AssignedToMe", { Label: "Assigned to Me", Key: "AssignedToMe" },
+                            "TeamTickets", { Label: "Team Tickets", Key: "TeamTickets" },
+                            "AllTickets", { Label: "All Tickets", Key: "AllTickets" },
+                            { Label: "My Tickets", Key: "MyTickets" }
+                        )
+                    FillPortions: =1
+                    Font: =""
+                    Height: =36
+                    ItemDisplayText: =ThisItem.Label
+                    Items: |-
+                        =Table(
+                            { Label: "My Tickets", Key: "MyTickets" },
+                            { Label: "Assigned to Me", Key: "AssignedToMe" },
+                            { Label: "Team Tickets", Key: "TeamTickets" },
+                            { Label: "All Tickets", Key: "AllTickets" }
+                        )
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    LayoutMinWidth: =420
+                    OnChange: =Set(varTicketView, Self.Selected.Key)
+                    TabSize: =TabSize.Small
+                    ZIndex: =1
+
+                conLstViewToggle As groupContainer.horizontalAutoLayoutContainer:
+                    DropShadow: =DropShadow.None
+                    Fill: =Color.Transparent
+                    FillPortions: =0
+                    Height: =34
+                    LayoutAlignItems: =LayoutAlignItems.Center
+                    LayoutGap: =8
+                    LayoutGridColumnMinWidth: =0
+                    LayoutGridColumns: =6
+                    LayoutGridRowMinHeight: =0
+                    LayoutGridRows: =6
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    LayoutMinHeight: =34
+                    LayoutMinWidth: =280
+                    LayoutMode: =LayoutMode.Auto
+                    Width: =295
+                    ZIndex: =2
+
+                    bdgLstCount As modernBadge:
+                        AccessibleLabel: ="Số lượng Ticket"
+                        BorderStyle: =""
+                        Content: =Text(galTickets.AllItemsCount) & " tickets"
+                        Font: =""
+                        Height: =24
+                        Intent: =BadgeIntent.Neutral
+                        LayoutMaxHeight: =0
+                        LayoutMaxWidth: =0
+                        Size: =0
+                        Width: =100
+                        ZIndex: =1
+
+                    btnLstModeList As modernButton:
+                        AccessibleLabel: ="Chế độ bảng"
+                        Appearance: =If(locLstViewMode = "list", ButtonAppearance.Primary, ButtonAppearance.Secondary)
+                        BasePaletteColor: =Coalesce(gblPrimaryColor, RGBA(94, 106, 210, 1))
+                        BorderStyle: =""
+                        Font: =""
+                        LayoutMaxHeight: =0
+                        LayoutMaxWidth: =0
+                        OnSelect: |-
+                            =UpdateContext({ locLstViewMode: "list" })
+                        Size: =0
+                        Text: ="☰ Bảng"
+                        Width: =86
+                        ZIndex: =2
+
+                    btnLstModeCard As modernButton:
+                        AccessibleLabel: ="Chế độ thẻ"
+                        Appearance: =If(locLstViewMode = "card", ButtonAppearance.Primary, ButtonAppearance.Secondary)
+                        BasePaletteColor: =Coalesce(gblPrimaryColor, RGBA(94, 106, 210, 1))
+                        BorderStyle: =""
+                        Font: =""
+                        LayoutMaxHeight: =0
+                        LayoutMaxWidth: =0
+                        OnSelect: |-
+                            =UpdateContext({ locLstViewMode: "card" })
+                        Size: =0
+                        Text: ="⊞ Thẻ"
+                        Width: =86
+                        ZIndex: =3
+
+            conLstFilterBar As groupContainer.horizontalAutoLayoutContainer:
+                BorderColor: =If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(229, 231, 235, 1))
+                BorderThickness: =1
+                Fill: =If(gblAppColorMode = "dark", RGBA(24, 27, 34, 1), RGBA(255, 255, 255, 1))
+                FillPortions: =0
+                Height: =52
+                LayoutAlignItems: =LayoutAlignItems.Center
+                LayoutGap: =10
+                LayoutGridColumnMinWidth: =0
+                LayoutGridColumns: =6
+                LayoutGridRowMinHeight: =0
+                LayoutGridRows: =6
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =52
+                LayoutMinWidth: =250
+                LayoutMode: =LayoutMode.Auto
+                PaddingLeft: =16
+                PaddingRight: =16
+                RadiusBottomLeft: =gblCardRadius
+                RadiusBottomRight: =gblCardRadius
+                RadiusTopLeft: =gblCardRadius
+                RadiusTopRight: =gblCardRadius
+                ZIndex: =2
+
+                txtLstSearch As modernTextInput:
+                    AccessibleLabel: ="Tìm kiếm Ticket theo tiêu đề"
+                    Appearance: =Appearance.Outline
+                    BorderStyle: =""
+                    FillPortions: =2
+                    Font: =""
+                    Height: =34
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    LayoutMinWidth: =180
+                    Placeholder: ="Tìm tiêu đề Ticket (StartsWith - Delegatable)..."
+                    Required: =false
+                    TriggerOutput: =TriggerOutput.Keypress
+                    ValidationState: =ValidationState.None
+                    ZIndex: =1
+
+                drpLstStatus As modernDropdown:
+                    AccessibleLabel: ="Lọc trạng thái"
+                    Appearance: =Appearance.Outline
+                    BorderStyle: =""
+                    Default: |-
+                        ={ Value: Coalesce(varFilterStatus, "All") }
+                    FillPortions: =1
+                    Font: =""
+                    Height: =34
+                    ItemDisplayText: =ThisItem.Value
+                    Items: |-
+                        =Table({ Value: "All" }, { Value: "New" }, { Value: "Draft" }, { Value: "Pending Approval" }, { Value: "Assigned" }, { Value: "In Progress" }, { Value: "Pending User" }, { Value: "Resolved" }, { Value: "Closed" }, { Value: "Rejected" }, { Value: "Cancelled" })
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    LayoutMinWidth: =135
+                    OnChange: =Set(varFilterStatus, Self.Selected.Value)
+                    Required: =false
+                    ValidationState: =ValidationState.None
+                    ZIndex: =2
+
+                drpLstSeverity As modernDropdown:
+                    AccessibleLabel: ="Lọc mức độ"
+                    Appearance: =Appearance.Outline
+                    BorderStyle: =""
+                    Default: |-
+                        ={ Value: Coalesce(varFilterSeverity, "All") }
+                    FillPortions: =1
+                    Font: =""
+                    Height: =34
+                    ItemDisplayText: =ThisItem.Value
+                    Items: |-
+                        =Table({ Value: "All" }, { Value: "Critical" }, { Value: "High" }, { Value: "Medium" }, { Value: "Low" })
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    LayoutMinWidth: =115
+                    OnChange: =Set(varFilterSeverity, Self.Selected.Value)
+                    Required: =false
+                    ValidationState: =ValidationState.None
+                    ZIndex: =3
+
+                drpLstCategory As modernDropdown:
+                    AccessibleLabel: ="Lọc danh mục"
+                    Appearance: =Appearance.Outline
+                    BorderStyle: =""
+                    Default: |-
+                        ={ Value: Coalesce(varFilterCategory, "All") }
+                    FillPortions: =1
+                    Font: =""
+                    Height: =34
+                    ItemDisplayText: =ThisItem.Value
+                    Items: |-
+                        =Table({ Value: "All" }, { Value: "Network" }, { Value: "Hardware" }, { Value: "Software" }, { Value: "Access & Account" }, { Value: "Security" }, { Value: "Other" })
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    LayoutMinWidth: =135
+                    OnChange: =Set(varFilterCategory, Self.Selected.Value)
+                    Required: =false
+                    ValidationState: =ValidationState.None
+                    ZIndex: =4
+
+                btnLstReset As modernButton:
+                    AccessibleLabel: ="Đặt lại bộ lọc"
+                    Appearance: =ButtonAppearance.Subtle
+                    BorderStyle: =""
+                    Font: =""
+                    Height: =34
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    OnSelect: |-
+                        =Set(varFilterStatus, "All");
+                        Set(varFilterSeverity, "All");
+                        Set(varFilterCategory, "All");
+                        Reset(txtLstSearch)
+                    Size: =0
+                    Text: ="Reset"
+                    Width: =80
+                    ZIndex: =5
+
+            conLstTableCard As groupContainer.horizontalAutoLayoutContainer:
+                BorderColor: =If(locLstViewMode = "card", Color.Transparent, If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(229, 231, 235, 1)))
+                BorderThickness: =If(locLstViewMode = "card", 0, 1)
+                DropShadow: =If(locLstViewMode = "card", DropShadow.None, DropShadow.Light)
+                Fill: =If(locLstViewMode = "card", Color.Transparent, If(gblAppColorMode = "dark", RGBA(24, 27, 34, 1), RGBA(255, 255, 255, 1)))
+                LayoutAlignItems: =LayoutAlignItems.Stretch
+                LayoutDirection: =LayoutDirection.Vertical
+                LayoutGridColumnMinWidth: =0
+                LayoutGridColumns: =6
+                LayoutGridRowMinHeight: =0
+                LayoutGridRows: =6
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =180
+                LayoutMinWidth: =250
+                LayoutMode: =LayoutMode.Auto
+                RadiusBottomLeft: =gblCardRadius
+                RadiusBottomRight: =gblCardRadius
+                RadiusTopLeft: =gblCardRadius
+                RadiusTopRight: =gblCardRadius
+                ZIndex: =3
+
+                conLstTableHdr As groupContainer.horizontalAutoLayoutContainer:
+                    BorderColor: =If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(229, 231, 235, 1))
+                    BorderThickness: =1
+                    DropShadow: =DropShadow.None
+                    Fill: =If(gblAppColorMode = "dark", RGBA(15, 17, 21, 1), RGBA(248, 249, 250, 1))
+                    FillPortions: =0
+                    Height: =36
+                    LayoutAlignItems: =LayoutAlignItems.Center
+                    LayoutGap: =12
+                    LayoutGridColumnMinWidth: =0
+                    LayoutGridColumns: =6
+                    LayoutGridRowMinHeight: =0
+                    LayoutGridRows: =6
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    LayoutMinHeight: =36
+                    LayoutMinWidth: =250
+                    LayoutMode: =LayoutMode.Auto
+                    PaddingLeft: =18
+                    PaddingRight: =18
+                    Visible: =locLstViewMode = "list"
+                    ZIndex: =1
+
+                    lblLstColId As modernText:
+                        BorderStyle: =""
+                        Color: =If(gblAppColorMode = "dark", RGBA(148, 163, 184, 1), RGBA(107, 114, 128, 1))
+                        Font: =""
+                        FontWeight: =FontWeight.Semibold
+                        Height: =22
+                        LayoutMaxHeight: =0
+                        LayoutMaxWidth: =0
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =11
+                        Text: ="MÃ TICKET"
+                        Width: =106
+                        ZIndex: =1
+
+                    lblLstColTitle As modernText:
+                        BorderStyle: =""
+                        Color: =If(gblAppColorMode = "dark", RGBA(148, 163, 184, 1), RGBA(107, 114, 128, 1))
+                        FillPortions: =1
+                        Font: =""
+                        FontWeight: =FontWeight.Semibold
+                        Height: =22
+                        LayoutMaxHeight: =0
+                        LayoutMaxWidth: =0
+                        LayoutMinWidth: =200
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =11
+                        Text: ="TIÊU ĐỀ • DANH MỤC • NGƯỜI GỬI"
+                        ZIndex: =2
+
+                    lblLstColAssignee As modernText:
+                        BorderStyle: =""
+                        Color: =If(gblAppColorMode = "dark", RGBA(148, 163, 184, 1), RGBA(107, 114, 128, 1))
+                        Font: =""
+                        FontWeight: =FontWeight.Semibold
+                        Height: =22
+                        LayoutMaxHeight: =0
+                        LayoutMaxWidth: =0
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =11
+                        Text: ="PHỤ TRÁCH"
+                        Width: =130
+                        ZIndex: =3
+
+                    lblLstColSev As modernText:
+                        BorderStyle: =""
+                        Color: =If(gblAppColorMode = "dark", RGBA(148, 163, 184, 1), RGBA(107, 114, 128, 1))
+                        Font: =""
+                        FontWeight: =FontWeight.Semibold
+                        Height: =22
+                        LayoutMaxHeight: =0
+                        LayoutMaxWidth: =0
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =11
+                        Text: ="MỨC ĐỘ"
+                        Width: =88
+                        ZIndex: =4
+
+                    lblLstColStatus As modernText:
+                        BorderStyle: =""
+                        Color: =If(gblAppColorMode = "dark", RGBA(148, 163, 184, 1), RGBA(107, 114, 128, 1))
+                        Font: =""
+                        FontWeight: =FontWeight.Semibold
+                        Height: =22
+                        LayoutMaxHeight: =0
+                        LayoutMaxWidth: =0
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =11
+                        Text: ="TRẠNG THÁI"
+                        Width: =132
+                        ZIndex: =5
+
+                    lblLstColAction As modernText:
+                        Align: =Align.Right
+                        BorderStyle: =""
+                        Color: =If(gblAppColorMode = "dark", RGBA(148, 163, 184, 1), RGBA(107, 114, 128, 1))
+                        Font: =""
+                        FontWeight: =FontWeight.Semibold
+                        Height: =22
+                        LayoutMaxHeight: =0
+                        LayoutMaxWidth: =0
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =11
+                        Text: ="CHI TIẾT"
+                        Width: =104
+                        ZIndex: =6
+
+                galTickets As gallery.galleryVertical:
+                    '#CopilotOverlayLabel': ="Filtered"
+                    AccessibleLabel: ="Danh sách Ticket"
+                    BorderColor: =App.Theme.Colors.Darker40
+                    BorderStyle: =BorderStyle.None
+                    DelayItemLoading: =true
+                    Fill: =Color.Transparent
+                    Items: |-
+                        =Switch(
+                            varTicketView,
+                            "MyTickets",
+                            SortByColumns(
+                                Filter(
+                                    'IT Support Ticket',
+                                    Author.Email = varCurrentUserEmail &&
+                                    (varFilterStatus = "All" || Status.Value = varFilterStatus) &&
+                                    (varFilterSeverity = "All" || Severity.Value = varFilterSeverity) &&
+                                    (varFilterCategory = "All" || Category = varFilterCategory) &&
+                                    (IsBlank(Trim(txtLstSearch.Text)) || StartsWith(Title, Trim(txtLstSearch.Text)))
+                                ),
+                                "ID",
+                                SortOrder.Descending
+                            ),
+                            "AssignedToMe",
+                            SortByColumns(
+                                Filter(
+                                    'IT Support Ticket',
+                                    AssignedTo.Email = varCurrentUserEmail &&
+                                    (varFilterStatus = "All" || Status.Value = varFilterStatus) &&
+                                    (varFilterSeverity = "All" || Severity.Value = varFilterSeverity) &&
+                                    (varFilterCategory = "All" || Category = varFilterCategory) &&
+                                    (IsBlank(Trim(txtLstSearch.Text)) || StartsWith(Title, Trim(txtLstSearch.Text)))
+                                ),
+                                "ID",
+                                SortOrder.Descending
+                            ),
+                            "TeamTickets",
+                            SortByColumns(
+                                Filter(
+                                    'IT Support Ticket',
+                                    (Status.Value = "New" || Status.Value = "Pending Approval" || Status.Value = "Assigned" || Status.Value = "In Progress" || Status.Value = "Pending User") &&
+                                    (varFilterStatus = "All" || Status.Value = varFilterStatus) &&
+                                    (varFilterSeverity = "All" || Severity.Value = varFilterSeverity) &&
+                                    (varFilterCategory = "All" || Category = varFilterCategory) &&
+                                    (IsBlank(Trim(txtLstSearch.Text)) || StartsWith(Title, Trim(txtLstSearch.Text)))
+                                ),
+                                "ID",
+                                SortOrder.Descending
+                            ),
+                            SortByColumns(
+                                Filter(
+                                    'IT Support Ticket',
+                                    (varFilterStatus = "All" || Status.Value = varFilterStatus) &&
+                                    (varFilterSeverity = "All" || Severity.Value = varFilterSeverity) &&
+                                    (varFilterCategory = "All" || Category = varFilterCategory) &&
+                                    (IsBlank(Trim(txtLstSearch.Text)) || StartsWith(Title, Trim(txtLstSearch.Text)))
+                                ),
+                                "ID",
+                                SortOrder.Descending
+                            )
+                        )
+                    Layout: =Layout.Vertical
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    LayoutMinHeight: =140
+                    LayoutMinWidth: =320
+                    LoadingSpinner: =LoadingSpinner.Data
+                    TabIndex: =0
+                    TemplateFill: =Color.Transparent
+                    TemplatePadding: =If(locLstViewMode = "card", 8, 0)
+                    TemplateSize: =If(locLstViewMode = "card", 160, 64)
+                    WrapCount: =If(locLstViewMode = "card", 3, 1)
+                    ZIndex: =2
+
+                    conLstRow As groupContainer.horizontalAutoLayoutContainer:
+                        BorderColor: =If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(241, 245, 249, 1))
+                        BorderThickness: =1
+                        DropShadow: =DropShadow.None
+                        Fill: =If(gblAppColorMode = "dark", RGBA(24, 27, 34, 1), RGBA(255, 255, 255, 1))
+                        Height: =Parent.TemplateHeight
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutGap: =12
+                        LayoutGridColumnMinWidth: =0
+                        LayoutGridColumns: =6
+                        LayoutGridRowMinHeight: =0
+                        LayoutGridRows: =6
+                        LayoutMode: =LayoutMode.Auto
+                        PaddingLeft: =18
+                        PaddingRight: =18
+                        Visible: =locLstViewMode = "list"
+                        Width: =Parent.TemplateWidth
+                        ZIndex: =1
+
+                        lblLstRowId As modernText:
+                            BorderStyle: =""
+                            Color: =Coalesce(gblPrimaryColor, RGBA(94, 106, 210, 1))
+                            Font: =""
+                            FontWeight: =FontWeight.Bold
+                            Height: =24
+                            LayoutMaxHeight: =0
+                            LayoutMaxWidth: =0
+                            PaddingBottom: =0
+                            PaddingLeft: =0
+                            PaddingRight: =0
+                            PaddingTop: =0
+                            Size: =12
+                            Text: =Coalesce(ThisItem.TicketID, "INC-" & Text(ThisItem.ID, "000000"))
+                            Width: =106
+                            ZIndex: =1
+
+                        conLstRowInfo As groupContainer.horizontalAutoLayoutContainer:
+                            DropShadow: =DropShadow.None
+                            Fill: =Color.Transparent
+                            Height: =44
+                            LayoutAlignItems: =LayoutAlignItems.Stretch
+                            LayoutDirection: =LayoutDirection.Vertical
+                            LayoutGap: =2
+                            LayoutGridColumnMinWidth: =0
+                            LayoutGridColumns: =6
+                            LayoutGridRowMinHeight: =0
+                            LayoutGridRows: =6
+                            LayoutJustifyContent: =LayoutJustifyContent.Center
+                            LayoutMaxHeight: =0
+                            LayoutMaxWidth: =0
+                            LayoutMinHeight: =44
+                            LayoutMinWidth: =180
+                            LayoutMode: =LayoutMode.Auto
+                            ZIndex: =2
+
+                            lblLstRowTitle As modernText:
+                                BorderStyle: =""
+                                Color: =If(gblAppColorMode = "dark", RGBA(247, 248, 248, 1), RGBA(17, 24, 39, 1))
+                                Font: =""
+                                FontWeight: =FontWeight.Semibold
+                                Height: =24
+                                LayoutMaxHeight: =0
+                                LayoutMaxWidth: =0
+                                PaddingBottom: =0
+                                PaddingLeft: =0
+                                PaddingRight: =0
+                                PaddingTop: =0
+                                Size: =13
+                                Text: =ThisItem.Title
+                                ZIndex: =1
+
+                            lblLstRowSub As modernText:
+                                BorderStyle: =""
+                                Color: =If(gblAppColorMode = "dark", RGBA(148, 163, 184, 1), RGBA(107, 114, 128, 1))
+                                Font: =""
+                                Height: =20
+                                LayoutMaxHeight: =0
+                                LayoutMaxWidth: =0
+                                PaddingBottom: =0
+                                PaddingLeft: =0
+                                PaddingRight: =0
+                                PaddingTop: =0
+                                Size: =11
+                                Text: =Coalesce(ThisItem.Category, "General") & " • " & Coalesce(ThisItem.Author.DisplayName, "Nhân viên") & " • " & Coalesce(ThisItem.Location, "HPT")
+                                ZIndex: =2
+
+                        lblLstRowAssignee As modernText:
+                            BorderStyle: =""
+                            Color: =If(gblAppColorMode = "dark", RGBA(203, 213, 225, 1), RGBA(55, 65, 81, 1))
+                            Font: =""
+                            Height: =24
+                            LayoutMaxHeight: =0
+                            LayoutMaxWidth: =0
+                            PaddingBottom: =0
+                            PaddingLeft: =0
+                            PaddingRight: =0
+                            PaddingTop: =0
+                            Size: =12
+                            Text: =Coalesce(ThisItem.AssignedTo.DisplayName, "Unassigned")
+                            Width: =130
+                            ZIndex: =3
+
+                        bdgLstRowSev As modernBadge:
+                            AccessibleLabel: ="Severity"
+                            BorderStyle: =""
+                            Content: =Coalesce(ThisItem.Severity.Value, "Medium")
+                            Font: =""
+                            Height: =24
+                            Intent: |-
+                                =Switch(
+                                    ThisItem.Severity.Value,
+                                    "Critical", BadgeIntent.Urgent,
+                                    "High", BadgeIntent.Caution,
+                                    "Low", BadgeIntent.Neutral,
+                                    BadgeIntent.Informative
+                                )
+                            LayoutMaxHeight: =0
+                            LayoutMaxWidth: =0
+                            Size: =0
+                            Width: =88
+                            ZIndex: =4
+
+                        bdgLstRowStatus As modernBadge:
+                            AccessibleLabel: ="Status"
+                            BorderStyle: =""
+                            Content: =Coalesce(ThisItem.Status.Value, "New")
+                            Font: =""
+                            Height: =26
+                            Intent: |-
+                                =Switch(
+                                    ThisItem.Status.Value,
+                                    "Closed", BadgeIntent.Positive,
+                                    "Resolved", BadgeIntent.Positive,
+                                    "Rejected", BadgeIntent.Urgent,
+                                    "Cancelled", BadgeIntent.Neutral,
+                                    "Pending Approval", BadgeIntent.Caution,
+                                    "Pending User", BadgeIntent.Caution,
+                                    "Assigned", BadgeIntent.Informative,
+                                    "In Progress", BadgeIntent.Informative,
+                                    BadgeIntent.Neutral
+                                )
+                            LayoutMaxHeight: =0
+                            LayoutMaxWidth: =0
+                            Size: =0
+                            Width: =132
+                            ZIndex: =5
+
+                        btnLstRowOpen As modernButton:
+                            AccessibleLabel: ="Mở Ticket"
+                            Appearance: =ButtonAppearance.Secondary
+                            BorderStyle: =""
+                            Font: =""
+                            LayoutMaxHeight: =0
+                            LayoutMaxWidth: =0
+                            OnSelect: |-
+                                =Set(varSelectedTicket, ThisItem);
+                                Set(varTicketDetailTab, "Overview");
+                                Set(varIsEditMode, false);
+                                Navigate(scrTicketDetail, ScreenTransition.None)
+                            Size: =0
+                            Text: ="Chi tiết →"
+                            Width: =104
+                            ZIndex: =6
+
+                    conLstCard As groupContainer.horizontalAutoLayoutContainer:
+                        BorderColor: =If(ThisItem.IsSelected, Coalesce(gblPrimaryColor, RGBA(94, 106, 210, 1)), If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(229, 231, 235, 1)))
+                        BorderThickness: =1
+                        Fill: =If(gblAppColorMode = "dark", RGBA(24, 27, 34, 1), RGBA(255, 255, 255, 1))
+                        Height: =Parent.TemplateHeight
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =8
+                        LayoutGridColumnMinWidth: =0
+                        LayoutGridColumns: =6
+                        LayoutGridRowMinHeight: =0
+                        LayoutGridRows: =6
+                        LayoutMode: =LayoutMode.Auto
+                        PaddingBottom: =12
+                        PaddingLeft: =14
+                        PaddingRight: =14
+                        PaddingTop: =12
+                        RadiusBottomLeft: =gblCardRadius
+                        RadiusBottomRight: =gblCardRadius
+                        RadiusTopLeft: =gblCardRadius
+                        RadiusTopRight: =gblCardRadius
+                        Visible: =locLstViewMode = "card"
+                        Width: =Parent.TemplateWidth
+                        ZIndex: =2
+
+                        conLstCardTop As groupContainer.horizontalAutoLayoutContainer:
+                            DropShadow: =DropShadow.None
+                            Fill: =Color.Transparent
+                            FillPortions: =0
+                            Height: =24
+                            LayoutAlignItems: =LayoutAlignItems.Center
+                            LayoutGridColumnMinWidth: =0
+                            LayoutGridColumns: =6
+                            LayoutGridRowMinHeight: =0
+                            LayoutGridRows: =6
+                            LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                            LayoutMaxHeight: =0
+                            LayoutMaxWidth: =0
+                            LayoutMinHeight: =24
+                            LayoutMinWidth: =250
+                            LayoutMode: =LayoutMode.Auto
+                            ZIndex: =1
+
+                            lblLstCardId As modernText:
+                                BorderStyle: =""
+                                Color: =Coalesce(gblPrimaryColor, RGBA(94, 106, 210, 1))
+                                Font: =""
+                                FontWeight: =FontWeight.Bold
+                                Height: =24
+                                LayoutMaxHeight: =0
+                                LayoutMaxWidth: =0
+                                PaddingBottom: =0
+                                PaddingLeft: =0
+                                PaddingRight: =0
+                                PaddingTop: =0
+                                Size: =12
+                                Text: =Coalesce(ThisItem.TicketID, "INC-" & Text(ThisItem.ID, "000000"))
+                                Width: =108
+                                ZIndex: =1
+
+                            bdgLstCardSev As modernBadge:
+                                AccessibleLabel: ="Severity"
+                                BorderStyle: =""
+                                Content: =Coalesce(ThisItem.Severity.Value, "Medium")
+                                Font: =""
+                                Height: =22
+                                Intent: |-
+                                    =Switch(
+                                        ThisItem.Severity.Value,
+                                        "Critical", BadgeIntent.Urgent,
+                                        "High", BadgeIntent.Caution,
+                                        "Low", BadgeIntent.Neutral,
+                                        BadgeIntent.Informative
+                                    )
+                                LayoutMaxHeight: =0
+                                LayoutMaxWidth: =0
+                                Size: =0
+                                Width: =82
+                                ZIndex: =2
+
+                        lblLstCardTitle As modernText:
+                            BorderStyle: =""
+                            Color: =If(gblAppColorMode = "dark", RGBA(247, 248, 248, 1), RGBA(17, 24, 39, 1))
+                            Font: =""
+                            FontWeight: =FontWeight.Bold
+                            Height: =22
+                            LayoutMaxHeight: =0
+                            LayoutMaxWidth: =0
+                            PaddingBottom: =0
+                            PaddingLeft: =0
+                            PaddingRight: =0
+                            PaddingTop: =0
+                            Size: =13
+                            Text: =ThisItem.Title
+                            ZIndex: =2
+
+                        lblLstCardDesc As modernText:
+                            BorderStyle: =""
+                            Color: =If(gblAppColorMode = "dark", RGBA(148, 163, 184, 1), RGBA(107, 114, 128, 1))
+                            FillPortions: =1
+                            Font: =""
+                            LayoutMaxHeight: =0
+                            LayoutMaxWidth: =0
+                            PaddingBottom: =0
+                            PaddingLeft: =0
+                            PaddingRight: =0
+                            PaddingTop: =0
+                            Size: =11
+                            Text: =Coalesce(ThisItem.Description, "Không có mô tả bổ sung.") & Char(10) & Coalesce(ThisItem.Category, "General") & " • " & Coalesce(ThisItem.AssignedTo.DisplayName, "Unassigned")
+                            Wrap: =false
+                            ZIndex: =3
+
+                        conLstCardFoot As groupContainer.horizontalAutoLayoutContainer:
+                            DropShadow: =DropShadow.None
+                            Fill: =Color.Transparent
+                            FillPortions: =0
+                            Height: =32
+                            LayoutAlignItems: =LayoutAlignItems.Center
+                            LayoutGridColumnMinWidth: =0
+                            LayoutGridColumns: =6
+                            LayoutGridRowMinHeight: =0
+                            LayoutGridRows: =6
+                            LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                            LayoutMaxHeight: =0
+                            LayoutMaxWidth: =0
+                            LayoutMinWidth: =250
+                            LayoutMode: =LayoutMode.Auto
+                            ZIndex: =4
+
+                            bdgLstCardStatus As modernBadge:
+                                AccessibleLabel: ="Status"
+                                BorderStyle: =""
+                                Content: =Coalesce(ThisItem.Status.Value, "New")
+                                Font: =""
+                                Height: =24
+                                Intent: |-
+                                    =Switch(
+                                        ThisItem.Status.Value,
+                                        "Closed", BadgeIntent.Positive,
+                                        "Resolved", BadgeIntent.Positive,
+                                        "Rejected", BadgeIntent.Urgent,
+                                        "Pending Approval", BadgeIntent.Caution,
+                                        "Assigned", BadgeIntent.Informative,
+                                        BadgeIntent.Neutral
+                                    )
+                                LayoutMaxHeight: =0
+                                LayoutMaxWidth: =0
+                                Size: =0
+                                Width: =124
+                                ZIndex: =1
+
+                            btnLstCardOpen As modernButton:
+                                AccessibleLabel: ="Mở Ticket"
+                                BasePaletteColor: =Coalesce(gblPrimaryColor, RGBA(94, 106, 210, 1))
+                                BorderStyle: =""
+                                Font: =""
+                                Height: =30
+                                LayoutMaxHeight: =0
+                                LayoutMaxWidth: =0
+                                OnSelect: |-
+                                    =Set(varSelectedTicket, ThisItem);
+                                    Set(varTicketDetailTab, "Overview");
+                                    Set(varIsEditMode, false);
+                                    Navigate(scrTicketDetail, ScreenTransition.None)
+                                Size: =0
+                                Text: ="Mở →"
+                                Width: =82
+                                ZIndex: =2
+

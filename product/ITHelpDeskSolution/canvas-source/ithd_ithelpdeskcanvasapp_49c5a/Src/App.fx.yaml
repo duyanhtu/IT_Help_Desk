@@ -1,0 +1,241 @@
+App As appinfo:
+    BackEnabled: =true
+    Formulas: |-
+        =colLocations = Table(
+            { Code: "HCM-HQ", Name: "HPT Tower - Tầng 5 (HCM)", Building: "HPT Tower" },
+            { Code: "HCM-L3", Name: "HPT Tower - Tầng 3 (HCM)", Building: "HPT Tower" },
+            { Code: "HN-BR", Name: "Chi nhánh Hà Nội", Building: "HPT Hanoi" },
+            { Code: "DN-BR", Name: "Chi nhánh Đà Nẵng", Building: "HPT Danang" },
+            { Code: "REM", Name: "Remote / Work From Home", Building: "Remote" }
+        );
+        colSeverities = Table(
+            { Value: "Critical", Weight: 1, Tag: "P1" },
+            { Value: "High", Weight: 2, Tag: "P2" },
+            { Value: "Medium", Weight: 3, Tag: "P3" },
+            { Value: "Low", Weight: 4, Tag: "P4" }
+        );
+        colAppConfig = Table(
+            { Key: "AutoCloseDays", Value: "5", Category: "Workflow", Description: "Days before Resolved tickets auto-close" },
+            { Key: "SLAWarningPct", Value: "80%", Category: "SLA", Description: "Threshold percentage to trigger SLA Warning" },
+            { Key: "MaxAttachmentMB", Value: "25", Category: "Storage", Description: "Maximum single attachment size in MB" },
+            { Key: "RequireApprovalForHW", Value: "true", Category: "Approval", Description: "Require manager approval on hardware requests" },
+            { Key: "DefaultSupportEmail", Value: "servicedesk@hpt.vn", Category: "Notifications", Description: "Shared IT Help Desk escalation mailbox" }
+        );
+    OnStart: |-
+        =Set(varCurrentUser, User());
+        Set(varCurrentUserEmail, User().Email);
+        Set(varUserRole, "Manager");
+        Set(varSelectedTicket, Blank());
+        Set(varCreatedTicket, Blank());
+        Set(varCurrentModule, "Dashboard");
+        Set(varTicketView, "MyTickets");
+        Set(varTicketDetailTab, "Overview");
+        Set(varAdminTab, "SLAMatrix");
+        Set(varFilterStatus, "All");
+        Set(varFilterSeverity, "All");
+        Set(varFilterCategory, "All");
+        Set(varCreatePresetCategory, "Network");
+        Set(varIsLoading, false);
+        Set(varShowDialog, false);
+        Set(varDialogType, "");
+        Set(varIsEditMode, false);
+        Set(gblAppColorMode, "light");
+        Set(gblAccentColor, RGBA(245, 184, 46, 1));
+        Set(gblAccentHex, "#F5B82E");
+        Set(gblPrimaryColor, RGBA(94, 106, 210, 1));
+        Set(gblCardRadius, 12);
+        Set(gblBrandTitle, "WESS");
+        Concurrent(
+            ClearCollect(
+                colSLAMatrix,
+                {
+                    Id: "SLA-01",
+                    Severity: "Critical",
+                    AssignmentMins: 15,
+                    ResolutionMins: 240,
+                    EscalationTier: "Tier2",
+                    Description: "System outage or critical security incident impacting multiple users"
+                },
+                {
+                    Id: "SLA-02",
+                    Severity: "High",
+                    AssignmentMins: 30,
+                    ResolutionMins: 480,
+                    EscalationTier: "Tier2",
+                    Description: "Core business service degraded or single-department blocker"
+                },
+                {
+                    Id: "SLA-03",
+                    Severity: "Medium",
+                    AssignmentMins: 60,
+                    ResolutionMins: 1440,
+                    EscalationTier: "Tier1",
+                    Description: "Standard incident or software/hardware issue with workaround"
+                },
+                {
+                    Id: "SLA-04",
+                    Severity: "Low",
+                    AssignmentMins: 120,
+                    ResolutionMins: 2880,
+                    EscalationTier: "Tier1",
+                    Description: "General service request, guidance, or non-urgent change"
+                }
+            ),
+            ClearCollect(
+                colAssignmentRules,
+                {
+                    RuleId: "AR-01",
+                    Category: "Network",
+                    TicketType: "Incident",
+                    TargetTier: "Tier2",
+                    DefaultGroup: "Network & Security Ops",
+                    AutoAssign: true
+                },
+                {
+                    RuleId: "AR-02",
+                    Category: "Hardware",
+                    TicketType: "Service Request",
+                    TargetTier: "Tier1",
+                    DefaultGroup: "Workplace Deskside",
+                    AutoAssign: true
+                },
+                {
+                    RuleId: "AR-03",
+                    Category: "Software",
+                    TicketType: "Incident",
+                    TargetTier: "Tier1",
+                    DefaultGroup: "Application Support",
+                    AutoAssign: true
+                },
+                {
+                    RuleId: "AR-04",
+                    Category: "Access & Account",
+                    TicketType: "Security Incident",
+                    TargetTier: "Tier2",
+                    DefaultGroup: "IAM & Security Team",
+                    AutoAssign: false
+                },
+                {
+                    RuleId: "AR-05",
+                    Category: "Other",
+                    TicketType: "Service Request",
+                    TargetTier: "Tier1",
+                    DefaultGroup: "Service Desk General",
+                    AutoAssign: false
+                }
+            ),
+            ClearCollect(
+                colCategories,
+                {
+                    Code: "NET",
+                    Name: "Network",
+                    DefaultSeverity: "High",
+                    RequiresApproval: false,
+                    IsActive: true
+                },
+                {
+                    Code: "HW",
+                    Name: "Hardware",
+                    DefaultSeverity: "Medium",
+                    RequiresApproval: true,
+                    IsActive: true
+                },
+                {
+                    Code: "SW",
+                    Name: "Software",
+                    DefaultSeverity: "Medium",
+                    RequiresApproval: false,
+                    IsActive: true
+                },
+                {
+                    Code: "ACC",
+                    Name: "Access & Account",
+                    DefaultSeverity: "High",
+                    RequiresApproval: true,
+                    IsActive: true
+                },
+                {
+                    Code: "SEC",
+                    Name: "Security",
+                    DefaultSeverity: "Critical",
+                    RequiresApproval: false,
+                    IsActive: true
+                },
+                {
+                    Code: "OTH",
+                    Name: "Other",
+                    DefaultSeverity: "Low",
+                    RequiresApproval: false,
+                    IsActive: true
+                }
+            ),
+            ClearCollect(
+                colKnowledgeArticles,
+                {
+                    ArticleId: "KB-101",
+                    Title: "Khắc phục lỗi không kết nối được VPN FortiClient từ xa",
+                    Category: "Network",
+                    Summary: "Kiểm tra chứng chỉ MFA, đặt lại cấu hình cổng SSL 443 và làm mới phiên đăng nhập Entra ID.",
+                    Steps: "1. Mở FortiClient và kiểm tra trạng thái chứng chỉ thiết bị." & Char(10) & "2. Xác thực lại ứng dụng Microsoft Authenticator trên điện thoại." & Char(10) & "3. Chuyển máy chủ sang vpn-backup.hpt.vn nếu kết nối chính quá tải." & Char(10) & "4. Nếu vẫn lỗi mã -455, hãy tạo Ticket danh mục Network kèm ảnh chụp màn hình.",
+                    HelpfulCount: 42,
+                    UpdatedAt: "2026-11-20"
+                },
+                {
+                    ArticleId: "KB-102",
+                    Title: "Hướng dẫn cài đặt & kết nối máy in mạng văn phòng tầng 3-5",
+                    Category: "Hardware",
+                    Summary: "Thêm máy in TCP/IP theo địa chỉ print-srv.hpt.local và xử lý lỗi kẹt hàng đợi Print Spooler.",
+                    Steps: "1. Mở Windows Settings > Bluetooth & devices > Printers & scanners." & Char(10) & "2. Chọn Add device > Add manually và nhập \\print-srv.hpt.local." & Char(10) & "3. Chọn đúng máy in theo số tầng (HP-L3 hoặc Ricoh-L5)." & Char(10) & "4. Nếu lệnh in bị treo, khởi động lại dịch vụ Print Spooler hoặc gửi Ticket cho Deskside.",
+                    HelpfulCount: 31,
+                    UpdatedAt: "2026-11-18"
+                },
+                {
+                    ArticleId: "KB-103",
+                    Title: "Quy trình xin cấp quyền truy cập SharePoint, VPN & ứng dụng nội bộ",
+                    Category: "Access & Account",
+                    Summary: "Các yêu cầu cấp quyền truy cập cần được quản lý trực tiếp xác nhận trước khi IAM cấp phát.",
+                    Steps: "1. Vào màn hình Create Ticket và chọn Category: Access & Account." & Char(10) & "2. Chọn Type: Service Request và ghi rõ tên hệ thống / nhóm quyền cần cấp." & Char(10) & "3. Hệ thống sẽ chuyển trạng thái Pending Approval để IT Lead/Manager duyệt." & Char(10) & "4. Thời gian xử lý chuẩn SLA: 4 giờ làm việc sau khi phê duyệt.",
+                    HelpfulCount: 27,
+                    UpdatedAt: "2026-11-22"
+                },
+                {
+                    ArticleId: "KB-104",
+                    Title: "Xử lý nhanh Outlook / Microsoft Teams không đồng bộ dữ liệu",
+                    Category: "Software",
+                    Summary: "Xóa bộ nhớ đệm (cache) Teams/Outlook và kiểm tra trạng thái giấy phép Microsoft 365.",
+                    Steps: "1. Thoát hoàn toàn Microsoft Teams từ khay hệ thống." & Char(10) & "2. Xóa thư mục LocalCache trong AppData của MSTeams." & Char(10) & "3. Mở lại ứng dụng và đăng nhập bằng email công ty @hpt.vn." & Char(10) & "4. Nếu vẫn gặp lỗi đồng bộ OST, tạo Ticket danh mục Software.",
+                    HelpfulCount: 38,
+                    UpdatedAt: "2026-11-24"
+                },
+                {
+                    ArticleId: "KB-105",
+                    Title: "Ứng phó khẩn cấp khi nhận email giả mạo (Phishing) hoặc cảnh báo bảo mật",
+                    Category: "Security",
+                    Summary: "Ngắt kết nối mạng ngay lập tức nếu đã nhấp liên kết lạ và báo cáo Security Incident mức Critical.",
+                    Steps: "1. Tuyệt đối KHÔNG chuyển tiếp email đáng ngờ cho đồng nghiệp." & Char(10) & "2. Dùng nút Report Phishing trong Outlook." & Char(10) & "3. Nếu đã nhập mật khẩu hoặc chạy file đính kèm, ngắt Wi-Fi/LAN và gọi hotline SOC ngay." & Char(10) & "4. Tạo Ticket Type: Security Incident, Severity: Critical (SLA phản hồi 15 phút).",
+                    HelpfulCount: 54,
+                    UpdatedAt: "2026-11-25"
+                },
+                {
+                    ArticleId: "KB-106",
+                    Title: "Hướng dẫn yêu cầu mượn thiết bị phòng họp & nâng cấp RAM/SSD",
+                    Category: "Hardware",
+                    Summary: "Đăng ký trước tối thiểu 24 giờ cho thiết bị trình chiếu và quy định phê duyệt nâng cấp phần cứng.",
+                    Steps: "1. Chọn Create Ticket > Category: Hardware > Type: Service Request." & Char(10) & "2. Điền đầy đủ Location (tầng/phòng họp) và thời gian cần bàn giao." & Char(10) & "3. IT Deskside sẽ xác nhận tồn kho và gán kỹ thuật viên hỗ trợ lắp đặt.",
+                    HelpfulCount: 19,
+                    UpdatedAt: "2026-11-15"
+                }
+            )
+        );
+        Set(varSelectedAssignment, First(colAssignmentRules));
+        Set(varSelectedArticle, First(colKnowledgeArticles))
+    StartScreen: =scrHome
+    Theme: =PowerAppsTheme
+
+    Host As hostControl.DefaultHostControlVariant:
+        OnCancel: =false
+        OnEdit: =false
+        OnNew: =false
+        OnSave: =false
+        OnView: =false
+
