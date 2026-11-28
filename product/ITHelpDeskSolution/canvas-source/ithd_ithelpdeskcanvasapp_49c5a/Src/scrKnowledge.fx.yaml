@@ -3,19 +3,23 @@ scrKnowledge As screen:
     CopilotContext: |-
         ={ ScreenName: Self.Name }
     CopilotPromptSuggestions: =[]
-    Fill: =If(gblAppColorMode = "dark", RGBA(11, 13, 17, 1), RGBA(248, 249, 250, 1))
-    LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+    Fill: =fxPalette.AppBg
+    LoadingSpinnerColor: =fxPalette.Primary
     OnVisible: |-
         =Set(varCurrentModule, "Knowledge");
         UpdateContext({ locKnbCategory: Coalesce(locKnbCategory, "All") });
         If(IsBlank(varSelectedArticle), Set(varSelectedArticle, First(colKnowledgeArticles)))
 
     cmpSideBar_Know As cmpSideBar:
-        AccentColor: =Coalesce(gblAccentColor, RGBA(245, 184, 46, 1))
-        AccentHex: |-
-            =Coalesce(gblAccentHex, "#F5B82E")
+        AccentColor: =fxPalette.Accent
+        AccentHex: =fxPalette.AccentHex
         AppColorMode: =Coalesce(gblAppColorMode, "light")
-        BrandTitle: =Coalesce(gblBrandTitle, "WESS")
+        BrandTitle: =fxTheme.Brand.Title
+        CollapsedWidth: =fxTheme.Comp.SideBar.Collapsed
+        ExpandedWidth: =fxTheme.Comp.SideBar.Expanded
+        HoverFill: =fxPalette.NavHover
+        IsDarkMode: =
+        IsExpanded: =
         MenuItems: |-
             =Table(
                 {
@@ -47,12 +51,21 @@ scrKnowledge As screen:
                     InactiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><circle cx='12' cy='12' r='3.2' stroke='COLOR_TOKEN' stroke-width='1.6'/><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z' stroke='COLOR_TOKEN' stroke-width='1.5'/></svg>"
                 }
             )
+        NavBG: =fxPalette.NavBg
+        NavWidth: =
         OnMenuSelect: |-
             =Set(varCurrentModule, Self.SelectedMenuItem.MenuName);
             Navigate(Self.SelectedScreen, ScreenTransition.None)
+        OnReset: =
         OnThemeToggle: =Set(gblAppColorMode, Self.SelectedColorMode)
+        PressedFill: =fxPalette.NavPressed
+        SelectedColorMode: =
+        SelectedMenu: =
         SelectedMenuId: =3
-        Width: =If(Self.IsExpanded, 160, 70)
+        SelectedMenuItem: =
+        SelectedScreen: =
+        TextColor: =fxTheme.Light.NavText
+        Width: =If(Self.IsExpanded, fxTheme.Comp.SideBar.Expanded, fxTheme.Comp.SideBar.Collapsed)
         ZIndex: =1
 
     conKnbMain As groupContainer.horizontalAutoLayoutContainer:
@@ -71,12 +84,12 @@ scrKnowledge As screen:
         ZIndex: =2
 
         conKnbHeader As groupContainer.horizontalAutoLayoutContainer:
-            BorderColor: =If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(229, 231, 235, 1))
-            BorderThickness: =1
+            BorderColor: =fxPalette.Border
+            BorderThickness: =fxTheme.Border.Thin
             DropShadow: =DropShadow.None
-            Fill: =If(gblAppColorMode = "dark", RGBA(24, 27, 34, 1), RGBA(255, 255, 255, 1))
+            Fill: =fxPalette.Surface
             FillPortions: =0
-            Height: =62
+            Height: =fxTheme.Comp.Header.Height
             LayoutAlignItems: =LayoutAlignItems.Center
             LayoutGridColumnMinWidth: =0
             LayoutGridColumns: =6
@@ -85,11 +98,11 @@ scrKnowledge As screen:
             LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
             LayoutMaxHeight: =0
             LayoutMaxWidth: =0
-            LayoutMinHeight: =62
+            LayoutMinHeight: =fxTheme.Comp.Header.Height
             LayoutMinWidth: =250
             LayoutMode: =LayoutMode.Auto
-            PaddingLeft: =24
-            PaddingRight: =24
+            PaddingLeft: =fxTheme.Space.Xl
+            PaddingRight: =fxTheme.Space.Xl
             ZIndex: =1
 
             conKnbTitleWrap As groupContainer.horizontalAutoLayoutContainer:
@@ -97,7 +110,7 @@ scrKnowledge As screen:
                 Fill: =Color.Transparent
                 Height: =46
                 LayoutDirection: =LayoutDirection.Vertical
-                LayoutGap: =2
+                LayoutGap: =fxTheme.Space.Xxxs
                 LayoutGridColumnMinWidth: =0
                 LayoutGridColumns: =6
                 LayoutGridRowMinHeight: =0
@@ -112,9 +125,9 @@ scrKnowledge As screen:
 
                 lblKnbCrumb As modernText:
                     BorderStyle: =""
-                    Color: =If(gblAppColorMode = "dark", RGBA(148, 163, 184, 1), RGBA(107, 114, 128, 1))
-                    Font: =""
-                    FontWeight: =FontWeight.Semibold
+                    Color: =fxPalette.TextSecondary
+                    Font: =fxTheme.Font.Family
+                    FontWeight: =fxTheme.Weight.Semibold
                     Height: =20
                     LayoutMaxHeight: =0
                     LayoutMaxWidth: =0
@@ -122,7 +135,7 @@ scrKnowledge As screen:
                     PaddingLeft: =0
                     PaddingRight: =0
                     PaddingTop: =0
-                    Size: =11
+                    Size: =fxTheme.Size.Caption
                     Text: ="IT Help Desk  /  Knowledge Base"
                     Width: =360
                     ZIndex: =1
@@ -130,9 +143,9 @@ scrKnowledge As screen:
                 lblKnbTitle As modernText:
                     AlignInContainer: =AlignInContainer.Stretch
                     BorderStyle: =""
-                    Color: =If(gblAppColorMode = "dark", RGBA(247, 248, 248, 1), RGBA(17, 24, 39, 1))
-                    Font: =""
-                    FontWeight: =FontWeight.Bold
+                    Color: =fxPalette.TextPrimary
+                    Font: =fxTheme.Font.Family
+                    FontWeight: =fxTheme.Weight.Bold
                     Height: =25
                     LayoutMaxHeight: =0
                     LayoutMaxWidth: =0
@@ -140,24 +153,29 @@ scrKnowledge As screen:
                     PaddingLeft: =0
                     PaddingRight: =0
                     PaddingTop: =0
-                    Size: =18
+                    Size: =fxTheme.Size.PageTitle
                     Text: ="Cơ sở Tri thức & Tự khắc phục Sự cố (KB)"
                     Width: =460
                     ZIndex: =2
 
             btnKnbCreate As modernButton:
                 AccessibleLabel: ="Tạo Ticket mới"
-                BasePaletteColor: =Coalesce(gblPrimaryColor, RGBA(94, 106, 210, 1))
+                BasePaletteColor: =fxPalette.Primary
                 BorderStyle: =""
-                Font: =""
-                Height: =36
+                Font: =fxTheme.Font.Family
+                FontWeight: =fxTheme.Weight.Semibold
+                Height: =fxTheme.Comp.Control.Height
                 LayoutMaxHeight: =0
                 LayoutMaxWidth: =0
                 OnSelect: |-
                     =Set(varSelectedTicket, Blank());
                     Set(varCurrentModule, "CreateTicket");
                     Navigate(scrCreateTicket, ScreenTransition.None)
-                Size: =0
+                RadiusBottomLeft: =fxTheme.Radius.Md
+                RadiusBottomRight: =fxTheme.Radius.Md
+                RadiusTopLeft: =fxTheme.Radius.Md
+                RadiusTopRight: =fxTheme.Radius.Md
+                Size: =fxTheme.Size.Body
                 Text: ="+ Create Ticket"
                 Width: =155
                 ZIndex: =2
@@ -167,7 +185,7 @@ scrKnowledge As screen:
             Fill: =Color.Transparent
             LayoutAlignItems: =LayoutAlignItems.Stretch
             LayoutDirection: =LayoutDirection.Vertical
-            LayoutGap: =12
+            LayoutGap: =fxTheme.Space.Sm
             LayoutGridColumnMinWidth: =0
             LayoutGridColumns: =6
             LayoutGridRowMinHeight: =0
@@ -177,20 +195,20 @@ scrKnowledge As screen:
             LayoutMinHeight: =0
             LayoutMinWidth: =250
             LayoutMode: =LayoutMode.Auto
-            PaddingBottom: =16
-            PaddingLeft: =24
-            PaddingRight: =24
-            PaddingTop: =14
-            ZIndex: =2
+            PaddingBottom: =fxTheme.Space.Md
+            PaddingLeft: =fxTheme.Space.Xl
+            PaddingRight: =fxTheme.Space.Xl
+            PaddingTop: =fxTheme.Space.Md
+            ZIndex: =3
 
             conKnbFilterBar As groupContainer.horizontalAutoLayoutContainer:
-                BorderColor: =If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(229, 231, 235, 1))
-                BorderThickness: =1
-                Fill: =If(gblAppColorMode = "dark", RGBA(24, 27, 34, 1), RGBA(255, 255, 255, 1))
+                BorderColor: =fxPalette.Border
+                BorderThickness: =fxTheme.Border.Thin
+                Fill: =fxPalette.Surface
                 FillPortions: =0
                 Height: =52
                 LayoutAlignItems: =LayoutAlignItems.Center
-                LayoutGap: =10
+                LayoutGap: =fxTheme.Space.Sm
                 LayoutGridColumnMinWidth: =0
                 LayoutGridColumns: =6
                 LayoutGridRowMinHeight: =0
@@ -200,26 +218,36 @@ scrKnowledge As screen:
                 LayoutMinHeight: =52
                 LayoutMinWidth: =250
                 LayoutMode: =LayoutMode.Auto
-                PaddingLeft: =16
-                PaddingRight: =16
-                RadiusBottomLeft: =gblCardRadius
-                RadiusBottomRight: =gblCardRadius
-                RadiusTopLeft: =gblCardRadius
-                RadiusTopRight: =gblCardRadius
+                PaddingLeft: =fxTheme.Space.Md
+                PaddingRight: =fxTheme.Space.Md
+                RadiusBottomLeft: =fxTheme.Radius.Card
+                RadiusBottomRight: =fxTheme.Radius.Card
+                RadiusTopLeft: =fxTheme.Radius.Card
+                RadiusTopRight: =fxTheme.Radius.Card
                 ZIndex: =1
 
                 txtKnbSearch As modernTextInput:
                     AccessibleLabel: ="Tìm kiếm bài hướng dẫn"
                     Appearance: =Appearance.Outline
+                    BasePaletteColor: =fxPalette.Primary
+                    BorderColor: =fxPalette.BorderStrong
                     BorderStyle: =""
+                    Color: =fxPalette.TextPrimary
+                    Fill: =fxPalette.InputBg
                     FillPortions: =2
-                    Font: =""
-                    Height: =34
+                    Font: =fxTheme.Font.Family
+                    FontWeight: =fxTheme.Weight.Normal
+                    Height: =fxTheme.Comp.Control.Height
                     LayoutMaxHeight: =0
                     LayoutMaxWidth: =0
                     LayoutMinWidth: =220
                     Placeholder: ="Tìm hướng dẫn VPN, máy in, Outlook, Phishing..."
+                    RadiusBottomLeft: =fxTheme.Radius.Md
+                    RadiusBottomRight: =fxTheme.Radius.Md
+                    RadiusTopLeft: =fxTheme.Radius.Md
+                    RadiusTopRight: =fxTheme.Radius.Md
                     Required: =false
+                    Size: =fxTheme.Size.Body
                     TriggerOutput: =TriggerOutput.Keypress
                     ValidationState: =ValidationState.None
                     ZIndex: =1
@@ -227,12 +255,17 @@ scrKnowledge As screen:
                 drpKnbCategory As modernDropdown:
                     AccessibleLabel: ="Lọc danh mục KB"
                     Appearance: =Appearance.Outline
+                    BasePaletteColor: =fxPalette.Primary
+                    BorderColor: =fxPalette.BorderStrong
                     BorderStyle: =""
+                    Color: =fxPalette.TextPrimary
                     Default: |-
                         ={ Value: Coalesce(locKnbCategory, "All") }
+                    Fill: =fxPalette.InputBg
                     FillPortions: =1
-                    Font: =""
-                    Height: =34
+                    Font: =fxTheme.Font.Family
+                    FontWeight: =fxTheme.Weight.Normal
+                    Height: =fxTheme.Comp.Control.Height
                     ItemDisplayText: =ThisItem.Value
                     Items: |-
                         =Table({ Value: "All" }, { Value: "Network" }, { Value: "Hardware" }, { Value: "Software" }, { Value: "Access & Account" }, { Value: "Security" })
@@ -241,22 +274,34 @@ scrKnowledge As screen:
                     LayoutMinWidth: =160
                     OnChange: |-
                         =UpdateContext({ locKnbCategory: Self.Selected.Value })
+                    RadiusBottomLeft: =fxTheme.Radius.Md
+                    RadiusBottomRight: =fxTheme.Radius.Md
+                    RadiusTopLeft: =fxTheme.Radius.Md
+                    RadiusTopRight: =fxTheme.Radius.Md
                     Required: =false
+                    Size: =fxTheme.Size.Body
                     ValidationState: =ValidationState.None
                     ZIndex: =2
 
                 btnKnbReset As modernButton:
                     AccessibleLabel: ="Đặt lại tìm kiếm KB"
                     Appearance: =ButtonAppearance.Subtle
+                    BasePaletteColor: =fxPalette.Primary
                     BorderStyle: =""
-                    Font: =""
-                    Height: =34
+                    Color: =fxPalette.TextBody
+                    Font: =fxTheme.Font.Family
+                    FontWeight: =fxTheme.Weight.Semibold
+                    Height: =fxTheme.Comp.Control.Height
                     LayoutMaxHeight: =0
                     LayoutMaxWidth: =0
                     OnSelect: |-
                         =UpdateContext({ locKnbCategory: "All" });
                         Reset(txtKnbSearch)
-                    Size: =0
+                    RadiusBottomLeft: =fxTheme.Radius.Md
+                    RadiusBottomRight: =fxTheme.Radius.Md
+                    RadiusTopLeft: =fxTheme.Radius.Md
+                    RadiusTopRight: =fxTheme.Radius.Md
+                    Size: =fxTheme.Size.Body
                     Text: ="Reset"
                     Width: =80
                     ZIndex: =3
@@ -265,7 +310,7 @@ scrKnowledge As screen:
                 DropShadow: =DropShadow.None
                 Fill: =Color.Transparent
                 LayoutAlignItems: =LayoutAlignItems.Stretch
-                LayoutGap: =16
+                LayoutGap: =fxTheme.Space.Md
                 LayoutGridColumnMinWidth: =0
                 LayoutGridColumns: =6
                 LayoutGridRowMinHeight: =0
@@ -278,9 +323,9 @@ scrKnowledge As screen:
                 ZIndex: =2
 
                 conKnbListCard As groupContainer.horizontalAutoLayoutContainer:
-                    BorderColor: =If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(229, 231, 235, 1))
-                    BorderThickness: =1
-                    Fill: =If(gblAppColorMode = "dark", RGBA(24, 27, 34, 1), RGBA(255, 255, 255, 1))
+                    BorderColor: =fxPalette.Border
+                    BorderThickness: =fxTheme.Border.Thin
+                    Fill: =fxPalette.Surface
                     FillPortions: =2
                     LayoutAlignItems: =LayoutAlignItems.Stretch
                     LayoutDirection: =LayoutDirection.Vertical
@@ -293,10 +338,10 @@ scrKnowledge As screen:
                     LayoutMinHeight: =200
                     LayoutMinWidth: =300
                     LayoutMode: =LayoutMode.Auto
-                    RadiusBottomLeft: =gblCardRadius
-                    RadiusBottomRight: =gblCardRadius
-                    RadiusTopLeft: =gblCardRadius
-                    RadiusTopRight: =gblCardRadius
+                    RadiusBottomLeft: =fxTheme.Radius.Card
+                    RadiusBottomRight: =fxTheme.Radius.Card
+                    RadiusTopLeft: =fxTheme.Radius.Card
+                    RadiusTopRight: =fxTheme.Radius.Card
                     ZIndex: =1
 
                     galKnbArticles As gallery.galleryVertical:
@@ -321,32 +366,32 @@ scrKnowledge As screen:
                         ShowScrollbar: =false
                         TabIndex: =0
                         TemplateFill: =Color.Transparent
-                        TemplatePadding: =4
+                        TemplatePadding: =fxTheme.Space.Xxs
                         TemplateSize: =86
-                        ZIndex: =1
+                        ZIndex: =2
 
                         conKnbRow As groupContainer.horizontalAutoLayoutContainer:
-                            BorderColor: =If(ThisItem.ArticleId = varSelectedArticle.ArticleId, Coalesce(gblPrimaryColor, RGBA(94, 106, 210, 1)), If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(241, 245, 249, 1)))
-                            BorderThickness: =1
+                            BorderColor: =If(ThisItem.ArticleId = varSelectedArticle.ArticleId, fxPalette.Primary, fxPalette.BorderSoft)
+                            BorderThickness: =fxTheme.Border.Thin
                             DropShadow: =DropShadow.None
-                            Fill: =If(ThisItem.ArticleId = varSelectedArticle.ArticleId, If(gblAppColorMode = "dark", RGBA(30, 35, 54, 1), RGBA(238, 242, 255, 1)), If(gblAppColorMode = "dark", RGBA(24, 27, 34, 1), RGBA(255, 255, 255, 1)))
+                            Fill: =If(ThisItem.ArticleId = varSelectedArticle.ArticleId, fxPalette.PrimarySoft, fxPalette.Surface)
                             Height: =Parent.TemplateHeight
                             LayoutAlignItems: =LayoutAlignItems.Stretch
                             LayoutDirection: =LayoutDirection.Vertical
-                            LayoutGap: =4
+                            LayoutGap: =fxTheme.Space.Xxs
                             LayoutGridColumnMinWidth: =0
                             LayoutGridColumns: =6
                             LayoutGridRowMinHeight: =0
                             LayoutGridRows: =6
                             LayoutMode: =LayoutMode.Auto
-                            PaddingBottom: =10
-                            PaddingLeft: =14
-                            PaddingRight: =14
-                            PaddingTop: =10
-                            RadiusBottomLeft: =8
-                            RadiusBottomRight: =8
-                            RadiusTopLeft: =8
-                            RadiusTopRight: =8
+                            PaddingBottom: =fxTheme.Space.Sm
+                            PaddingLeft: =fxTheme.Space.Md
+                            PaddingRight: =fxTheme.Space.Md
+                            PaddingTop: =fxTheme.Space.Sm
+                            RadiusBottomLeft: =fxTheme.Radius.Md
+                            RadiusBottomRight: =fxTheme.Radius.Md
+                            RadiusTopLeft: =fxTheme.Radius.Md
+                            RadiusTopRight: =fxTheme.Radius.Md
                             Width: =Parent.TemplateWidth
                             ZIndex: =1
 
@@ -370,9 +415,9 @@ scrKnowledge As screen:
 
                                 lblKnbRowMeta As modernText:
                                     BorderStyle: =""
-                                    Color: =Coalesce(gblPrimaryColor, RGBA(94, 106, 210, 1))
-                                    Font: =""
-                                    FontWeight: =FontWeight.Bold
+                                    Color: =fxPalette.Primary
+                                    Font: =fxTheme.Font.Family
+                                    FontWeight: =fxTheme.Weight.Bold
                                     Height: =20
                                     LayoutMaxHeight: =0
                                     LayoutMaxWidth: =0
@@ -380,7 +425,7 @@ scrKnowledge As screen:
                                     PaddingLeft: =0
                                     PaddingRight: =0
                                     PaddingTop: =0
-                                    Size: =11
+                                    Size: =fxTheme.Size.Caption
                                     Text: =ThisItem.ArticleId & "  •  " & ThisItem.Category
                                     Width: =180
                                     ZIndex: =1
@@ -388,22 +433,29 @@ scrKnowledge As screen:
                                 btnKnbRowRead As modernButton:
                                     AccessibleLabel: ="Đọc bài viết"
                                     Appearance: =ButtonAppearance.Subtle
+                                    BasePaletteColor: =fxPalette.Primary
                                     BorderStyle: =""
-                                    Font: =""
+                                    Color: =fxPalette.TextBody
+                                    Font: =fxTheme.Font.Family
+                                    FontWeight: =fxTheme.Weight.Semibold
                                     Height: =22
                                     LayoutMaxHeight: =0
                                     LayoutMaxWidth: =0
                                     OnSelect: =Set(varSelectedArticle, ThisItem)
-                                    Size: =0
+                                    RadiusBottomLeft: =fxTheme.Radius.Md
+                                    RadiusBottomRight: =fxTheme.Radius.Md
+                                    RadiusTopLeft: =fxTheme.Radius.Md
+                                    RadiusTopRight: =fxTheme.Radius.Md
+                                    Size: =fxTheme.Size.Body
                                     Text: ="Đọc →"
                                     Width: =72
                                     ZIndex: =2
 
                             lblKnbRowTitle As modernText:
                                 BorderStyle: =""
-                                Color: =If(gblAppColorMode = "dark", RGBA(247, 248, 248, 1), RGBA(17, 24, 39, 1))
-                                Font: =""
-                                FontWeight: =FontWeight.Semibold
+                                Color: =fxPalette.TextPrimary
+                                Font: =fxTheme.Font.Family
+                                FontWeight: =fxTheme.Weight.Semibold
                                 Height: =36
                                 LayoutMaxHeight: =0
                                 LayoutMaxWidth: =0
@@ -411,18 +463,18 @@ scrKnowledge As screen:
                                 PaddingLeft: =0
                                 PaddingRight: =0
                                 PaddingTop: =0
-                                Size: =12
+                                Size: =fxTheme.Size.Label
                                 Text: =ThisItem.Title
                                 ZIndex: =2
 
                 conKnbDetailCard As groupContainer.horizontalAutoLayoutContainer:
-                    BorderColor: =If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(229, 231, 235, 1))
-                    BorderThickness: =1
-                    Fill: =If(gblAppColorMode = "dark", RGBA(24, 27, 34, 1), RGBA(255, 255, 255, 1))
+                    BorderColor: =fxPalette.Border
+                    BorderThickness: =fxTheme.Border.Thin
+                    Fill: =fxPalette.Surface
                     FillPortions: =3
                     LayoutAlignItems: =LayoutAlignItems.Stretch
                     LayoutDirection: =LayoutDirection.Vertical
-                    LayoutGap: =12
+                    LayoutGap: =fxTheme.Space.Sm
                     LayoutGridColumnMinWidth: =0
                     LayoutGridColumns: =6
                     LayoutGridRowMinHeight: =0
@@ -433,14 +485,14 @@ scrKnowledge As screen:
                     LayoutMinWidth: =360
                     LayoutMode: =LayoutMode.Auto
                     LayoutOverflowY: =LayoutOverflow.Scroll
-                    PaddingBottom: =18
-                    PaddingLeft: =22
-                    PaddingRight: =22
-                    PaddingTop: =18
-                    RadiusBottomLeft: =gblCardRadius
-                    RadiusBottomRight: =gblCardRadius
-                    RadiusTopLeft: =gblCardRadius
-                    RadiusTopRight: =gblCardRadius
+                    PaddingBottom: =fxTheme.Space.Lg
+                    PaddingLeft: =fxTheme.Space.Xl
+                    PaddingRight: =fxTheme.Space.Xl
+                    PaddingTop: =fxTheme.Space.Lg
+                    RadiusBottomLeft: =fxTheme.Radius.Card
+                    RadiusBottomRight: =fxTheme.Radius.Card
+                    RadiusTopLeft: =fxTheme.Radius.Card
+                    RadiusTopRight: =fxTheme.Radius.Card
                     ZIndex: =2
 
                     conKnbDetTop As groupContainer.horizontalAutoLayoutContainer:
@@ -463,22 +515,28 @@ scrKnowledge As screen:
 
                         bdgKnbDetCat As modernBadge:
                             AccessibleLabel: ="Danh mục bài viết"
+                            BorderColor: =fxPalette.BadgeInfoBorder
                             BorderStyle: =""
+                            BorderThickness: =fxTheme.Border.Thin
+                            Color: =fxPalette.BadgeInfoFg
                             Content: =Coalesce(varSelectedArticle.Category, "General")
-                            Font: =""
-                            Height: =24
+                            Fill: =fxPalette.BadgeInfoBg
+                            Font: =fxTheme.Font.Family
+                            FontWeight: =fxTheme.Weight.Semibold
+                            Height: =fxTheme.Comp.Badge.Height
                             Intent: =BadgeIntent.Informative
                             LayoutMaxHeight: =0
                             LayoutMaxWidth: =0
-                            Size: =0
+                            Size: =fxTheme.Size.Caption
                             Width: =140
                             ZIndex: =1
 
                         lblKnbDetUpdated As modernText:
                             Align: =Align.Right
                             BorderStyle: =""
-                            Color: =If(gblAppColorMode = "dark", RGBA(148, 163, 184, 1), RGBA(107, 114, 128, 1))
-                            Font: =""
+                            Color: =fxPalette.TextSecondary
+                            Font: =fxTheme.Font.Family
+                            FontWeight: =fxTheme.Weight.Normal
                             Height: =22
                             LayoutMaxHeight: =0
                             LayoutMaxWidth: =0
@@ -486,7 +544,7 @@ scrKnowledge As screen:
                             PaddingLeft: =0
                             PaddingRight: =0
                             PaddingTop: =0
-                            Size: =11
+                            Size: =fxTheme.Size.Caption
                             Text: |-
                                 ="Updated: " & Coalesce(varSelectedArticle.UpdatedAt, "-")
                             Width: =180
@@ -494,9 +552,9 @@ scrKnowledge As screen:
 
                     lblKnbDetTitle As modernText:
                         BorderStyle: =""
-                        Color: =If(gblAppColorMode = "dark", RGBA(247, 248, 248, 1), RGBA(17, 24, 39, 1))
-                        Font: =""
-                        FontWeight: =FontWeight.Bold
+                        Color: =fxPalette.TextPrimary
+                        Font: =fxTheme.Font.Family
+                        FontWeight: =fxTheme.Weight.Bold
                         Height: =44
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
@@ -504,14 +562,15 @@ scrKnowledge As screen:
                         PaddingLeft: =0
                         PaddingRight: =0
                         PaddingTop: =0
-                        Size: =17
+                        Size: =fxTheme.Size.Subtitle
                         Text: =Coalesce(varSelectedArticle.Title, "Chọn một bài viết ở danh sách bên trái")
                         ZIndex: =2
 
                     lblKnbDetSummary As modernText:
                         BorderStyle: =""
-                        Color: =If(gblAppColorMode = "dark", RGBA(203, 213, 225, 1), RGBA(75, 85, 99, 1))
-                        Font: =""
+                        Color: =fxPalette.TextSecondary
+                        Font: =fxTheme.Font.Family
+                        FontWeight: =fxTheme.Weight.Normal
                         Height: =44
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
@@ -519,15 +578,15 @@ scrKnowledge As screen:
                         PaddingLeft: =0
                         PaddingRight: =0
                         PaddingTop: =0
-                        Size: =13
+                        Size: =fxTheme.Size.Body
                         Text: =Coalesce(varSelectedArticle.Summary, "")
                         ZIndex: =3
 
                     lblKnbStepsHead As modernText:
                         BorderStyle: =""
-                        Color: =Coalesce(gblPrimaryColor, RGBA(94, 106, 210, 1))
-                        Font: =""
-                        FontWeight: =FontWeight.Bold
+                        Color: =fxPalette.Primary
+                        Font: =fxTheme.Font.Family
+                        FontWeight: =fxTheme.Weight.Bold
                         Height: =22
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
@@ -535,23 +594,33 @@ scrKnowledge As screen:
                         PaddingLeft: =0
                         PaddingRight: =0
                         PaddingTop: =0
-                        Size: =11
+                        Size: =fxTheme.Size.Caption
                         Text: ="CÁC BƯỚC HƯỚNG DẪN XỬ LÝ"
                         ZIndex: =4
 
                     txtKnbDetSteps As modernTextInput:
                         AccessibleLabel: ="Chi tiết hướng dẫn"
                         Appearance: =Appearance.FilledDarker
+                        BasePaletteColor: =fxPalette.Primary
+                        BorderColor: =fxPalette.BorderStrong
                         BorderStyle: =""
+                        Color: =fxPalette.TextPrimary
                         Default: =Coalesce(varSelectedArticle.Steps, "")
                         DisplayMode: =DisplayMode.View
+                        Fill: =fxPalette.InputBg
                         FillPortions: =1
-                        Font: =""
+                        Font: =fxTheme.Font.Family
+                        FontWeight: =fxTheme.Weight.Normal
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         LayoutMinHeight: =140
                         Placeholder: ="Enter text"
+                        RadiusBottomLeft: =fxTheme.Radius.Md
+                        RadiusBottomRight: =fxTheme.Radius.Md
+                        RadiusTopLeft: =fxTheme.Radius.Md
+                        RadiusTopRight: =fxTheme.Radius.Md
                         Required: =false
+                        Size: =fxTheme.Size.Body
                         TriggerOutput: =TriggerOutput.Keypress
                         Type: =TextInputType.Multiline
                         ValidationState: =ValidationState.None
@@ -577,10 +646,15 @@ scrKnowledge As screen:
 
                         btnKnbHelpful As modernButton:
                             AccessibleLabel: ="Đánh dấu bài viết hữu ích"
-                            Appearance: =ButtonAppearance.Secondary
+                            Appearance: =ButtonAppearance.Outline
+                            BasePaletteColor: =fxPalette.Primary
+                            BorderColor: =fxPalette.BorderStrong
                             BorderStyle: =""
-                            Font: =""
-                            Height: =34
+                            BorderThickness: =fxTheme.Border.Thin
+                            Color: =fxPalette.TextPrimary
+                            Font: =fxTheme.Font.Family
+                            FontWeight: =fxTheme.Weight.Semibold
+                            Height: =fxTheme.Comp.Control.Height
                             LayoutMaxHeight: =0
                             LayoutMaxWidth: =0
                             OnSelect: |-
@@ -596,24 +670,33 @@ scrKnowledge As screen:
                                     );
                                     Notify("Cảm ơn phản hồi của bạn!", NotificationType.Success)
                                 )
-                            Size: =0
+                            RadiusBottomLeft: =fxTheme.Radius.Md
+                            RadiusBottomRight: =fxTheme.Radius.Md
+                            RadiusTopLeft: =fxTheme.Radius.Md
+                            RadiusTopRight: =fxTheme.Radius.Md
+                            Size: =fxTheme.Size.Body
                             Text: ="👍 Hữu ích (" & Text(Coalesce(varSelectedArticle.HelpfulCount, 0)) & ")"
                             Width: =155
                             ZIndex: =1
 
                         btnKnbEscalateTicket As modernButton:
                             AccessibleLabel: ="Tạo Ticket theo danh mục bài viết"
-                            BasePaletteColor: =Coalesce(gblPrimaryColor, RGBA(94, 106, 210, 1))
+                            BasePaletteColor: =fxPalette.Primary
                             BorderStyle: =""
-                            Font: =""
-                            Height: =34
+                            Font: =fxTheme.Font.Family
+                            FontWeight: =fxTheme.Weight.Semibold
+                            Height: =fxTheme.Comp.Control.Height
                             LayoutMaxHeight: =0
                             LayoutMaxWidth: =0
                             OnSelect: |-
                                 =Set(varCreatePresetCategory, Coalesce(varSelectedArticle.Category, "Other"));
                                 Set(varCurrentModule, "CreateTicket");
                                 Navigate(scrCreateTicket, ScreenTransition.None)
-                            Size: =0
+                            RadiusBottomLeft: =fxTheme.Radius.Md
+                            RadiusBottomRight: =fxTheme.Radius.Md
+                            RadiusTopLeft: =fxTheme.Radius.Md
+                            RadiusTopRight: =fxTheme.Radius.Md
+                            Size: =fxTheme.Size.Body
                             Text: ="Chưa xử lý được? Tạo Ticket →"
                             Width: =225
                             ZIndex: =2

@@ -26,7 +26,15 @@ screen_permissions:
   agent_queue:
     requester: []
     it_agent: [ViewAssigned, ClaimUnassigned, UpdateProgress, ResolveTicket]
-    it_lead: [ViewAll, AssignAgent, ReassignAgent, UpdateProgress, ResolveTicket, OverrideSeverity]
+    it_lead:
+      [
+        ViewAll,
+        AssignAgent,
+        ReassignAgent,
+        UpdateProgress,
+        ResolveTicket,
+        OverrideSeverity,
+      ]
     admin: [ViewAll, AssignAgent, ReassignAgent, UpdateProgress, ResolveTicket]
 
   admin_settings:
@@ -44,3 +52,9 @@ sharepoint_list_security:
       Được phép đọc hàng đợi và cập nhật tiến độ, Resolution, Status trên các Ticket được phân công.
     service_account_flow_rule: >-
       Cloud Flows chạy qua Connection Reference của Service Account có toàn quyền cập nhật TicketID, mốc SLA và trạng thái hệ thống.
+
+  App_Theme:
+    all_users_rule: >-
+      Mọi người dùng nội bộ chỉ có quyền Read để Canvas App đọc cấu hình Design Tokens khi khởi động.
+    admin_rule: >-
+      Chỉ nhóm SharePoint Site Owners / "ITHD - Admins" có quyền Edit/Create bản ghi Theme mới và chuyển cờ IsActive.

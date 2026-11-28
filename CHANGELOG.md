@@ -7,6 +7,12 @@ Số phiên bản khớp trực tiếp với thẻ `<Version>` trong `product/IT
 
 ## [Unreleased]
 
+### Added — Hệ Design Tokens tập trung & Admin Theme Config (F007 — 2026-11-28)
+- Khai báo bộ biến Design Tokens dạng JSON tập trung trong `App.Formulas` (`fxThemeDefault`, `fxThemeDefaultJson`, `fxThemeSource`, `fxTheme`) và bảng màu động `gblPalette` trong `App.OnStart` cho **IT Help Desk Canvas App** (`ithd_ithelpdeskcanvasapp_49c5a`).
+- Loại bỏ hơn 1.200 giá trị hardcode (`RGBA`, `Padding`, `LayoutGap`, `Size`, `FontWeight`, `Radius`, `BorderThickness`, `Height`, `Font`) trên toàn bộ 6 màn hình và đồng bộ `cmpSideBar` với `fxTheme` & `gblPalette`.
+- Bổ sung tab **Design Tokens** trong `scrAdmin` gồm trình sửa mã màu Primary/Accent (có validate Hex), trình xem/sao chép JSON, nút xem thử tức thì, khôi phục mặc định, Live Preview và vị trí lưu lên SharePoint List `App Theme`.
+- Cập nhật đồng bộ hợp đồng `design-tokens.yaml`, `sp-app-theme.yaml`, `sharepoint/_index.yaml`, `env-variables.yaml` (`ithd_env_app_theme`), `security-matrix.yaml`, đặc tả `F007-design-tokens-theme-config.md` và bộ kiểm thử chấp nhận tương ứng.
+
 ### Changed — Kiến trúc Hybrid SPA-like (2026-11-28)
 - Tái cấu trúc toàn bộ **IT Help Desk Canvas App** (`ithd_ithelpdeskcanvasapp_49c5a`) theo **Kiến trúc Hybrid 6 Screen** (`scrHome`, `scrTicketList`, `scrTicketDetail`, `scrCreateTicket`, `scrKnowledge`, `scrAdmin`):
   - Chuẩn hóa State Management (`varCurrentModule`, `varTicketView`, `varTicketDetailTab`, `varAdminTab`, `varCurrentUser`, `varUserRole`, `varSelectedTicket`, `varSelectedAssignment`, `varIsLoading`, `varShowDialog`, `varDialogType`, `varIsEditMode`).

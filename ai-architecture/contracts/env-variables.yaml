@@ -35,3 +35,11 @@ planned_variables:
     parent_schema_name: ithd_env_site
     status: Planned (Phase 2)
     description: GUID của SharePoint List cấu hình Danh mục và định mức thời gian SLA.
+
+  - schema_name: ithd_env_app_theme
+    display_name: env_app_theme
+    type: DataSource (100000004)
+    parameter_key: table
+    parent_schema_name: ithd_env_site
+    status: ReadyToProvision (F007)
+    description: GUID của SharePoint List "App Theme" lưu JSON Design Tokens cho toàn App.

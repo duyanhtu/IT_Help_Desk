@@ -9,7 +9,279 @@
 App:
   Properties:
     Formulas: |-
-      =colLocations = Table(
+      =// ===================== ITHD DESIGN TOKENS (F003) =====================
+      // fxThemeDefault: bộ token mặc định dạng JSON-like (nguồn sự thật khi SharePoint chưa có cấu hình).
+      fxThemeDefault = {
+          meta: { name: "HPT Default", version: 1 },
+          brand: { title: "WESS" },
+          font: { family: "Segoe UI" },
+          weight: { bold: "Bold", semibold: "Semibold", normal: "Normal" },
+          density: { scale: 1 },
+          space: { xxxs: 2, xxs: 4, xs: 8, sm: 12, md: 16, lg: 20, xl: 24, xxl: 28 },
+          radius: { xs: 4, sm: 6, md: 8, lg: 12, card: 12, pill: 9999 },
+          border: { thin: 1 },
+          size: { caption: 11, label: 12, body: 13, title: 14, subtitle: 16, pageTitle: 18, display: 24 },
+          comp: {
+              control: { height: 36, heightSm: 30 },
+              badge: { height: 24 },
+              header: { height: 62 },
+              sidebar: { expanded: 160, collapsed: 70 }
+          },
+          light: {
+              appBg: "#F8F9FA", surface: "#FFFFFF", surfaceSubtle: "#F8F9FA", surfaceMuted: "#F1F5F9",
+              inputBg: "#FFFFFF", buttonSecondaryBg: "#FFFFFF",
+              border: "#E5E7EB", borderSoft: "#F1F5F9", borderStrong: "#D1D5DB",
+              textPrimary: "#111827", textLabel: "#111827", textBody: "#374151", textSecondary: "#6B7280",
+              primary: "#5E6AD2", primarySoft: "#EEF2FF", accent: "#F5B82E",
+              success: "#15803D", warning: "#D97706", warningText: "#B45309", danger: "#DC2626", dangerText: "#B91C1C",
+              badgePositiveBg: "#DCFCE7", badgePositiveFg: "#15803D", badgePositiveBorder: "#BBF7D0",
+              badgeCautionBg: "#FEF3C7", badgeCautionFg: "#B45309", badgeCautionBorder: "#FDE68A",
+              badgeCriticalBg: "#FEE2E2", badgeCriticalFg: "#B91C1C", badgeCriticalBorder: "#FECACA",
+              badgeInfoBg: "#EEF2FF", badgeInfoFg: "#4338CA", badgeInfoBorder: "#C7D2FE",
+              badgeNeutralBg: "#F1F5F9", badgeNeutralFg: "#475569", badgeNeutralBorder: "#E2E8F0",
+              overlay: "#0F172A59", overlayStrong: "#0F172A85",
+              navBg: "#F5F6F8", navText: "#1E293B", navHover: "#94A3B824", navPressed: "#94A3B83D"
+          },
+          dark: {
+              appBg: "#0B0D12", surface: "#13161F", surfaceSubtle: "#181C27", surfaceMuted: "#202636",
+              inputBg: "#171B26", buttonSecondaryBg: "#1C2130",
+              border: "#222736", borderSoft: "#1B202E", borderStrong: "#323B52",
+              textPrimary: "#F8FAFC", textLabel: "#E2E8F0", textBody: "#CBD5E1", textSecondary: "#94A3B8",
+              primary: "#6366F1", primarySoft: "#1A1F38", accent: "#F5B82E",
+              success: "#22C55E", warning: "#F59E0B", warningText: "#FBBF24", danger: "#EF4444", dangerText: "#F87171",
+              badgePositiveBg: "#112A22", badgePositiveFg: "#4ADE80", badgePositiveBorder: "#1D4D3B",
+              badgeCautionBg: "#2B210E", badgeCautionFg: "#FBBF24", badgeCautionBorder: "#594218",
+              badgeCriticalBg: "#2E1419", badgeCriticalFg: "#F87171", badgeCriticalBorder: "#66242E",
+              badgeInfoBg: "#1B223C", badgeInfoFg: "#93C5FD", badgeInfoBorder: "#2D3D6E",
+              badgeNeutralBg: "#1F2433", badgeNeutralFg: "#CBD5E1", badgeNeutralBorder: "#323B52",
+              overlay: "#0B0D1280", overlayStrong: "#0B0D12B3",
+              navBg: "#0F121A", navText: "#1E293B", navHover: "#94A3B824", navPressed: "#94A3B83D"
+          }
+      };
+      // Chuỗi JSON mặc định (dùng cho Khôi phục mặc định / Export trong tab Admin Giao diện).
+      fxThemeDefaultJson = JSON(fxThemeDefault, JSONFormat.IndentFour);
+      // fxThemeSource: cấu hình Admin (JSON) — sẽ đọc từ SharePoint list "App Theme" (IsActive = true) khi data source được kết nối.
+      fxThemeSource = ParseJSON("{}");
+      // fxTheme: bộ token có kiểu dùng cho toàn App & Component (cấu hình Admin ghi đè giá trị mặc định).
+      fxTheme = With(
+          { j: fxThemeSource, d: fxThemeDefault },
+          With(
+              { k: If(!IsBlank(j.density.scale), Value(j.density.scale), d.density.scale) },
+              {
+                  Name: If(!IsBlank(j.meta.name), Text(j.meta.name), d.meta.name),
+                  Version: If(!IsBlank(j.meta.version), Value(j.meta.version), d.meta.version),
+                  Brand: { Title: If(!IsBlank(j.brand.title), Text(j.brand.title), d.brand.title) },
+                  Font: {
+                      FamilyName: If(!IsBlank(j.font.family), Text(j.font.family), d.font.family),
+                      Family: Switch(
+                          If(!IsBlank(j.font.family), Text(j.font.family), d.font.family),
+                          "Lato", Font.Lato,
+                          "Arial", Font.Arial,
+                          "Open Sans", Font.'Open Sans',
+                          "Verdana", Font.Verdana,
+                          "Georgia", Font.Georgia,
+                          "Courier New", Font.'Courier New',
+                          Font.'Segoe UI'
+                      )
+                  },
+                  Weight: {
+                      Bold: Switch(If(!IsBlank(j.weight.bold), Text(j.weight.bold), d.weight.bold), "Semibold", FontWeight.Semibold, "Normal", FontWeight.Normal, "Lighter", FontWeight.Lighter, FontWeight.Bold),
+                      Semibold: Switch(If(!IsBlank(j.weight.semibold), Text(j.weight.semibold), d.weight.semibold), "Bold", FontWeight.Bold, "Normal", FontWeight.Normal, "Lighter", FontWeight.Lighter, FontWeight.Semibold),
+                      Normal: Switch(If(!IsBlank(j.weight.normal), Text(j.weight.normal), d.weight.normal), "Bold", FontWeight.Bold, "Semibold", FontWeight.Semibold, "Lighter", FontWeight.Lighter, FontWeight.Normal)
+                  },
+                  Density: k,
+                  Space: {
+                      None: 0,
+                      Xxxs: Round(If(!IsBlank(j.space.xxxs), Value(j.space.xxxs), d.space.xxxs) * k, 0),
+                      Xxs: Round(If(!IsBlank(j.space.xxs), Value(j.space.xxs), d.space.xxs) * k, 0),
+                      Xs: Round(If(!IsBlank(j.space.xs), Value(j.space.xs), d.space.xs) * k, 0),
+                      Sm: Round(If(!IsBlank(j.space.sm), Value(j.space.sm), d.space.sm) * k, 0),
+                      Md: Round(If(!IsBlank(j.space.md), Value(j.space.md), d.space.md) * k, 0),
+                      Lg: Round(If(!IsBlank(j.space.lg), Value(j.space.lg), d.space.lg) * k, 0),
+                      Xl: Round(If(!IsBlank(j.space.xl), Value(j.space.xl), d.space.xl) * k, 0),
+                      Xxl: Round(If(!IsBlank(j.space.xxl), Value(j.space.xxl), d.space.xxl) * k, 0)
+                  },
+                  Radius: {
+                      None: 0,
+                      Xs: If(!IsBlank(j.radius.xs), Value(j.radius.xs), d.radius.xs),
+                      Sm: If(!IsBlank(j.radius.sm), Value(j.radius.sm), d.radius.sm),
+                      Md: If(!IsBlank(j.radius.md), Value(j.radius.md), d.radius.md),
+                      Lg: If(!IsBlank(j.radius.lg), Value(j.radius.lg), d.radius.lg),
+                      Card: If(!IsBlank(j.radius.card), Value(j.radius.card), d.radius.card),
+                      Pill: If(!IsBlank(j.radius.pill), Value(j.radius.pill), d.radius.pill)
+                  },
+                  Border: { Thin: If(!IsBlank(j.border.thin), Value(j.border.thin), d.border.thin) },
+                  Size: {
+                      Caption: If(!IsBlank(j.size.caption), Value(j.size.caption), d.size.caption),
+                      Label: If(!IsBlank(j.size.label), Value(j.size.label), d.size.label),
+                      Body: If(!IsBlank(j.size.body), Value(j.size.body), d.size.body),
+                      Title: If(!IsBlank(j.size.title), Value(j.size.title), d.size.title),
+                      Subtitle: If(!IsBlank(j.size.subtitle), Value(j.size.subtitle), d.size.subtitle),
+                      PageTitle: If(!IsBlank(j.size.pageTitle), Value(j.size.pageTitle), d.size.pageTitle),
+                      Display: If(!IsBlank(j.size.display), Value(j.size.display), d.size.display)
+                  },
+                  Comp: {
+                      Control: {
+                          Height: If(!IsBlank(j.comp.control.height), Value(j.comp.control.height), d.comp.control.height),
+                          HeightSm: If(!IsBlank(j.comp.control.heightSm), Value(j.comp.control.heightSm), d.comp.control.heightSm)
+                      },
+                      Badge: { Height: If(!IsBlank(j.comp.badge.height), Value(j.comp.badge.height), d.comp.badge.height) },
+                      Header: { Height: If(!IsBlank(j.comp.header.height), Value(j.comp.header.height), d.comp.header.height) },
+                      SideBar: {
+                          Expanded: If(!IsBlank(j.comp.sidebar.expanded), Value(j.comp.sidebar.expanded), d.comp.sidebar.expanded),
+                          Collapsed: If(!IsBlank(j.comp.sidebar.collapsed), Value(j.comp.sidebar.collapsed), d.comp.sidebar.collapsed)
+                      }
+                  },
+                  Light: With(
+                      { p: j.light, q: d.light },
+                      {
+                          AppBg: If(!IsBlank(p.appBg), IfError(ColorValue(Text(p.appBg)), ColorValue(q.appBg)), ColorValue(q.appBg)),
+                          Surface: If(!IsBlank(p.surface), IfError(ColorValue(Text(p.surface)), ColorValue(q.surface)), ColorValue(q.surface)),
+                          SurfaceSubtle: If(!IsBlank(p.surfaceSubtle), IfError(ColorValue(Text(p.surfaceSubtle)), ColorValue(q.surfaceSubtle)), ColorValue(q.surfaceSubtle)),
+                          SurfaceMuted: If(!IsBlank(p.surfaceMuted), IfError(ColorValue(Text(p.surfaceMuted)), ColorValue(q.surfaceMuted)), ColorValue(q.surfaceMuted)),
+                          InputBg: If(!IsBlank(p.inputBg), IfError(ColorValue(Text(p.inputBg)), ColorValue(q.inputBg)), ColorValue(q.inputBg)),
+                          ButtonSecondaryBg: If(!IsBlank(p.buttonSecondaryBg), IfError(ColorValue(Text(p.buttonSecondaryBg)), ColorValue(q.buttonSecondaryBg)), ColorValue(q.buttonSecondaryBg)),
+                          Border: If(!IsBlank(p.border), IfError(ColorValue(Text(p.border)), ColorValue(q.border)), ColorValue(q.border)),
+                          BorderSoft: If(!IsBlank(p.borderSoft), IfError(ColorValue(Text(p.borderSoft)), ColorValue(q.borderSoft)), ColorValue(q.borderSoft)),
+                          BorderStrong: If(!IsBlank(p.borderStrong), IfError(ColorValue(Text(p.borderStrong)), ColorValue(q.borderStrong)), ColorValue(q.borderStrong)),
+                          TextPrimary: If(!IsBlank(p.textPrimary), IfError(ColorValue(Text(p.textPrimary)), ColorValue(q.textPrimary)), ColorValue(q.textPrimary)),
+                          TextLabel: If(!IsBlank(p.textLabel), IfError(ColorValue(Text(p.textLabel)), ColorValue(q.textLabel)), ColorValue(q.textLabel)),
+                          TextBody: If(!IsBlank(p.textBody), IfError(ColorValue(Text(p.textBody)), ColorValue(q.textBody)), ColorValue(q.textBody)),
+                          TextSecondary: If(!IsBlank(p.textSecondary), IfError(ColorValue(Text(p.textSecondary)), ColorValue(q.textSecondary)), ColorValue(q.textSecondary)),
+                          Primary: If(!IsBlank(p.primary), IfError(ColorValue(Text(p.primary)), ColorValue(q.primary)), ColorValue(q.primary)),
+                          PrimarySoft: If(!IsBlank(p.primarySoft), IfError(ColorValue(Text(p.primarySoft)), ColorValue(q.primarySoft)), ColorValue(q.primarySoft)),
+                          Accent: If(!IsBlank(p.accent), IfError(ColorValue(Text(p.accent)), ColorValue(q.accent)), ColorValue(q.accent)),
+                          AccentHex: If(!IsBlank(p.accent), Text(p.accent), q.accent),
+                          Success: If(!IsBlank(p.success), IfError(ColorValue(Text(p.success)), ColorValue(q.success)), ColorValue(q.success)),
+                          Warning: If(!IsBlank(p.warning), IfError(ColorValue(Text(p.warning)), ColorValue(q.warning)), ColorValue(q.warning)),
+                          WarningText: If(!IsBlank(p.warningText), IfError(ColorValue(Text(p.warningText)), ColorValue(q.warningText)), ColorValue(q.warningText)),
+                          Danger: If(!IsBlank(p.danger), IfError(ColorValue(Text(p.danger)), ColorValue(q.danger)), ColorValue(q.danger)),
+                          DangerText: If(!IsBlank(p.dangerText), IfError(ColorValue(Text(p.dangerText)), ColorValue(q.dangerText)), ColorValue(q.dangerText)),
+                          BadgePositiveBg: If(!IsBlank(p.badgePositiveBg), IfError(ColorValue(Text(p.badgePositiveBg)), ColorValue(q.badgePositiveBg)), ColorValue(q.badgePositiveBg)),
+                          BadgePositiveFg: If(!IsBlank(p.badgePositiveFg), IfError(ColorValue(Text(p.badgePositiveFg)), ColorValue(q.badgePositiveFg)), ColorValue(q.badgePositiveFg)),
+                          BadgePositiveBorder: If(!IsBlank(p.badgePositiveBorder), IfError(ColorValue(Text(p.badgePositiveBorder)), ColorValue(q.badgePositiveBorder)), ColorValue(q.badgePositiveBorder)),
+                          BadgeCautionBg: If(!IsBlank(p.badgeCautionBg), IfError(ColorValue(Text(p.badgeCautionBg)), ColorValue(q.badgeCautionBg)), ColorValue(q.badgeCautionBg)),
+                          BadgeCautionFg: If(!IsBlank(p.badgeCautionFg), IfError(ColorValue(Text(p.badgeCautionFg)), ColorValue(q.badgeCautionFg)), ColorValue(q.badgeCautionFg)),
+                          BadgeCautionBorder: If(!IsBlank(p.badgeCautionBorder), IfError(ColorValue(Text(p.badgeCautionBorder)), ColorValue(q.badgeCautionBorder)), ColorValue(q.badgeCautionBorder)),
+                          BadgeCriticalBg: If(!IsBlank(p.badgeCriticalBg), IfError(ColorValue(Text(p.badgeCriticalBg)), ColorValue(q.badgeCriticalBg)), ColorValue(q.badgeCriticalBg)),
+                          BadgeCriticalFg: If(!IsBlank(p.badgeCriticalFg), IfError(ColorValue(Text(p.badgeCriticalFg)), ColorValue(q.badgeCriticalFg)), ColorValue(q.badgeCriticalFg)),
+                          BadgeCriticalBorder: If(!IsBlank(p.badgeCriticalBorder), IfError(ColorValue(Text(p.badgeCriticalBorder)), ColorValue(q.badgeCriticalBorder)), ColorValue(q.badgeCriticalBorder)),
+                          BadgeInfoBg: If(!IsBlank(p.badgeInfoBg), IfError(ColorValue(Text(p.badgeInfoBg)), ColorValue(q.badgeInfoBg)), ColorValue(q.badgeInfoBg)),
+                          BadgeInfoFg: If(!IsBlank(p.badgeInfoFg), IfError(ColorValue(Text(p.badgeInfoFg)), ColorValue(q.badgeInfoFg)), ColorValue(q.badgeInfoFg)),
+                          BadgeInfoBorder: If(!IsBlank(p.badgeInfoBorder), IfError(ColorValue(Text(p.badgeInfoBorder)), ColorValue(q.badgeInfoBorder)), ColorValue(q.badgeInfoBorder)),
+                          BadgeNeutralBg: If(!IsBlank(p.badgeNeutralBg), IfError(ColorValue(Text(p.badgeNeutralBg)), ColorValue(q.badgeNeutralBg)), ColorValue(q.badgeNeutralBg)),
+                          BadgeNeutralFg: If(!IsBlank(p.badgeNeutralFg), IfError(ColorValue(Text(p.badgeNeutralFg)), ColorValue(q.badgeNeutralFg)), ColorValue(q.badgeNeutralFg)),
+                          BadgeNeutralBorder: If(!IsBlank(p.badgeNeutralBorder), IfError(ColorValue(Text(p.badgeNeutralBorder)), ColorValue(q.badgeNeutralBorder)), ColorValue(q.badgeNeutralBorder)),
+                          Overlay: If(!IsBlank(p.overlay), IfError(ColorValue(Text(p.overlay)), ColorValue(q.overlay)), ColorValue(q.overlay)),
+                          OverlayStrong: If(!IsBlank(p.overlayStrong), IfError(ColorValue(Text(p.overlayStrong)), ColorValue(q.overlayStrong)), ColorValue(q.overlayStrong)),
+                          NavBg: If(!IsBlank(p.navBg), IfError(ColorValue(Text(p.navBg)), ColorValue(q.navBg)), ColorValue(q.navBg)),
+                          NavText: If(!IsBlank(p.navText), IfError(ColorValue(Text(p.navText)), ColorValue(q.navText)), ColorValue(q.navText)),
+                          NavHover: If(!IsBlank(p.navHover), IfError(ColorValue(Text(p.navHover)), ColorValue(q.navHover)), ColorValue(q.navHover)),
+                          NavPressed: If(!IsBlank(p.navPressed), IfError(ColorValue(Text(p.navPressed)), ColorValue(q.navPressed)), ColorValue(q.navPressed))
+                      }
+                  ),
+                  Dark: With(
+                      { p: j.dark, q: d.dark },
+                      {
+                          AppBg: If(!IsBlank(p.appBg), IfError(ColorValue(Text(p.appBg)), ColorValue(q.appBg)), ColorValue(q.appBg)),
+                          Surface: If(!IsBlank(p.surface), IfError(ColorValue(Text(p.surface)), ColorValue(q.surface)), ColorValue(q.surface)),
+                          SurfaceSubtle: If(!IsBlank(p.surfaceSubtle), IfError(ColorValue(Text(p.surfaceSubtle)), ColorValue(q.surfaceSubtle)), ColorValue(q.surfaceSubtle)),
+                          SurfaceMuted: If(!IsBlank(p.surfaceMuted), IfError(ColorValue(Text(p.surfaceMuted)), ColorValue(q.surfaceMuted)), ColorValue(q.surfaceMuted)),
+                          InputBg: If(!IsBlank(p.inputBg), IfError(ColorValue(Text(p.inputBg)), ColorValue(q.inputBg)), ColorValue(q.inputBg)),
+                          ButtonSecondaryBg: If(!IsBlank(p.buttonSecondaryBg), IfError(ColorValue(Text(p.buttonSecondaryBg)), ColorValue(q.buttonSecondaryBg)), ColorValue(q.buttonSecondaryBg)),
+                          Border: If(!IsBlank(p.border), IfError(ColorValue(Text(p.border)), ColorValue(q.border)), ColorValue(q.border)),
+                          BorderSoft: If(!IsBlank(p.borderSoft), IfError(ColorValue(Text(p.borderSoft)), ColorValue(q.borderSoft)), ColorValue(q.borderSoft)),
+                          BorderStrong: If(!IsBlank(p.borderStrong), IfError(ColorValue(Text(p.borderStrong)), ColorValue(q.borderStrong)), ColorValue(q.borderStrong)),
+                          TextPrimary: If(!IsBlank(p.textPrimary), IfError(ColorValue(Text(p.textPrimary)), ColorValue(q.textPrimary)), ColorValue(q.textPrimary)),
+                          TextLabel: If(!IsBlank(p.textLabel), IfError(ColorValue(Text(p.textLabel)), ColorValue(q.textLabel)), ColorValue(q.textLabel)),
+                          TextBody: If(!IsBlank(p.textBody), IfError(ColorValue(Text(p.textBody)), ColorValue(q.textBody)), ColorValue(q.textBody)),
+                          TextSecondary: If(!IsBlank(p.textSecondary), IfError(ColorValue(Text(p.textSecondary)), ColorValue(q.textSecondary)), ColorValue(q.textSecondary)),
+                          Primary: If(!IsBlank(p.primary), IfError(ColorValue(Text(p.primary)), ColorValue(q.primary)), ColorValue(q.primary)),
+                          PrimarySoft: If(!IsBlank(p.primarySoft), IfError(ColorValue(Text(p.primarySoft)), ColorValue(q.primarySoft)), ColorValue(q.primarySoft)),
+                          Accent: If(!IsBlank(p.accent), IfError(ColorValue(Text(p.accent)), ColorValue(q.accent)), ColorValue(q.accent)),
+                          AccentHex: If(!IsBlank(p.accent), Text(p.accent), q.accent),
+                          Success: If(!IsBlank(p.success), IfError(ColorValue(Text(p.success)), ColorValue(q.success)), ColorValue(q.success)),
+                          Warning: If(!IsBlank(p.warning), IfError(ColorValue(Text(p.warning)), ColorValue(q.warning)), ColorValue(q.warning)),
+                          WarningText: If(!IsBlank(p.warningText), IfError(ColorValue(Text(p.warningText)), ColorValue(q.warningText)), ColorValue(q.warningText)),
+                          Danger: If(!IsBlank(p.danger), IfError(ColorValue(Text(p.danger)), ColorValue(q.danger)), ColorValue(q.danger)),
+                          DangerText: If(!IsBlank(p.dangerText), IfError(ColorValue(Text(p.dangerText)), ColorValue(q.dangerText)), ColorValue(q.dangerText)),
+                          BadgePositiveBg: If(!IsBlank(p.badgePositiveBg), IfError(ColorValue(Text(p.badgePositiveBg)), ColorValue(q.badgePositiveBg)), ColorValue(q.badgePositiveBg)),
+                          BadgePositiveFg: If(!IsBlank(p.badgePositiveFg), IfError(ColorValue(Text(p.badgePositiveFg)), ColorValue(q.badgePositiveFg)), ColorValue(q.badgePositiveFg)),
+                          BadgePositiveBorder: If(!IsBlank(p.badgePositiveBorder), IfError(ColorValue(Text(p.badgePositiveBorder)), ColorValue(q.badgePositiveBorder)), ColorValue(q.badgePositiveBorder)),
+                          BadgeCautionBg: If(!IsBlank(p.badgeCautionBg), IfError(ColorValue(Text(p.badgeCautionBg)), ColorValue(q.badgeCautionBg)), ColorValue(q.badgeCautionBg)),
+                          BadgeCautionFg: If(!IsBlank(p.badgeCautionFg), IfError(ColorValue(Text(p.badgeCautionFg)), ColorValue(q.badgeCautionFg)), ColorValue(q.badgeCautionFg)),
+                          BadgeCautionBorder: If(!IsBlank(p.badgeCautionBorder), IfError(ColorValue(Text(p.badgeCautionBorder)), ColorValue(q.badgeCautionBorder)), ColorValue(q.badgeCautionBorder)),
+                          BadgeCriticalBg: If(!IsBlank(p.badgeCriticalBg), IfError(ColorValue(Text(p.badgeCriticalBg)), ColorValue(q.badgeCriticalBg)), ColorValue(q.badgeCriticalBg)),
+                          BadgeCriticalFg: If(!IsBlank(p.badgeCriticalFg), IfError(ColorValue(Text(p.badgeCriticalFg)), ColorValue(q.badgeCriticalFg)), ColorValue(q.badgeCriticalFg)),
+                          BadgeCriticalBorder: If(!IsBlank(p.badgeCriticalBorder), IfError(ColorValue(Text(p.badgeCriticalBorder)), ColorValue(q.badgeCriticalBorder)), ColorValue(q.badgeCriticalBorder)),
+                          BadgeInfoBg: If(!IsBlank(p.badgeInfoBg), IfError(ColorValue(Text(p.badgeInfoBg)), ColorValue(q.badgeInfoBg)), ColorValue(q.badgeInfoBg)),
+                          BadgeInfoFg: If(!IsBlank(p.badgeInfoFg), IfError(ColorValue(Text(p.badgeInfoFg)), ColorValue(q.badgeInfoFg)), ColorValue(q.badgeInfoFg)),
+                          BadgeInfoBorder: If(!IsBlank(p.badgeInfoBorder), IfError(ColorValue(Text(p.badgeInfoBorder)), ColorValue(q.badgeInfoBorder)), ColorValue(q.badgeInfoBorder)),
+                          BadgeNeutralBg: If(!IsBlank(p.badgeNeutralBg), IfError(ColorValue(Text(p.badgeNeutralBg)), ColorValue(q.badgeNeutralBg)), ColorValue(q.badgeNeutralBg)),
+                          BadgeNeutralFg: If(!IsBlank(p.badgeNeutralFg), IfError(ColorValue(Text(p.badgeNeutralFg)), ColorValue(q.badgeNeutralFg)), ColorValue(q.badgeNeutralFg)),
+                          BadgeNeutralBorder: If(!IsBlank(p.badgeNeutralBorder), IfError(ColorValue(Text(p.badgeNeutralBorder)), ColorValue(q.badgeNeutralBorder)), ColorValue(q.badgeNeutralBorder)),
+                          Overlay: If(!IsBlank(p.overlay), IfError(ColorValue(Text(p.overlay)), ColorValue(q.overlay)), ColorValue(q.overlay)),
+                          OverlayStrong: If(!IsBlank(p.overlayStrong), IfError(ColorValue(Text(p.overlayStrong)), ColorValue(q.overlayStrong)), ColorValue(q.overlayStrong)),
+                          NavBg: If(!IsBlank(p.navBg), IfError(ColorValue(Text(p.navBg)), ColorValue(q.navBg)), ColorValue(q.navBg)),
+                          NavText: If(!IsBlank(p.navText), IfError(ColorValue(Text(p.navText)), ColorValue(q.navText)), ColorValue(q.navText)),
+                          NavHover: If(!IsBlank(p.navHover), IfError(ColorValue(Text(p.navHover)), ColorValue(q.navHover)), ColorValue(q.navHover)),
+                          NavPressed: If(!IsBlank(p.navPressed), IfError(ColorValue(Text(p.navPressed)), ColorValue(q.navPressed)), ColorValue(q.navPressed))
+                      }
+                  )
+              }
+          )
+      );
+      // fxPalette: bảng màu động (Google Stitch Dark & Light), tự động cập nhật theo gblAppColorMode trên toàn bộ App.
+      fxPalette = With(
+          { _base: If(Lower(Coalesce(gblAppColorMode, "light")) = "dark", fxTheme.Dark, fxTheme.Light) },
+          {
+              AppBg: _base.AppBg,
+              Surface: _base.Surface,
+              SurfaceSubtle: _base.SurfaceSubtle,
+              SurfaceMuted: _base.SurfaceMuted,
+              InputBg: _base.InputBg,
+              ButtonSecondaryBg: _base.ButtonSecondaryBg,
+              Border: _base.Border,
+              BorderSoft: _base.BorderSoft,
+              BorderStrong: _base.BorderStrong,
+              TextPrimary: _base.TextPrimary,
+              TextLabel: _base.TextLabel,
+              TextBody: _base.TextBody,
+              TextSecondary: _base.TextSecondary,
+              Primary: If(!IsBlank(gblOverridePrimaryHex), IfError(ColorValue(gblOverridePrimaryHex), _base.Primary), _base.Primary),
+              PrimarySoft: _base.PrimarySoft,
+              Accent: If(!IsBlank(gblOverrideAccentHex), IfError(ColorValue(gblOverrideAccentHex), _base.Accent), _base.Accent),
+              AccentHex: If(!IsBlank(gblOverrideAccentHex), gblOverrideAccentHex, _base.AccentHex),
+              Success: _base.Success,
+              Warning: _base.Warning,
+              WarningText: _base.WarningText,
+              Danger: _base.Danger,
+              DangerText: _base.DangerText,
+              BadgePositiveBg: _base.BadgePositiveBg,
+              BadgePositiveFg: _base.BadgePositiveFg,
+              BadgePositiveBorder: _base.BadgePositiveBorder,
+              BadgeCautionBg: _base.BadgeCautionBg,
+              BadgeCautionFg: _base.BadgeCautionFg,
+              BadgeCautionBorder: _base.BadgeCautionBorder,
+              BadgeCriticalBg: _base.BadgeCriticalBg,
+              BadgeCriticalFg: _base.BadgeCriticalFg,
+              BadgeCriticalBorder: _base.BadgeCriticalBorder,
+              BadgeInfoBg: _base.BadgeInfoBg,
+              BadgeInfoFg: _base.BadgeInfoFg,
+              BadgeInfoBorder: _base.BadgeInfoBorder,
+              BadgeNeutralBg: _base.BadgeNeutralBg,
+              BadgeNeutralFg: _base.BadgeNeutralFg,
+              BadgeNeutralBorder: _base.BadgeNeutralBorder,
+              Overlay: _base.Overlay,
+              OverlayStrong: _base.OverlayStrong,
+              NavBg: _base.NavBg,
+              NavText: _base.NavText,
+              NavHover: _base.NavHover,
+              NavPressed: _base.NavPressed
+          }
+      );
+      // ===================== END DESIGN TOKENS =====================
+      colLocations = Table(
           { Code: "HCM-HQ", Name: "HPT Tower - Tầng 5 (HCM)", Building: "HPT Tower" },
           { Code: "HCM-L3", Name: "HPT Tower - Tầng 3 (HCM)", Building: "HPT Tower" },
           { Code: "HN-BR", Name: "Chi nhánh Hà Nội", Building: "HPT Hanoi" },
@@ -48,11 +320,8 @@ App:
       Set(varDialogType, "");
       Set(varIsEditMode, false);
       Set(gblAppColorMode, "light");
-      Set(gblAccentColor, RGBA(245, 184, 46, 1));
-      Set(gblAccentHex, "#F5B82E");
-      Set(gblPrimaryColor, RGBA(94, 106, 210, 1));
-      Set(gblCardRadius, 12);
-      Set(gblBrandTitle, "WESS");
+      Set(gblOverridePrimaryHex, "");
+      Set(gblOverrideAccentHex, "");
       Concurrent(
           ClearCollect(
               colSLAMatrix,

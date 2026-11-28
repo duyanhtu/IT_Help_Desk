@@ -19,6 +19,13 @@ lists:
     contract_file: ai-architecture/contracts/sharepoint/sp-categories-sla.yaml
     role: Bảng danh mục chuẩn hóa Category, Severity và định mức phút phản hồi/xử lý SLA.
 
+  - key: sp-app-theme
+    display_name: App Theme
+    env_variable: ithd_env_app_theme
+    status: ReadyToProvision
+    contract_file: ai-architecture/contracts/sharepoint/sp-app-theme.yaml
+    role: Bảng cấu hình Design Tokens dạng JSON cho toàn bộ Canvas App & Component Library (Admin cấu hình 1 nơi áp dụng toàn App).
+
 relationships:
   - from_list: IT Support Ticket
     from_column: Category

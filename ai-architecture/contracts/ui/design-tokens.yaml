@@ -1,61 +1,172 @@
-# Design Tokens chuẩn dùng chung giữa Canvas Apps và Component Library
-# Đồng bộ 1-1 với DESIGN.md v2.0 (VoltAgent awesome-design-md: Linear + Cal.com + Power Apps Fluent)
+# Design Tokens chuẩn dùng chung giữa Canvas Apps và Component Library (F007)
+# Design Tokens chuẩn dùng chung giữa Canvas Apps và Component Library (F007)
+# Đồng bộ 1-1 với App.Formulas (fxThemeDefault / fxTheme / fxPalette) — phong cách Google Stitch Dark & Linear/Cal Light
+runtime_binding:
+  formulas_default: fxThemeDefault
+  formulas_default_json: fxThemeDefaultJson
+  formulas_source: fxThemeSource
+  formulas_typed: fxTheme
+  formulas_reactive_palette: fxPalette
+  color_mode_variable: gblAppColorMode
+  override_variables: [gblOverridePrimaryHex, gblOverrideAccentHex]
+  sharepoint_list: "App Theme"
+  sharepoint_env_var: ithd_env_app_theme
+
 brand:
   name: HPT IT Help Desk
-  primary_hex: "#5E6AD2"
-  primary_rgba: "RGBA(94, 106, 210, 1)"
-  ink_cta_hex: "#111827"
-  ink_cta_rgba: "RGBA(17, 24, 39, 1)"
+  title: WESS
+  primary_light_hex: "#5E6AD2"
+  primary_dark_hex: "#6366F1"
   accent_hex: "#F5B82E"
-  accent_rgba: "RGBA(245, 184, 46, 1)"
+
+font:
+  family: "Segoe UI"
+  weights:
+    bold: Bold
+    semibold: Semibold
+    normal: Normal
+
+density:
+  default_scale: 1
+  presets:
+    compact: 0.85
+    standard: 1.0
+    comfortable: 1.15
+
+space:
+  none: 0
+  xxxs: 2
+  xxs: 4
+  xs: 8
+  sm: 12
+  md: 16
+  lg: 20
+  xl: 24
+  xxl: 28
+
+radius:
+  none: 0
+  xs: 4
+  sm: 6
+  md: 8
+  lg: 12
+  card: 12
+  pill: 9999
+
+border:
+  thin: 1
+
+size:
+  caption: 11
+  label: 12
+  body: 13
+  title: 14
+  subtitle: 16
+  pageTitle: 18
+  display: 24
+
+comp:
+  control:
+    height: 36
+    heightSm: 30
+  badge:
+    height: 24
+  header:
+    height: 62
+  sidebar:
+    expanded: 160
+    collapsed: 70
 
 themes:
-  linear_cal_hybrid:
+  light:
     mode_key: "light"
-    sidebar_canvas: "RGBA(245, 246, 248, 1)"    # #F5F6F8 (cmpSideBar.NavBG)
-    sidebar_surface: "RGBA(255, 255, 255, 1)"   # #FFFFFF (conMenuRowPill Active)
-    sidebar_hairline: "RGBA(229, 231, 235, 1)"  # #E5E7EB
-    sidebar_ink: "RGBA(30, 41, 59, 1)"          # #1E293B (cmpSideBar.TextColor)
-    sidebar_muted: "RGBA(100, 116, 139, 1)"     # #64748B
-    app_background: "RGBA(248, 249, 250, 1)"    # #F8F9FA
-    surface_card_bg: "RGBA(255, 255, 255, 1)"   # #FFFFFF
-    surface_subtle: "RGBA(243, 244, 246, 1)"    # #F3F4F6
-    text_primary: "RGBA(17, 24, 39, 1)"         # #111827
-    text_secondary: "RGBA(107, 114, 128, 1)"    # #6B7280
-    border_hairline: "RGBA(229, 231, 235, 1)"   # #E5E7EB
-    border_soft: "RGBA(241, 245, 249, 1)"       # #F1F5F9
+    appBg: "#F8F9FA"
+    surface: "#FFFFFF"
+    surfaceSubtle: "#F8F9FA"
+    surfaceMuted: "#F1F5F9"
+    inputBg: "#FFFFFF"
+    inputText: "#111827"
+    buttonSecondaryBg: "#FFFFFF"
+    border: "#E5E7EB"
+    borderSoft: "#F1F5F9"
+    borderStrong: "#D1D5DB"
+    textPrimary: "#111827"
+    textLabel: "#111827"
+    textBody: "#374151"
+    textSecondary: "#6B7280"
+    primary: "#5E6AD2"
+    primarySoft: "#EEF2FF"
+    accent: "#F5B82E"
+    success: "#15803D"
+    warning: "#D97706"
+    warningText: "#B45309"
+    danger: "#DC2626"
+    dangerText: "#B91C1C"
+    badgePositiveBg: "#DCFCE7"
+    badgePositiveFg: "#15803D"
+    badgePositiveBorder: "#BBF7D0"
+    badgeCautionBg: "#FEF3C7"
+    badgeCautionFg: "#B45309"
+    badgeCautionBorder: "#FDE68A"
+    badgeCriticalBg: "#FEE2E2"
+    badgeCriticalFg: "#B91C1C"
+    badgeCriticalBorder: "#FECACA"
+    badgeInfoBg: "#EEF2FF"
+    badgeInfoFg: "#4338CA"
+    badgeInfoBorder: "#C7D2FE"
+    badgeNeutralBg: "#F1F5F9"
+    badgeNeutralFg: "#475569"
+    badgeNeutralBorder: "#E2E8F0"
+    overlay: "#0F172A59"
+    overlayStrong: "#0F172A85"
+    navBg: "#F5F6F8"
+    navText: "#1E293B"
+    navHover: "#94A3B824"
+    navPressed: "#94A3B83D"
 
   dark:
     mode_key: "dark"
-    app_background: "RGBA(15, 23, 42, 1)"       # #0F172A
-    surface_nav_bg: "RGBA(23, 25, 35, 1)"       # #171923 (cmpSideBar Dark Fill)
-    surface_card_bg: "RGBA(38, 43, 58, 1)"      # #262B3A (conMenuRowPill Dark Active)
-    text_primary: "RGBA(248, 250, 252, 1)"      # #F8FAFC
-    text_secondary: "RGBA(148, 163, 184, 1)"    # #94A3B8
-    border_hairline: "RGBA(51, 65, 85, 1)"      # #334155
-
-semantic_status_colors:
-  draft_bg: "RGBA(243, 244, 246, 1)"
-  draft_fg: "RGBA(75, 85, 99, 1)"
-  pending_bg: "RGBA(254, 243, 199, 1)"
-  pending_fg: "RGBA(180, 83, 9, 1)"
-  assigned_bg: "RGBA(238, 242, 255, 1)"
-  assigned_fg: "RGBA(67, 56, 202, 1)"
-  success_bg: "RGBA(220, 252, 231, 1)"
-  success_fg: "RGBA(21, 128, 61, 1)"
-  danger_bg: "RGBA(254, 226, 226, 1)"
-  danger_fg: "RGBA(185, 28, 28, 1)"
-
-layout_metrics:
-  canvas_width: 1527
-  canvas_height: 629
-  sidebar_expanded_width: 160
-  sidebar_collapsed_width: 70
-  header_height: 60
-  content_padding_x: 28
-  content_padding_y: 18
-  control_border_radius: 8
-  card_border_radius: 12
-  pill_border_radius: 9999
-  button_height_default: 36
-  font_family: "Segoe UI"
+    style_reference: "Google Stitch Dark"
+    appBg: "#0B0D12"
+    surface: "#13161F"
+    surfaceSubtle: "#181C27"
+    surfaceMuted: "#202636"
+    inputBg: "#CBD5E1"
+    inputText: "#0F172A"
+    buttonSecondaryBg: "#1C2130"
+    border: "#2B3347"
+    borderSoft: "#262E42"
+    borderStrong: "#3E4A66"
+    textPrimary: "#F8FAFC"
+    textLabel: "#E2E8F0"
+    textBody: "#CBD5E1"
+    textSecondary: "#94A3B8"
+    primary: "#6366F1"
+    primarySoft: "#1A1F38"
+    accent: "#F5B82E"
+    success: "#22C55E"
+    warning: "#F59E0B"
+    warningText: "#FBBF24"
+    danger: "#EF4444"
+    dangerText: "#F87171"
+    badgePositiveBg: "#112A22"
+    badgePositiveFg: "#4ADE80"
+    badgePositiveBorder: "#1D4D3B"
+    badgeCautionBg: "#2B210E"
+    badgeCautionFg: "#FBBF24"
+    badgeCautionBorder: "#594218"
+    badgeCriticalBg: "#2E1419"
+    badgeCriticalFg: "#F87171"
+    badgeCriticalBorder: "#66242E"
+    badgeInfoBg: "#1B223C"
+    badgeInfoFg: "#93C5FD"
+    badgeInfoBorder: "#2D3D6E"
+    badgeNeutralBg: "#1F2433"
+    badgeNeutralFg: "#CBD5E1"
+    badgeNeutralBorder: "#323B52"
+    overlay: "#0B0D1280"
+    overlayStrong: "#0B0D12B3"
+    navBg: "#0F121A"
+    navText: "#1E293B"
+    navHover: "#94A3B824"
+    navPressed: "#94A3B83D"

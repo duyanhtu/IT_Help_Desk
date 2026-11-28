@@ -1,18 +1,17 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <CanvasApp xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <Name>ithd_ithelpdeskcanvasapp_49c5a</Name>
-  <AppVersion>2026-11-28T02:33:28Z</AppVersion>
+  <AppVersion>2026-11-28T07:48:04Z</AppVersion>
   <Status>Ready</Status>
   <CreatedByClientVersion>3.26103.35.0</CreatedByClientVersion>
   <MinClientVersion>3.26103.35.0</MinClientVersion>
-  <Tags>{"primaryDeviceWidth":"1527","primaryDeviceHeight":"629","supportsPortrait":"true","supportsLandscape":"true","primaryFormFactor":"Tablet","showStatusBar":"false","publisherVersion":"3.26103.35","minimumRequiredApiVersion":"2.2.0","hasComponent":"true","hasUnlockedComponent":"false","isUnifiedRootApp":"false","m365CopilotSettingValue":"0","coauthoringEnabled":"true","multipleWritersEnabled":"true","acceptedCoauthoringTerms":"true","sienaVersion":"20261127T034434Z-3.26103.35.0"}</Tags>
+  <Tags>{"primaryDeviceWidth":"1527","primaryDeviceHeight":"629","supportsPortrait":"true","supportsLandscape":"true","primaryFormFactor":"Tablet","showStatusBar":"false","publisherVersion":"3.26103.35","minimumRequiredApiVersion":"2.2.0","hasComponent":"true","hasUnlockedComponent":"false","isUnifiedRootApp":"false","m365CopilotSettingValue":"0","coauthoringEnabled":"true","multipleWritersEnabled":"true","acceptedCoauthoringTerms":"true","sienaVersion":"20261128T063124Z-3.26103.35.0"}</Tags>
   <IsCdsUpgraded>0</IsCdsUpgraded>
   <GalleryItemId xsi:nil="true"></GalleryItemId>
   <BackgroundColor>RGBA(0,176,240,1)</BackgroundColor>
   <DisplayName>IT Help Desk Canvas App</DisplayName>
   <Description>Published IT_Help_Desk_Canvas_App 
-Version 1.0.0.0 - 28/11/2026 09:33
-- Thiết kế lại 6 màn hình theo Hybrid Screen</Description>
+Version 1.0.0.0 - 28/11/2026 14:48</Description>
   <CommitMessage>Save app with description provided in publish dialog.</CommitMessage>
   <Publisher></Publisher>
   <AuthorizationReferences>[]</AuthorizationReferences>

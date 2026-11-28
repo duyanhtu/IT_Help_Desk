@@ -1,0 +1,53 @@
+# Hợp đồng SharePoint List: App Theme (Cấu hình Design Tokens toàn App)
+list:
+  display_name: App Theme
+  internal_name: AppTheme
+  site_env_variable: ithd_env_site
+  table_env_variable: ithd_env_app_theme
+  dev_site_url: "https://hptvn.sharepoint.com/teams/Research_Agent"
+  status: ReadyToProvision
+  purpose: >-
+    Lưu trữ cấu hình Design Tokens dạng JSON cho toàn bộ IT Help Desk Canvas App và Component Library.
+    Mỗi dòng là một phiên bản Theme; dòng có IsActive = true được App.Formulas (fxThemeSource) đọc 1 lần và áp dụng toàn App.
+
+columns:
+  - internal_name: Title
+    display_name: Theme Name
+    type: Single line of text
+    required: true
+    indexed: false
+    example: "HPT Default"
+
+  - internal_name: TokensJson
+    display_name: Tokens JSON
+    type: Multiple lines of text (Plain text)
+    required: true
+    indexed: false
+    note: Bắt buộc chọn Plain text (tắt Enhanced rich text) để không bị chèn thẻ HTML vào JSON.
+
+  - internal_name: IsActive
+    display_name: Is Active
+    type: Yes/No
+    required: true
+    default: false
+    indexed: true
+    note: Chỉ tối đa 1 dòng có IsActive = true tại một thời điểm. Bắt buộc bật Index để LookUp 100% Delegatable.
+
+  - internal_name: ThemeVersion
+    display_name: Theme Version
+    type: Number (0 decimal places)
+    required: true
+    default: 1
+    indexed: false
+    note: Tăng dần sau mỗi lần Admin lưu cấu hình mới để hỗ trợ Rollback.
+
+  - internal_name: ChangeNote
+    display_name: Change Note
+    type: Single line of text
+    required: false
+    indexed: false
+    example: "Cập nhật màu thương hiệu Q4"
+
+delegation_queries:
+  active_theme_lookup: "LookUp('App Theme', IsActive = true).TokensJson"
+  note: "Bảng cấu hình quy mô rất nhỏ (< 50 dòng), IsActive được đánh Index nên 100% Delegatable."

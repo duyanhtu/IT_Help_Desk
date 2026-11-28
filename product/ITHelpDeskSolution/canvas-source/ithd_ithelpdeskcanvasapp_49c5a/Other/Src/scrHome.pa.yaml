@@ -9,34 +9,29 @@
 Screens:
   scrHome:
     Properties:
-      Fill: =If(gblAppColorMode = "dark", RGBA(11, 13, 17, 1), RGBA(248, 249, 250, 1))
-      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+      Fill: =fxPalette.AppBg
+      LoadingSpinnerColor: =fxPalette.Primary
       OnVisible: |-
         =Set(varCurrentModule, "Dashboard");
         If(IsBlank(varCurrentUserEmail), Set(varCurrentUser, User()); Set(varCurrentUserEmail, User().Email));
         If(IsBlank(varUserRole), Set(varUserRole, "Manager"));
-        If(IsBlank(gblAppColorMode), Set(gblAppColorMode, "light"));
-        If(IsBlank(gblPrimaryColor), Set(gblPrimaryColor, RGBA(94, 106, 210, 1)));
-        If(IsBlank(gblAccentColor), Set(gblAccentColor, RGBA(245, 184, 46, 1)));
-        If(IsBlank(gblAccentHex), Set(gblAccentHex, "#F5B82E"));
-        If(gblCardRadius = 0, Set(gblCardRadius, 12));
-        If(IsBlank(gblBrandTitle), Set(gblBrandTitle, "WESS"))
+        If(IsBlank(gblAppColorMode), Set(gblAppColorMode, "light"))
     Children:
       - cmpSideBar_Home:
           Control: CanvasComponent
           ComponentName: cmpSideBar
           ComponentLibraryUniqueName: ithd_library_5732b
           Properties:
-            AccentColor: =Coalesce(gblAccentColor, RGBA(245, 184, 46, 1))
-            AccentHex: =Coalesce(gblAccentHex, "#F5B82E")
+            AccentColor: =fxPalette.Accent
+            AccentHex: =fxPalette.AccentHex
             AppColorMode: =Coalesce(gblAppColorMode, "light")
-            BrandTitle: =Coalesce(gblBrandTitle, "WESS")
-            CollapsedWidth: =70
+            BrandTitle: =fxTheme.Brand.Title
+            CollapsedWidth: =fxTheme.Comp.SideBar.Collapsed
             DefaultExpanded: =false
-            ExpandedWidth: =160
+            ExpandedWidth: =fxTheme.Comp.SideBar.Expanded
             Fill: =Color.Transparent
             Height: =App.Height
-            HoverFill: =RGBA(148, 163, 184, 0.14)
+            HoverFill: =fxPalette.NavHover
             MenuItems: |-
               =Table(
                   {
@@ -68,15 +63,15 @@ Screens:
                       InactiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><circle cx='12' cy='12' r='3.2' stroke='COLOR_TOKEN' stroke-width='1.6'/><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z' stroke='COLOR_TOKEN' stroke-width='1.5'/></svg>"
                   }
               )
-            NavBG: =RGBA(245, 246, 248, 1)
+            NavBG: =fxPalette.NavBg
             OnMenuSelect: |-
               =Set(varCurrentModule, Self.SelectedMenuItem.MenuName);
               Navigate(Self.SelectedScreen, ScreenTransition.None)
             OnThemeToggle: =Set(gblAppColorMode, Self.SelectedColorMode)
-            PressedFill: =RGBA(148, 163, 184, 0.24)
+            PressedFill: =fxPalette.NavPressed
             SelectedMenuId: =1
-            TextColor: =RGBA(30, 41, 59, 1)
-            Width: =If(Self.IsExpanded, 160, 70)
+            TextColor: =fxTheme.Light.NavText
+            Width: =If(Self.IsExpanded, fxTheme.Comp.SideBar.Expanded, fxTheme.Comp.SideBar.Collapsed)
       - conHomMain:
           Control: GroupContainer@1.5.0
           Variant: AutoLayout
@@ -93,18 +88,18 @@ Screens:
                 Control: GroupContainer@1.5.0
                 Variant: AutoLayout
                 Properties:
-                  BorderColor: =If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(229, 231, 235, 1))
-                  BorderThickness: =1
+                  BorderColor: =fxPalette.Border
+                  BorderThickness: =fxTheme.Border.Thin
                   DropShadow: =DropShadow.None
-                  Fill: =If(gblAppColorMode = "dark", RGBA(24, 27, 34, 1), RGBA(255, 255, 255, 1))
+                  Fill: =fxPalette.Surface
                   FillPortions: =0
-                  Height: =62
+                  Height: =fxTheme.Comp.Header.Height
                   LayoutAlignItems: =LayoutAlignItems.Center
                   LayoutDirection: =LayoutDirection.Horizontal
                   LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
-                  LayoutMinHeight: =62
-                  PaddingLeft: =24
-                  PaddingRight: =24
+                  LayoutMinHeight: =fxTheme.Comp.Header.Height
+                  PaddingLeft: =fxTheme.Space.Xl
+                  PaddingRight: =fxTheme.Space.Xl
                 Children:
                   - conHomTitleWrap:
                       Control: GroupContainer@1.5.0
@@ -114,7 +109,7 @@ Screens:
                         Fill: =Color.Transparent
                         Height: =46
                         LayoutDirection: =LayoutDirection.Vertical
-                        LayoutGap: =2
+                        LayoutGap: =fxTheme.Space.Xxxs
                         LayoutJustifyContent: =LayoutJustifyContent.Center
                         LayoutMinHeight: =46
                         LayoutMinWidth: =220
@@ -122,28 +117,30 @@ Screens:
                         - lblHomCrumb:
                             Control: ModernText@1.0.0
                             Properties:
-                              Color: =If(gblAppColorMode = "dark", RGBA(148, 163, 184, 1), RGBA(107, 114, 128, 1))
-                              FontWeight: =FontWeight.Semibold
+                              Color: =fxPalette.TextSecondary
+                              Font: =fxTheme.Font.Family
+                              FontWeight: =fxTheme.Weight.Semibold
                               Height: =15
                               PaddingBottom: =0
                               PaddingLeft: =0
                               PaddingRight: =0
                               PaddingTop: =0
-                              Size: =11
+                              Size: =fxTheme.Size.Caption
                               Text: ="IT Help Desk  /  " & Coalesce(varCurrentModule, "Dashboard") & "  /  " & varUserRole
                               Width: =380
                         - lblHomTitle:
                             Control: ModernText@1.0.0
                             Properties:
                               AlignInContainer: =AlignInContainer.Stretch
-                              Color: =If(gblAppColorMode = "dark", RGBA(247, 248, 248, 1), RGBA(17, 24, 39, 1))
-                              FontWeight: =FontWeight.Bold
+                              Color: =fxPalette.TextPrimary
+                              Font: =fxTheme.Font.Family
+                              FontWeight: =fxTheme.Weight.Bold
                               Height: =25
                               PaddingBottom: =0
                               PaddingLeft: =0
                               PaddingRight: =0
                               PaddingTop: =0
-                              Size: =18
+                              Size: =fxTheme.Size.PageTitle
                               Text: =If(varUserRole = "Employee", "Trung tâm Hỗ trợ CNTT của tôi", "Bảng điều khiển Vận hành IT Help Desk")
                               Width: =420
                   - conHomHdrRight:
@@ -156,7 +153,7 @@ Screens:
                         Height: =40
                         LayoutAlignItems: =LayoutAlignItems.Center
                         LayoutDirection: =LayoutDirection.Horizontal
-                        LayoutGap: =8
+                        LayoutGap: =fxTheme.Space.Xs
                         LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
                         LayoutMinHeight: =40
                         LayoutMinWidth: =490
@@ -167,37 +164,60 @@ Screens:
                             Properties:
                               AccessibleLabel: ="Chọn góc nhìn vai trò"
                               Appearance: =Appearance.Outline
+                              BasePaletteColor: =fxPalette.Primary
+                              BorderColor: =fxPalette.BorderStrong
+                              Color: =fxPalette.TextPrimary
                               Default: |-
                                 ={ Value: Coalesce(varUserRole, "Manager") }
+                              Fill: =fxPalette.InputBg
                               FillPortions: =1
-                              Height: =34
+                              Font: =fxTheme.Font.Family
+                              FontWeight: =fxTheme.Weight.Normal
+                              Height: =fxTheme.Comp.Control.Height
                               ItemDisplayText: =ThisItem.Value
                               Items: |-
                                 =Table({ Value: "Employee" }, { Value: "Tier1" }, { Value: "Tier2" }, { Value: "Manager" })
                               LayoutMaxWidth: =130
                               LayoutMinWidth: =0
                               OnChange: =Set(varUserRole, Self.Selected.Value)
+                              RadiusBottomLeft: =fxTheme.Radius.Md
+                              RadiusBottomRight: =fxTheme.Radius.Md
+                              RadiusTopLeft: =fxTheme.Radius.Md
+                              RadiusTopRight: =fxTheme.Radius.Md
+                              Size: =fxTheme.Size.Body
                               Width: =130
                         - PersonaHomAvatar:
                             Control: ModernPersona@1.2.2
                             Properties:
                               AlignInContainer: =AlignInContainer.Stretch
+                              BasePaletteColor: =fxPalette.Primary
+                              CaptionColor: =fxPalette.TextSecondary
+                              DetailsColor: =fxPalette.TextSecondary
                               FillPortions: =1
+                              Font: =fxTheme.Font.Family
                               LayoutMinHeight: =16
                               LayoutMinWidth: =16
+                              NameColor: =fxPalette.TextPrimary
                         - btnHomCreate:
                             Control: ModernButton@1.0.0
                             Properties:
                               AccessibleLabel: =Self.Text
-                              BasePaletteColor: =Coalesce(gblPrimaryColor, RGBA(94, 106, 210, 1))
+                              BasePaletteColor: =fxPalette.Primary
                               FillPortions: =1
-                              Height: =36
+                              Font: =fxTheme.Font.Family
+                              FontWeight: =fxTheme.Weight.Semibold
+                              Height: =fxTheme.Comp.Control.Height
                               LayoutMaxWidth: =155
                               LayoutMinWidth: =0
                               OnSelect: |-
                                 =Set(varSelectedTicket, Blank());
                                 Set(varCurrentModule, "CreateTicket");
                                 Navigate(scrCreateTicket, ScreenTransition.None)
+                              RadiusBottomLeft: =fxTheme.Radius.Md
+                              RadiusBottomRight: =fxTheme.Radius.Md
+                              RadiusTopLeft: =fxTheme.Radius.Md
+                              RadiusTopRight: =fxTheme.Radius.Md
+                              Size: =fxTheme.Size.Body
                               Text: ="+ Create Ticket"
                               Width: =155
             - conDashboard:
@@ -208,12 +228,12 @@ Screens:
                   Fill: =Color.Transparent
                   LayoutAlignItems: =LayoutAlignItems.Stretch
                   LayoutDirection: =LayoutDirection.Vertical
-                  LayoutGap: =16
+                  LayoutGap: =fxTheme.Space.Md
                   LayoutMinHeight: =0
-                  PaddingBottom: =18
-                  PaddingLeft: =24
-                  PaddingRight: =24
-                  PaddingTop: =16
+                  PaddingBottom: =fxTheme.Space.Lg
+                  PaddingLeft: =fxTheme.Space.Xl
+                  PaddingRight: =fxTheme.Space.Xl
+                  PaddingTop: =fxTheme.Space.Md
                 Children:
                   - conHomKPIRow:
                       Control: GroupContainer@1.5.0
@@ -225,12 +245,12 @@ Screens:
                         Height: =88
                         LayoutAlignItems: =LayoutAlignItems.Stretch
                         LayoutDirection: =LayoutDirection.Horizontal
-                        LayoutGap: =14
+                        LayoutGap: =fxTheme.Space.Md
                         LayoutMinHeight: =88
-                        PaddingBottom: =1
-                        PaddingLeft: =1
-                        PaddingRight: =1
-                        PaddingTop: =1
+                        PaddingBottom: =fxTheme.Border.Thin
+                        PaddingLeft: =fxTheme.Border.Thin
+                        PaddingRight: =fxTheme.Border.Thin
+                        PaddingTop: =fxTheme.Border.Thin
                         RadiusBottomLeft: =0
                         RadiusBottomRight: =0
                         RadiusTopLeft: =0
@@ -240,25 +260,25 @@ Screens:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
-                              BorderColor: =If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(229, 231, 235, 1))
-                              BorderThickness: =1
-                              Fill: =If(gblAppColorMode = "dark", RGBA(24, 27, 34, 1), RGBA(255, 255, 255, 1))
+                              BorderColor: =fxPalette.Border
+                              BorderThickness: =fxTheme.Border.Thin
+                              Fill: =fxPalette.Surface
                               LayoutAlignItems: =LayoutAlignItems.Center
                               LayoutDirection: =LayoutDirection.Horizontal
-                              LayoutGap: =14
+                              LayoutGap: =fxTheme.Space.Md
                               LayoutMinHeight: =84
                               LayoutMinWidth: =160
-                              RadiusBottomLeft: =gblCardRadius
-                              RadiusBottomRight: =gblCardRadius
-                              RadiusTopLeft: =gblCardRadius
-                              RadiusTopRight: =gblCardRadius
+                              RadiusBottomLeft: =fxTheme.Radius.Card
+                              RadiusBottomRight: =fxTheme.Radius.Card
+                              RadiusTopLeft: =fxTheme.Radius.Card
+                              RadiusTopRight: =fxTheme.Radius.Card
                             Children:
                               - conHomKPI1Bar:
                                   Control: GroupContainer@1.5.0
                                   Variant: ManualLayout
                                   Properties:
                                     DropShadow: =DropShadow.None
-                                    Fill: =Coalesce(gblPrimaryColor, RGBA(94, 106, 210, 1))
+                                    Fill: =fxPalette.Primary
                                     FillPortions: =0
                                     Height: =46
                                     LayoutMinHeight: =46
@@ -272,7 +292,7 @@ Screens:
                                     Fill: =Color.Transparent
                                     Height: =64
                                     LayoutDirection: =LayoutDirection.Vertical
-                                    LayoutGap: =3
+                                    LayoutGap: =fxTheme.Space.Xxs
                                     LayoutJustifyContent: =LayoutJustifyContent.Center
                                     LayoutMinHeight: =64
                                     LayoutMinWidth: =110
@@ -280,28 +300,30 @@ Screens:
                                     - lblHomKPI1Title:
                                         Control: ModernText@1.0.0
                                         Properties:
-                                          Color: =If(gblAppColorMode = "dark", RGBA(148, 163, 184, 1), RGBA(107, 114, 128, 1))
-                                          FontWeight: =FontWeight.Semibold
+                                          Color: =fxPalette.TextSecondary
+                                          Font: =fxTheme.Font.Family
+                                          FontWeight: =fxTheme.Weight.Semibold
                                           Height: =20
                                           PaddingBottom: =0
                                           PaddingLeft: =0
                                           PaddingRight: =0
                                           PaddingTop: =0
-                                          Size: =11
+                                          Size: =fxTheme.Size.Caption
                                           Text: =If(varUserRole = "Employee", "MY OPEN TICKETS", "ASSIGNED TO ME")
                                           Width: =190
                                     - lblHomKPI1Val:
                                         Control: ModernText@1.0.0
                                         Properties:
                                           AlignInContainer: =AlignInContainer.Stretch
-                                          Color: =If(gblAppColorMode = "dark", RGBA(248, 250, 252, 1), RGBA(17, 24, 39, 1))
-                                          FontWeight: =FontWeight.Bold
+                                          Color: =fxPalette.TextPrimary
+                                          Font: =fxTheme.Font.Family
+                                          FontWeight: =fxTheme.Weight.Bold
                                           Height: =36
                                           PaddingBottom: =0
                                           PaddingLeft: =0
                                           PaddingRight: =0
                                           PaddingTop: =0
-                                          Size: =24
+                                          Size: =fxTheme.Size.Display
                                           Text: |-
                                             =Text(
                                                 If(
@@ -315,25 +337,25 @@ Screens:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
-                              BorderColor: =If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(229, 231, 235, 1))
-                              BorderThickness: =1
-                              Fill: =If(gblAppColorMode = "dark", RGBA(24, 27, 34, 1), RGBA(255, 255, 255, 1))
+                              BorderColor: =fxPalette.Border
+                              BorderThickness: =fxTheme.Border.Thin
+                              Fill: =fxPalette.Surface
                               LayoutAlignItems: =LayoutAlignItems.Center
                               LayoutDirection: =LayoutDirection.Horizontal
-                              LayoutGap: =14
+                              LayoutGap: =fxTheme.Space.Md
                               LayoutMinHeight: =84
                               LayoutMinWidth: =160
-                              RadiusBottomLeft: =gblCardRadius
-                              RadiusBottomRight: =gblCardRadius
-                              RadiusTopLeft: =gblCardRadius
-                              RadiusTopRight: =gblCardRadius
+                              RadiusBottomLeft: =fxTheme.Radius.Card
+                              RadiusBottomRight: =fxTheme.Radius.Card
+                              RadiusTopLeft: =fxTheme.Radius.Card
+                              RadiusTopRight: =fxTheme.Radius.Card
                             Children:
                               - conHomKPI2Bar:
                                   Control: GroupContainer@1.5.0
                                   Variant: ManualLayout
                                   Properties:
                                     DropShadow: =DropShadow.None
-                                    Fill: =RGBA(245, 184, 46, 1)
+                                    Fill: =fxPalette.Accent
                                     FillPortions: =0
                                     Height: =46
                                     LayoutMinHeight: =46
@@ -347,7 +369,7 @@ Screens:
                                     Fill: =Color.Transparent
                                     Height: =64
                                     LayoutDirection: =LayoutDirection.Vertical
-                                    LayoutGap: =3
+                                    LayoutGap: =fxTheme.Space.Xxs
                                     LayoutJustifyContent: =LayoutJustifyContent.Center
                                     LayoutMinHeight: =64
                                     LayoutMinWidth: =110
@@ -355,28 +377,30 @@ Screens:
                                     - lblHomKPI2Title:
                                         Control: ModernText@1.0.0
                                         Properties:
-                                          Color: =If(gblAppColorMode = "dark", RGBA(148, 163, 184, 1), RGBA(107, 114, 128, 1))
-                                          FontWeight: =FontWeight.Semibold
+                                          Color: =fxPalette.TextSecondary
+                                          Font: =fxTheme.Font.Family
+                                          FontWeight: =fxTheme.Weight.Semibold
                                           Height: =20
                                           PaddingBottom: =0
                                           PaddingLeft: =0
                                           PaddingRight: =0
                                           PaddingTop: =0
-                                          Size: =11
+                                          Size: =fxTheme.Size.Caption
                                           Text: =If(varUserRole = "Employee", "WAITING FOR SUPPORT", "UNASSIGNED / QUEUE")
                                           Width: =190
                                     - lblHomKPI2Val:
                                         Control: ModernText@1.0.0
                                         Properties:
                                           AlignInContainer: =AlignInContainer.Stretch
-                                          Color: =RGBA(180, 83, 9, 1)
-                                          FontWeight: =FontWeight.Bold
+                                          Color: =fxPalette.WarningText
+                                          Font: =fxTheme.Font.Family
+                                          FontWeight: =fxTheme.Weight.Bold
                                           Height: =36
                                           PaddingBottom: =0
                                           PaddingLeft: =0
                                           PaddingRight: =0
                                           PaddingTop: =0
-                                          Size: =24
+                                          Size: =fxTheme.Size.Display
                                           Text: |-
                                             =Text(
                                                 If(
@@ -390,25 +414,25 @@ Screens:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
-                              BorderColor: =If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(229, 231, 235, 1))
-                              BorderThickness: =1
-                              Fill: =If(gblAppColorMode = "dark", RGBA(24, 27, 34, 1), RGBA(255, 255, 255, 1))
+                              BorderColor: =fxPalette.Border
+                              BorderThickness: =fxTheme.Border.Thin
+                              Fill: =fxPalette.Surface
                               LayoutAlignItems: =LayoutAlignItems.Center
                               LayoutDirection: =LayoutDirection.Horizontal
-                              LayoutGap: =14
+                              LayoutGap: =fxTheme.Space.Md
                               LayoutMinHeight: =84
                               LayoutMinWidth: =160
-                              RadiusBottomLeft: =gblCardRadius
-                              RadiusBottomRight: =gblCardRadius
-                              RadiusTopLeft: =gblCardRadius
-                              RadiusTopRight: =gblCardRadius
+                              RadiusBottomLeft: =fxTheme.Radius.Card
+                              RadiusBottomRight: =fxTheme.Radius.Card
+                              RadiusTopLeft: =fxTheme.Radius.Card
+                              RadiusTopRight: =fxTheme.Radius.Card
                             Children:
                               - conHomKPI3Bar:
                                   Control: GroupContainer@1.5.0
                                   Variant: ManualLayout
                                   Properties:
                                     DropShadow: =DropShadow.None
-                                    Fill: =If(varUserRole = "Employee", RGBA(21, 128, 61, 1), RGBA(245, 158, 11, 1))
+                                    Fill: =If(varUserRole = "Employee", fxPalette.Success, fxPalette.Warning)
                                     FillPortions: =0
                                     Height: =46
                                     LayoutMinHeight: =46
@@ -422,7 +446,7 @@ Screens:
                                     Fill: =Color.Transparent
                                     Height: =64
                                     LayoutDirection: =LayoutDirection.Vertical
-                                    LayoutGap: =3
+                                    LayoutGap: =fxTheme.Space.Xxs
                                     LayoutJustifyContent: =LayoutJustifyContent.Center
                                     LayoutMinHeight: =64
                                     LayoutMinWidth: =110
@@ -430,28 +454,30 @@ Screens:
                                     - lblHomKPI3Title:
                                         Control: ModernText@1.0.0
                                         Properties:
-                                          Color: =If(gblAppColorMode = "dark", RGBA(148, 163, 184, 1), RGBA(107, 114, 128, 1))
-                                          FontWeight: =FontWeight.Semibold
+                                          Color: =fxPalette.TextSecondary
+                                          Font: =fxTheme.Font.Family
+                                          FontWeight: =fxTheme.Weight.Semibold
                                           Height: =20
                                           PaddingBottom: =0
                                           PaddingLeft: =0
                                           PaddingRight: =0
                                           PaddingTop: =0
-                                          Size: =11
+                                          Size: =fxTheme.Size.Caption
                                           Text: =If(varUserRole = "Employee", "RESOLVED / CLOSED", "SLA AT RISK")
                                           Width: =190
                                     - lblHomKPI3Val:
                                         Control: ModernText@1.0.0
                                         Properties:
                                           AlignInContainer: =AlignInContainer.Stretch
-                                          Color: =If(varUserRole = "Employee", RGBA(21, 128, 61, 1), RGBA(217, 119, 6, 1))
-                                          FontWeight: =FontWeight.Bold
+                                          Color: =If(varUserRole = "Employee", fxPalette.Success, fxPalette.Warning)
+                                          Font: =fxTheme.Font.Family
+                                          FontWeight: =fxTheme.Weight.Bold
                                           Height: =36
                                           PaddingBottom: =0
                                           PaddingLeft: =0
                                           PaddingRight: =0
                                           PaddingTop: =0
-                                          Size: =24
+                                          Size: =fxTheme.Size.Display
                                           Text: |-
                                             =Text(
                                                 If(
@@ -465,25 +491,25 @@ Screens:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
-                              BorderColor: =If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(229, 231, 235, 1))
-                              BorderThickness: =1
-                              Fill: =If(gblAppColorMode = "dark", RGBA(24, 27, 34, 1), RGBA(255, 255, 255, 1))
+                              BorderColor: =fxPalette.Border
+                              BorderThickness: =fxTheme.Border.Thin
+                              Fill: =fxPalette.Surface
                               LayoutAlignItems: =LayoutAlignItems.Center
                               LayoutDirection: =LayoutDirection.Horizontal
-                              LayoutGap: =14
+                              LayoutGap: =fxTheme.Space.Md
                               LayoutMinHeight: =84
                               LayoutMinWidth: =160
-                              RadiusBottomLeft: =gblCardRadius
-                              RadiusBottomRight: =gblCardRadius
-                              RadiusTopLeft: =gblCardRadius
-                              RadiusTopRight: =gblCardRadius
+                              RadiusBottomLeft: =fxTheme.Radius.Card
+                              RadiusBottomRight: =fxTheme.Radius.Card
+                              RadiusTopLeft: =fxTheme.Radius.Card
+                              RadiusTopRight: =fxTheme.Radius.Card
                             Children:
                               - conHomKPI4Bar:
                                   Control: GroupContainer@1.5.0
                                   Variant: ManualLayout
                                   Properties:
                                     DropShadow: =DropShadow.None
-                                    Fill: =RGBA(220, 38, 38, 1)
+                                    Fill: =fxPalette.Danger
                                     FillPortions: =0
                                     Height: =46
                                     LayoutMinHeight: =46
@@ -497,7 +523,7 @@ Screens:
                                     Fill: =Color.Transparent
                                     Height: =64
                                     LayoutDirection: =LayoutDirection.Vertical
-                                    LayoutGap: =3
+                                    LayoutGap: =fxTheme.Space.Xxs
                                     LayoutJustifyContent: =LayoutJustifyContent.Center
                                     LayoutMinHeight: =64
                                     LayoutMinWidth: =110
@@ -505,28 +531,30 @@ Screens:
                                     - lblHomKPI4Title:
                                         Control: ModernText@1.0.0
                                         Properties:
-                                          Color: =If(gblAppColorMode = "dark", RGBA(148, 163, 184, 1), RGBA(107, 114, 128, 1))
-                                          FontWeight: =FontWeight.Semibold
+                                          Color: =fxPalette.TextSecondary
+                                          Font: =fxTheme.Font.Family
+                                          FontWeight: =fxTheme.Weight.Semibold
                                           Height: =20
                                           PaddingBottom: =0
                                           PaddingLeft: =0
                                           PaddingRight: =0
                                           PaddingTop: =0
-                                          Size: =11
+                                          Size: =fxTheme.Size.Caption
                                           Text: =If(varUserRole = "Employee", "HIGH / CRITICAL", "SLA BREACHED")
                                           Width: =190
                                     - lblHomKPI4Val:
                                         Control: ModernText@1.0.0
                                         Properties:
                                           AlignInContainer: =AlignInContainer.Stretch
-                                          Color: =RGBA(185, 28, 28, 1)
-                                          FontWeight: =FontWeight.Bold
+                                          Color: =fxPalette.DangerText
+                                          Font: =fxTheme.Font.Family
+                                          FontWeight: =fxTheme.Weight.Bold
                                           Height: =36
                                           PaddingBottom: =0
                                           PaddingLeft: =0
                                           PaddingRight: =0
                                           PaddingTop: =0
-                                          Size: =24
+                                          Size: =fxTheme.Size.Display
                                           Text: |-
                                             =Text(
                                                 If(
@@ -544,12 +572,12 @@ Screens:
                         Fill: =Color.Transparent
                         LayoutAlignItems: =LayoutAlignItems.Stretch
                         LayoutDirection: =LayoutDirection.Horizontal
-                        LayoutGap: =16
+                        LayoutGap: =fxTheme.Space.Md
                         LayoutMinHeight: =200
-                        PaddingBottom: =1
-                        PaddingLeft: =1
-                        PaddingRight: =1
-                        PaddingTop: =1
+                        PaddingBottom: =fxTheme.Border.Thin
+                        PaddingLeft: =fxTheme.Border.Thin
+                        PaddingRight: =fxTheme.Border.Thin
+                        PaddingTop: =fxTheme.Border.Thin
                         RadiusBottomLeft: =0
                         RadiusBottomRight: =0
                         RadiusTopLeft: =0
@@ -559,25 +587,25 @@ Screens:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
-                              BorderColor: =If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(229, 231, 235, 1))
-                              BorderThickness: =1
-                              Fill: =If(gblAppColorMode = "dark", RGBA(24, 27, 34, 1), RGBA(255, 255, 255, 1))
+                              BorderColor: =fxPalette.Border
+                              BorderThickness: =fxTheme.Border.Thin
+                              Fill: =fxPalette.Surface
                               FillPortions: =3
                               LayoutAlignItems: =LayoutAlignItems.Stretch
                               LayoutDirection: =LayoutDirection.Vertical
                               LayoutMinHeight: =200
                               LayoutMinWidth: =420
-                              RadiusBottomLeft: =gblCardRadius
-                              RadiusBottomRight: =gblCardRadius
-                              RadiusTopLeft: =gblCardRadius
-                              RadiusTopRight: =gblCardRadius
+                              RadiusBottomLeft: =fxTheme.Radius.Card
+                              RadiusBottomRight: =fxTheme.Radius.Card
+                              RadiusTopLeft: =fxTheme.Radius.Card
+                              RadiusTopRight: =fxTheme.Radius.Card
                             Children:
                               - conHomRecentHdr:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
-                                    BorderColor: =If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(241, 245, 249, 1))
-                                    BorderThickness: =1
+                                    BorderColor: =fxPalette.BorderSoft
+                                    BorderThickness: =fxTheme.Border.Thin
                                     DropShadow: =DropShadow.None
                                     Fill: =Color.Transparent
                                     FillPortions: =0
@@ -586,20 +614,21 @@ Screens:
                                     LayoutDirection: =LayoutDirection.Horizontal
                                     LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
                                     LayoutMinHeight: =50
-                                    PaddingLeft: =18
-                                    PaddingRight: =18
+                                    PaddingLeft: =fxTheme.Space.Lg
+                                    PaddingRight: =fxTheme.Space.Lg
                                   Children:
                                     - lblHomRecentTitle:
                                         Control: ModernText@1.0.0
                                         Properties:
-                                          Color: =If(gblAppColorMode = "dark", RGBA(247, 248, 248, 1), RGBA(17, 24, 39, 1))
-                                          FontWeight: =FontWeight.Bold
+                                          Color: =fxPalette.TextPrimary
+                                          Font: =fxTheme.Font.Family
+                                          FontWeight: =fxTheme.Weight.Bold
                                           Height: =22
                                           PaddingBottom: =0
                                           PaddingLeft: =0
                                           PaddingRight: =0
                                           PaddingTop: =0
-                                          Size: =14
+                                          Size: =fxTheme.Size.Title
                                           Text: =If(varUserRole = "Employee", "Recent My Tickets", "Recent IT Help Desk Tickets")
                                           Width: =280
                                     - btnHomViewAll:
@@ -607,10 +636,19 @@ Screens:
                                         Properties:
                                           AccessibleLabel: =Self.Text
                                           Appearance: =ButtonAppearance.Subtle
+                                          BasePaletteColor: =fxPalette.Primary
+                                          Color: =fxPalette.TextBody
+                                          Font: =fxTheme.Font.Family
+                                          FontWeight: =fxTheme.Weight.Semibold
                                           OnSelect: |-
                                             =Set(varTicketView, If(varUserRole = "Employee", "MyTickets", "AllTickets"));
                                             Set(varCurrentModule, "Tickets");
                                             Navigate(scrTicketList, ScreenTransition.None)
+                                          RadiusBottomLeft: =fxTheme.Radius.Md
+                                          RadiusBottomRight: =fxTheme.Radius.Md
+                                          RadiusTopLeft: =fxTheme.Radius.Md
+                                          RadiusTopRight: =fxTheme.Radius.Md
+                                          Size: =fxTheme.Size.Body
                                           Text: ="Xem tất cả →"
                                           Width: =120
                               - galHomRecent:
@@ -637,29 +675,30 @@ Screens:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
-                                          BorderColor: =If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(241, 245, 249, 1))
-                                          BorderThickness: =1
+                                          BorderColor: =fxPalette.BorderSoft
+                                          BorderThickness: =fxTheme.Border.Thin
                                           DropShadow: =DropShadow.None
-                                          Fill: =If(gblAppColorMode = "dark", RGBA(24, 27, 34, 1), RGBA(255, 255, 255, 1))
+                                          Fill: =fxPalette.Surface
                                           Height: =Parent.TemplateHeight
                                           LayoutAlignItems: =LayoutAlignItems.Center
                                           LayoutDirection: =LayoutDirection.Horizontal
-                                          LayoutGap: =12
-                                          PaddingLeft: =18
-                                          PaddingRight: =18
+                                          LayoutGap: =fxTheme.Space.Sm
+                                          PaddingLeft: =fxTheme.Space.Lg
+                                          PaddingRight: =fxTheme.Space.Lg
                                           Width: =Parent.TemplateWidth
                                         Children:
                                           - lblHomRecId:
                                               Control: ModernText@1.0.0
                                               Properties:
-                                                Color: =Coalesce(gblPrimaryColor, RGBA(94, 106, 210, 1))
-                                                FontWeight: =FontWeight.Bold
+                                                Color: =fxPalette.Primary
+                                                Font: =fxTheme.Font.Family
+                                                FontWeight: =fxTheme.Weight.Bold
                                                 Height: =24
                                                 PaddingBottom: =0
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
                                                 PaddingTop: =0
-                                                Size: =12
+                                                Size: =fxTheme.Size.Label
                                                 Text: =Coalesce(ThisItem.TicketID, "INC-" & Text(ThisItem.ID, "000000"))
                                                 Width: =104
                                           - conHomRecMeta:
@@ -671,7 +710,7 @@ Screens:
                                                 Height: =42
                                                 LayoutAlignItems: =LayoutAlignItems.Stretch
                                                 LayoutDirection: =LayoutDirection.Vertical
-                                                LayoutGap: =2
+                                                LayoutGap: =fxTheme.Space.Xxxs
                                                 LayoutJustifyContent: =LayoutJustifyContent.Center
                                                 LayoutMinHeight: =42
                                                 LayoutMinWidth: =180
@@ -679,33 +718,63 @@ Screens:
                                                 - lblHomRecTitle:
                                                     Control: ModernText@1.0.0
                                                     Properties:
-                                                      Color: =If(gblAppColorMode = "dark", RGBA(247, 248, 248, 1), RGBA(17, 24, 39, 1))
-                                                      FontWeight: =FontWeight.Semibold
+                                                      Color: =fxPalette.TextPrimary
+                                                      Font: =fxTheme.Font.Family
+                                                      FontWeight: =fxTheme.Weight.Semibold
                                                       Height: =25
                                                       PaddingBottom: =0
                                                       PaddingLeft: =0
                                                       PaddingRight: =0
                                                       PaddingTop: =0
-                                                      Size: =13
+                                                      Size: =fxTheme.Size.Body
                                                       Text: =ThisItem.Title
                                                       Wrap: =false
                                                 - lblHomRecSub:
                                                     Control: ModernText@1.0.0
                                                     Properties:
-                                                      Color: =If(gblAppColorMode = "dark", RGBA(148, 163, 184, 1), RGBA(107, 114, 128, 1))
+                                                      Color: =fxPalette.TextSecondary
+                                                      Font: =fxTheme.Font.Family
+                                                      FontWeight: =fxTheme.Weight.Normal
                                                       Height: =20
                                                       PaddingBottom: =0
                                                       PaddingLeft: =0
                                                       PaddingRight: =0
                                                       PaddingTop: =0
-                                                      Size: =11
+                                                      Size: =fxTheme.Size.Caption
                                                       Text: =Coalesce(ThisItem.Category, "General") & " • " & Coalesce(ThisItem.Author.DisplayName, "User")
                                           - bdgHomRecSev:
                                               Control: ModernBadge@1.0.0
                                               Properties:
                                                 AccessibleLabel: ="Severity"
+                                                BorderColor: |-
+                                                  =Switch(
+                                                      ThisItem.Severity.Value,
+                                                      "Critical", fxPalette.BadgeCriticalBorder,
+                                                      "High", fxPalette.BadgeCautionBorder,
+                                                      "Low", fxPalette.BadgeNeutralBorder,
+                                                      fxPalette.BadgeInfoBorder
+                                                  )
+                                                BorderThickness: =fxTheme.Border.Thin
+                                                Color: |-
+                                                  =Switch(
+                                                      ThisItem.Severity.Value,
+                                                      "Critical", fxPalette.BadgeCriticalFg,
+                                                      "High", fxPalette.BadgeCautionFg,
+                                                      "Low", fxPalette.BadgeNeutralFg,
+                                                      fxPalette.BadgeInfoFg
+                                                  )
                                                 Content: =Coalesce(ThisItem.Severity.Value, "Medium")
-                                                Height: =24
+                                                Fill: |-
+                                                  =Switch(
+                                                      ThisItem.Severity.Value,
+                                                      "Critical", fxPalette.BadgeCriticalBg,
+                                                      "High", fxPalette.BadgeCautionBg,
+                                                      "Low", fxPalette.BadgeNeutralBg,
+                                                      fxPalette.BadgeInfoBg
+                                                  )
+                                                Font: =fxTheme.Font.Family
+                                                FontWeight: =fxTheme.Weight.Semibold
+                                                Height: =fxTheme.Comp.Badge.Height
                                                 Intent: |-
                                                   =Switch(
                                                       ThisItem.Severity.Value,
@@ -714,13 +783,50 @@ Screens:
                                                       "Low", BadgeIntent.Neutral,
                                                       BadgeIntent.Informative
                                                   )
+                                                Size: =fxTheme.Size.Caption
                                                 Width: =86
                                           - bdgHomRecStatus:
                                               Control: ModernBadge@1.0.0
                                               Properties:
                                                 AccessibleLabel: ="Status"
+                                                BorderColor: |-
+                                                  =Switch(
+                                                      ThisItem.Status.Value,
+                                                      "Closed", fxPalette.BadgePositiveBorder,
+                                                      "Resolved", fxPalette.BadgePositiveBorder,
+                                                      "Rejected", fxPalette.BadgeCriticalBorder,
+                                                      "Pending Approval", fxPalette.BadgeCautionBorder,
+                                                      "Assigned", fxPalette.BadgeInfoBorder,
+                                                      "In Progress", fxPalette.BadgeInfoBorder,
+                                                      fxPalette.BadgeNeutralBorder
+                                                  )
+                                                BorderThickness: =fxTheme.Border.Thin
+                                                Color: |-
+                                                  =Switch(
+                                                      ThisItem.Status.Value,
+                                                      "Closed", fxPalette.BadgePositiveFg,
+                                                      "Resolved", fxPalette.BadgePositiveFg,
+                                                      "Rejected", fxPalette.BadgeCriticalFg,
+                                                      "Pending Approval", fxPalette.BadgeCautionFg,
+                                                      "Assigned", fxPalette.BadgeInfoFg,
+                                                      "In Progress", fxPalette.BadgeInfoFg,
+                                                      fxPalette.BadgeNeutralFg
+                                                  )
                                                 Content: =Coalesce(ThisItem.Status.Value, "New")
-                                                Height: =24
+                                                Fill: |-
+                                                  =Switch(
+                                                      ThisItem.Status.Value,
+                                                      "Closed", fxPalette.BadgePositiveBg,
+                                                      "Resolved", fxPalette.BadgePositiveBg,
+                                                      "Rejected", fxPalette.BadgeCriticalBg,
+                                                      "Pending Approval", fxPalette.BadgeCautionBg,
+                                                      "Assigned", fxPalette.BadgeInfoBg,
+                                                      "In Progress", fxPalette.BadgeInfoBg,
+                                                      fxPalette.BadgeNeutralBg
+                                                  )
+                                                Font: =fxTheme.Font.Family
+                                                FontWeight: =fxTheme.Weight.Semibold
+                                                Height: =fxTheme.Comp.Badge.Height
                                                 Intent: |-
                                                   =Switch(
                                                       ThisItem.Status.Value,
@@ -732,99 +838,152 @@ Screens:
                                                       "In Progress", BadgeIntent.Informative,
                                                       BadgeIntent.Neutral
                                                   )
+                                                Size: =fxTheme.Size.Caption
                                                 Width: =125
                                           - btnHomRecOpen:
                                               Control: ModernButton@1.0.0
                                               Properties:
                                                 AccessibleLabel: ="Mở chi tiết Ticket"
-                                                Appearance: =ButtonAppearance.Secondary
+                                                Appearance: =ButtonAppearance.Outline
+                                                BasePaletteColor: =fxPalette.Primary
+                                                BorderColor: =fxPalette.BorderStrong
+                                                BorderThickness: =fxTheme.Border.Thin
+                                                Color: =fxPalette.TextPrimary
+                                                Font: =fxTheme.Font.Family
+                                                FontWeight: =fxTheme.Weight.Semibold
                                                 OnSelect: |-
                                                   =Set(varSelectedTicket, ThisItem);
                                                   Set(varTicketDetailTab, "Overview");
                                                   Set(varIsEditMode, false);
                                                   Set(varCurrentModule, "Tickets");
                                                   Navigate(scrTicketDetail, ScreenTransition.None)
+                                                RadiusBottomLeft: =fxTheme.Radius.Md
+                                                RadiusBottomRight: =fxTheme.Radius.Md
+                                                RadiusTopLeft: =fxTheme.Radius.Md
+                                                RadiusTopRight: =fxTheme.Radius.Md
+                                                Size: =fxTheme.Size.Body
                                                 Text: ="Mở →"
                                                 Width: =76
                         - conHomQuickCard:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
-                              BorderColor: =If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(229, 231, 235, 1))
-                              BorderThickness: =1
-                              Fill: =If(gblAppColorMode = "dark", RGBA(24, 27, 34, 1), RGBA(255, 255, 255, 1))
+                              BorderColor: =fxPalette.Border
+                              BorderThickness: =fxTheme.Border.Thin
+                              Fill: =fxPalette.Surface
                               FillPortions: =2
                               LayoutAlignItems: =LayoutAlignItems.Stretch
                               LayoutDirection: =LayoutDirection.Vertical
-                              LayoutGap: =10
+                              LayoutGap: =fxTheme.Space.Sm
                               LayoutMinHeight: =200
                               LayoutMinWidth: =280
                               LayoutOverflowY: =LayoutOverflow.Scroll
-                              PaddingBottom: =16
-                              PaddingLeft: =18
-                              PaddingRight: =18
-                              PaddingTop: =16
-                              RadiusBottomLeft: =gblCardRadius
-                              RadiusBottomRight: =gblCardRadius
-                              RadiusTopLeft: =gblCardRadius
-                              RadiusTopRight: =gblCardRadius
+                              PaddingBottom: =fxTheme.Space.Md
+                              PaddingLeft: =fxTheme.Space.Lg
+                              PaddingRight: =fxTheme.Space.Lg
+                              PaddingTop: =fxTheme.Space.Md
+                              RadiusBottomLeft: =fxTheme.Radius.Card
+                              RadiusBottomRight: =fxTheme.Radius.Card
+                              RadiusTopLeft: =fxTheme.Radius.Card
+                              RadiusTopRight: =fxTheme.Radius.Card
                             Children:
                               - lblHomQuickHead:
                                   Control: ModernText@1.0.0
                                   Properties:
-                                    Color: =If(gblAppColorMode = "dark", RGBA(247, 248, 248, 1), RGBA(17, 24, 39, 1))
-                                    FontWeight: =FontWeight.Bold
+                                    Color: =fxPalette.TextPrimary
+                                    Font: =fxTheme.Font.Family
+                                    FontWeight: =fxTheme.Weight.Bold
                                     Height: =22
                                     PaddingBottom: =0
                                     PaddingLeft: =0
                                     PaddingRight: =0
                                     PaddingTop: =0
-                                    Size: =14
+                                    Size: =fxTheme.Size.Title
                                     Text: ="Quick Actions"
                               - btnHomQACreate:
                                   Control: ModernButton@1.0.0
                                   Properties:
                                     AccessibleLabel: =Self.Text
-                                    BasePaletteColor: =Coalesce(gblPrimaryColor, RGBA(94, 106, 210, 1))
-                                    Height: =36
+                                    BasePaletteColor: =fxPalette.Primary
+                                    Font: =fxTheme.Font.Family
+                                    FontWeight: =fxTheme.Weight.Semibold
+                                    Height: =fxTheme.Comp.Control.Height
                                     OnSelect: |-
                                       =Set(varSelectedTicket, Blank());
                                       Set(varCurrentModule, "CreateTicket");
                                       Navigate(scrCreateTicket, ScreenTransition.None)
+                                    RadiusBottomLeft: =fxTheme.Radius.Md
+                                    RadiusBottomRight: =fxTheme.Radius.Md
+                                    RadiusTopLeft: =fxTheme.Radius.Md
+                                    RadiusTopRight: =fxTheme.Radius.Md
+                                    Size: =fxTheme.Size.Body
                                     Text: ="+ Tạo Ticket hỗ trợ mới"
                               - btnHomQAMyTickets:
                                   Control: ModernButton@1.0.0
                                   Properties:
                                     AccessibleLabel: =Self.Text
-                                    Appearance: =ButtonAppearance.Secondary
-                                    Height: =36
+                                    Appearance: =ButtonAppearance.Outline
+                                    BasePaletteColor: =fxPalette.Primary
+                                    BorderColor: =fxPalette.BorderStrong
+                                    BorderThickness: =fxTheme.Border.Thin
+                                    Color: =fxPalette.TextPrimary
+                                    Font: =fxTheme.Font.Family
+                                    FontWeight: =fxTheme.Weight.Semibold
+                                    Height: =fxTheme.Comp.Control.Height
                                     OnSelect: |-
                                       =Set(varTicketView, "MyTickets");
                                       Set(varCurrentModule, "Tickets");
                                       Navigate(scrTicketList, ScreenTransition.None)
+                                    RadiusBottomLeft: =fxTheme.Radius.Md
+                                    RadiusBottomRight: =fxTheme.Radius.Md
+                                    RadiusTopLeft: =fxTheme.Radius.Md
+                                    RadiusTopRight: =fxTheme.Radius.Md
+                                    Size: =fxTheme.Size.Body
                                     Text: ="Danh sách Ticket của tôi (My Tickets)"
                               - btnHomQAAssigned:
                                   Control: ModernButton@1.0.0
                                   Properties:
                                     AccessibleLabel: =Self.Text
-                                    Appearance: =ButtonAppearance.Secondary
-                                    Height: =36
+                                    Appearance: =ButtonAppearance.Outline
+                                    BasePaletteColor: =fxPalette.Primary
+                                    BorderColor: =fxPalette.BorderStrong
+                                    BorderThickness: =fxTheme.Border.Thin
+                                    Color: =fxPalette.TextPrimary
+                                    Font: =fxTheme.Font.Family
+                                    FontWeight: =fxTheme.Weight.Semibold
+                                    Height: =fxTheme.Comp.Control.Height
                                     OnSelect: |-
                                       =Set(varTicketView, "AssignedToMe");
                                       Set(varCurrentModule, "Tickets");
                                       Navigate(scrTicketList, ScreenTransition.None)
+                                    RadiusBottomLeft: =fxTheme.Radius.Md
+                                    RadiusBottomRight: =fxTheme.Radius.Md
+                                    RadiusTopLeft: =fxTheme.Radius.Md
+                                    RadiusTopRight: =fxTheme.Radius.Md
+                                    Size: =fxTheme.Size.Body
                                     Text: ="Ticket được giao cho tôi (Assigned to Me)"
                                     Visible: =varUserRole in ["Tier1", "Tier2", "Manager"]
                               - btnHomQATeam:
                                   Control: ModernButton@1.0.0
                                   Properties:
                                     AccessibleLabel: =Self.Text
-                                    Appearance: =ButtonAppearance.Secondary
-                                    Height: =36
+                                    Appearance: =ButtonAppearance.Outline
+                                    BasePaletteColor: =fxPalette.Primary
+                                    BorderColor: =fxPalette.BorderStrong
+                                    BorderThickness: =fxTheme.Border.Thin
+                                    Color: =fxPalette.TextPrimary
+                                    Font: =fxTheme.Font.Family
+                                    FontWeight: =fxTheme.Weight.Semibold
+                                    Height: =fxTheme.Comp.Control.Height
                                     OnSelect: |-
                                       =Set(varTicketView, "TeamTickets");
                                       Set(varCurrentModule, "Tickets");
                                       Navigate(scrTicketList, ScreenTransition.None)
+                                    RadiusBottomLeft: =fxTheme.Radius.Md
+                                    RadiusBottomRight: =fxTheme.Radius.Md
+                                    RadiusTopLeft: =fxTheme.Radius.Md
+                                    RadiusTopRight: =fxTheme.Radius.Md
+                                    Size: =fxTheme.Size.Body
                                     Text: ="Hàng đợi Đội IT (Team Tickets)"
                                     Visible: =varUserRole in ["Tier1", "Tier2", "Manager"]
                               - btnHomQAKB:
@@ -832,22 +991,32 @@ Screens:
                                   Properties:
                                     AccessibleLabel: =Self.Text
                                     Appearance: =ButtonAppearance.Subtle
-                                    Height: =36
+                                    BasePaletteColor: =fxPalette.Primary
+                                    Color: =fxPalette.TextBody
+                                    Font: =fxTheme.Font.Family
+                                    FontWeight: =fxTheme.Weight.Semibold
+                                    Height: =fxTheme.Comp.Control.Height
                                     OnSelect: |-
                                       =Set(varCurrentModule, "Knowledge");
                                       Navigate(scrKnowledge, ScreenTransition.None)
+                                    RadiusBottomLeft: =fxTheme.Radius.Md
+                                    RadiusBottomRight: =fxTheme.Radius.Md
+                                    RadiusTopLeft: =fxTheme.Radius.Md
+                                    RadiusTopRight: =fxTheme.Radius.Md
+                                    Size: =fxTheme.Size.Body
                                     Text: ="Tra cứu Knowledge Base →"
                               - lblHomSLAHead:
                                   Control: ModernText@1.0.0
                                   Properties:
-                                    Color: =Coalesce(gblPrimaryColor, RGBA(94, 106, 210, 1))
-                                    FontWeight: =FontWeight.Bold
+                                    Color: =fxPalette.Primary
+                                    Font: =fxTheme.Font.Family
+                                    FontWeight: =fxTheme.Weight.Bold
                                     Height: =22
                                     PaddingBottom: =0
                                     PaddingLeft: =0
                                     PaddingRight: =0
                                     PaddingTop: =0
-                                    Size: =11
+                                    Size: =fxTheme.Size.Caption
                                     Text: ="CAM KẾT SLA (CACHED COLLECTION)"
                               - galHomSLASummary:
                                   Control: Gallery@2.15.0
@@ -862,53 +1031,56 @@ Screens:
                                     LayoutMinHeight: =148
                                     TabIndex: =0
                                     TemplateFill: =Color.Transparent
-                                    TemplatePadding: =2
+                                    TemplatePadding: =fxTheme.Space.Xxxs
                                     TemplateSize: =34
                                   Children:
                                     - conHomSLARow:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
-                                          BorderColor: =If(gblAppColorMode = "dark", RGBA(35, 38, 47, 1), RGBA(241, 245, 249, 1))
-                                          BorderThickness: =1
+                                          BorderColor: =fxPalette.BorderSoft
+                                          BorderThickness: =fxTheme.Border.Thin
                                           DropShadow: =DropShadow.None
-                                          Fill: =If(gblAppColorMode = "dark", RGBA(30, 35, 48, 1), RGBA(248, 249, 250, 1))
+                                          Fill: =fxPalette.SurfaceSubtle
                                           Height: =Parent.TemplateHeight
                                           LayoutAlignItems: =LayoutAlignItems.Center
                                           LayoutDirection: =LayoutDirection.Horizontal
                                           LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
-                                          PaddingLeft: =10
-                                          PaddingRight: =10
-                                          RadiusBottomLeft: =6
-                                          RadiusBottomRight: =6
-                                          RadiusTopLeft: =6
-                                          RadiusTopRight: =6
+                                          PaddingLeft: =fxTheme.Space.Sm
+                                          PaddingRight: =fxTheme.Space.Sm
+                                          RadiusBottomLeft: =fxTheme.Radius.Sm
+                                          RadiusBottomRight: =fxTheme.Radius.Sm
+                                          RadiusTopLeft: =fxTheme.Radius.Sm
+                                          RadiusTopRight: =fxTheme.Radius.Sm
                                           Width: =Parent.TemplateWidth
                                         Children:
                                           - lblHomSLASev:
                                               Control: ModernText@1.0.0
                                               Properties:
-                                                Color: =If(gblAppColorMode = "dark", RGBA(247, 248, 248, 1), RGBA(17, 24, 39, 1))
-                                                FontWeight: =FontWeight.Semibold
+                                                Color: =fxPalette.TextPrimary
+                                                Font: =fxTheme.Font.Family
+                                                FontWeight: =fxTheme.Weight.Semibold
                                                 Height: =22
                                                 PaddingBottom: =0
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
                                                 PaddingTop: =0
-                                                Size: =12
+                                                Size: =fxTheme.Size.Label
                                                 Text: =ThisItem.Severity
                                                 Width: =80
                                           - lblHomSLATarget:
                                               Control: ModernText@1.0.0
                                               Properties:
                                                 Align: =Align.Right
-                                                Color: =If(gblAppColorMode = "dark", RGBA(148, 163, 184, 1), RGBA(107, 114, 128, 1))
+                                                Color: =fxPalette.TextSecondary
                                                 FillPortions: =1
+                                                Font: =fxTheme.Font.Family
+                                                FontWeight: =fxTheme.Weight.Normal
                                                 Height: =22
                                                 PaddingBottom: =0
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
                                                 PaddingTop: =0
-                                                Size: =11
+                                                Size: =fxTheme.Size.Caption
                                                 Text: |-
                                                   ="Assign: " & Text(ThisItem.AssignmentMins) & "m  •  Resolve: " & Text(Round(ThisItem.ResolutionMins / 60, 0)) & "h"
