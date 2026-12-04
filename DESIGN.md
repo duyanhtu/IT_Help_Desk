@@ -1,47 +1,47 @@
 ---
-version: "2.0"
-name: ITHD-Enterprise-Linear-Cal-System
+version: "3.0"
+name: ITHD-Enterprise-Cobalt-System
 source_inspiration:
-  - "VoltAgent/awesome-design-md: linear.app/DESIGN.md (Surface ladder, dark sidebar chrome, dense issue rows, hairline precision)"
-  - "VoltAgent/awesome-design-md: cal/DESIGN.md (Soft neutral workspace #F8F9FA, crisp white cards, segmented pill tabs)"
-  - "Microsoft Power Apps Fluent v9 / Create Apps from Figma UI Kit (Tablet 1527x629)"
+  - "HPT / WESS Brand Identity (Enterprise Cobalt Blue #2563EB + HPT Gold #F5B82E)"
+  - "Taste-Skill Anti-Slop Enterprise System (No violet/lavender, single unified header, crisp hairline surfaces)"
+  - "Microsoft Power Apps Fluent v9 (Compact 0.8x Density Scale)"
 description: >-
-  An enterprise IT Help Desk interface combining Linear's high-craft dark navigation chrome (#0F1115)
-  and dense, scannable issue-tracking tables with Cal.com's airy neutral workspace (#F8F9FA) and floating
-  white surface cards (#FFFFFF) framed by 1px hairline borders (#E5E7EB). Chromatic energy is strictly
-  disciplined: Indigo-Blue (#5E6AD2) drives primary workflow actions, HPT Gold (#F5B82E) marks brand identity
-  and active navigation indicators, and semantic status pills use subtle tinted fills with crisp status dots.
+  An enterprise IT Help Desk interface built on crisp Slate neutral surfaces (#F8FAFC workspace,
+  #FFFFFF floating cards, 1px #E2E8F0 hairline borders) with disciplined chromatic roles:
+  Enterprise Cobalt Blue (#2563EB) drives primary workflow actions, HPT Gold (#F5B82E) marks brand
+  identity and active sidebar indicators, and semantic status pills pair tinted fills with status dots.
 
 colors:
-  brand-primary: "#5E6AD2"
-  brand-primary-hover: "#4F5BC0"
+  brand-primary: "#2563EB"
+  brand-primary-hover: "#1D4ED8"
+  brand-primary-soft: "#EFF6FF"
   brand-accent: "#F5B82E"
-  ink-dark: "#111827"
-  ink-body: "#374151"
-  ink-muted: "#6B7280"
-  ink-subtle: "#9CA3AF"
-  canvas-workspace: "#F8F9FA"
+  ink-dark: "#0F172A"
+  ink-body: "#334155"
+  ink-muted: "#64748B"
+  ink-subtle: "#94A3B8"
+  canvas-workspace: "#F8FAFC"
   surface-card: "#FFFFFF"
-  surface-subtle: "#F3F4F6"
-  hairline: "#E5E7EB"
+  surface-subtle: "#F1F5F9"
+  hairline: "#E2E8F0"
   hairline-soft: "#F1F5F9"
-  sidebar-canvas: "#F5F6F8"
+  sidebar-canvas: "#F8FAFC"
   sidebar-surface: "#FFFFFF"
-  sidebar-hairline: "#E5E7EB"
+  sidebar-hairline: "#E2E8F0"
   sidebar-ink: "#1E293B"
   sidebar-muted: "#64748B"
-  sidebar-dark-canvas: "#171923"
-  sidebar-dark-surface: "#262B3A"
-  dark-workspace: "#0B0D11"
-  dark-surface-card: "#14171F"
-  dark-surface-subtle: "#181B22"
-  dark-hairline: "#23262F"
-  status-draft-bg: "#F3F4F6"
-  status-draft-fg: "#4B5563"
+  sidebar-dark-canvas: "#0E131D"
+  sidebar-dark-surface: "#1E2638"
+  dark-workspace: "#0B0E14"
+  dark-surface-card: "#111622"
+  dark-surface-subtle: "#161C2B"
+  dark-hairline: "#1F293B"
+  status-draft-bg: "#F1F5F9"
+  status-draft-fg: "#475569"
   status-pending-bg: "#FEF3C7"
   status-pending-fg: "#B45309"
-  status-assigned-bg: "#EEF2FF"
-  status-assigned-fg: "#4338CA"
+  status-assigned-bg: "#EFF6FF"
+  status-assigned-fg: "#1D4ED8"
   status-success-bg: "#DCFCE7"
   status-success-fg: "#15803D"
   status-danger-bg: "#FEE2E2"
@@ -123,7 +123,7 @@ spacing:
 ## 2. Color Palette & Roles
 - **Dark Sidebar Chrome (`#0F1115` / `#181B22`):** Tách biệt rõ vùng điều hướng toàn cục (`cmpSideBar`) khỏi vùng nội dung nghiệp vụ, tôn nổi thanh nhấn vàng thương hiệu **HPT Gold (`#F5B82E`)**.
 - **Workspace & Surface Ladder (`#F8F9FA` → `#FFFFFF` → `#F3F4F6`):** Phân tầng chiều sâu bằng độ sáng bề mặt kết hợp viền `1px solid #E5E7EB` thay vì đổ bóng đậm.
-- **Primary Action (`#5E6AD2` Indigo-Blue) & Charcoal Action (`#111827`):** Chỉ xuất hiện trên CTA chính của màn hình (*Tạo Ticket mới*, *Gửi phê duyệt*, *Phê duyệt & Assign*, *Đóng Ticket*).
+- **Primary Action (`#2563EB` Enterprise Cobalt Blue) & Charcoal Ink (`#0F172A`):** Chỉ xuất hiện trên CTA chính của màn hình (*+ Create Ticket*, *Tạo mới Ticket*, *Lưu định mức SLA*, *In Progress*). Tránh tím/lavender.
 
 ## 3. Typography Rules
 - Sử dụng `Segoe UI` (runtime mặc định của Power Apps) / `Inter` (trên Figma).
