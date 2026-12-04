@@ -1,11 +1,3 @@
-# ************************************************************************************************
-# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
-# Use the maker portal to create and edit your Power Apps.
-# 
-# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
-# 
-# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
-# ************************************************************************************************
 App:
   Properties:
     Formulas: |-
@@ -25,7 +17,7 @@ App:
               control: { height: 30, heightSm: 24 },
               badge: { height: 20 },
               header: { height: 50 },
-              sidebar: { expanded: 136, collapsed: 56 }
+              sidebar: { expanded: 128, collapsed: 56 }
           },
           light: {
               appBg: "#F8FAFC", surface: "#FFFFFF", surfaceSubtle: "#F8FAFC", surfaceMuted: "#F1F5F9",
@@ -40,7 +32,7 @@ App:
               badgeInfoBg: "#EFF6FF", badgeInfoFg: "#1D4ED8", badgeInfoBorder: "#BFDBFE",
               badgeNeutralBg: "#F1F5F9", badgeNeutralFg: "#475569", badgeNeutralBorder: "#E2E8F0",
               overlay: "#0F172A59", overlayStrong: "#0F172A85",
-              navBg: "#F8FAFC", navText: "#1E293B", navHover: "#94A3B824", navPressed: "#94A3B83D"
+              navBg: "#F8FAFC", navActiveBg: "#FFFFFF", navIconBase: "#64748B", navText: "#334155", navHover: "#94A3B824", navPressed: "#94A3B83D"
           },
           dark: {
               appBg: "#0B0E14", surface: "#111622", surfaceSubtle: "#161C2B", surfaceMuted: "#1E2638",
@@ -55,7 +47,7 @@ App:
               badgeInfoBg: "#172554", badgeInfoFg: "#93C5FD", badgeInfoBorder: "#1E40AF",
               badgeNeutralBg: "#1E2638", badgeNeutralFg: "#CBD5E1", badgeNeutralBorder: "#334155",
               overlay: "#0B0E1480", overlayStrong: "#0B0E14B3",
-              navBg: "#0E131D", navText: "#1E293B", navHover: "#94A3B824", navPressed: "#94A3B83D"
+              navBg: "#0E131D", navActiveBg: "#1E2638", navIconBase: "#94A3B8", navText: "#CBD5E1", navHover: "#94A3B824", navPressed: "#94A3B83D"
           }
       };
       // Chuỗi JSON mặc định (dùng cho Khôi phục mặc định / Export trong tab Admin Giao diện).
@@ -175,6 +167,9 @@ App:
                           Overlay: If(!IsBlank(p.overlay), IfError(ColorValue(Text(p.overlay)), ColorValue(q.overlay)), ColorValue(q.overlay)),
                           OverlayStrong: If(!IsBlank(p.overlayStrong), IfError(ColorValue(Text(p.overlayStrong)), ColorValue(q.overlayStrong)), ColorValue(q.overlayStrong)),
                           NavBg: If(!IsBlank(p.navBg), IfError(ColorValue(Text(p.navBg)), ColorValue(q.navBg)), ColorValue(q.navBg)),
+                          NavActiveBg: If(!IsBlank(p.navActiveBg), IfError(ColorValue(Text(p.navActiveBg)), ColorValue(q.navActiveBg)), ColorValue(q.navActiveBg)),
+                          NavIconBase: If(!IsBlank(p.navIconBase), IfError(ColorValue(Text(p.navIconBase)), ColorValue(q.navIconBase)), ColorValue(q.navIconBase)),
+                          NavIconBaseHex: If(!IsBlank(p.navIconBase), Text(p.navIconBase), q.navIconBase),
                           NavText: If(!IsBlank(p.navText), IfError(ColorValue(Text(p.navText)), ColorValue(q.navText)), ColorValue(q.navText)),
                           NavHover: If(!IsBlank(p.navHover), IfError(ColorValue(Text(p.navHover)), ColorValue(q.navHover)), ColorValue(q.navHover)),
                           NavPressed: If(!IsBlank(p.navPressed), IfError(ColorValue(Text(p.navPressed)), ColorValue(q.navPressed)), ColorValue(q.navPressed))
@@ -223,6 +218,9 @@ App:
                           Overlay: If(!IsBlank(p.overlay), IfError(ColorValue(Text(p.overlay)), ColorValue(q.overlay)), ColorValue(q.overlay)),
                           OverlayStrong: If(!IsBlank(p.overlayStrong), IfError(ColorValue(Text(p.overlayStrong)), ColorValue(q.overlayStrong)), ColorValue(q.overlayStrong)),
                           NavBg: If(!IsBlank(p.navBg), IfError(ColorValue(Text(p.navBg)), ColorValue(q.navBg)), ColorValue(q.navBg)),
+                          NavActiveBg: If(!IsBlank(p.navActiveBg), IfError(ColorValue(Text(p.navActiveBg)), ColorValue(q.navActiveBg)), ColorValue(q.navActiveBg)),
+                          NavIconBase: If(!IsBlank(p.navIconBase), IfError(ColorValue(Text(p.navIconBase)), ColorValue(q.navIconBase)), ColorValue(q.navIconBase)),
+                          NavIconBaseHex: If(!IsBlank(p.navIconBase), Text(p.navIconBase), q.navIconBase),
                           NavText: If(!IsBlank(p.navText), IfError(ColorValue(Text(p.navText)), ColorValue(q.navText)), ColorValue(q.navText)),
                           NavHover: If(!IsBlank(p.navHover), IfError(ColorValue(Text(p.navHover)), ColorValue(q.navHover)), ColorValue(q.navHover)),
                           NavPressed: If(!IsBlank(p.navPressed), IfError(ColorValue(Text(p.navPressed)), ColorValue(q.navPressed)), ColorValue(q.navPressed))
@@ -275,10 +273,32 @@ App:
               Overlay: _base.Overlay,
               OverlayStrong: _base.OverlayStrong,
               NavBg: _base.NavBg,
+              NavActiveBg: _base.NavActiveBg,
+              NavIconBase: _base.NavIconBase,
+              NavIconBaseHex: _base.NavIconBaseHex,
               NavText: _base.NavText,
               NavHover: _base.NavHover,
-              NavPressed: _base.NavPressed
+              NavPressed: _base.NavPressed,
+              LogoCompact: "data:image/svg+xml;utf8, " & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 28'><circle cx='8' cy='7' r='2.8' fill='" & If(!IsBlank(gblOverrideAccentHex), gblOverrideAccentHex, _base.AccentHex) & "'/><path d='M5 23L14 7' stroke='" & If(Lower(Coalesce(gblAppColorMode, "light")) = "dark", "#3B82F6", "#2563EB") & "' stroke-width='3.8' stroke-linecap='round'/><path d='M13 23L21 10' stroke='" & If(!IsBlank(gblOverrideAccentHex), gblOverrideAccentHex, _base.AccentHex) & "' stroke-width='3.8' stroke-linecap='round'/></svg>"),
+              LogoExpanded: "data:image/svg+xml;utf8, " & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 112 28'><circle cx='8' cy='7' r='2.8' fill='" & If(!IsBlank(gblOverrideAccentHex), gblOverrideAccentHex, _base.AccentHex) & "'/><path d='M5 23L14 7' stroke='" & If(Lower(Coalesce(gblAppColorMode, "light")) = "dark", "#3B82F6", "#2563EB") & "' stroke-width='3.8' stroke-linecap='round'/><path d='M13 23L21 10' stroke='" & If(!IsBlank(gblOverrideAccentHex), gblOverrideAccentHex, _base.AccentHex) & "' stroke-width='3.8' stroke-linecap='round'/><text x='27' y='21' font-family='Segoe UI, Arial, sans-serif' font-size='14.5' font-weight='800' letter-spacing='0.5' fill='" & If(Lower(Coalesce(gblAppColorMode, "light")) = "dark", "#F8FAFC", "#1E3A8A") & "'>" & fxTheme.Brand.Title & "</text></svg>")
           }
+      );
+      // fxNavIcons & fxNavigation: bộ SVG icon & bảng điều hướng trung tâm (Tolu Victor Named Formulas pattern).
+      fxNavIcons = {
+          Dashboard: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><rect x='3' y='3' width='8' height='8' rx='2' stroke='currentColor' stroke-width='1.7'/><rect x='13' y='3' width='8' height='5' rx='2' stroke='currentColor' stroke-width='1.7'/><rect x='13' y='10' width='8' height='11' rx='2' stroke='currentColor' stroke-width='1.7'/><rect x='3' y='13' width='8' height='8' rx='2' stroke='currentColor' stroke-width='1.7'/></svg>",
+          DashboardSelected: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><rect x='3' y='3' width='8' height='8' rx='2' fill='currentColor' fill-opacity='0.24' stroke='currentColor' stroke-width='1.9'/><rect x='13' y='3' width='8' height='5' rx='2' fill='currentColor' fill-opacity='0.24' stroke='currentColor' stroke-width='1.9'/><rect x='13' y='10' width='8' height='11' rx='2' fill='currentColor' fill-opacity='0.24' stroke='currentColor' stroke-width='1.9'/><rect x='3' y='13' width='8' height='8' rx='2' fill='currentColor' fill-opacity='0.24' stroke='currentColor' stroke-width='1.9'/></svg>",
+          Tickets: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M12 2L3 7v10l9 5 9-5V7l-9-5z' stroke='currentColor' stroke-width='1.7' stroke-linejoin='round'/><path d='M3 7l9 5 9-5M12 12v10' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg>",
+          TicketsSelected: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M12 2L3 7v10l9 5 9-5V7l-9-5z' fill='currentColor' fill-opacity='0.24' stroke='currentColor' stroke-width='1.9' stroke-linejoin='round'/><path d='M3 7l9 5 9-5M12 12v10' stroke='currentColor' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/></svg>",
+          Knowledge: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5z' stroke='currentColor' stroke-width='1.7'/><path d='M8 7h8M8 11h6' stroke='currentColor' stroke-width='1.7' stroke-linecap='round'/></svg>",
+          KnowledgeSelected: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5z' fill='currentColor' fill-opacity='0.24' stroke='currentColor' stroke-width='1.9'/><path d='M8 7h8M8 11h6' stroke='currentColor' stroke-width='1.9' stroke-linecap='round'/></svg>",
+          Admin: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><circle cx='12' cy='12' r='3.2' stroke='currentColor' stroke-width='1.7'/><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z' stroke='currentColor' stroke-width='1.6'/></svg>",
+          AdminSelected: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><circle cx='12' cy='12' r='3.2' fill='currentColor' fill-opacity='0.26' stroke='currentColor' stroke-width='1.9'/><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z' fill='currentColor' fill-opacity='0.18' stroke='currentColor' stroke-width='1.8'/></svg>"
+      };
+      fxNavigation = Table(
+          { MenuID: 1, MenuName: "Dashboard", PageNav: scrHome, MenuIcon: fxNavIcons.Dashboard, MenuIcon_Selected: fxNavIcons.DashboardSelected },
+          { MenuID: 2, MenuName: "Tickets", PageNav: scrTicketList, MenuIcon: fxNavIcons.Tickets, MenuIcon_Selected: fxNavIcons.TicketsSelected },
+          { MenuID: 3, MenuName: "Knowledge", PageNav: scrKnowledge, MenuIcon: fxNavIcons.Knowledge, MenuIcon_Selected: fxNavIcons.KnowledgeSelected },
+          { MenuID: 4, MenuName: "Admin", PageNav: scrAdmin, MenuIcon: fxNavIcons.Admin, MenuIcon_Selected: fxNavIcons.AdminSelected }
       );
       // ===================== END DESIGN TOKENS =====================
       colLocations = Table(
@@ -320,6 +340,7 @@ App:
       Set(varDialogType, "");
       Set(varIsEditMode, false);
       Set(gblAppColorMode, "light");
+      Set(gblSideBarExpanded, false);
       Set(gblOverridePrimaryHex, "");
       Set(gblOverrideAccentHex, "");
       Concurrent(

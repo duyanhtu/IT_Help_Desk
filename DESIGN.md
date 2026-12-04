@@ -131,12 +131,12 @@ spacing:
 - Tiêu đề cột bảng dùng chữ in hoa `11px Semi Bold` màu `#6B7280`, giãn chữ `+0.5px`.
 
 ## 4. Component Stylings (`ithd_library_5732b` & Power Apps Modern Controls)
-- **`cmpSideBar` (Khớp 1-1 `ithd_library_5732b/cmpSideBar.fx.yaml`):** Rộng `160px` (Collapsed `70px`), cao `629px`, nền Light `#F5F6F8` (`RGBA(245, 246, 248, 1)`) / Dark `#171923` (`RGBA(23, 25, 35, 1)`):
-  1. `Logo_Container` (`H: 36px`): Logo SVG **WESS** (chấm tròn `#F5B82E`, nét chéo xanh `#2563EB` + vàng `#F5B82E`, chữ `WESS` `#1E3A8A`).
-  2. `HamburgerWrapper_Container` (`H: 38px`): Nút thu gọn/mở rộng `35 × 35px` bo góc `10px`.
-  3. `MenuItems_Gallery` (`TemplateSize: 46px`): Gồm thanh dọc sát mép trái `conActiveLeftBar` (`4 × 28px`, màu `#F5B82E`) + thẻ `conMenuRowPill` (`140 × 38px`, bo góc `10px`, nền `#FFFFFF` khi Active / `#262B3A` ở Dark mode) + icon SVG `20 × 20px` + `lblMenuName` (`Font.Lato`, `#1E293B`).
-  4. `ThemeToggleWrapper_Container`: Viên thuốc gạt Sáng/Tối `58 × 30px` (`#7B8AA0` Light / `#334155` Dark) kèm icon Mặt trời & Mặt trăng.
-  5. `Profile_Container` (`H: 40px`): Avatar tròn `32 × 32px` (`#334155`) + họ tên `User().FullName`.
+- **`cmpSideBar` (Khớp 1-1 `ithd_library_5732b/cmpSideBar.pa.yaml` — kiến trúc I/O Tolu Victor + tỷ lệ compact -20%):** Rộng `128px` (Collapsed `56px`), cao `App.Height`, nền từ `fxPalette.NavBg` (`#F8FAFC` Light / `#0E131D` Dark), viền mảnh `1px` (`fxPalette.Border`):
+  1. `Logo_Container` (`H: 28px`): Logo SVG **WESS** động theo `Logo_Expanded` / `Logo_Compact` (`fxPalette.LogoExpanded` / `fxPalette.LogoCompact`) với `LogoPadding_Per`.
+  2. `HamburgerWrapper_Container` (`H: 30px`): Nút thu gọn/mở rộng `28 × 28px` bo góc `8px`, icon SVG dùng `BaseIconColor_Text`, hover/pressed theo `HoverFill` / `PressedFill`.
+  3. `MenuItems_Gallery` (`TemplateSize: 36px`, `TemplatePadding: 0px`): Nguồn từ `MenuContent` (`fxNavigation` trong `App.Formulas`, schema `MenuID`, `MenuName`, `MenuIcon`, `MenuIcon_Selected`, `PageNav`). Item active có thanh dọc `conActiveLeftBar` sát mép trái `X: 0` (`3 × 22px`, bo góc phải `3px`, màu `SelectedIconColor` `#F5B82E`) + thẻ nổi `conMenuRowPill` (`30 × 30px` collapsed / `TemplateWidth - 16` expanded, bo góc `8px`, nền `SelectedIconBG` `#FFFFFF` Light / `#1E2638` Dark, viền `1px` `NavBorderColor`) + icon SVG duotone `16 × 16px` (`SelectedIconColor_Text` / `BaseIconColor_Text`) + `lblMenuName` (`Segoe UI 8.5pt`, `TextActiveColor` / `TextColor`) + nút phủ `btnMenuRowOverlay` đồng bộ bo góc `8px`.
+  4. `ThemeToggleWrapper_Container`: Viên thuốc gạt Sáng/Tối tự động đổi hướng ngang/dọc (`48 × 24px` Expanded / `24 × 48px` Collapsed, viền `1.5px` `BaseIconColor`) gồm 2 nửa `conLightModeToggle` & `conDarkModeToggle` dùng token động `BaseIconColor` / `SelectedIconColor_Text`.
+  5. `Profile_Container` (`H: 32px`): Avatar tròn `26 × 26px` viền `1.5px` `BaseIconColor` + họ tên `User().FullName` (`8pt Semibold`, `TextColor`).
 - **`cmpTopHeader`:** Cao `60px`, nền `#FFFFFF`, viền dưới `1px #E5E7EB`, bên trái gồm Breadcrumb + Tiêu đề, bên phải gồm phím tắt tìm kiếm `⌘K` + Role Pill.
 - **`cmpWorkflowStepper`:** Thanh tiến trình 4 bước (`1. Tạo / Lưu tạm` → `2. IT Admin Duyệt` → `3. IT Xử lý` → `4. Hoàn tất`) đặt đầu các màn hình Form/Detail.
 - **`ModernButton`:** Cao `36px`, bo góc `8px` (`rounded.md`), chữ `13px Semi Bold`.
@@ -145,7 +145,7 @@ spacing:
 
 ## 5. Layout Principles & Grid
 - Khung chuẩn Power Apps Tablet: **`1527 × 629 px`**.
-- Cột trái cố định `180px` (`cmpSideBar`), vùng chính rộng `1347px`, đệm lề ngang `28px`, khoảng cách giữa các khối `16px`.
+- Cột trái linh hoạt `56px` (Collapsed mặc định) ↔ `128px` (Expanded, `cmpSideBar`), vùng chính tự giãn `Parent.Width - cmpSideBar.Width`, đệm lề ngang `24px`, khoảng cách giữa các khối `12–16px`.
 - Màn hình xử lý chi tiết (IT Admin & IT Assigned) chia **2 cột bất đối xứng `760px : 510px`** (Trái: Thông tin Ticket chỉ đọc & tệp đính kèm; Phải: Khu vực quyết định, phân loại & hành động).
 
 ## 6. Depth & Elevation

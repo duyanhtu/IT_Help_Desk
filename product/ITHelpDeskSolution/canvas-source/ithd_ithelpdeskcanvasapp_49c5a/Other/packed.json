@@ -1,0 +1,11 @@
+{
+  "LastPackedDateTimeUtc": "2026-12-04 08:35:49Z",
+  "LoadConfiguration": {
+    "LoadFromYaml": true
+  },
+  "PackedStructureVersion": "0.1",
+  "PackingClient": {
+    "Name": "Pac CLI",
+    "Version": "2.16.1"
+  }
+}

@@ -1,11 +1,3 @@
-# ************************************************************************************************
-# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
-# Use the maker portal to create and edit your Power Apps.
-# 
-# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
-# 
-# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
-# ************************************************************************************************
 Screens:
   scrTicketDetail:
     Properties:
@@ -23,58 +15,36 @@ Screens:
           ComponentName: cmpSideBar
           ComponentLibraryUniqueName: ithd_library_5732b
           Properties:
-            AccentColor: =fxPalette.Accent
-            AccentHex: =fxPalette.AccentHex
             AppColorMode: =Coalesce(gblAppColorMode, "light")
-            BrandTitle: =fxTheme.Brand.Title
+            BaseIconColor: =fxPalette.NavIconBase
+            BaseIconColor_Text: =fxPalette.NavIconBaseHex
             CollapsedWidth: =fxTheme.Comp.SideBar.Collapsed
-            DefaultExpanded: =false
+            CurrentMenuID: =2
+            DefaultExpanded: =Coalesce(gblSideBarExpanded, false)
             ExpandedWidth: =fxTheme.Comp.SideBar.Expanded
             Fill: =Color.Transparent
             Height: =App.Height
             HoverFill: =fxPalette.NavHover
-            MenuItems: |-
-              =Table(
-                  {
-                      Id: 1,
-                      MenuName: "Dashboard",
-                      Screen: scrHome,
-                      ActiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><rect x='3' y='3' width='8' height='8' rx='2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/><rect x='13' y='3' width='8' height='5' rx='2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/><rect x='13' y='10' width='8' height='11' rx='2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/><rect x='3' y='13' width='8' height='8' rx='2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/></svg>",
-                      InactiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><rect x='3' y='3' width='8' height='8' rx='2' stroke='COLOR_TOKEN' stroke-width='1.6'/><rect x='13' y='3' width='8' height='5' rx='2' stroke='COLOR_TOKEN' stroke-width='1.6'/><rect x='13' y='10' width='8' height='11' rx='2' stroke='COLOR_TOKEN' stroke-width='1.6'/><rect x='3' y='13' width='8' height='8' rx='2' stroke='COLOR_TOKEN' stroke-width='1.6'/></svg>"
-                  },
-                  {
-                      Id: 2,
-                      MenuName: "Tickets",
-                      Screen: scrTicketList,
-                      ActiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M12 2L3 7v10l9 5 9-5V7l-9-5z' fill='COLOR_TOKEN' fill-opacity='0.22' stroke='COLOR_TOKEN' stroke-width='1.8' stroke-linejoin='round'/><path d='M3 7l9 5 9-5M12 12v10' stroke='COLOR_TOKEN' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>",
-                      InactiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M12 2L3 7v10l9 5 9-5V7l-9-5z' stroke='COLOR_TOKEN' stroke-width='1.6' stroke-linejoin='round'/><path d='M3 7l9 5 9-5M12 12v10' stroke='COLOR_TOKEN' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>"
-                  },
-                  {
-                      Id: 3,
-                      MenuName: "Knowledge",
-                      Screen: scrKnowledge,
-                      ActiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5z' fill='COLOR_TOKEN' fill-opacity='0.22' stroke='COLOR_TOKEN' stroke-width='1.8'/><path d='M8 7h8M8 11h6' stroke='COLOR_TOKEN' stroke-width='1.8' stroke-linecap='round'/></svg>",
-                      InactiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5z' stroke='COLOR_TOKEN' stroke-width='1.6'/><path d='M8 7h8M8 11h6' stroke='COLOR_TOKEN' stroke-width='1.6' stroke-linecap='round'/></svg>"
-                  },
-                  {
-                      Id: 4,
-                      MenuName: "Admin",
-                      Screen: scrAdmin,
-                      ActiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><circle cx='12' cy='12' r='3.2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z' stroke='COLOR_TOKEN' stroke-width='1.7'/></svg>",
-                      InactiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><circle cx='12' cy='12' r='3.2' stroke='COLOR_TOKEN' stroke-width='1.6'/><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z' stroke='COLOR_TOKEN' stroke-width='1.5'/></svg>"
-                  }
-              )
+            LogoPadding_Per: =If(Self.MenuExpanded, 0.08, 0.12)
+            Logo_Compact: =fxPalette.LogoCompact
+            Logo_Expanded: =fxPalette.LogoExpanded
+            MenuContent: =fxNavigation
             NavBG: =fxPalette.NavBg
+            NavBorderColor: =fxPalette.Border
+            OnExpandToggle: =Set(gblSideBarExpanded, Self.MenuExpanded)
             OnMenuSelect: |-
-              =Set(varCurrentModule, Self.SelectedMenuItem.MenuName);
+              =Set(varCurrentModule, Coalesce(LookUp(fxNavigation, MenuID = Self.SelectedMenuID).MenuName, "Dashboard"));
               Navigate(Self.SelectedScreen, ScreenTransition.None)
             OnThemeToggle: =Set(gblAppColorMode, Self.SelectedColorMode)
             PressedFill: =fxPalette.NavPressed
-            SelectedMenuId: =2
-            TextColor: =fxTheme.Light.NavText
-            Width: =If(Self.IsExpanded, fxTheme.Comp.SideBar.Expanded, fxTheme.Comp.SideBar.Collapsed)
+            SelectedIconBG: =fxPalette.NavActiveBg
+            SelectedIconColor: =fxPalette.Accent
+            SelectedIconColor_Text: =fxPalette.AccentHex
+            TextActiveColor: =fxPalette.TextPrimary
+            TextColor: =fxPalette.NavText
+            Width: =Self.NavWidth
       - conDetMain:
-          Control: GroupContainer@1.5.0
+          Control: GroupContainer
           Variant: AutoLayout
           Properties:
             DropShadow: =DropShadow.None
@@ -86,7 +56,7 @@ Screens:
             X: =If(cmpSideBar_Detail.Width > 0, cmpSideBar_Detail.Width, 56)
           Children:
             - conTicketHeader:
-                Control: GroupContainer@1.5.0
+                Control: GroupContainer
                 Variant: AutoLayout
                 Properties:
                   BorderColor: =fxPalette.Border
@@ -103,7 +73,7 @@ Screens:
                   PaddingRight: =fxTheme.Space.Xl
                 Children:
                   - conDetHdrLeft:
-                      Control: GroupContainer@1.5.0
+                      Control: GroupContainer
                       Variant: AutoLayout
                       Properties:
                         DropShadow: =DropShadow.None
@@ -116,7 +86,7 @@ Screens:
                         LayoutMinWidth: =256
                       Children:
                         - btnDetBack:
-                            Control: ModernButton@1.0.0
+                            Control: ModernButton
                             Properties:
                               AccessibleLabel: ="Quay lại danh sách Ticket"
                               Appearance: =ButtonAppearance.Subtle
@@ -134,7 +104,7 @@ Screens:
                               Size: =fxTheme.Size.Body
                               Text: ="Danh sách"
                         - conDetTitleWrap:
-                            Control: GroupContainer@1.5.0
+                            Control: GroupContainer
                             Variant: AutoLayout
                             Properties:
                               DropShadow: =DropShadow.None
@@ -147,7 +117,7 @@ Screens:
                               LayoutMinWidth: =176
                             Children:
                               - conDetMetaTop:
-                                  Control: GroupContainer@1.5.0
+                                  Control: GroupContainer
                                   Variant: AutoLayout
                                   Properties:
                                     DropShadow: =DropShadow.None
@@ -160,7 +130,7 @@ Screens:
                                     LayoutMinHeight: =18
                                   Children:
                                     - bdgDetHdrId:
-                                        Control: ModernBadge@1.0.0
+                                        Control: ModernBadge
                                         Properties:
                                           AccessibleLabel: ="Mã Ticket"
                                           BorderColor: =fxPalette.BadgeInfoBorder
@@ -175,8 +145,9 @@ Screens:
                                           Size: =fxTheme.Size.Caption
                                           Width: =86
                                     - lblDetTicketNum:
-                                        Control: ModernText@1.0.0
+                                        Control: ModernText
                                         Properties:
+                                          AccessibleLabel: =Self.Text
                                           Color: =fxPalette.TextSecondary
                                           Font: =fxTheme.Font.Family
                                           FontWeight: =fxTheme.Weight.Semibold
@@ -189,8 +160,9 @@ Screens:
                                           Text: ="•  " & Upper(Coalesce(varSelectedTicket.Category, "GENERAL"))
                                           Width: =240
                               - lblDetTicketTitle:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextPrimary
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Bold
@@ -203,7 +175,7 @@ Screens:
                                     Text: =Coalesce(varSelectedTicket.Title, "Chưa chọn Ticket")
                                     Width: =416
                   - conDetHdrRight:
-                      Control: GroupContainer@1.5.0
+                      Control: GroupContainer
                       Variant: AutoLayout
                       Properties:
                         DropShadow: =DropShadow.None
@@ -219,7 +191,7 @@ Screens:
                         Width: =376
                       Children:
                         - bdgDetSev:
-                            Control: ModernBadge@1.0.0
+                            Control: ModernBadge
                             Properties:
                               AccessibleLabel: ="Mức độ nghiêm trọng"
                               BorderColor: |-
@@ -262,7 +234,7 @@ Screens:
                               Size: =fxTheme.Size.Caption
                               Width: =69
                         - bdgDetStatus:
-                            Control: ModernBadge@1.0.0
+                            Control: ModernBadge
                             Properties:
                               AccessibleLabel: ="Trạng thái Ticket"
                               BorderColor: |-
@@ -317,7 +289,7 @@ Screens:
                               Size: =fxTheme.Size.Caption
                               Width: =104
                         - btnDetEscalateHdr:
-                            Control: ModernButton@1.0.0
+                            Control: ModernButton
                             Properties:
                               AccessibleLabel: ="Leo thang Ticket"
                               Appearance: =ButtonAppearance.Outline
@@ -340,7 +312,7 @@ Screens:
                               Visible: =varUserRole in ["Tier1", "Tier2"] && !IsBlank(varSelectedTicket) && varSelectedTicket.Status.Value <> "Closed"
                               Width: =82
                         - btnDetCloseHdr:
-                            Control: ModernButton@1.0.0
+                            Control: ModernButton
                             Properties:
                               AccessibleLabel: ="Đóng Ticket"
                               BasePaletteColor: =fxPalette.Success
@@ -359,7 +331,7 @@ Screens:
                               Visible: =varUserRole in ["Tier1", "Tier2", "Manager"] && !IsBlank(varSelectedTicket) && varSelectedTicket.Status.Value <> "Closed"
                               Width: =102
             - conDetTabWrap:
-                Control: GroupContainer@1.5.0
+                Control: GroupContainer
                 Variant: AutoLayout
                 Properties:
                   BorderColor: =fxPalette.Border
@@ -376,7 +348,7 @@ Screens:
                   PaddingRight: =fxTheme.Space.Xl
                 Children:
                   - tabDetTabs:
-                      Control: ModernTabList@1.0.2
+                      Control: ModernTabList
                       Properties:
                         AccessibleLabel: ="Tab chi tiết Ticket"
                         BasePaletteColor: =fxPalette.Primary
@@ -406,8 +378,9 @@ Screens:
                         Size: =fxTheme.Size.Body
                         TabSize: =TabSize.Medium
                   - lblDetRoleHint:
-                      Control: ModernText@1.0.0
+                      Control: ModernText
                       Properties:
+                        AccessibleLabel: =Self.Text
                         Align: =Align.Right
                         Color: =fxPalette.TextSecondary
                         Font: =fxTheme.Font.Family
@@ -422,7 +395,7 @@ Screens:
                           ="Role: " & varUserRole & "  •  Tab: " & varTicketDetailTab
                         Width: =192
             - conDetDynamicArea:
-                Control: GroupContainer@1.5.0
+                Control: GroupContainer
                 Variant: AutoLayout
                 Properties:
                   DropShadow: =DropShadow.None
@@ -436,7 +409,7 @@ Screens:
                   PaddingTop: =fxTheme.Space.Md
                 Children:
                   - conOverview:
-                      Control: GroupContainer@1.5.0
+                      Control: GroupContainer
                       Variant: AutoLayout
                       Properties:
                         DropShadow: =DropShadow.None
@@ -448,7 +421,7 @@ Screens:
                         Visible: =varTicketDetailTab = "Overview"
                       Children:
                         - conDetOvLeft:
-                            Control: GroupContainer@1.5.0
+                            Control: GroupContainer
                             Variant: AutoLayout
                             Properties:
                               BorderColor: =fxPalette.Border
@@ -471,7 +444,7 @@ Screens:
                               RadiusTopRight: =fxTheme.Radius.Card
                             Children:
                               - conDetOvLeftHdr:
-                                  Control: GroupContainer@1.5.0
+                                  Control: GroupContainer
                                   Variant: AutoLayout
                                   Properties:
                                     DropShadow: =DropShadow.None
@@ -484,7 +457,7 @@ Screens:
                                     LayoutMinHeight: =27
                                   Children:
                                     - conDetOvHeadGrp:
-                                        Control: GroupContainer@1.5.0
+                                        Control: GroupContainer
                                         Variant: AutoLayout
                                         Properties:
                                           DropShadow: =DropShadow.None
@@ -496,8 +469,9 @@ Screens:
                                           LayoutMinHeight: =24
                                         Children:
                                           - lblDetOvHead:
-                                              Control: ModernText@1.0.0
+                                              Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 Color: =fxPalette.TextPrimary
                                                 Font: =fxTheme.Font.Family
                                                 FontWeight: =fxTheme.Weight.Bold
@@ -510,7 +484,7 @@ Screens:
                                                 Text: ="Ticket Overview"
                                                 Width: =118
                                           - bdgDetOvId:
-                                              Control: ModernBadge@1.0.0
+                                              Control: ModernBadge
                                               Properties:
                                                 AccessibleLabel: ="Mã Ticket Overview"
                                                 BorderColor: =fxPalette.BadgeNeutralBorder
@@ -525,7 +499,7 @@ Screens:
                                                 Size: =fxTheme.Size.Caption
                                                 Width: =82
                                     - btnDetOvToggleEdit:
-                                        Control: ModernButton@1.0.0
+                                        Control: ModernButton
                                         Properties:
                                           AccessibleLabel: ="Chuyển chế độ sửa"
                                           Appearance: =If(varIsEditMode, ButtonAppearance.Primary, ButtonAppearance.Outline)
@@ -546,8 +520,9 @@ Screens:
                                           Visible: =!IsBlank(varSelectedTicket) && (varSelectedTicket.Author.Email = varCurrentUserEmail || varUserRole = "Manager") && varSelectedTicket.Status.Value <> "Closed"
                                           Width: =88
                               - lblDetOvReqLbl:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextSecondary
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Semibold
@@ -559,7 +534,7 @@ Screens:
                                     Size: =fxTheme.Size.Caption
                                     Text: ="REQUESTER • DEPARTMENT • LOCATION"
                               - txtDetOvMeta:
-                                  Control: ModernTextInput@1.1.3
+                                  Control: ModernTextInput
                                   Properties:
                                     AccessibleLabel: ="Thông tin người gửi"
                                     BasePaletteColor: =fxPalette.Primary
@@ -577,8 +552,9 @@ Screens:
                                     RadiusTopRight: =fxTheme.Radius.Md
                                     Size: =fxTheme.Size.Body
                               - lblDetOvTitleLbl:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextSecondary
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Semibold
@@ -590,7 +566,7 @@ Screens:
                                     Size: =fxTheme.Size.Caption
                                     Text: ="SUBJECT (TITLE)"
                               - txtDetOvTitle:
-                                  Control: ModernTextInput@1.1.3
+                                  Control: ModernTextInput
                                   Properties:
                                     AccessibleLabel: ="Tiêu đề Ticket"
                                     Appearance: =Appearance.Outline
@@ -609,8 +585,9 @@ Screens:
                                     RadiusTopRight: =fxTheme.Radius.Md
                                     Size: =fxTheme.Size.Body
                               - lblDetOvDescLbl:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextSecondary
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Semibold
@@ -622,7 +599,7 @@ Screens:
                                     Size: =fxTheme.Size.Caption
                                     Text: ="DESCRIPTION"
                               - txtDetOvDesc:
-                                  Control: ModernTextInput@1.1.3
+                                  Control: ModernTextInput
                                   Properties:
                                     AccessibleLabel: ="Mô tả sự cố"
                                     Appearance: =Appearance.Outline
@@ -643,7 +620,7 @@ Screens:
                                     Size: =fxTheme.Size.Body
                                     Type: =TextInputType.Multiline
                               - conDetOvSaveBar:
-                                  Control: GroupContainer@1.5.0
+                                  Control: GroupContainer
                                   Variant: AutoLayout
                                   Properties:
                                     DropShadow: =DropShadow.None
@@ -658,7 +635,7 @@ Screens:
                                     Visible: =varIsEditMode
                                   Children:
                                     - btnDetOvSave:
-                                        Control: ModernButton@1.0.0
+                                        Control: ModernButton
                                         Properties:
                                           AccessibleLabel: ="Lưu thay đổi Ticket"
                                           BasePaletteColor: =fxPalette.Primary
@@ -694,7 +671,7 @@ Screens:
                                           Text: ="Lưu thay đổi"
                                           Width: =108
                               - conDetOvFooter:
-                                  Control: GroupContainer@1.5.0
+                                  Control: GroupContainer
                                   Variant: AutoLayout
                                   Properties:
                                     BorderColor: =fxPalette.BorderSoft
@@ -715,8 +692,9 @@ Screens:
                                     RadiusTopRight: =fxTheme.Radius.Md
                                   Children:
                                     - lblDetOvCreated:
-                                        Control: ModernText@1.0.0
+                                        Control: ModernText
                                         Properties:
+                                          AccessibleLabel: =Self.Text
                                           Color: =fxPalette.TextSecondary
                                           FillPortions: =1
                                           Font: =fxTheme.Font.Family
@@ -730,7 +708,7 @@ Screens:
                                           Text: |-
                                             ="Ngày tạo: " & If(IsBlank(varSelectedTicket.CreatedDate), "—", Text(varSelectedTicket.CreatedDate, "dd/mm/yyyy hh:mm"))
                                     - bdgDetOvSLATarget:
-                                        Control: ModernBadge@1.0.0
+                                        Control: ModernBadge
                                         Properties:
                                           AccessibleLabel: ="Mục tiêu SLA"
                                           BorderColor: =fxPalette.BadgeCautionBorder
@@ -749,7 +727,7 @@ Screens:
                                           Size: =fxTheme.Size.Caption
                                           Width: =162
                         - conDetOvRight:
-                            Control: GroupContainer@1.5.0
+                            Control: GroupContainer
                             Variant: AutoLayout
                             Properties:
                               BorderColor: =fxPalette.Border
@@ -772,7 +750,7 @@ Screens:
                               RadiusTopRight: =fxTheme.Radius.Card
                             Children:
                               - conDetAIBox:
-                                  Control: GroupContainer@1.5.0
+                                  Control: GroupContainer
                                   Variant: AutoLayout
                                   Properties:
                                     BorderColor: =fxPalette.BadgeInfoBorder
@@ -795,7 +773,7 @@ Screens:
                                     RadiusTopRight: =fxTheme.Radius.Md
                                   Children:
                                     - conDetAIHdr:
-                                        Control: GroupContainer@1.5.0
+                                        Control: GroupContainer
                                         Variant: AutoLayout
                                         Properties:
                                           DropShadow: =DropShadow.None
@@ -808,8 +786,9 @@ Screens:
                                           LayoutMinHeight: =20
                                         Children:
                                           - lblDetAIHead:
-                                              Control: ModernText@1.0.0
+                                              Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 Color: =fxPalette.Primary
                                                 FillPortions: =1
                                                 Font: =fxTheme.Font.Family
@@ -822,7 +801,7 @@ Screens:
                                                 Size: =fxTheme.Size.Caption
                                                 Text: ="✦ AI RESOLUTION SUGGESTION"
                                           - bdgDetAICopilot:
-                                              Control: ModernBadge@1.0.0
+                                              Control: ModernBadge
                                               Properties:
                                                 AccessibleLabel: ="Copilot IT Assist"
                                                 BorderColor: =fxPalette.BadgeInfoBorder
@@ -837,8 +816,9 @@ Screens:
                                                 Size: =fxTheme.Size.Caption
                                                 Width: =96
                                     - lblDetAIBody:
-                                        Control: ModernText@1.0.0
+                                        Control: ModernText
                                         Properties:
+                                          AccessibleLabel: =Self.Text
                                           Color: =fxPalette.TextLabel
                                           FillPortions: =1
                                           Font: =fxTheme.Font.Family
@@ -850,8 +830,9 @@ Screens:
                                           Size: =fxTheme.Size.Label
                                           Text: =Coalesce(varSelectedTicket.AIResolution, "Chưa có gợi ý AI tự động cho Ticket này.")
                               - lblDetResHead:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextSecondary
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Semibold
@@ -863,7 +844,7 @@ Screens:
                                     Size: =fxTheme.Size.Caption
                                     Text: ="CURRENT RESOLUTION / WORK NOTES"
                               - txtDetOvResView:
-                                  Control: ModernTextInput@1.1.3
+                                  Control: ModernTextInput
                                   Properties:
                                     AccessibleLabel: ="Kết quả xử lý hiện tại"
                                     BasePaletteColor: =fxPalette.Primary
@@ -883,8 +864,9 @@ Screens:
                                     Size: =fxTheme.Size.Body
                                     Type: =TextInputType.Multiline
                               - lblDetWorkflowActs:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextSecondary
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Semibold
@@ -896,7 +878,7 @@ Screens:
                                     Size: =fxTheme.Size.Caption
                                     Text: ="QUICK STATUS ACTIONS"
                               - conDetOvBtnRow:
-                                  Control: GroupContainer@1.5.0
+                                  Control: GroupContainer
                                   Variant: AutoLayout
                                   Properties:
                                     DropShadow: =DropShadow.None
@@ -909,7 +891,7 @@ Screens:
                                     LayoutMinHeight: =30
                                   Children:
                                     - btnDetStartWork:
-                                        Control: ModernButton@1.0.0
+                                        Control: ModernButton
                                         Properties:
                                           AccessibleLabel: ="Bắt đầu xử lý"
                                           BasePaletteColor: =fxPalette.Primary
@@ -941,7 +923,7 @@ Screens:
                                           Visible: =varUserRole in ["Tier1", "Tier2", "Manager"] && varSelectedTicket.Status.Value <> "In Progress" && varSelectedTicket.Status.Value <> "Closed"
                                           Width: =98
                                     - btnDetMarkResolved:
-                                        Control: ModernButton@1.0.0
+                                        Control: ModernButton
                                         Properties:
                                           AccessibleLabel: ="Đánh dấu đã giải quyết"
                                           Appearance: =ButtonAppearance.Outline
@@ -980,7 +962,7 @@ Screens:
                                           Visible: =varUserRole in ["Tier1", "Tier2", "Manager"] && varSelectedTicket.Status.Value <> "Resolved" && varSelectedTicket.Status.Value <> "Closed"
                                           Width: =112
                                     - btnDetCancelReq:
-                                        Control: ModernButton@1.0.0
+                                        Control: ModernButton
                                         Properties:
                                           AccessibleLabel: ="Hủy yêu cầu"
                                           Appearance: =ButtonAppearance.Outline
@@ -1003,7 +985,7 @@ Screens:
                                           Visible: =(varSelectedTicket.Author.Email = varCurrentUserEmail || varUserRole = "Manager") && (varSelectedTicket.Status.Value = "New" || varSelectedTicket.Status.Value = "Draft" || varSelectedTicket.Status.Value = "Pending Approval")
                                           Width: =106
                   - conAssignment:
-                      Control: GroupContainer@1.5.0
+                      Control: GroupContainer
                       Variant: AutoLayout
                       Properties:
                         DropShadow: =DropShadow.None
@@ -1015,7 +997,7 @@ Screens:
                         Visible: =varTicketDetailTab = "Assignment"
                       Children:
                         - conDetAsgnLeft:
-                            Control: GroupContainer@1.5.0
+                            Control: GroupContainer
                             Variant: AutoLayout
                             Properties:
                               BorderColor: =fxPalette.Border
@@ -1037,8 +1019,9 @@ Screens:
                               RadiusTopRight: =fxTheme.Radius.Card
                             Children:
                               - lblDetAsgnCurHead:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextPrimary
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Bold
@@ -1050,8 +1033,9 @@ Screens:
                                     Size: =fxTheme.Size.Title
                                     Text: ="Current Assignment & Routing Rule"
                               - lblDetAsgnCurPrimary:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextBody
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Normal
@@ -1064,8 +1048,9 @@ Screens:
                                     Text: |-
                                       ="Primary Assignee: " & Coalesce(varSelectedTicket.AssignedTo.DisplayName, "Unassigned")
                               - lblDetAsgnCurSub:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextSecondary
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Normal
@@ -1078,8 +1063,9 @@ Screens:
                                     Text: |-
                                       ="Sub-Assignee: " & Coalesce(varSelectedTicket.SubAssignedTo.DisplayName, "(None)")
                               - lblDetAsgnCurAt:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextSecondary
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Normal
@@ -1092,7 +1078,7 @@ Screens:
                                     Text: |-
                                       ="Assigned At: " & If(IsBlank(varSelectedTicket.AssignedAt), "Chưa phân công", Text(varSelectedTicket.AssignedAt, "dd/mm/yyyy hh:mm"))
                               - conDetRuleHint:
-                                  Control: GroupContainer@1.5.0
+                                  Control: GroupContainer
                                   Variant: AutoLayout
                                   Properties:
                                     BorderColor: =fxPalette.BorderStrong
@@ -1115,8 +1101,9 @@ Screens:
                                     RadiusTopRight: =fxTheme.Radius.Md
                                   Children:
                                     - lblDetRuleTitle:
-                                        Control: ModernText@1.0.0
+                                        Control: ModernText
                                         Properties:
+                                          AccessibleLabel: =Self.Text
                                           Color: =fxPalette.Primary
                                           Font: =fxTheme.Font.Family
                                           FontWeight: =fxTheme.Weight.Bold
@@ -1128,8 +1115,9 @@ Screens:
                                           Size: =fxTheme.Size.Caption
                                           Text: ="SUGGESTED ASSIGNMENT RULE"
                                     - lblDetRuleBody:
-                                        Control: ModernText@1.0.0
+                                        Control: ModernText
                                         Properties:
+                                          AccessibleLabel: =Self.Text
                                           Color: =fxPalette.TextBody
                                           FillPortions: =1
                                           Font: =fxTheme.Font.Family
@@ -1149,7 +1137,7 @@ Screens:
                                                 )
                                             )
                         - conDetAsgnRight:
-                            Control: GroupContainer@1.5.0
+                            Control: GroupContainer
                             Variant: AutoLayout
                             Properties:
                               BorderColor: =fxPalette.Border
@@ -1172,8 +1160,9 @@ Screens:
                               RadiusTopRight: =fxTheme.Radius.Card
                             Children:
                               - lblDetAsgnFormHead:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextPrimary
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Bold
@@ -1185,8 +1174,9 @@ Screens:
                                     Size: =fxTheme.Size.Title
                                     Text: ="Assign / Reassign & Approval Control"
                               - lblDetAsgnNoPerm:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.WarningText
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Normal
@@ -1200,8 +1190,9 @@ Screens:
                                       ="🔒 Chế độ chỉ xem: Vai trò Employee không có quyền phân công hoặc điều phối chuyên viên IT."
                                     Visible: =!(varUserRole in ["Tier1", "Tier2", "Manager"])
                               - lblDetAsgnCatLbl:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextLabel
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Semibold
@@ -1214,7 +1205,7 @@ Screens:
                                     Text: ="Category"
                                     Visible: =varUserRole in ["Tier1", "Tier2", "Manager"]
                               - drpDetAsgnCat:
-                                  Control: ModernDropdown@1.0.3
+                                  Control: ModernDropdown
                                   Properties:
                                     AccessibleLabel: ="Phân loại danh mục"
                                     Appearance: =Appearance.Outline
@@ -1237,8 +1228,9 @@ Screens:
                                     Size: =fxTheme.Size.Body
                                     Visible: =varUserRole in ["Tier1", "Tier2", "Manager"]
                               - lblDetAsgnSevLbl:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextLabel
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Semibold
@@ -1251,7 +1243,7 @@ Screens:
                                     Text: ="Severity"
                                     Visible: =varUserRole in ["Tier1", "Tier2", "Manager"]
                               - drpDetAsgnSev:
-                                  Control: ModernDropdown@1.0.3
+                                  Control: ModernDropdown
                                   Properties:
                                     AccessibleLabel: ="Mức độ ưu tiên"
                                     Appearance: =Appearance.Outline
@@ -1272,8 +1264,9 @@ Screens:
                                     Size: =fxTheme.Size.Body
                                     Visible: =varUserRole in ["Tier1", "Tier2", "Manager"]
                               - lblDetAsgnUserLbl:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextLabel
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Semibold
@@ -1286,7 +1279,7 @@ Screens:
                                     Text: ="Assign To (IT Engineer) *"
                                     Visible: =varUserRole in ["Tier1", "Tier2", "Manager"]
                               - cmbDetAsgnUser:
-                                  Control: ModernCombobox@1.1.2
+                                  Control: ModernCombobox
                                   Properties:
                                     AccessibleLabel: ="Chọn chuyên viên IT"
                                     Appearance: =Appearance.Outline
@@ -1308,8 +1301,9 @@ Screens:
                                     Size: =fxTheme.Size.Body
                                     Visible: =varUserRole in ["Tier1", "Tier2", "Manager"]
                               - lblDetAsgnNoteLbl:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextLabel
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Semibold
@@ -1322,7 +1316,7 @@ Screens:
                                     Text: ="Assignment / Dispatch Note"
                                     Visible: =varUserRole in ["Tier1", "Tier2", "Manager"]
                               - txtDetAsgnNote:
-                                  Control: ModernTextInput@1.1.3
+                                  Control: ModernTextInput
                                   Properties:
                                     AccessibleLabel: ="Ghi chú phân công"
                                     Appearance: =Appearance.Outline
@@ -1342,7 +1336,7 @@ Screens:
                                     Type: =TextInputType.Multiline
                                     Visible: =varUserRole in ["Tier1", "Tier2", "Manager"]
                               - conDetAsgnBtns:
-                                  Control: GroupContainer@1.5.0
+                                  Control: GroupContainer
                                   Variant: AutoLayout
                                   Properties:
                                     DropShadow: =DropShadow.None
@@ -1357,7 +1351,7 @@ Screens:
                                     Visible: =varUserRole in ["Tier1", "Tier2", "Manager"]
                                   Children:
                                     - btnDetAsgnReject:
-                                        Control: ModernButton@1.0.0
+                                        Control: ModernButton
                                         Properties:
                                           AccessibleLabel: ="Từ chối Ticket"
                                           Appearance: =ButtonAppearance.Outline
@@ -1379,7 +1373,7 @@ Screens:
                                           Text: ="Reject Ticket"
                                           Width: =104
                                     - btnDetAsgnSave:
-                                        Control: ModernButton@1.0.0
+                                        Control: ModernButton
                                         Properties:
                                           AccessibleLabel: ="Phê duyệt và Phân công"
                                           BasePaletteColor: =fxPalette.Primary
@@ -1418,7 +1412,7 @@ Screens:
                                           Text: ="Assign & Approve →"
                                           Width: =140
                   - conSLA:
-                      Control: GroupContainer@1.5.0
+                      Control: GroupContainer
                       Variant: AutoLayout
                       Properties:
                         DropShadow: =DropShadow.None
@@ -1430,7 +1424,7 @@ Screens:
                         Visible: =varTicketDetailTab = "SLA"
                       Children:
                         - conDetSLACardsRow:
-                            Control: GroupContainer@1.5.0
+                            Control: GroupContainer
                             Variant: AutoLayout
                             Properties:
                               DropShadow: =DropShadow.None
@@ -1443,7 +1437,7 @@ Screens:
                               LayoutMinHeight: =142
                             Children:
                               - conDetSLAAssignCard:
-                                  Control: GroupContainer@1.5.0
+                                  Control: GroupContainer
                                   Variant: AutoLayout
                                   Properties:
                                     BorderColor: =fxPalette.Border
@@ -1463,7 +1457,7 @@ Screens:
                                     RadiusTopRight: =fxTheme.Radius.Card
                                   Children:
                                     - conDetSLAAssignHdr:
-                                        Control: GroupContainer@1.5.0
+                                        Control: GroupContainer
                                         Variant: AutoLayout
                                         Properties:
                                           DropShadow: =DropShadow.None
@@ -1476,8 +1470,9 @@ Screens:
                                           LayoutMinHeight: =22
                                         Children:
                                           - lblDetSLAAssignTitle:
-                                              Control: ModernText@1.0.0
+                                              Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 Color: =fxPalette.TextPrimary
                                                 Font: =fxTheme.Font.Family
                                                 FontWeight: =fxTheme.Weight.Bold
@@ -1490,7 +1485,7 @@ Screens:
                                                 Text: ="Assignment SLA"
                                                 Width: =144
                                           - bdgDetSLAAssignStatus:
-                                              Control: ModernBadge@1.0.0
+                                              Control: ModernBadge
                                               Properties:
                                                 AccessibleLabel: ="Trạng thái SLA Phân công"
                                                 BorderColor: |-
@@ -1533,7 +1528,7 @@ Screens:
                                                 Size: =fxTheme.Size.Caption
                                                 Width: =88
                                     - conDetSLAAssignTrack:
-                                        Control: GroupContainer@1.5.0
+                                        Control: GroupContainer
                                         Variant: ManualLayout
                                         Properties:
                                           DropShadow: =DropShadow.None
@@ -1547,7 +1542,7 @@ Screens:
                                           RadiusTopRight: =fxTheme.Radius.Sm
                                         Children:
                                           - conDetSLAAssignFill:
-                                              Control: GroupContainer@1.5.0
+                                              Control: GroupContainer
                                               Variant: ManualLayout
                                               Properties:
                                                 DropShadow: =DropShadow.None
@@ -1573,8 +1568,9 @@ Screens:
                                                       0.45
                                                   )
                                     - lblDetSLAAssignDue:
-                                        Control: ModernText@1.0.0
+                                        Control: ModernText
                                         Properties:
+                                          AccessibleLabel: =Self.Text
                                           Color: =fxPalette.TextBody
                                           Font: =fxTheme.Font.Family
                                           FontWeight: =fxTheme.Weight.Normal
@@ -1587,8 +1583,9 @@ Screens:
                                           Text: |-
                                             ="Assignment Due At: " & If(IsBlank(varSelectedTicket.AssignmentDueAt), "Auto-calculated by SLA Engine", Text(varSelectedTicket.AssignmentDueAt, "dd/mm/yyyy hh:mm"))
                                     - lblDetSLAAssignDone:
-                                        Control: ModernText@1.0.0
+                                        Control: ModernText
                                         Properties:
+                                          AccessibleLabel: =Self.Text
                                           Color: =fxPalette.TextSecondary
                                           Font: =fxTheme.Font.Family
                                           FontWeight: =fxTheme.Weight.Normal
@@ -1601,7 +1598,7 @@ Screens:
                                           Text: |-
                                             ="Assigned At: " & If(IsBlank(varSelectedTicket.AssignedAt), "Pending assignment", Text(varSelectedTicket.AssignedAt, "dd/mm/yyyy hh:mm"))
                               - conDetSLAResolveCard:
-                                  Control: GroupContainer@1.5.0
+                                  Control: GroupContainer
                                   Variant: AutoLayout
                                   Properties:
                                     BorderColor: =fxPalette.Border
@@ -1621,7 +1618,7 @@ Screens:
                                     RadiusTopRight: =fxTheme.Radius.Card
                                   Children:
                                     - conDetSLAResHdr:
-                                        Control: GroupContainer@1.5.0
+                                        Control: GroupContainer
                                         Variant: AutoLayout
                                         Properties:
                                           DropShadow: =DropShadow.None
@@ -1634,8 +1631,9 @@ Screens:
                                           LayoutMinHeight: =22
                                         Children:
                                           - lblDetSLAResTitle:
-                                              Control: ModernText@1.0.0
+                                              Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 Color: =fxPalette.TextPrimary
                                                 Font: =fxTheme.Font.Family
                                                 FontWeight: =fxTheme.Weight.Bold
@@ -1648,7 +1646,7 @@ Screens:
                                                 Text: ="Resolution SLA"
                                                 Width: =144
                                           - bdgDetSLAResStatus:
-                                              Control: ModernBadge@1.0.0
+                                              Control: ModernBadge
                                               Properties:
                                                 AccessibleLabel: ="Trạng thái SLA Xử lý"
                                                 BorderColor: |-
@@ -1691,7 +1689,7 @@ Screens:
                                                 Size: =fxTheme.Size.Caption
                                                 Width: =88
                                     - conDetSLAResTrack:
-                                        Control: GroupContainer@1.5.0
+                                        Control: GroupContainer
                                         Variant: ManualLayout
                                         Properties:
                                           DropShadow: =DropShadow.None
@@ -1705,7 +1703,7 @@ Screens:
                                           RadiusTopRight: =fxTheme.Radius.Sm
                                         Children:
                                           - conDetSLAResFill:
-                                              Control: GroupContainer@1.5.0
+                                              Control: GroupContainer
                                               Variant: ManualLayout
                                               Properties:
                                                 DropShadow: =DropShadow.None
@@ -1731,8 +1729,9 @@ Screens:
                                                       0.4
                                                   )
                                     - lblDetSLAResDue:
-                                        Control: ModernText@1.0.0
+                                        Control: ModernText
                                         Properties:
+                                          AccessibleLabel: =Self.Text
                                           Color: =fxPalette.TextBody
                                           Font: =fxTheme.Font.Family
                                           FontWeight: =fxTheme.Weight.Normal
@@ -1745,8 +1744,9 @@ Screens:
                                           Text: |-
                                             ="Resolution Due At: " & If(IsBlank(varSelectedTicket.ResolutionDueAt), "Auto-calculated by SLA Engine", Text(varSelectedTicket.ResolutionDueAt, "dd/mm/yyyy hh:mm"))
                                     - lblDetSLAResDone:
-                                        Control: ModernText@1.0.0
+                                        Control: ModernText
                                         Properties:
+                                          AccessibleLabel: =Self.Text
                                           Color: =fxPalette.TextSecondary
                                           Font: =fxTheme.Font.Family
                                           FontWeight: =fxTheme.Weight.Normal
@@ -1759,7 +1759,7 @@ Screens:
                                           Text: |-
                                             ="Resolved At: " & If(IsBlank(varSelectedTicket.ResolvedAt), "In progress", Text(varSelectedTicket.ResolvedAt, "dd/mm/yyyy hh:mm"))
                         - conDetSLAPolicyCard:
-                            Control: GroupContainer@1.5.0
+                            Control: GroupContainer
                             Variant: AutoLayout
                             Properties:
                               BorderColor: =fxPalette.Border
@@ -1779,8 +1779,9 @@ Screens:
                               RadiusTopRight: =fxTheme.Radius.Card
                             Children:
                               - lblDetSLAPolicyHead:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.Primary
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Bold
@@ -1792,8 +1793,9 @@ Screens:
                                     Size: =fxTheme.Size.Label
                                     Text: ="APPLICABLE SLA MATRIX POLICY (FROM colSLAMatrix)"
                               - lblDetSLAPolicyDetail:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextBody
                                     FillPortions: =1
                                     Font: =fxTheme.Font.Family
@@ -1813,7 +1815,7 @@ Screens:
                                           )
                                       )
                   - conActivity:
-                      Control: GroupContainer@1.5.0
+                      Control: GroupContainer
                       Variant: AutoLayout
                       Properties:
                         DropShadow: =DropShadow.None
@@ -1825,7 +1827,7 @@ Screens:
                         Visible: =varTicketDetailTab = "Activity"
                       Children:
                         - conDetActLogCard:
-                            Control: GroupContainer@1.5.0
+                            Control: GroupContainer
                             Variant: AutoLayout
                             Properties:
                               BorderColor: =fxPalette.Border
@@ -1848,8 +1850,9 @@ Screens:
                               RadiusTopRight: =fxTheme.Radius.Card
                             Children:
                               - lblDetActHead:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextPrimary
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Bold
@@ -1861,8 +1864,9 @@ Screens:
                                     Size: =fxTheme.Size.Title
                                     Text: ="Ticket Timeline & Activity Log"
                               - lblDetActCreated:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextBody
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Normal
@@ -1875,8 +1879,9 @@ Screens:
                                     Text: |-
                                       ="• Created: " & If(IsBlank(varSelectedTicket.Created), "-", Text(varSelectedTicket.Created, "dd/mm/yyyy hh:mm")) & " bởi " & Coalesce(varSelectedTicket.Author.DisplayName, "User")
                               - lblDetActAssigned:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextBody
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Normal
@@ -1889,8 +1894,9 @@ Screens:
                                     Text: |-
                                       ="• Assigned: " & If(IsBlank(varSelectedTicket.AssignedAt), "Chưa gán", Text(varSelectedTicket.AssignedAt, "dd/mm/yyyy hh:mm") & " → " & Coalesce(varSelectedTicket.AssignedTo.DisplayName, "IT"))
                               - lblDetActModified:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextBody
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Normal
@@ -1903,8 +1909,9 @@ Screens:
                                     Text: |-
                                       ="• Last Updated: " & If(IsBlank(varSelectedTicket.Modified), "-", Text(varSelectedTicket.Modified, "dd/mm/yyyy hh:mm")) & " bởi " & Coalesce(varSelectedTicket.Editor.DisplayName, "System")
                               - lblDetActHistoryLbl:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.Primary
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Bold
@@ -1916,7 +1923,7 @@ Screens:
                                     Size: =fxTheme.Size.Caption
                                     Text: ="RESOLUTION & COMMENT HISTORY"
                               - txtDetActHistory:
-                                  Control: ModernTextInput@1.1.3
+                                  Control: ModernTextInput
                                   Properties:
                                     AccessibleLabel: ="Nhật ký bình luận và khắc phục"
                                     BasePaletteColor: =fxPalette.Primary
@@ -1936,7 +1943,7 @@ Screens:
                                     Size: =fxTheme.Size.Body
                                     Type: =TextInputType.Multiline
                         - conDetActPostCard:
-                            Control: GroupContainer@1.5.0
+                            Control: GroupContainer
                             Variant: AutoLayout
                             Properties:
                               BorderColor: =fxPalette.Border
@@ -1958,8 +1965,9 @@ Screens:
                               RadiusTopRight: =fxTheme.Radius.Card
                             Children:
                               - lblDetPostHead:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextPrimary
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Bold
@@ -1971,8 +1979,9 @@ Screens:
                                     Size: =fxTheme.Size.Title
                                     Text: ="Add Activity Comment / Resolution"
                               - lblDetResResLbl:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextLabel
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Semibold
@@ -1985,7 +1994,7 @@ Screens:
                                     Text: ="Resolution Result"
                                     Visible: =varUserRole in ["Tier1", "Tier2", "Manager"]
                               - drpDetResResult:
-                                  Control: ModernDropdown@1.0.3
+                                  Control: ModernDropdown
                                   Properties:
                                     AccessibleLabel: ="Kết quả xử lý"
                                     Appearance: =Appearance.Outline
@@ -2006,8 +2015,9 @@ Screens:
                                     Size: =fxTheme.Size.Body
                                     Visible: =varUserRole in ["Tier1", "Tier2", "Manager"]
                               - lblDetCommentLbl:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextLabel
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Semibold
@@ -2019,7 +2029,7 @@ Screens:
                                     Size: =fxTheme.Size.Label
                                     Text: ="New Comment / Resolution Note *"
                               - txtDetNewComment:
-                                  Control: ModernTextInput@1.1.3
+                                  Control: ModernTextInput
                                   Properties:
                                     AccessibleLabel: ="Nhập bình luận mới"
                                     Appearance: =Appearance.Outline
@@ -2039,7 +2049,7 @@ Screens:
                                     Size: =fxTheme.Size.Body
                                     Type: =TextInputType.Multiline
                               - btnDetPostComment:
-                                  Control: ModernButton@1.0.0
+                                  Control: ModernButton
                                   Properties:
                                     AccessibleLabel: ="Gửi cập nhật nhật ký"
                                     BasePaletteColor: =fxPalette.Primary
@@ -2079,7 +2089,7 @@ Screens:
                                     Size: =fxTheme.Size.Body
                                     Text: ="Post Activity Update"
       - conDetConfirmOverlay:
-          Control: GroupContainer@1.5.0
+          Control: GroupContainer
           Variant: AutoLayout
           Properties:
             DropShadow: =DropShadow.None
@@ -2092,7 +2102,7 @@ Screens:
             Width: =Parent.Width
           Children:
             - conDetConfirmBox:
-                Control: GroupContainer@1.5.0
+                Control: GroupContainer
                 Variant: AutoLayout
                 Properties:
                   AlignInContainer: =AlignInContainer.SetByContainer
@@ -2115,8 +2125,9 @@ Screens:
                   Width: =352
                 Children:
                   - lblDetDlgTitle:
-                      Control: ModernText@1.0.0
+                      Control: ModernText
                       Properties:
+                        AccessibleLabel: =Self.Text
                         Color: =fxPalette.TextPrimary
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Bold
@@ -2136,8 +2147,9 @@ Screens:
                               "Xác nhận thao tác"
                           )
                   - lblDetDlgBody:
-                      Control: ModernText@1.0.0
+                      Control: ModernText
                       Properties:
+                        AccessibleLabel: =Self.Text
                         Color: =fxPalette.TextSecondary
                         FillPortions: =1
                         Font: =fxTheme.Font.Family
@@ -2157,7 +2169,7 @@ Screens:
                               "Vui lòng xác nhận để tiếp tục."
                           )
                   - conDetDlgBtns:
-                      Control: GroupContainer@1.5.0
+                      Control: GroupContainer
                       Variant: AutoLayout
                       Properties:
                         AlignInContainer: =AlignInContainer.SetByContainer
@@ -2172,7 +2184,7 @@ Screens:
                         LayoutMinHeight: =30
                       Children:
                         - btnDetDlgCancel:
-                            Control: ModernButton@1.0.0
+                            Control: ModernButton
                             Properties:
                               AccessibleLabel: ="Hủy hộp thoại"
                               Appearance: =ButtonAppearance.Outline
@@ -2194,7 +2206,7 @@ Screens:
                               Text: ="Hủy bỏ"
                               Width: =80
                         - btnDetDlgConfirm:
-                            Control: ModernButton@1.0.0
+                            Control: ModernButton
                             Properties:
                               AccessibleLabel: ="Xác nhận thực hiện"
                               BasePaletteColor: =If(varDialogType = "RejectTicket" || varDialogType = "CancelTicket", fxPalette.Danger, fxPalette.Primary)
@@ -2268,7 +2280,7 @@ Screens:
                               Text: ="Xác nhận"
                               Width: =94
       - conDetLoadingOverlay:
-          Control: GroupContainer@1.5.0
+          Control: GroupContainer
           Variant: AutoLayout
           Properties:
             DropShadow: =DropShadow.None
@@ -2281,7 +2293,7 @@ Screens:
             Width: =Parent.Width
           Children:
             - conDetLoadingCard:
-                Control: GroupContainer@1.5.0
+                Control: GroupContainer
                 Variant: AutoLayout
                 Properties:
                   AlignInContainer: =AlignInContainer.Center
@@ -2304,7 +2316,7 @@ Screens:
                   Width: =240
                 Children:
                   - bdgDetLoadingPill:
-                      Control: ModernBadge@1.0.0
+                      Control: ModernBadge
                       Properties:
                         AccessibleLabel: ="Đang xử lý"
                         BorderColor: =fxPalette.BadgeInfoBorder

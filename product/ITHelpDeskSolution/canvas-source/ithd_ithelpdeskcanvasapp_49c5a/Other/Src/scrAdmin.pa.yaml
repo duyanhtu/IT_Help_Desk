@@ -1,11 +1,3 @@
-# ************************************************************************************************
-# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
-# Use the maker portal to create and edit your Power Apps.
-# 
-# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
-# 
-# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
-# ************************************************************************************************
 Screens:
   scrAdmin:
     Properties:
@@ -27,58 +19,36 @@ Screens:
           ComponentName: cmpSideBar
           ComponentLibraryUniqueName: ithd_library_5732b
           Properties:
-            AccentColor: =fxPalette.Accent
-            AccentHex: =fxPalette.AccentHex
             AppColorMode: =Coalesce(gblAppColorMode, "light")
-            BrandTitle: =fxTheme.Brand.Title
+            BaseIconColor: =fxPalette.NavIconBase
+            BaseIconColor_Text: =fxPalette.NavIconBaseHex
             CollapsedWidth: =fxTheme.Comp.SideBar.Collapsed
-            DefaultExpanded: =false
+            CurrentMenuID: =4
+            DefaultExpanded: =Coalesce(gblSideBarExpanded, false)
             ExpandedWidth: =fxTheme.Comp.SideBar.Expanded
             Fill: =Color.Transparent
             Height: =App.Height
             HoverFill: =fxPalette.NavHover
-            MenuItems: |-
-              =Table(
-                  {
-                      Id: 1,
-                      MenuName: "Dashboard",
-                      Screen: scrHome,
-                      ActiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><rect x='3' y='3' width='8' height='8' rx='2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/><rect x='13' y='3' width='8' height='5' rx='2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/><rect x='13' y='10' width='8' height='11' rx='2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/><rect x='3' y='13' width='8' height='8' rx='2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/></svg>",
-                      InactiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><rect x='3' y='3' width='8' height='8' rx='2' stroke='COLOR_TOKEN' stroke-width='1.6'/><rect x='13' y='3' width='8' height='5' rx='2' stroke='COLOR_TOKEN' stroke-width='1.6'/><rect x='13' y='10' width='8' height='11' rx='2' stroke='COLOR_TOKEN' stroke-width='1.6'/><rect x='3' y='13' width='8' height='8' rx='2' stroke='COLOR_TOKEN' stroke-width='1.6'/></svg>"
-                  },
-                  {
-                      Id: 2,
-                      MenuName: "Tickets",
-                      Screen: scrTicketList,
-                      ActiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M12 2L3 7v10l9 5 9-5V7l-9-5z' fill='COLOR_TOKEN' fill-opacity='0.22' stroke='COLOR_TOKEN' stroke-width='1.8' stroke-linejoin='round'/><path d='M3 7l9 5 9-5M12 12v10' stroke='COLOR_TOKEN' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>",
-                      InactiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M12 2L3 7v10l9 5 9-5V7l-9-5z' stroke='COLOR_TOKEN' stroke-width='1.6' stroke-linejoin='round'/><path d='M3 7l9 5 9-5M12 12v10' stroke='COLOR_TOKEN' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>"
-                  },
-                  {
-                      Id: 3,
-                      MenuName: "Knowledge",
-                      Screen: scrKnowledge,
-                      ActiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5z' fill='COLOR_TOKEN' fill-opacity='0.22' stroke='COLOR_TOKEN' stroke-width='1.8'/><path d='M8 7h8M8 11h6' stroke='COLOR_TOKEN' stroke-width='1.8' stroke-linecap='round'/></svg>",
-                      InactiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5z' stroke='COLOR_TOKEN' stroke-width='1.6'/><path d='M8 7h8M8 11h6' stroke='COLOR_TOKEN' stroke-width='1.6' stroke-linecap='round'/></svg>"
-                  },
-                  {
-                      Id: 4,
-                      MenuName: "Admin",
-                      Screen: scrAdmin,
-                      ActiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><circle cx='12' cy='12' r='3.2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z' stroke='COLOR_TOKEN' stroke-width='1.7'/></svg>",
-                      InactiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><circle cx='12' cy='12' r='3.2' stroke='COLOR_TOKEN' stroke-width='1.6'/><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z' stroke='COLOR_TOKEN' stroke-width='1.5'/></svg>"
-                  }
-              )
+            LogoPadding_Per: =If(Self.MenuExpanded, 0.08, 0.12)
+            Logo_Compact: =fxPalette.LogoCompact
+            Logo_Expanded: =fxPalette.LogoExpanded
+            MenuContent: =fxNavigation
             NavBG: =fxPalette.NavBg
+            NavBorderColor: =fxPalette.Border
+            OnExpandToggle: =Set(gblSideBarExpanded, Self.MenuExpanded)
             OnMenuSelect: |-
-              =Set(varCurrentModule, Self.SelectedMenuItem.MenuName);
+              =Set(varCurrentModule, Coalesce(LookUp(fxNavigation, MenuID = Self.SelectedMenuID).MenuName, "Dashboard"));
               Navigate(Self.SelectedScreen, ScreenTransition.None)
             OnThemeToggle: =Set(gblAppColorMode, Self.SelectedColorMode)
             PressedFill: =fxPalette.NavPressed
-            SelectedMenuId: =4
-            TextColor: =fxTheme.Light.NavText
-            Width: =If(Self.IsExpanded, fxTheme.Comp.SideBar.Expanded, fxTheme.Comp.SideBar.Collapsed)
+            SelectedIconBG: =fxPalette.NavActiveBg
+            SelectedIconColor: =fxPalette.Accent
+            SelectedIconColor_Text: =fxPalette.AccentHex
+            TextActiveColor: =fxPalette.TextPrimary
+            TextColor: =fxPalette.NavText
+            Width: =Self.NavWidth
       - conAdmMain:
-          Control: GroupContainer@1.5.0
+          Control: GroupContainer
           Variant: AutoLayout
           Properties:
             DropShadow: =DropShadow.None
@@ -90,7 +60,7 @@ Screens:
             X: =If(cmpSideBar_Admin.Width > 0, cmpSideBar_Admin.Width, 56)
           Children:
             - conAdmHeader:
-                Control: GroupContainer@1.5.0
+                Control: GroupContainer
                 Variant: AutoLayout
                 Properties:
                   BorderColor: =fxPalette.Border
@@ -107,7 +77,7 @@ Screens:
                   PaddingRight: =fxTheme.Space.Xl
                 Children:
                   - conAdmTitleWrap:
-                      Control: GroupContainer@1.5.0
+                      Control: GroupContainer
                       Variant: AutoLayout
                       Properties:
                         DropShadow: =DropShadow.None
@@ -120,8 +90,9 @@ Screens:
                         LayoutMinWidth: =192
                       Children:
                         - lblAdmCrumb:
-                            Control: ModernText@1.0.0
+                            Control: ModernText
                             Properties:
+                              AccessibleLabel: =Self.Text
                               Color: =fxPalette.TextSecondary
                               Font: =fxTheme.Font.Family
                               FontWeight: =fxTheme.Weight.Semibold
@@ -134,8 +105,9 @@ Screens:
                               Text: ="IT Help Desk  /  Admin  /  " & varAdminTab
                               Width: =304
                         - lblAdmTitle:
-                            Control: ModernText@1.0.0
+                            Control: ModernText
                             Properties:
+                              AccessibleLabel: =Self.Text
                               AlignInContainer: =AlignInContainer.Stretch
                               Color: =fxPalette.TextPrimary
                               Font: =fxTheme.Font.Family
@@ -149,7 +121,7 @@ Screens:
                               Text: ="Quản trị Cấu hình Hệ thống"
                               Width: =416
                   - bdgAdmRoleStatus:
-                      Control: ModernBadge@1.0.0
+                      Control: ModernBadge
                       Properties:
                         AccessibleLabel: ="Trạng thái quyền quản trị"
                         BorderColor: =If(varUserRole = "Manager", fxPalette.BadgePositiveBorder, fxPalette.BadgeCautionBorder)
@@ -164,7 +136,7 @@ Screens:
                         Size: =fxTheme.Size.Caption
                         Width: =156
             - conAdmTabWrap:
-                Control: GroupContainer@1.5.0
+                Control: GroupContainer
                 Variant: AutoLayout
                 Properties:
                   BorderColor: =fxPalette.Border
@@ -185,7 +157,7 @@ Screens:
                   RadiusTopRight: =0
                 Children:
                   - tabAdmTabs:
-                      Control: ModernTabList@1.0.2
+                      Control: ModernTabList
                       Properties:
                         AccessibleLabel: ="Tab quản trị hệ thống"
                         AlignInContainer: =AlignInContainer.Center
@@ -218,7 +190,7 @@ Screens:
                         Size: =fxTheme.Size.Body
                         TabSize: =TabSize.Small
             - conAdmDynamicArea:
-                Control: GroupContainer@1.5.0
+                Control: GroupContainer
                 Variant: AutoLayout
                 Properties:
                   DropShadow: =DropShadow.None
@@ -232,7 +204,7 @@ Screens:
                   PaddingTop: =fxTheme.Space.Md
                 Children:
                   - conSLAMatrix:
-                      Control: GroupContainer@1.5.0
+                      Control: GroupContainer
                       Variant: AutoLayout
                       Properties:
                         DropShadow: =DropShadow.None
@@ -244,7 +216,7 @@ Screens:
                         Visible: =varAdminTab = "SLAMatrix"
                       Children:
                         - conAdmSLAListCard:
-                            Control: GroupContainer@1.5.0
+                            Control: GroupContainer
                             Variant: AutoLayout
                             Properties:
                               BorderColor: =fxPalette.Border
@@ -266,7 +238,7 @@ Screens:
                               RadiusTopRight: =fxTheme.Radius.Card
                             Children:
                               - conAdmSLAListHdr:
-                                  Control: GroupContainer@1.5.0
+                                  Control: GroupContainer
                                   Variant: AutoLayout
                                   Properties:
                                     DropShadow: =DropShadow.None
@@ -279,7 +251,7 @@ Screens:
                                     LayoutMinHeight: =36
                                   Children:
                                     - conAdmSLAListTitleGrp:
-                                        Control: GroupContainer@1.5.0
+                                        Control: GroupContainer
                                         Variant: AutoLayout
                                         Properties:
                                           DropShadow: =DropShadow.None
@@ -292,8 +264,9 @@ Screens:
                                           LayoutMinHeight: =34
                                         Children:
                                           - lblAdmSLAListHead:
-                                              Control: ModernText@1.0.0
+                                              Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 Color: =fxPalette.TextPrimary
                                                 Font: =fxTheme.Font.Family
                                                 FontWeight: =fxTheme.Weight.Bold
@@ -305,8 +278,9 @@ Screens:
                                                 Size: =fxTheme.Size.Title
                                                 Text: ="Danh mục Định mức SLA (Service Level Agreement)"
                                           - lblAdmSLAListSub:
-                                              Control: ModernText@1.0.0
+                                              Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 Color: =fxPalette.TextSecondary
                                                 Font: =fxTheme.Font.Family
                                                 FontWeight: =fxTheme.Weight.Normal
@@ -318,7 +292,7 @@ Screens:
                                                 Size: =fxTheme.Size.Caption
                                                 Text: ="Quy định thời gian phản hồi (Assign), giải quyết (Resolve) và tầng hỗ trợ"
                                     - bdgAdmSLACount:
-                                        Control: ModernBadge@1.0.0
+                                        Control: ModernBadge
                                         Properties:
                                           AccessibleLabel: ="Số mức SLA"
                                           BorderColor: =fxPalette.BadgeNeutralBorder
@@ -333,7 +307,7 @@ Screens:
                                           Size: =fxTheme.Size.Caption
                                           Width: =108
                               - galAdmSLA:
-                                  Control: Gallery@2.15.0
+                                  Control: Gallery
                                   Variant: Vertical
                                   Properties:
                                     AccessibleLabel: ="Bảng SLA Matrix"
@@ -347,7 +321,7 @@ Screens:
                                     TemplateSize: =62
                                   Children:
                                     - conAdmSLARow:
-                                        Control: GroupContainer@1.5.0
+                                        Control: GroupContainer
                                         Variant: AutoLayout
                                         Properties:
                                           BorderColor: =If(ThisItem.Id = locSelectedSLA.Id, fxPalette.Primary, fxPalette.BorderSoft)
@@ -367,7 +341,7 @@ Screens:
                                           Width: =Parent.TemplateWidth
                                         Children:
                                           - bdgAdmSLASev:
-                                              Control: ModernBadge@1.0.0
+                                              Control: ModernBadge
                                               Properties:
                                                 AccessibleLabel: ="Severity"
                                                 BorderColor: |-
@@ -410,7 +384,7 @@ Screens:
                                                 Size: =fxTheme.Size.Caption
                                                 Width: =92
                                           - conAdmSLAInfo:
-                                              Control: GroupContainer@1.5.0
+                                              Control: GroupContainer
                                               Variant: AutoLayout
                                               Properties:
                                                 DropShadow: =DropShadow.None
@@ -424,8 +398,9 @@ Screens:
                                                 LayoutMinWidth: =144
                                               Children:
                                                 - lblAdmSLATimes:
-                                                    Control: ModernText@1.0.0
+                                                    Control: ModernText
                                                     Properties:
+                                                      AccessibleLabel: =Self.Text
                                                       Color: =fxPalette.TextPrimary
                                                       Font: =fxTheme.Font.Family
                                                       FontWeight: =fxTheme.Weight.Semibold
@@ -438,8 +413,9 @@ Screens:
                                                       Text: |-
                                                         ="Assign: " & Text(ThisItem.AssignmentMins) & " phút  •  Resolve: " & Text(ThisItem.ResolutionMins) & " phút  •  Escalate: " & ThisItem.EscalationTier
                                                 - lblAdmSLADesc:
-                                                    Control: ModernText@1.0.0
+                                                    Control: ModernText
                                                     Properties:
+                                                      AccessibleLabel: =Self.Text
                                                       Color: =fxPalette.TextSecondary
                                                       Font: =fxTheme.Font.Family
                                                       FontWeight: =fxTheme.Weight.Normal
@@ -451,7 +427,7 @@ Screens:
                                                       Size: =fxTheme.Size.Caption
                                                       Text: =ThisItem.Description
                                           - btnAdmSLASelect:
-                                              Control: ModernButton@1.0.0
+                                              Control: ModernButton
                                               Properties:
                                                 AccessibleLabel: ="Chọn mức SLA"
                                                 Appearance: =If(ThisItem.Id = locSelectedSLA.Id, ButtonAppearance.Primary, ButtonAppearance.Outline)
@@ -472,7 +448,7 @@ Screens:
                                                 Text: =If(ThisItem.Id = locSelectedSLA.Id, "✓ Đang chọn", "Chọn")
                                                 Width: =82
                         - conAdmSLAEditCard:
-                            Control: GroupContainer@1.5.0
+                            Control: GroupContainer
                             Variant: AutoLayout
                             Properties:
                               BorderColor: =fxPalette.Border
@@ -494,7 +470,7 @@ Screens:
                               RadiusTopRight: =fxTheme.Radius.Card
                             Children:
                               - conAdmSLAEditHdr:
-                                  Control: GroupContainer@1.5.0
+                                  Control: GroupContainer
                                   Variant: AutoLayout
                                   Properties:
                                     DropShadow: =DropShadow.None
@@ -507,8 +483,9 @@ Screens:
                                     LayoutMinHeight: =22
                                   Children:
                                     - lblAdmSLAEditHead:
-                                        Control: ModernText@1.0.0
+                                        Control: ModernText
                                         Properties:
+                                          AccessibleLabel: =Self.Text
                                           Color: =fxPalette.TextPrimary
                                           Font: =fxTheme.Font.Family
                                           FontWeight: =fxTheme.Weight.Bold
@@ -521,7 +498,7 @@ Screens:
                                           Text: ="Edit SLA Target:"
                                           Width: =104
                                     - bdgAdmSLAEditSev:
-                                        Control: ModernBadge@1.0.0
+                                        Control: ModernBadge
                                         Properties:
                                           AccessibleLabel: ="Mức SLA đang sửa"
                                           BorderColor: |-
@@ -557,8 +534,9 @@ Screens:
                                           Size: =fxTheme.Size.Caption
                                           Width: =70
                               - lblAdmSLAEditSub:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextSecondary
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Normal
@@ -570,8 +548,9 @@ Screens:
                                     Size: =fxTheme.Size.Caption
                                     Text: ="Hiệu chỉnh ngưỡng cam kết thời gian cho mức sự cố đang chọn."
                               - lblAdmSLAAssignLbl:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextLabel
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Semibold
@@ -583,7 +562,7 @@ Screens:
                                     Size: =fxTheme.Size.Label
                                     Text: ="Assignment SLA (Minutes)"
                               - txtAdmSLAAssignMins:
-                                  Control: ModernTextInput@1.1.3
+                                  Control: ModernTextInput
                                   Properties:
                                     AccessibleLabel: ="Số phút Assignment SLA"
                                     Appearance: =Appearance.Outline
@@ -602,8 +581,9 @@ Screens:
                                     RadiusTopRight: =fxTheme.Radius.Md
                                     Size: =fxTheme.Size.Body
                               - lblAdmSLAResLbl:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextLabel
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Semibold
@@ -615,7 +595,7 @@ Screens:
                                     Size: =fxTheme.Size.Label
                                     Text: ="Resolution SLA (Minutes)"
                               - txtAdmSLAResMins:
-                                  Control: ModernTextInput@1.1.3
+                                  Control: ModernTextInput
                                   Properties:
                                     AccessibleLabel: ="Số phút Resolution SLA"
                                     Appearance: =Appearance.Outline
@@ -634,8 +614,9 @@ Screens:
                                     RadiusTopRight: =fxTheme.Radius.Md
                                     Size: =fxTheme.Size.Body
                               - lblAdmSLAEscLbl:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextLabel
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Semibold
@@ -647,7 +628,7 @@ Screens:
                                     Size: =fxTheme.Size.Label
                                     Text: ="Escalation Tier"
                               - drpAdmSLAEscTier:
-                                  Control: ModernDropdown@1.0.3
+                                  Control: ModernDropdown
                                   Properties:
                                     AccessibleLabel: ="Tầng Escalation"
                                     Appearance: =Appearance.Outline
@@ -670,7 +651,7 @@ Screens:
                                     RadiusTopRight: =fxTheme.Radius.Md
                                     Size: =fxTheme.Size.Body
                               - conAdmSLANote:
-                                  Control: GroupContainer@1.5.0
+                                  Control: GroupContainer
                                   Variant: AutoLayout
                                   Properties:
                                     BorderColor: =fxPalette.BorderSoft
@@ -693,8 +674,9 @@ Screens:
                                     RadiusTopRight: =fxTheme.Radius.Md
                                   Children:
                                     - lblAdmSLANoteTxt:
-                                        Control: ModernText@1.0.0
+                                        Control: ModernText
                                         Properties:
+                                          AccessibleLabel: =Self.Text
                                           Color: =fxPalette.TextSecondary
                                           Font: =fxTheme.Font.Family
                                           FontWeight: =fxTheme.Weight.Normal
@@ -705,7 +687,7 @@ Screens:
                                           Size: =fxTheme.Size.Caption
                                           Text: ="ⓘ Tự động cảnh báo khi đạt 80% thời lượng SLA và leo thang khi quá hạn."
                               - btnAdmSLASave:
-                                  Control: ModernButton@1.0.0
+                                  Control: ModernButton
                                   Properties:
                                     AccessibleLabel: ="Lưu cấu hình SLA"
                                     BasePaletteColor: =fxPalette.Primary
@@ -736,7 +718,7 @@ Screens:
                                     Size: =fxTheme.Size.Body
                                     Text: ="✓ Lưu định mức SLA"
                   - conAssignmentRules:
-                      Control: GroupContainer@1.5.0
+                      Control: GroupContainer
                       Variant: AutoLayout
                       Properties:
                         DropShadow: =DropShadow.None
@@ -748,7 +730,7 @@ Screens:
                         Visible: =varAdminTab = "AssignmentRules"
                       Children:
                         - conAdmRulesListCard:
-                            Control: GroupContainer@1.5.0
+                            Control: GroupContainer
                             Variant: AutoLayout
                             Properties:
                               BorderColor: =fxPalette.Border
@@ -765,7 +747,7 @@ Screens:
                               RadiusTopRight: =fxTheme.Radius.Card
                             Children:
                               - galAdmRules:
-                                  Control: Gallery@2.15.0
+                                  Control: Gallery
                                   Variant: Vertical
                                   Properties:
                                     AccessibleLabel: ="Danh sách quy tắc phân công"
@@ -779,7 +761,7 @@ Screens:
                                     TemplateSize: =54
                                   Children:
                                     - conAdmRuleRow:
-                                        Control: GroupContainer@1.5.0
+                                        Control: GroupContainer
                                         Variant: AutoLayout
                                         Properties:
                                           BorderColor: =If(ThisItem.RuleId = varSelectedAssignment.RuleId, fxPalette.Primary, fxPalette.BorderSoft)
@@ -799,7 +781,7 @@ Screens:
                                           Width: =Parent.TemplateWidth
                                         Children:
                                           - conAdmRuleInfo:
-                                              Control: GroupContainer@1.5.0
+                                              Control: GroupContainer
                                               Variant: AutoLayout
                                               Properties:
                                                 DropShadow: =DropShadow.None
@@ -813,8 +795,9 @@ Screens:
                                                 LayoutMinWidth: =160
                                               Children:
                                                 - lblAdmRuleTitle:
-                                                    Control: ModernText@1.0.0
+                                                    Control: ModernText
                                                     Properties:
+                                                      AccessibleLabel: =Self.Text
                                                       Color: =fxPalette.TextPrimary
                                                       Font: =fxTheme.Font.Family
                                                       FontWeight: =fxTheme.Weight.Semibold
@@ -826,8 +809,9 @@ Screens:
                                                       Size: =fxTheme.Size.Body
                                                       Text: =ThisItem.RuleId & "  •  " & ThisItem.Category & " → " & ThisItem.DefaultGroup
                                                 - lblAdmRuleSub:
-                                                    Control: ModernText@1.0.0
+                                                    Control: ModernText
                                                     Properties:
+                                                      AccessibleLabel: =Self.Text
                                                       Color: =fxPalette.TextSecondary
                                                       Font: =fxTheme.Font.Family
                                                       FontWeight: =fxTheme.Weight.Normal
@@ -840,7 +824,7 @@ Screens:
                                                       Text: |-
                                                         ="Type: " & ThisItem.TicketType & "  •  Tier: " & ThisItem.TargetTier & "  •  Auto: " & If(ThisItem.AutoAssign, "Enabled", "Manual")
                                           - btnAdmRuleSelect:
-                                              Control: ModernButton@1.0.0
+                                              Control: ModernButton
                                               Properties:
                                                 AccessibleLabel: ="Chọn quy tắc phân công"
                                                 Appearance: =ButtonAppearance.Outline
@@ -860,7 +844,7 @@ Screens:
                                                 Text: ="Sửa"
                                                 Width: =58
                         - conAdmRuleEditCard:
-                            Control: GroupContainer@1.5.0
+                            Control: GroupContainer
                             Variant: AutoLayout
                             Properties:
                               BorderColor: =fxPalette.Border
@@ -882,8 +866,9 @@ Screens:
                               RadiusTopRight: =fxTheme.Radius.Card
                             Children:
                               - lblAdmRuleEditHead:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextPrimary
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Bold
@@ -896,8 +881,9 @@ Screens:
                                     Text: |-
                                       ="Edit Rule: " & Coalesce(varSelectedAssignment.RuleId, "AR-01")
                               - lblAdmRuleGrpLbl:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextLabel
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Semibold
@@ -909,7 +895,7 @@ Screens:
                                     Size: =fxTheme.Size.Label
                                     Text: ="Default Support Group"
                               - txtAdmRuleGroup:
-                                  Control: ModernTextInput@1.1.3
+                                  Control: ModernTextInput
                                   Properties:
                                     AccessibleLabel: ="Nhóm hỗ trợ mặc định"
                                     Appearance: =Appearance.Outline
@@ -928,8 +914,9 @@ Screens:
                                     RadiusTopRight: =fxTheme.Radius.Md
                                     Size: =fxTheme.Size.Body
                               - lblAdmRuleTierLbl:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextLabel
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Semibold
@@ -941,7 +928,7 @@ Screens:
                                     Size: =fxTheme.Size.Label
                                     Text: ="Target Tier"
                               - drpAdmRuleTier:
-                                  Control: ModernDropdown@1.0.3
+                                  Control: ModernDropdown
                                   Properties:
                                     AccessibleLabel: ="Tầng hỗ trợ mục tiêu"
                                     Appearance: =Appearance.Outline
@@ -964,7 +951,7 @@ Screens:
                                     RadiusTopRight: =fxTheme.Radius.Md
                                     Size: =fxTheme.Size.Body
                               - btnAdmRuleSave:
-                                  Control: ModernButton@1.0.0
+                                  Control: ModernButton
                                   Properties:
                                     AccessibleLabel: ="Lưu quy tắc phân công"
                                     BasePaletteColor: =fxPalette.Primary
@@ -992,7 +979,7 @@ Screens:
                                     Size: =fxTheme.Size.Body
                                     Text: ="Lưu Assignment Rule"
                   - conCategories:
-                      Control: GroupContainer@1.5.0
+                      Control: GroupContainer
                       Variant: AutoLayout
                       Properties:
                         DropShadow: =DropShadow.None
@@ -1004,7 +991,7 @@ Screens:
                         Visible: =varAdminTab = "Categories"
                       Children:
                         - conAdmCatListCard:
-                            Control: GroupContainer@1.5.0
+                            Control: GroupContainer
                             Variant: AutoLayout
                             Properties:
                               BorderColor: =fxPalette.Border
@@ -1021,7 +1008,7 @@ Screens:
                               RadiusTopRight: =fxTheme.Radius.Card
                             Children:
                               - galAdmCategories:
-                                  Control: Gallery@2.15.0
+                                  Control: Gallery
                                   Variant: Vertical
                                   Properties:
                                     AccessibleLabel: ="Danh sách danh mục"
@@ -1035,7 +1022,7 @@ Screens:
                                     TemplateSize: =48
                                   Children:
                                     - conAdmCatRow:
-                                        Control: GroupContainer@1.5.0
+                                        Control: GroupContainer
                                         Variant: AutoLayout
                                         Properties:
                                           BorderColor: =fxPalette.BorderSoft
@@ -1055,7 +1042,7 @@ Screens:
                                           Width: =Parent.TemplateWidth
                                         Children:
                                           - bdgAdmCatCode:
-                                              Control: ModernBadge@1.0.0
+                                              Control: ModernBadge
                                               Properties:
                                                 AccessibleLabel: ="Mã danh mục"
                                                 BorderColor: =fxPalette.BadgeInfoBorder
@@ -1070,8 +1057,9 @@ Screens:
                                                 Size: =fxTheme.Size.Caption
                                                 Width: =54
                                           - lblAdmCatName:
-                                              Control: ModernText@1.0.0
+                                              Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 Color: =fxPalette.TextPrimary
                                                 FillPortions: =1
                                                 Font: =fxTheme.Font.Family
@@ -1085,7 +1073,7 @@ Screens:
                                                 Size: =fxTheme.Size.Body
                                                 Text: =ThisItem.Name & "  (" & ThisItem.DefaultSeverity & ")"
                                           - bdgAdmCatApr:
-                                              Control: ModernBadge@1.0.0
+                                              Control: ModernBadge
                                               Properties:
                                                 AccessibleLabel: ="Yêu cầu phê duyệt"
                                                 BorderColor: =If(ThisItem.RequiresApproval, fxPalette.BadgeCautionBorder, fxPalette.BadgePositiveBorder)
@@ -1100,7 +1088,7 @@ Screens:
                                                 Size: =fxTheme.Size.Caption
                                                 Width: =88
                         - conAdmCatAddCard:
-                            Control: GroupContainer@1.5.0
+                            Control: GroupContainer
                             Variant: AutoLayout
                             Properties:
                               BorderColor: =fxPalette.Border
@@ -1122,8 +1110,9 @@ Screens:
                               RadiusTopRight: =fxTheme.Radius.Card
                             Children:
                               - lblAdmCatAddHead:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextPrimary
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Bold
@@ -1135,8 +1124,9 @@ Screens:
                                     Size: =fxTheme.Size.Title
                                     Text: ="Thêm Danh mục mới"
                               - lblAdmCatCodeLbl:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextLabel
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Semibold
@@ -1148,7 +1138,7 @@ Screens:
                                     Size: =fxTheme.Size.Label
                                     Text: ="Category Code *"
                               - txtAdmNewCatCode:
-                                  Control: ModernTextInput@1.1.3
+                                  Control: ModernTextInput
                                   Properties:
                                     AccessibleLabel: ="Mã danh mục mới"
                                     Appearance: =Appearance.Outline
@@ -1168,8 +1158,9 @@ Screens:
                                     RadiusTopRight: =fxTheme.Radius.Md
                                     Size: =fxTheme.Size.Body
                               - lblAdmCatNameLbl:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextLabel
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Semibold
@@ -1181,7 +1172,7 @@ Screens:
                                     Size: =fxTheme.Size.Label
                                     Text: ="Category Name *"
                               - txtAdmNewCatName:
-                                  Control: ModernTextInput@1.1.3
+                                  Control: ModernTextInput
                                   Properties:
                                     AccessibleLabel: ="Tên danh mục mới"
                                     Appearance: =Appearance.Outline
@@ -1201,8 +1192,9 @@ Screens:
                                     RadiusTopRight: =fxTheme.Radius.Md
                                     Size: =fxTheme.Size.Body
                               - lblAdmCatSevLbl:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextLabel
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Semibold
@@ -1214,7 +1206,7 @@ Screens:
                                     Size: =fxTheme.Size.Label
                                     Text: ="Default Severity"
                               - drpAdmNewCatSev:
-                                  Control: ModernDropdown@1.0.3
+                                  Control: ModernDropdown
                                   Properties:
                                     AccessibleLabel: ="Mức độ mặc định"
                                     Appearance: =Appearance.Outline
@@ -1237,7 +1229,7 @@ Screens:
                                     RadiusTopRight: =fxTheme.Radius.Md
                                     Size: =fxTheme.Size.Body
                               - btnAdmAddCat:
-                                  Control: ModernButton@1.0.0
+                                  Control: ModernButton
                                   Properties:
                                     AccessibleLabel: ="Thêm danh mục"
                                     BasePaletteColor: =fxPalette.Primary
@@ -1266,7 +1258,7 @@ Screens:
                                     Size: =fxTheme.Size.Body
                                     Text: ="+ Thêm Danh mục"
                   - conConfiguration:
-                      Control: GroupContainer@1.5.0
+                      Control: GroupContainer
                       Variant: AutoLayout
                       Properties:
                         DropShadow: =DropShadow.None
@@ -1278,7 +1270,7 @@ Screens:
                         Visible: =varAdminTab = "Configuration"
                       Children:
                         - conAdmCfgListCard:
-                            Control: GroupContainer@1.5.0
+                            Control: GroupContainer
                             Variant: AutoLayout
                             Properties:
                               BorderColor: =fxPalette.Border
@@ -1295,7 +1287,7 @@ Screens:
                               RadiusTopRight: =fxTheme.Radius.Card
                             Children:
                               - galAdmAppConfig:
-                                  Control: Gallery@2.15.0
+                                  Control: Gallery
                                   Variant: Vertical
                                   Properties:
                                     AccessibleLabel: ="Danh sách tham số cấu hình"
@@ -1309,7 +1301,7 @@ Screens:
                                     TemplateSize: =51
                                   Children:
                                     - conAdmCfgRow:
-                                        Control: GroupContainer@1.5.0
+                                        Control: GroupContainer
                                         Variant: AutoLayout
                                         Properties:
                                           BorderColor: =fxPalette.BorderSoft
@@ -1329,7 +1321,7 @@ Screens:
                                           Width: =Parent.TemplateWidth
                                         Children:
                                           - conAdmCfgInfo:
-                                              Control: GroupContainer@1.5.0
+                                              Control: GroupContainer
                                               Variant: AutoLayout
                                               Properties:
                                                 DropShadow: =DropShadow.None
@@ -1343,8 +1335,9 @@ Screens:
                                                 LayoutMinWidth: =160
                                               Children:
                                                 - lblAdmCfgKey:
-                                                    Control: ModernText@1.0.0
+                                                    Control: ModernText
                                                     Properties:
+                                                      AccessibleLabel: =Self.Text
                                                       Color: =fxPalette.TextPrimary
                                                       Font: =fxTheme.Font.Family
                                                       FontWeight: =fxTheme.Weight.Semibold
@@ -1356,8 +1349,9 @@ Screens:
                                                       Size: =fxTheme.Size.Body
                                                       Text: =ThisItem.Key & "  [" & ThisItem.Category & "]"
                                                 - lblAdmCfgDesc:
-                                                    Control: ModernText@1.0.0
+                                                    Control: ModernText
                                                     Properties:
+                                                      AccessibleLabel: =Self.Text
                                                       Color: =fxPalette.TextSecondary
                                                       Font: =fxTheme.Font.Family
                                                       FontWeight: =fxTheme.Weight.Normal
@@ -1369,7 +1363,7 @@ Screens:
                                                       Size: =fxTheme.Size.Caption
                                                       Text: =ThisItem.Description
                                           - bdgAdmCfgVal:
-                                              Control: ModernBadge@1.0.0
+                                              Control: ModernBadge
                                               Properties:
                                                 AccessibleLabel: ="Giá trị cấu hình"
                                                 BorderColor: =fxPalette.BadgeNeutralBorder
@@ -1384,7 +1378,7 @@ Screens:
                                                 Size: =fxTheme.Size.Caption
                                                 Width: =108
                         - conAdmThemeCard:
-                            Control: GroupContainer@1.5.0
+                            Control: GroupContainer
                             Variant: AutoLayout
                             Properties:
                               BorderColor: =fxPalette.Border
@@ -1407,8 +1401,9 @@ Screens:
                               RadiusTopRight: =fxTheme.Radius.Card
                             Children:
                               - lblAdmThemeHead:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextPrimary
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Bold
@@ -1420,8 +1415,9 @@ Screens:
                                     Size: =fxTheme.Size.Title
                                     Text: ="Theme, Branding & Role Simulation"
                               - lblAdmModeLbl:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextLabel
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Semibold
@@ -1433,7 +1429,7 @@ Screens:
                                     Size: =fxTheme.Size.Label
                                     Text: ="App Color Mode"
                               - drpAdmColorMode:
-                                  Control: ModernDropdown@1.0.3
+                                  Control: ModernDropdown
                                   Properties:
                                     AccessibleLabel: ="Chế độ giao diện Sáng Tối"
                                     Appearance: =Appearance.Outline
@@ -1456,8 +1452,9 @@ Screens:
                                     RadiusTopRight: =fxTheme.Radius.Md
                                     Size: =fxTheme.Size.Body
                               - lblAdmRoleSimLbl:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextLabel
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Semibold
@@ -1469,7 +1466,7 @@ Screens:
                                     Size: =fxTheme.Size.Label
                                     Text: ="Active User Role (varUserRole)"
                               - drpAdmRoleSim:
-                                  Control: ModernDropdown@1.0.3
+                                  Control: ModernDropdown
                                   Properties:
                                     AccessibleLabel: ="Vai trò mô phỏng"
                                     Appearance: =Appearance.Outline
@@ -1492,8 +1489,9 @@ Screens:
                                     RadiusTopRight: =fxTheme.Radius.Md
                                     Size: =fxTheme.Size.Body
                               - lblAdmColorPresetLbl:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextLabel
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Semibold
@@ -1505,7 +1503,7 @@ Screens:
                                     Size: =fxTheme.Size.Label
                                     Text: ="Primary Accent Palette"
                               - conAdmColorBtns:
-                                  Control: GroupContainer@1.5.0
+                                  Control: GroupContainer
                                   Variant: AutoLayout
                                   Properties:
                                     DropShadow: =DropShadow.None
@@ -1518,7 +1516,7 @@ Screens:
                                     LayoutMinHeight: =29
                                   Children:
                                     - btnAdmClrIndigo:
-                                        Control: ModernButton@1.0.0
+                                        Control: ModernButton
                                         Properties:
                                           AccessibleLabel: ="Màu Cobalt"
                                           BasePaletteColor: =ColorValue("#2563EB")
@@ -1534,7 +1532,7 @@ Screens:
                                           Size: =fxTheme.Size.Body
                                           Text: ="Cobalt"
                                     - btnAdmClrBlue:
-                                        Control: ModernButton@1.0.0
+                                        Control: ModernButton
                                         Properties:
                                           AccessibleLabel: ="Màu Blue"
                                           BasePaletteColor: =ColorValue("#2563EB")
@@ -1550,7 +1548,7 @@ Screens:
                                           Size: =fxTheme.Size.Body
                                           Text: ="Blue"
                                     - btnAdmClrEmerald:
-                                        Control: ModernButton@1.0.0
+                                        Control: ModernButton
                                         Properties:
                                           AccessibleLabel: ="Màu Emerald"
                                           BasePaletteColor: =ColorValue("#059669")
@@ -1566,8 +1564,9 @@ Screens:
                                           Size: =fxTheme.Size.Body
                                           Text: ="Emerald"
                               - lblAdmSecurityNote:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextSecondary
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Normal
@@ -1580,7 +1579,7 @@ Screens:
                                     Text: |-
                                       ="Lưu ý bảo mật: varUserRole điều khiển hiển thị UI; phân quyền dữ liệu thực tế vẫn được enforce tại SharePoint List & Power Automate Flow."
                   - conThemeTokens:
-                      Control: GroupContainer@1.5.0
+                      Control: GroupContainer
                       Variant: AutoLayout
                       Properties:
                         DropShadow: =DropShadow.None
@@ -1592,7 +1591,7 @@ Screens:
                         Visible: =varAdminTab = "ThemeTokens"
                       Children:
                         - conAdmThmEditor:
-                            Control: GroupContainer@1.5.0
+                            Control: GroupContainer
                             Variant: AutoLayout
                             Properties:
                               BorderColor: =fxPalette.Border
@@ -1616,8 +1615,9 @@ Screens:
                               RadiusTopRight: =fxTheme.Radius.Card
                             Children:
                               - lblAdmThmTitle:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextPrimary
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Bold
@@ -1629,8 +1629,9 @@ Screens:
                                     Size: =fxTheme.Size.Title
                                     Text: ="Cấu hình Design Tokens (JSON) — Áp dụng toàn App"
                               - lblAdmThmSub:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextSecondary
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Normal
@@ -1642,7 +1643,7 @@ Screens:
                                     Size: =fxTheme.Size.Caption
                                     Text: ="Toàn bộ Spacing, Radius, Font, Size, Weight, Màu Light/Dark được khai báo tập trung trong App.Formulas (fxTheme). Khi kết nối SharePoint List 'App Theme', lưu tại đây sẽ cập nhật đồng bộ toàn hệ thống."
                               - conAdmThmColorRow:
-                                  Control: GroupContainer@1.5.0
+                                  Control: GroupContainer
                                   Variant: AutoLayout
                                   Properties:
                                     DropShadow: =DropShadow.None
@@ -1655,7 +1656,7 @@ Screens:
                                     LayoutMinHeight: =50
                                   Children:
                                     - conAdmThmPrimaryBox:
-                                        Control: GroupContainer@1.5.0
+                                        Control: GroupContainer
                                         Variant: AutoLayout
                                         Properties:
                                           DropShadow: =DropShadow.None
@@ -1667,8 +1668,9 @@ Screens:
                                           LayoutMinWidth: =112
                                         Children:
                                           - lblAdmThmPrimary:
-                                              Control: ModernText@1.0.0
+                                              Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 Color: =fxPalette.TextLabel
                                                 Font: =fxTheme.Font.Family
                                                 FontWeight: =fxTheme.Weight.Semibold
@@ -1680,7 +1682,7 @@ Screens:
                                                 Size: =fxTheme.Size.Label
                                                 Text: ="Primary Hex (#2563EB)"
                                           - txtAdmThmPrimary:
-                                              Control: ModernTextInput@1.1.3
+                                              Control: ModernTextInput
                                               Properties:
                                                 AccessibleLabel: ="Mã màu Primary Hex"
                                                 Appearance: =Appearance.Outline
@@ -1700,7 +1702,7 @@ Screens:
                                                 RadiusTopRight: =fxTheme.Radius.Md
                                                 Size: =fxTheme.Size.Body
                                     - conAdmThmAccentBox:
-                                        Control: GroupContainer@1.5.0
+                                        Control: GroupContainer
                                         Variant: AutoLayout
                                         Properties:
                                           DropShadow: =DropShadow.None
@@ -1712,8 +1714,9 @@ Screens:
                                           LayoutMinWidth: =112
                                         Children:
                                           - lblAdmThmAccent:
-                                              Control: ModernText@1.0.0
+                                              Control: ModernText
                                               Properties:
+                                                AccessibleLabel: =Self.Text
                                                 Color: =fxPalette.TextLabel
                                                 Font: =fxTheme.Font.Family
                                                 FontWeight: =fxTheme.Weight.Semibold
@@ -1725,7 +1728,7 @@ Screens:
                                                 Size: =fxTheme.Size.Label
                                                 Text: ="Accent Hex (#F5B82E)"
                                           - txtAdmThmAccent:
-                                              Control: ModernTextInput@1.1.3
+                                              Control: ModernTextInput
                                               Properties:
                                                 AccessibleLabel: ="Mã màu Accent Hex"
                                                 Appearance: =Appearance.Outline
@@ -1745,8 +1748,9 @@ Screens:
                                                 RadiusTopRight: =fxTheme.Radius.Md
                                                 Size: =fxTheme.Size.Body
                               - lblAdmThmJsonLbl:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextLabel
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Semibold
@@ -1758,7 +1762,7 @@ Screens:
                                     Size: =fxTheme.Size.Label
                                     Text: ="JSON Design Tokens (Sao chép để dán vào cột TokensJson trên SharePoint List 'App Theme')"
                               - txtAdmThmJson:
-                                  Control: ModernTextInput@1.1.3
+                                  Control: ModernTextInput
                                   Properties:
                                     AccessibleLabel: ="Nội dung JSON Design Tokens"
                                     Appearance: =Appearance.Outline
@@ -1778,7 +1782,7 @@ Screens:
                                     Size: =fxTheme.Size.Body
                                     Type: =TextInputType.Multiline
                               - conAdmThmActions:
-                                  Control: GroupContainer@1.5.0
+                                  Control: GroupContainer
                                   Variant: AutoLayout
                                   Properties:
                                     DropShadow: =DropShadow.None
@@ -1791,7 +1795,7 @@ Screens:
                                     LayoutMinHeight: =32
                                   Children:
                                     - btnAdmThmApply:
-                                        Control: ModernButton@1.0.0
+                                        Control: ModernButton
                                         Properties:
                                           AccessibleLabel: ="Áp dụng màu xem thử trong phiên"
                                           BasePaletteColor: =fxPalette.Primary
@@ -1815,7 +1819,7 @@ Screens:
                                           Text: ="Áp dụng xem thử"
                                           Width: =120
                                     - btnAdmThmReset:
-                                        Control: ModernButton@1.0.0
+                                        Control: ModernButton
                                         Properties:
                                           AccessibleLabel: ="Khôi phục mặc định"
                                           Appearance: =ButtonAppearance.Outline
@@ -1843,7 +1847,7 @@ Screens:
                                           Text: ="Khôi phục mặc định"
                                           Width: =132
                                     - btnAdmThmSaveSP:
-                                        Control: ModernButton@1.0.0
+                                        Control: ModernButton
                                         Properties:
                                           AccessibleLabel: ="Lưu cấu hình lên SharePoint"
                                           Appearance: =ButtonAppearance.Outline
@@ -1864,7 +1868,7 @@ Screens:
                                           Tooltip: ="Tạo SharePoint List 'App Theme' và thêm vào Data Sources (qua ithd_env_app_theme) để bật nút Lưu trực tiếp."
                                           Width: =172
                         - conAdmThmPreview:
-                            Control: GroupContainer@1.5.0
+                            Control: GroupContainer
                             Variant: AutoLayout
                             Properties:
                               BorderColor: =fxPalette.Border
@@ -1888,8 +1892,9 @@ Screens:
                               RadiusTopRight: =fxTheme.Radius.Card
                             Children:
                               - lblAdmThmPrevHead:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextPrimary
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Bold
@@ -1901,8 +1906,9 @@ Screens:
                                     Size: =fxTheme.Size.Title
                                     Text: ="Live Preview & Active Tokens"
                               - lblAdmThmActiveInfo:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextSecondary
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Normal
@@ -1915,7 +1921,7 @@ Screens:
                                     Text: |-
                                       ="Theme: " & fxTheme.Name & " (v" & Text(fxTheme.Version) & ")" & Char(10) & "Font: " & fxTheme.Font.FamilyName & "  |  Mode: " & gblAppColorMode & Char(10) & "Card Radius: " & Text(fxTheme.Radius.Card) & "px  |  Control Height: " & Text(fxTheme.Comp.Control.Height) & "px" & Char(10) & "Spacing Md/Lg/Xl: " & Text(fxTheme.Space.Md) & "/" & Text(fxTheme.Space.Lg) & "/" & Text(fxTheme.Space.Xl) & "px (Density x" & Text(fxTheme.Density) & ")"
                               - conAdmThmPreviewCard:
-                                  Control: GroupContainer@1.5.0
+                                  Control: GroupContainer
                                   Variant: AutoLayout
                                   Properties:
                                     BorderColor: =fxPalette.BorderStrong
@@ -1938,8 +1944,9 @@ Screens:
                                     RadiusTopRight: =fxTheme.Radius.Card
                                   Children:
                                     - lblAdmThmCardTitle:
-                                        Control: ModernText@1.0.0
+                                        Control: ModernText
                                         Properties:
+                                          AccessibleLabel: =Self.Text
                                           Color: =fxPalette.TextPrimary
                                           Font: =fxTheme.Font.Family
                                           FontWeight: =fxTheme.Weight.Bold
@@ -1951,8 +1958,9 @@ Screens:
                                           Size: =fxTheme.Size.Title
                                           Text: ="Thẻ xem trước (Card Surface)"
                                     - lblAdmThmCardDesc:
-                                        Control: ModernText@1.0.0
+                                        Control: ModernText
                                         Properties:
+                                          AccessibleLabel: =Self.Text
                                           Color: =fxPalette.TextBody
                                           Font: =fxTheme.Font.Family
                                           FontWeight: =fxTheme.Weight.Normal
@@ -1964,7 +1972,7 @@ Screens:
                                           Size: =fxTheme.Size.Body
                                           Text: ="Mọi màn hình & component trong App đang đọc chung bộ biến fxTheme và fxPalette."
                                     - conAdmThmPrevBtnRow:
-                                        Control: GroupContainer@1.5.0
+                                        Control: GroupContainer
                                         Variant: AutoLayout
                                         Properties:
                                           DropShadow: =DropShadow.None
@@ -1977,7 +1985,7 @@ Screens:
                                           LayoutMinHeight: =32
                                         Children:
                                           - btnAdmThmPrevCta:
-                                              Control: ModernButton@1.0.0
+                                              Control: ModernButton
                                               Properties:
                                                 AccessibleLabel: ="Nút mẫu Primary"
                                                 BasePaletteColor: =fxPalette.Primary
@@ -1992,7 +2000,7 @@ Screens:
                                                 Text: ="Primary CTA"
                                                 Width: =100
                                           - bdgAdmThmPrevTag:
-                                              Control: ModernBadge@1.0.0
+                                              Control: ModernBadge
                                               Properties:
                                                 AccessibleLabel: ="Nhãn mẫu"
                                                 BorderColor: =fxPalette.BadgeInfoBorder
@@ -2007,8 +2015,9 @@ Screens:
                                                 Size: =fxTheme.Size.Caption
                                                 Width: =96
                               - lblAdmThmSPNote:
-                                  Control: ModernText@1.0.0
+                                  Control: ModernText
                                   Properties:
+                                    AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextSecondary
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Normal

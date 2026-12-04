@@ -19,6 +19,8 @@
 5. **Quy trình Superpowers + Contract-First:**
    - Khi làm tính năng mới hoặc sửa đổi lớn, sử dụng quy trình `obra/superpowers`: `brainstorming` → `writing-plans` → `executing-plans` → `verification-before-completion`.
    - Trước khi sửa App/Flow/List, bắt buộc đối chiếu `docs/CONTRACTS.md` và cập nhật lại sau khi thay đổi cấu trúc dữ liệu.
+6. **Kiểm tra công thức toàn bộ các màn hình (Zero Cross-Screen Regression):**
+   - Sau **mọi** chỉnh sửa ở Component Library, `App.Formulas`/`App.OnStart`, biến toàn cục hoặc bất kỳ màn hình Canvas App nào, bắt buộc rà soát và kiểm chứng trên **toàn bộ các màn hình** (`compile_canvas`, `get_appchecker_errors`, `get_accessibility_errors`) đạt **0 lỗi** trước khi báo hoàn tất — chi tiết tại `.agents/rules/powerapps-canvas.md`.
 
 ---
 
