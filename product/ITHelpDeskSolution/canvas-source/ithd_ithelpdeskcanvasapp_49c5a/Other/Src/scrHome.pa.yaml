@@ -1,3 +1,11 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
 Screens:
   scrHome:
     Properties:
@@ -43,7 +51,7 @@ Screens:
             TextColor: =fxPalette.NavText
             Width: =Self.NavWidth
       - conHomMain:
-          Control: GroupContainer
+          Control: GroupContainer@1.5.0
           Variant: AutoLayout
           Properties:
             DropShadow: =DropShadow.None
@@ -55,7 +63,7 @@ Screens:
             X: =If(cmpSideBar_Home.Width > 0, cmpSideBar_Home.Width, 56)
           Children:
             - conHomHeader:
-                Control: GroupContainer
+                Control: GroupContainer@1.5.0
                 Variant: AutoLayout
                 Properties:
                   BorderColor: =fxPalette.Border
@@ -76,7 +84,7 @@ Screens:
                   RadiusTopRight: =0
                 Children:
                   - conHomTitleWrap:
-                      Control: GroupContainer
+                      Control: GroupContainer@1.5.0
                       Variant: AutoLayout
                       Properties:
                         DropShadow: =DropShadow.None
@@ -89,7 +97,7 @@ Screens:
                         LayoutMinWidth: =176
                       Children:
                         - lblHomCrumb:
-                            Control: ModernText
+                            Control: ModernText@1.0.0
                             Properties:
                               AccessibleLabel: =Self.Text
                               Color: =fxPalette.TextSecondary
@@ -104,7 +112,7 @@ Screens:
                               Text: ="IT Help Desk  /  " & Coalesce(varCurrentModule, "Dashboard") & "  /  " & varUserRole
                               Width: =304
                         - lblHomTitle:
-                            Control: ModernText
+                            Control: ModernText@1.0.0
                             Properties:
                               AccessibleLabel: =Self.Text
                               AlignInContainer: =AlignInContainer.Stretch
@@ -121,7 +129,7 @@ Screens:
                               Width: =336
                               Wrap: =false
                   - conHomHdrRight:
-                      Control: GroupContainer
+                      Control: GroupContainer@1.5.0
                       Variant: AutoLayout
                       Properties:
                         DropShadow: =DropShadow.None
@@ -137,7 +145,7 @@ Screens:
                         Width: =416
                       Children:
                         - drpHomRoleSwitch:
-                            Control: ModernDropdown
+                            Control: ModernDropdown@1.0.3
                             Properties:
                               AccessibleLabel: ="Chọn góc nhìn vai trò"
                               Appearance: =Appearance.Outline
@@ -164,7 +172,7 @@ Screens:
                               Size: =fxTheme.Size.Body
                               Width: =104
                         - PersonaHomAvatar:
-                            Control: ModernPersona
+                            Control: ModernPersona@1.2.2
                             Properties:
                               AccessibleLabel: =Coalesce(User().FullName, "User profile")
                               AlignInContainer: =AlignInContainer.Stretch
@@ -181,7 +189,7 @@ Screens:
                               NameSize: =fxTheme.Size.Title
                               Width: =160
                         - btnHomCreate:
-                            Control: ModernButton
+                            Control: ModernButton@1.0.0
                             Properties:
                               AccessibleLabel: =Self.Text
                               BasePaletteColor: =fxPalette.Primary
@@ -203,7 +211,7 @@ Screens:
                               Text: ="+ Create Ticket"
                               Width: =124
             - conDashboard:
-                Control: GroupContainer
+                Control: GroupContainer@1.5.0
                 Variant: AutoLayout
                 Properties:
                   DropShadow: =DropShadow.None
@@ -218,7 +226,7 @@ Screens:
                   PaddingTop: =fxTheme.Space.Md
                 Children:
                   - conHomKPIRow:
-                      Control: GroupContainer
+                      Control: GroupContainer@1.5.0
                       Variant: AutoLayout
                       Properties:
                         DropShadow: =DropShadow.None
@@ -247,7 +255,7 @@ Screens:
                         RadiusTopRight: =0
                       Children:
                         - conHomKPI1:
-                            Control: GroupContainer
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               BorderColor: =fxPalette.Border
@@ -269,7 +277,7 @@ Screens:
                               RadiusTopRight: =fxTheme.Radius.Card
                             Children:
                               - conHomKPI1Bar:
-                                  Control: GroupContainer
+                                  Control: GroupContainer@1.5.0
                                   Variant: ManualLayout
                                   Properties:
                                     DropShadow: =DropShadow.None
@@ -284,7 +292,7 @@ Screens:
                                     RadiusTopRight: =fxTheme.Radius.Pill
                                     Width: =3
                               - conHomKPI1Body:
-                                  Control: GroupContainer
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     DropShadow: =DropShadow.None
@@ -298,7 +306,7 @@ Screens:
                                     LayoutMinWidth: =88
                                   Children:
                                     - lblHomKPI1Title:
-                                        Control: ModernText
+                                        Control: ModernText@1.0.0
                                         Properties:
                                           AccessibleLabel: =Self.Text
                                           Color: =fxPalette.TextSecondary
@@ -312,7 +320,7 @@ Screens:
                                           Size: =fxTheme.Size.Caption
                                           Text: =If(varUserRole = "Employee", "MY OPEN TICKETS", "ASSIGNED TO ME")
                                     - lblHomKPI1Val:
-                                        Control: ModernText
+                                        Control: ModernText@1.0.0
                                         Properties:
                                           AccessibleLabel: =Self.Text
                                           AutoHeight: =true
@@ -338,7 +346,7 @@ Screens:
                                           X: =40
                                           Y: =40
                                     - lblHomKPI1Sub:
-                                        Control: ModernText
+                                        Control: ModernText@1.0.0
                                         Properties:
                                           AccessibleLabel: =Self.Text
                                           Color: =fxPalette.TextSecondary
@@ -352,7 +360,7 @@ Screens:
                                           Size: =fxTheme.Size.Caption
                                           Text: =If(varUserRole = "Employee", "Yêu cầu đang mở của tôi", "Đang phụ trách xử lý")
                               - bdgHomKPI1Tag:
-                                  Control: ModernBadge
+                                  Control: ModernBadge@1.0.0
                                   Properties:
                                     AccessibleLabel: ="Active status"
                                     BorderColor: =fxPalette.BadgeInfoBorder
@@ -369,7 +377,7 @@ Screens:
                                     X: =40
                                     Y: =40
                         - conHomKPI2:
-                            Control: GroupContainer
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               BorderColor: =fxPalette.Border
@@ -391,7 +399,7 @@ Screens:
                               RadiusTopRight: =fxTheme.Radius.Card
                             Children:
                               - conHomKPI2Bar:
-                                  Control: GroupContainer
+                                  Control: GroupContainer@1.5.0
                                   Variant: ManualLayout
                                   Properties:
                                     DropShadow: =DropShadow.None
@@ -406,7 +414,7 @@ Screens:
                                     RadiusTopRight: =fxTheme.Radius.Pill
                                     Width: =3
                               - conHomKPI2Body:
-                                  Control: GroupContainer
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     DropShadow: =DropShadow.None
@@ -420,7 +428,7 @@ Screens:
                                     LayoutMinWidth: =88
                                   Children:
                                     - lblHomKPI2Title:
-                                        Control: ModernText
+                                        Control: ModernText@1.0.0
                                         Properties:
                                           AccessibleLabel: =Self.Text
                                           Color: =fxPalette.TextSecondary
@@ -434,7 +442,7 @@ Screens:
                                           Size: =fxTheme.Size.Caption
                                           Text: =If(varUserRole = "Employee", "WAITING FOR SUPPORT", "UNASSIGNED / QUEUE")
                                     - lblHomKPI2Val:
-                                        Control: ModernText
+                                        Control: ModernText@1.0.0
                                         Properties:
                                           AccessibleLabel: =Self.Text
                                           AutoHeight: =true
@@ -460,7 +468,7 @@ Screens:
                                           X: =40
                                           Y: =40
                                     - lblHomKPI2Sub:
-                                        Control: ModernText
+                                        Control: ModernText@1.0.0
                                         Properties:
                                           AccessibleLabel: =Self.Text
                                           Color: =fxPalette.WarningText
@@ -474,7 +482,7 @@ Screens:
                                           Size: =fxTheme.Size.Caption
                                           Text: =If(varUserRole = "Employee", "Chờ bộ phận IT phản hồi", "Cần phân phối kỹ thuật viên")
                               - bdgHomKPI2Tag:
-                                  Control: ModernBadge
+                                  Control: ModernBadge@1.0.0
                                   Properties:
                                     AccessibleLabel: ="Pending status"
                                     BorderColor: =fxPalette.BadgeCautionBorder
@@ -491,7 +499,7 @@ Screens:
                                     X: =40
                                     Y: =40
                         - conHomKPI3:
-                            Control: GroupContainer
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               BorderColor: =fxPalette.Border
@@ -513,7 +521,7 @@ Screens:
                               RadiusTopRight: =fxTheme.Radius.Card
                             Children:
                               - conHomKPI3Bar:
-                                  Control: GroupContainer
+                                  Control: GroupContainer@1.5.0
                                   Variant: ManualLayout
                                   Properties:
                                     DropShadow: =DropShadow.None
@@ -528,7 +536,7 @@ Screens:
                                     RadiusTopRight: =fxTheme.Radius.Pill
                                     Width: =3
                               - conHomKPI3Body:
-                                  Control: GroupContainer
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     DropShadow: =DropShadow.None
@@ -542,7 +550,7 @@ Screens:
                                     LayoutMinWidth: =88
                                   Children:
                                     - lblHomKPI3Title:
-                                        Control: ModernText
+                                        Control: ModernText@1.0.0
                                         Properties:
                                           AccessibleLabel: =Self.Text
                                           Color: =fxPalette.TextSecondary
@@ -558,7 +566,7 @@ Screens:
                                           X: =40
                                           Y: =40
                                     - lblHomKPI3Val:
-                                        Control: ModernText
+                                        Control: ModernText@1.0.0
                                         Properties:
                                           AccessibleLabel: =Self.Text
                                           AutoHeight: =true
@@ -584,7 +592,7 @@ Screens:
                                           X: =40
                                           Y: =40
                                     - lblHomKPI3Sub:
-                                        Control: ModernText
+                                        Control: ModernText@1.0.0
                                         Properties:
                                           AccessibleLabel: =Self.Text
                                           Color: =If(varUserRole = "Employee", fxPalette.Success, fxPalette.WarningText)
@@ -598,7 +606,7 @@ Screens:
                                           Size: =fxTheme.Size.Caption
                                           Text: =If(varUserRole = "Employee", "Đã giải quyết thành công", "< 30 phút đến hạn phản hồi")
                               - bdgHomKPI3Tag:
-                                  Control: ModernBadge
+                                  Control: ModernBadge@1.0.0
                                   Properties:
                                     AccessibleLabel: ="SLA risk status"
                                     BorderColor: =If(varUserRole = "Employee", fxPalette.BadgePositiveBorder, fxPalette.BadgeCautionBorder)
@@ -615,7 +623,7 @@ Screens:
                                     X: =40
                                     Y: =40
                         - conHomKPI4:
-                            Control: GroupContainer
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               BorderColor: =fxPalette.Border
@@ -637,7 +645,7 @@ Screens:
                               RadiusTopRight: =fxTheme.Radius.Card
                             Children:
                               - conHomKPI4Bar:
-                                  Control: GroupContainer
+                                  Control: GroupContainer@1.5.0
                                   Variant: ManualLayout
                                   Properties:
                                     DropShadow: =DropShadow.None
@@ -652,7 +660,7 @@ Screens:
                                     RadiusTopRight: =fxTheme.Radius.Pill
                                     Width: =3
                               - conHomKPI4Body:
-                                  Control: GroupContainer
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     DropShadow: =DropShadow.None
@@ -666,7 +674,7 @@ Screens:
                                     LayoutMinWidth: =88
                                   Children:
                                     - lblHomKPI4Title:
-                                        Control: ModernText
+                                        Control: ModernText@1.0.0
                                         Properties:
                                           AccessibleLabel: =Self.Text
                                           Color: =fxPalette.TextSecondary
@@ -680,7 +688,7 @@ Screens:
                                           Size: =fxTheme.Size.Caption
                                           Text: =If(varUserRole = "Employee", "HIGH / CRITICAL", "SLA BREACHED")
                                     - lblHomKPI4Val:
-                                        Control: ModernText
+                                        Control: ModernText@1.0.0
                                         Properties:
                                           AccessibleLabel: =Self.Text
                                           AutoHeight: =true
@@ -706,7 +714,7 @@ Screens:
                                           X: =40
                                           Y: =40
                                     - lblHomKPI4Sub:
-                                        Control: ModernText
+                                        Control: ModernText@1.0.0
                                         Properties:
                                           AccessibleLabel: =Self.Text
                                           Color: =fxPalette.DangerText
@@ -720,7 +728,7 @@ Screens:
                                           Size: =fxTheme.Size.Caption
                                           Text: =If(varUserRole = "Employee", "Mức ưu tiên cao / khẩn cấp", "Quá hạn giải quyết P1/SLA")
                               - bdgHomKPI4Tag:
-                                  Control: ModernBadge
+                                  Control: ModernBadge@1.0.0
                                   Properties:
                                     AccessibleLabel: ="Critical status"
                                     BorderColor: =fxPalette.BadgeCriticalBorder
@@ -737,7 +745,7 @@ Screens:
                                     X: =40
                                     Y: =40
                   - conHomSplitRow:
-                      Control: GroupContainer
+                      Control: GroupContainer@1.5.0
                       Variant: AutoLayout
                       Properties:
                         DropShadow: =DropShadow.None
@@ -756,7 +764,7 @@ Screens:
                         RadiusTopRight: =0
                       Children:
                         - conHomRecentCard:
-                            Control: GroupContainer
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               BorderColor: =fxPalette.Border
@@ -779,7 +787,7 @@ Screens:
                               RadiusTopRight: =fxTheme.Radius.Card
                             Children:
                               - conHomRecentHdr:
-                                  Control: GroupContainer
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     DropShadow: =DropShadow.None
@@ -794,7 +802,7 @@ Screens:
                                     PaddingRight: =fxTheme.Space.Xxs
                                   Children:
                                     - conHomRecentTitleGrp:
-                                        Control: GroupContainer
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           DropShadow: =DropShadow.None
@@ -806,7 +814,7 @@ Screens:
                                           LayoutMinHeight: =26
                                         Children:
                                           - lblHomRecentTitle:
-                                              Control: ModernText
+                                              Control: ModernText@1.0.0
                                               Properties:
                                                 AccessibleLabel: =Self.Text
                                                 Color: =fxPalette.TextPrimary
@@ -821,7 +829,7 @@ Screens:
                                                 Text: =If(varUserRole = "Employee", "Recent My Tickets", "Recent IT Help Desk Tickets")
                                                 Width: =160
                                           - bdgHomRecentCount:
-                                              Control: ModernBadge
+                                              Control: ModernBadge@1.0.0
                                               Properties:
                                                 AccessibleLabel: ="Số ticket mới nhất"
                                                 BorderColor: =fxPalette.BadgeInfoBorder
@@ -836,7 +844,7 @@ Screens:
                                                 Size: =fxTheme.Size.Caption
                                                 Width: =72
                                     - btnHomViewAll:
-                                        Control: ModernButton
+                                        Control: ModernButton@1.0.0
                                         Properties:
                                           AccessibleLabel: =Self.Text
                                           Appearance: =ButtonAppearance.Subtle
@@ -855,7 +863,7 @@ Screens:
                                           Size: =fxTheme.Size.Body
                                           Text: ="Xem tất cả →"
                               - galHomRecent:
-                                  Control: Gallery
+                                  Control: Gallery@2.15.0
                                   Variant: Vertical
                                   Properties:
                                     AccessibleLabel: ="Recent tickets gallery"
@@ -875,7 +883,7 @@ Screens:
                                     TemplateSize: =50
                                   Children:
                                     - conHomRecRow:
-                                        Control: GroupContainer
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           BorderColor: =fxPalette.BorderSoft
@@ -895,7 +903,7 @@ Screens:
                                           Width: =Parent.TemplateWidth
                                         Children:
                                           - conHomRecIdPill:
-                                              Control: GroupContainer
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 AlignInContainer: =AlignInContainer.Center
@@ -917,7 +925,7 @@ Screens:
                                                 Width: =82
                                               Children:
                                                 - lblHomRecId:
-                                                    Control: ModernText
+                                                    Control: ModernText@1.0.0
                                                     Properties:
                                                       AccessibleLabel: =Self.Text
                                                       Align: =Align.Center
@@ -933,7 +941,7 @@ Screens:
                                                       Text: =Coalesce(ThisItem.TicketID, "INC-" & Text(ThisItem.ID, "000000"))
                                                       Width: =78
                                           - conHomRecMeta:
-                                              Control: GroupContainer
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 DropShadow: =DropShadow.None
@@ -947,7 +955,7 @@ Screens:
                                                 LayoutMinWidth: =144
                                               Children:
                                                 - lblHomRecTitle:
-                                                    Control: ModernText
+                                                    Control: ModernText@1.0.0
                                                     Properties:
                                                       AccessibleLabel: =Self.Text
                                                       Color: =fxPalette.TextPrimary
@@ -962,7 +970,7 @@ Screens:
                                                       Text: =ThisItem.Title
                                                       Wrap: =false
                                                 - lblHomRecSub:
-                                                    Control: ModernText
+                                                    Control: ModernText@1.0.0
                                                     Properties:
                                                       AccessibleLabel: =Self.Text
                                                       Color: =fxPalette.TextSecondary
@@ -976,7 +984,7 @@ Screens:
                                                       Size: =fxTheme.Size.Caption
                                                       Text: =Coalesce(ThisItem.Category, "General") & " • " & Coalesce(ThisItem.Author.DisplayName, "User")
                                           - bdgHomRecSev:
-                                              Control: ModernBadge
+                                              Control: ModernBadge@1.0.0
                                               Properties:
                                                 AccessibleLabel: ="Severity"
                                                 BorderColor: |-
@@ -1019,7 +1027,7 @@ Screens:
                                                 Size: =fxTheme.Size.Caption
                                                 Width: =69
                                           - bdgHomRecStatus:
-                                              Control: ModernBadge
+                                              Control: ModernBadge@1.0.0
                                               Properties:
                                                 AccessibleLabel: ="Status"
                                                 BorderColor: |-
@@ -1074,7 +1082,7 @@ Screens:
                                                 Size: =fxTheme.Size.Caption
                                                 Width: =100
                                           - btnHomRecOpen:
-                                              Control: ModernButton
+                                              Control: ModernButton@1.0.0
                                               Properties:
                                                 AccessibleLabel: ="Mở chi tiết Ticket"
                                                 Appearance: =ButtonAppearance.Outline
@@ -1098,7 +1106,7 @@ Screens:
                                                 Text: ="Mở →"
                                                 Width: =61
                               - conHomSLAFooter:
-                                  Control: GroupContainer
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     BorderColor: =fxPalette.BorderSoft
@@ -1120,7 +1128,7 @@ Screens:
                                     RadiusTopRight: =fxTheme.Radius.Md
                                   Children:
                                     - lblHomSLAFootLbl:
-                                        Control: ModernText
+                                        Control: ModernText@1.0.0
                                         Properties:
                                           AccessibleLabel: =Self.Text
                                           Color: =fxPalette.TextBody
@@ -1135,7 +1143,7 @@ Screens:
                                           Size: =fxTheme.Size.Caption
                                           Text: ="↗ Tỷ lệ tuân thủ SLA hiện tại"
                                     - conHomSLAFootTrack:
-                                        Control: GroupContainer
+                                        Control: GroupContainer@1.5.0
                                         Variant: ManualLayout
                                         Properties:
                                           AlignInContainer: =AlignInContainer.Center
@@ -1152,7 +1160,7 @@ Screens:
                                           Width: =110
                                         Children:
                                           - conHomSLAFootFill:
-                                              Control: GroupContainer
+                                              Control: GroupContainer@1.5.0
                                               Variant: ManualLayout
                                               Properties:
                                                 DropShadow: =DropShadow.None
@@ -1171,7 +1179,7 @@ Screens:
                                                       Round(Parent.Width * Max(0, _total - _breached) / _total, 0)
                                                   )
                                     - lblHomSLAFootPct:
-                                        Control: ModernText
+                                        Control: ModernText@1.0.0
                                         Properties:
                                           AccessibleLabel: =Self.Text
                                           Align: =Align.Right
@@ -1194,7 +1202,7 @@ Screens:
                                             )
                                           Width: =42
                         - conHomRightCol:
-                            Control: GroupContainer
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               DropShadow: =DropShadow.None
@@ -1210,7 +1218,7 @@ Screens:
                               PaddingRight: =1
                             Children:
                               - conHomQuickCard:
-                                  Control: GroupContainer
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     BorderColor: =fxPalette.Border
@@ -1233,7 +1241,7 @@ Screens:
                                     RadiusTopRight: =fxTheme.Radius.Card
                                   Children:
                                     - lblHomQuickHead:
-                                        Control: ModernText
+                                        Control: ModernText@1.0.0
                                         Properties:
                                           AccessibleLabel: =Self.Text
                                           Color: =fxPalette.TextPrimary
@@ -1247,7 +1255,7 @@ Screens:
                                           Size: =fxTheme.Size.Title
                                           Text: ="Quick Actions"
                                     - btnHomQACreate:
-                                        Control: ModernButton
+                                        Control: ModernButton@1.0.0
                                         Properties:
                                           AccessibleLabel: =Self.Text
                                           BasePaletteColor: =fxPalette.Primary
@@ -1265,7 +1273,7 @@ Screens:
                                           Size: =fxTheme.Size.Body
                                           Text: ="+ Tạo Ticket hỗ trợ mới"
                                     - btnHomQAMyTickets:
-                                        Control: ModernButton
+                                        Control: ModernButton@1.0.0
                                         Properties:
                                           AccessibleLabel: =Self.Text
                                           Appearance: =ButtonAppearance.Outline
@@ -1287,7 +1295,7 @@ Screens:
                                           Size: =fxTheme.Size.Body
                                           Text: ="Danh sách Ticket của tôi (My Tickets) →"
                                     - btnHomQAAssigned:
-                                        Control: ModernButton
+                                        Control: ModernButton@1.0.0
                                         Properties:
                                           AccessibleLabel: =Self.Text
                                           Appearance: =ButtonAppearance.Outline
@@ -1310,7 +1318,7 @@ Screens:
                                           Text: ="Ticket được giao cho tôi (" & Text(CountIf(galHomRecent.AllItems, AssignedTo.Email = varCurrentUserEmail && Status.Value <> "Closed")) & ")"
                                           Visible: =varUserRole in ["Tier1", "Tier2", "Manager"]
                                     - btnHomQATeam:
-                                        Control: ModernButton
+                                        Control: ModernButton@1.0.0
                                         Properties:
                                           AccessibleLabel: =Self.Text
                                           Appearance: =ButtonAppearance.Outline
@@ -1333,7 +1341,7 @@ Screens:
                                           Text: ="Hàng đợi Đội IT (" & Text(CountIf(galHomRecent.AllItems, IsBlank(AssignedTo.Email) && Status.Value <> "Closed" && Status.Value <> "Cancelled")) & ")"
                                           Visible: =varUserRole in ["Tier1", "Tier2", "Manager"]
                                     - btnHomQAKB:
-                                        Control: ModernButton
+                                        Control: ModernButton@1.0.0
                                         Properties:
                                           AccessibleLabel: =Self.Text
                                           Appearance: =ButtonAppearance.Subtle
@@ -1352,7 +1360,7 @@ Screens:
                                           Size: =fxTheme.Size.Body
                                           Text: ="Tra cứu Knowledge Base →"
                               - conHomSLACard:
-                                  Control: GroupContainer
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     BorderColor: =fxPalette.Border
@@ -1373,7 +1381,7 @@ Screens:
                                     RadiusTopRight: =fxTheme.Radius.Card
                                   Children:
                                     - conHomSLAHdr:
-                                        Control: GroupContainer
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           DropShadow: =DropShadow.None
@@ -1386,7 +1394,7 @@ Screens:
                                           LayoutMinHeight: =20
                                         Children:
                                           - lblHomSLAHead:
-                                              Control: ModernText
+                                              Control: ModernText@1.0.0
                                               Properties:
                                                 AccessibleLabel: =Self.Text
                                                 Color: =fxPalette.Primary
@@ -1401,7 +1409,7 @@ Screens:
                                                 Size: =fxTheme.Size.Caption
                                                 Text: ="CAM KẾT SLA"
                                           - lblHomSLAVer:
-                                              Control: ModernText
+                                              Control: ModernText@1.0.0
                                               Properties:
                                                 AccessibleLabel: =Self.Text
                                                 Align: =Align.Right
@@ -1417,7 +1425,7 @@ Screens:
                                                 Text: ="Quy chuẩn ITIL"
                                                 Width: =86
                                     - galHomSLASummary:
-                                        Control: Gallery
+                                        Control: Gallery@2.15.0
                                         Variant: Vertical
                                         Properties:
                                           AccessibleLabel: ="SLA summary"
@@ -1433,7 +1441,7 @@ Screens:
                                           TemplateSize: =27
                                         Children:
                                           - conHomSLARow:
-                                              Control: GroupContainer
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 BorderColor: |-
@@ -1467,7 +1475,7 @@ Screens:
                                                 Width: =Parent.TemplateWidth
                                               Children:
                                                 - lblHomSLASev:
-                                                    Control: ModernText
+                                                    Control: ModernText@1.0.0
                                                     Properties:
                                                       AccessibleLabel: =Self.Text
                                                       Color: |-
@@ -1489,7 +1497,7 @@ Screens:
                                                       Text: ="● " & ThisItem.Severity & Switch(ThisItem.Severity, "Critical", " (P1)", "High", " (P2)", "Medium", " (P3)", " (P4)")
                                                       Width: =96
                                                 - lblHomSLATarget:
-                                                    Control: ModernText
+                                                    Control: ModernText@1.0.0
                                                     Properties:
                                                       AccessibleLabel: =Self.Text
                                                       Align: =Align.Right

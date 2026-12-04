@@ -1,24 +1,23 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <CanvasApp xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <Name>ithd_library_5732b</Name>
-  <AppVersion>2026-12-04T04:59:06Z</AppVersion>
+  <AppVersion>2026-12-04T08:43:36Z</AppVersion>
   <Status>Ready</Status>
-  <CreatedByClientVersion>3.26103.35.0</CreatedByClientVersion>
-  <MinClientVersion>3.26103.35.0</MinClientVersion>
-  <Tags>{"primaryDeviceWidth":"70","primaryDeviceHeight":"1136","supportsPortrait":"true","supportsLandscape":"true","primaryFormFactor":"Phone","showStatusBar":"false","publisherVersion":"3.26103.35","minimumRequiredApiVersion":"2.2.0","hasComponent":"true","hasUnlockedComponent":"true","isUnifiedRootApp":"false","m365CopilotSettingValue":"0","coauthoringEnabled":"true","multipleWritersEnabled":"true","acceptedCoauthoringTerms":"true","sienaVersion":"20261127T034432Z-3.26103.35.0"}</Tags>
+  <CreatedByClientVersion>3.26112.12.0</CreatedByClientVersion>
+  <MinClientVersion>3.26112.12.0</MinClientVersion>
+  <Tags>{"primaryDeviceWidth":"640","primaryDeviceHeight":"1136","supportsPortrait":"true","supportsLandscape":"true","primaryFormFactor":"Phone","showStatusBar":"false","publisherVersion":"3.26112.12","minimumRequiredApiVersion":"2.2.0","hasComponent":"true","hasUnlockedComponent":"true","isUnifiedRootApp":"false","m365CopilotSettingValue":"0","coauthoringEnabled":"true","multipleWritersEnabled":"true","acceptedCoauthoringTerms":"true","sienaVersion":"20261204T083727Z-3.26103.35.0"}</Tags>
   <IsCdsUpgraded>0</IsCdsUpgraded>
   <GalleryItemId xsi:nil="true"></GalleryItemId>
   <BackgroundColor>RGBA(251,101,60,1)</BackgroundColor>
   <DisplayName>Library</DisplayName>
   <Description>Publish Cmpt_Side_Bar
-version v1.0.0.0 - 27/11/2026 11:10
-- Sửa DelayItemLoading trong MenuItems_Gallery bằng false</Description>
+version v1.0.0.0 - 04/12/2026 15:43</Description>
   <CommitMessage>Save app with description provided in publish dialog.</CommitMessage>
   <Publisher></Publisher>
   <AuthorizationReferences>[]</AuthorizationReferences>
   <ConnectionReferences>{}</ConnectionReferences>
   <DatabaseReferences>{}</DatabaseReferences>
-  <AppComponents>[{"appComponentName":"ec27f3fc1f2c4b63a540051c8b1fddbf","displayName":"cmpSideBar","description":"Modern Collapsible Side Menu (Tolu Victor design) with SVG icons, adaptive Light/Dark pill switch, user profile, and reusable Input/Output/Event properties.","appVersion":"2026-11-27T04:10:14Z","appComponentLibraryLogicalName":"ithd_library_5732b","environmentName":"7d248233-3275-e1e7-b360-eb7b2991719b","allowCustomization":true,"createdOn":"2026-11-25T07:44:34.964Z","lastModifiedOn":"2026-11-27T04:09:56.386Z","connectionReferences":{},"databaseReferences":{}}]</AppComponents>
+  <AppComponents>[{"appComponentName":"ec27f3fc1f2c4b63a540051c8b1fddbf","displayName":"cmpSideBar","description":"Modern Collapsible Side Menu (Tolu Victor I/O architecture + ITHD Google Stitch Cobalt/Gold v3.1, 20% compact scale).","appName":"76771c67-ae57-436e-ba44-965902987b9a","appVersion":"2026-12-04T08:43:36Z","appComponentLibraryLogicalName":"ithd_library_5732b","appDisplayName":"Library","environmentName":"7d248233-3275-e1e7-b360-eb7b2991719b","owner":{"id":"9faa181f-ca6d-45d6-ac60-643cc214a9b5","displayName":"Tu, Tran Duy Anh","email":"tutda03@hpt.vn","type":"User","tenantId":"e16cf9e4-41d9-4ad2-8f58-dc3de9f67f3c","userPrincipalName":"tutda03@hpt.vn"},"allowCustomization":true,"createdOn":"2026-11-25T07:44:34.964Z","lastModifiedOn":"2026-12-04T08:42:31.657Z","connectionReferences":{},"databaseReferences":{}}]</AppComponents>
   <AppComponentDependencies>[]</AppComponentDependencies>
   <CanConsumeAppPass>1</CanConsumeAppPass>
   <CanvasAppType>1</CanvasAppType>

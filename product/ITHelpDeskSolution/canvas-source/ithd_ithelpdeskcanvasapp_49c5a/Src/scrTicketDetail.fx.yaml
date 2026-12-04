@@ -13,53 +13,38 @@ scrTicketDetail As screen:
         Set(varDialogType, "")
 
     cmpSideBar_Detail As cmpSideBar:
-        AccentColor: =fxPalette.Accent
-        AccentHex: =fxPalette.AccentHex
         AppColorMode: =Coalesce(gblAppColorMode, "light")
-        BrandTitle: =fxTheme.Brand.Title
+        BaseIconColor: =fxPalette.NavIconBase
+        BaseIconColor_Text: =fxPalette.NavIconBaseHex
         CollapsedWidth: =fxTheme.Comp.SideBar.Collapsed
+        CurrentMenuID: =2
+        DefaultExpanded: =Coalesce(gblSideBarExpanded, false)
         ExpandedWidth: =fxTheme.Comp.SideBar.Expanded
         HoverFill: =fxPalette.NavHover
-        MenuItems: |-
-            =Table(
-                {
-                    Id: 1,
-                    MenuName: "Dashboard",
-                    Screen: scrHome,
-                    ActiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><rect x='3' y='3' width='8' height='8' rx='2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/><rect x='13' y='3' width='8' height='5' rx='2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/><rect x='13' y='10' width='8' height='11' rx='2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/><rect x='3' y='13' width='8' height='8' rx='2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/></svg>",
-                    InactiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><rect x='3' y='3' width='8' height='8' rx='2' stroke='COLOR_TOKEN' stroke-width='1.6'/><rect x='13' y='3' width='8' height='5' rx='2' stroke='COLOR_TOKEN' stroke-width='1.6'/><rect x='13' y='10' width='8' height='11' rx='2' stroke='COLOR_TOKEN' stroke-width='1.6'/><rect x='3' y='13' width='8' height='8' rx='2' stroke='COLOR_TOKEN' stroke-width='1.6'/></svg>"
-                },
-                {
-                    Id: 2,
-                    MenuName: "Tickets",
-                    Screen: scrTicketList,
-                    ActiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M12 2L3 7v10l9 5 9-5V7l-9-5z' fill='COLOR_TOKEN' fill-opacity='0.22' stroke='COLOR_TOKEN' stroke-width='1.8' stroke-linejoin='round'/><path d='M3 7l9 5 9-5M12 12v10' stroke='COLOR_TOKEN' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>",
-                    InactiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M12 2L3 7v10l9 5 9-5V7l-9-5z' stroke='COLOR_TOKEN' stroke-width='1.6' stroke-linejoin='round'/><path d='M3 7l9 5 9-5M12 12v10' stroke='COLOR_TOKEN' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>"
-                },
-                {
-                    Id: 3,
-                    MenuName: "Knowledge",
-                    Screen: scrKnowledge,
-                    ActiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5z' fill='COLOR_TOKEN' fill-opacity='0.22' stroke='COLOR_TOKEN' stroke-width='1.8'/><path d='M8 7h8M8 11h6' stroke='COLOR_TOKEN' stroke-width='1.8' stroke-linecap='round'/></svg>",
-                    InactiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5z' stroke='COLOR_TOKEN' stroke-width='1.6'/><path d='M8 7h8M8 11h6' stroke='COLOR_TOKEN' stroke-width='1.6' stroke-linecap='round'/></svg>"
-                },
-                {
-                    Id: 4,
-                    MenuName: "Admin",
-                    Screen: scrAdmin,
-                    ActiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><circle cx='12' cy='12' r='3.2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z' stroke='COLOR_TOKEN' stroke-width='1.7'/></svg>",
-                    InactiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><circle cx='12' cy='12' r='3.2' stroke='COLOR_TOKEN' stroke-width='1.6'/><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z' stroke='COLOR_TOKEN' stroke-width='1.5'/></svg>"
-                }
-            )
+        Logo_Compact: =fxPalette.LogoCompact
+        Logo_Expanded: =fxPalette.LogoExpanded
+        LogoPadding_Per: =If(Self.MenuExpanded, 0.08, 0.12)
+        MenuContent: =fxNavigation
+        MenuExpanded: =
         NavBG: =fxPalette.NavBg
+        NavBorderColor: =fxPalette.Border
+        NavWidth: =
+        OnExpandToggle: =Set(gblSideBarExpanded, Self.MenuExpanded)
         OnMenuSelect: |-
-            =Set(varCurrentModule, Self.SelectedMenuItem.MenuName);
+            =Set(varCurrentModule, Coalesce(LookUp(fxNavigation, MenuID = Self.SelectedMenuID).MenuName, "Dashboard"));
             Navigate(Self.SelectedScreen, ScreenTransition.None)
+        OnReset: =
         OnThemeToggle: =Set(gblAppColorMode, Self.SelectedColorMode)
         PressedFill: =fxPalette.NavPressed
-        SelectedMenuId: =2
-        TextColor: =fxTheme.Light.NavText
-        Width: =If(Self.IsExpanded, fxTheme.Comp.SideBar.Expanded, fxTheme.Comp.SideBar.Collapsed)
+        SelectedColorMode: =
+        SelectedIconBG: =fxPalette.NavActiveBg
+        SelectedIconColor: =fxPalette.Accent
+        SelectedIconColor_Text: =fxPalette.AccentHex
+        SelectedMenuID: =
+        SelectedMenuItem: =
+        SelectedScreen: =
+        TextActiveColor: =fxPalette.TextPrimary
+        TextColor: =fxPalette.NavText
         ZIndex: =1
 
     conDetMain As groupContainer.horizontalAutoLayoutContainer:
@@ -193,6 +178,7 @@ scrTicketDetail As screen:
                             ZIndex: =1
 
                         lblDetTicketNum As modernText:
+                            AccessibleLabel: =Self.Text
                             BorderStyle: =""
                             Color: =fxPalette.TextSecondary
                             Font: =fxTheme.Font.Family
@@ -210,6 +196,7 @@ scrTicketDetail As screen:
                             ZIndex: =2
 
                     lblDetTicketTitle As modernText:
+                        AccessibleLabel: =Self.Text
                         BorderStyle: =""
                         Color: =fxPalette.TextPrimary
                         Font: =fxTheme.Font.Family
@@ -453,6 +440,7 @@ scrTicketDetail As screen:
                 ZIndex: =1
 
             lblDetRoleHint As modernText:
+                AccessibleLabel: =Self.Text
                 Align: =Align.Right
                 BorderStyle: =""
                 Color: =fxPalette.TextSecondary
@@ -572,6 +560,7 @@ scrTicketDetail As screen:
                             ZIndex: =1
 
                             lblDetOvHead As modernText:
+                                AccessibleLabel: =Self.Text
                                 BorderStyle: =""
                                 Color: =fxPalette.TextPrimary
                                 Font: =fxTheme.Font.Family
@@ -632,6 +621,7 @@ scrTicketDetail As screen:
                             ZIndex: =2
 
                     lblDetOvReqLbl As modernText:
+                        AccessibleLabel: =Self.Text
                         BorderStyle: =""
                         Color: =fxPalette.TextSecondary
                         Font: =fxTheme.Font.Family
@@ -674,6 +664,7 @@ scrTicketDetail As screen:
                         ZIndex: =3
 
                     lblDetOvTitleLbl As modernText:
+                        AccessibleLabel: =Self.Text
                         BorderStyle: =""
                         Color: =fxPalette.TextSecondary
                         Font: =fxTheme.Font.Family
@@ -716,6 +707,7 @@ scrTicketDetail As screen:
                         ZIndex: =5
 
                     lblDetOvDescLbl As modernText:
+                        AccessibleLabel: =Self.Text
                         BorderStyle: =""
                         Color: =fxPalette.TextSecondary
                         Font: =fxTheme.Font.Family
@@ -845,6 +837,7 @@ scrTicketDetail As screen:
                         ZIndex: =9
 
                         lblDetOvCreated As modernText:
+                            AccessibleLabel: =Self.Text
                             BorderStyle: =""
                             Color: =fxPalette.TextSecondary
                             FillPortions: =1
@@ -960,6 +953,7 @@ scrTicketDetail As screen:
                             ZIndex: =1
 
                             lblDetAIHead As modernText:
+                                AccessibleLabel: =Self.Text
                                 BorderStyle: =""
                                 Color: =fxPalette.Primary
                                 FillPortions: =1
@@ -995,6 +989,7 @@ scrTicketDetail As screen:
                                 ZIndex: =2
 
                         lblDetAIBody As modernText:
+                            AccessibleLabel: =Self.Text
                             BorderStyle: =""
                             Color: =fxPalette.TextLabel
                             FillPortions: =1
@@ -1011,6 +1006,7 @@ scrTicketDetail As screen:
                             ZIndex: =2
 
                     lblDetResHead As modernText:
+                        AccessibleLabel: =Self.Text
                         BorderStyle: =""
                         Color: =fxPalette.TextSecondary
                         Font: =fxTheme.Font.Family
@@ -1055,6 +1051,7 @@ scrTicketDetail As screen:
                         ZIndex: =3
 
                     lblDetWorkflowActs As modernText:
+                        AccessibleLabel: =Self.Text
                         BorderStyle: =""
                         Color: =fxPalette.TextSecondary
                         Font: =fxTheme.Font.Family
@@ -1236,6 +1233,7 @@ scrTicketDetail As screen:
                     ZIndex: =1
 
                     lblDetAsgnCurHead As modernText:
+                        AccessibleLabel: =Self.Text
                         BorderStyle: =""
                         Color: =fxPalette.TextPrimary
                         Font: =fxTheme.Font.Family
@@ -1252,6 +1250,7 @@ scrTicketDetail As screen:
                         ZIndex: =1
 
                     lblDetAsgnCurPrimary As modernText:
+                        AccessibleLabel: =Self.Text
                         BorderStyle: =""
                         Color: =fxPalette.TextBody
                         Font: =fxTheme.Font.Family
@@ -1269,6 +1268,7 @@ scrTicketDetail As screen:
                         ZIndex: =2
 
                     lblDetAsgnCurSub As modernText:
+                        AccessibleLabel: =Self.Text
                         BorderStyle: =""
                         Color: =fxPalette.TextSecondary
                         Font: =fxTheme.Font.Family
@@ -1286,6 +1286,7 @@ scrTicketDetail As screen:
                         ZIndex: =3
 
                     lblDetAsgnCurAt As modernText:
+                        AccessibleLabel: =Self.Text
                         BorderStyle: =""
                         Color: =fxPalette.TextSecondary
                         Font: =fxTheme.Font.Family
@@ -1332,6 +1333,7 @@ scrTicketDetail As screen:
                         ZIndex: =5
 
                         lblDetRuleTitle As modernText:
+                            AccessibleLabel: =Self.Text
                             BorderStyle: =""
                             Color: =fxPalette.Primary
                             Font: =fxTheme.Font.Family
@@ -1348,6 +1350,7 @@ scrTicketDetail As screen:
                             ZIndex: =1
 
                         lblDetRuleBody As modernText:
+                            AccessibleLabel: =Self.Text
                             BorderStyle: =""
                             Color: =fxPalette.TextBody
                             FillPortions: =1
@@ -1400,6 +1403,7 @@ scrTicketDetail As screen:
                     ZIndex: =2
 
                     lblDetAsgnFormHead As modernText:
+                        AccessibleLabel: =Self.Text
                         BorderStyle: =""
                         Color: =fxPalette.TextPrimary
                         Font: =fxTheme.Font.Family
@@ -1416,6 +1420,7 @@ scrTicketDetail As screen:
                         ZIndex: =1
 
                     lblDetAsgnNoPerm As modernText:
+                        AccessibleLabel: =Self.Text
                         BorderStyle: =""
                         Color: =fxPalette.WarningText
                         Font: =fxTheme.Font.Family
@@ -1434,6 +1439,7 @@ scrTicketDetail As screen:
                         ZIndex: =2
 
                     lblDetAsgnCatLbl As modernText:
+                        AccessibleLabel: =Self.Text
                         BorderStyle: =""
                         Color: =fxPalette.TextLabel
                         Font: =fxTheme.Font.Family
@@ -1479,6 +1485,7 @@ scrTicketDetail As screen:
                         ZIndex: =4
 
                     lblDetAsgnSevLbl As modernText:
+                        AccessibleLabel: =Self.Text
                         BorderStyle: =""
                         Color: =fxPalette.TextLabel
                         Font: =fxTheme.Font.Family
@@ -1522,6 +1529,7 @@ scrTicketDetail As screen:
                         ZIndex: =6
 
                     lblDetAsgnUserLbl As modernText:
+                        AccessibleLabel: =Self.Text
                         BorderStyle: =""
                         Color: =fxPalette.TextLabel
                         Font: =fxTheme.Font.Family
@@ -1566,6 +1574,7 @@ scrTicketDetail As screen:
                         ZIndex: =8
 
                     lblDetAsgnNoteLbl As modernText:
+                        AccessibleLabel: =Self.Text
                         BorderStyle: =""
                         Color: =fxPalette.TextLabel
                         Font: =fxTheme.Font.Family
@@ -1775,6 +1784,7 @@ scrTicketDetail As screen:
                             ZIndex: =1
 
                             lblDetSLAAssignTitle As modernText:
+                                AccessibleLabel: =Self.Text
                                 BorderStyle: =""
                                 Color: =fxPalette.TextPrimary
                                 Font: =fxTheme.Font.Family
@@ -1886,6 +1896,7 @@ scrTicketDetail As screen:
                                 ZIndex: =1
 
                         lblDetSLAAssignDue As modernText:
+                            AccessibleLabel: =Self.Text
                             BorderStyle: =""
                             Color: =fxPalette.TextBody
                             Font: =fxTheme.Font.Family
@@ -1903,6 +1914,7 @@ scrTicketDetail As screen:
                             ZIndex: =3
 
                         lblDetSLAAssignDone As modernText:
+                            AccessibleLabel: =Self.Text
                             BorderStyle: =""
                             Color: =fxPalette.TextSecondary
                             Font: =fxTheme.Font.Family
@@ -1964,6 +1976,7 @@ scrTicketDetail As screen:
                             ZIndex: =1
 
                             lblDetSLAResTitle As modernText:
+                                AccessibleLabel: =Self.Text
                                 BorderStyle: =""
                                 Color: =fxPalette.TextPrimary
                                 Font: =fxTheme.Font.Family
@@ -2075,6 +2088,7 @@ scrTicketDetail As screen:
                                 ZIndex: =1
 
                         lblDetSLAResDue As modernText:
+                            AccessibleLabel: =Self.Text
                             BorderStyle: =""
                             Color: =fxPalette.TextBody
                             Font: =fxTheme.Font.Family
@@ -2092,6 +2106,7 @@ scrTicketDetail As screen:
                             ZIndex: =3
 
                         lblDetSLAResDone As modernText:
+                            AccessibleLabel: =Self.Text
                             BorderStyle: =""
                             Color: =fxPalette.TextSecondary
                             Font: =fxTheme.Font.Family
@@ -2135,6 +2150,7 @@ scrTicketDetail As screen:
                     ZIndex: =2
 
                     lblDetSLAPolicyHead As modernText:
+                        AccessibleLabel: =Self.Text
                         BorderStyle: =""
                         Color: =fxPalette.Primary
                         Font: =fxTheme.Font.Family
@@ -2151,6 +2167,7 @@ scrTicketDetail As screen:
                         ZIndex: =1
 
                     lblDetSLAPolicyDetail As modernText:
+                        AccessibleLabel: =Self.Text
                         BorderStyle: =""
                         Color: =fxPalette.TextBody
                         FillPortions: =1
@@ -2220,6 +2237,7 @@ scrTicketDetail As screen:
                     ZIndex: =1
 
                     lblDetActHead As modernText:
+                        AccessibleLabel: =Self.Text
                         BorderStyle: =""
                         Color: =fxPalette.TextPrimary
                         Font: =fxTheme.Font.Family
@@ -2236,6 +2254,7 @@ scrTicketDetail As screen:
                         ZIndex: =1
 
                     lblDetActCreated As modernText:
+                        AccessibleLabel: =Self.Text
                         BorderStyle: =""
                         Color: =fxPalette.TextBody
                         Font: =fxTheme.Font.Family
@@ -2253,6 +2272,7 @@ scrTicketDetail As screen:
                         ZIndex: =2
 
                     lblDetActAssigned As modernText:
+                        AccessibleLabel: =Self.Text
                         BorderStyle: =""
                         Color: =fxPalette.TextBody
                         Font: =fxTheme.Font.Family
@@ -2270,6 +2290,7 @@ scrTicketDetail As screen:
                         ZIndex: =3
 
                     lblDetActModified As modernText:
+                        AccessibleLabel: =Self.Text
                         BorderStyle: =""
                         Color: =fxPalette.TextBody
                         Font: =fxTheme.Font.Family
@@ -2287,6 +2308,7 @@ scrTicketDetail As screen:
                         ZIndex: =4
 
                     lblDetActHistoryLbl As modernText:
+                        AccessibleLabel: =Self.Text
                         BorderStyle: =""
                         Color: =fxPalette.Primary
                         Font: =fxTheme.Font.Family
@@ -2358,6 +2380,7 @@ scrTicketDetail As screen:
                     ZIndex: =2
 
                     lblDetPostHead As modernText:
+                        AccessibleLabel: =Self.Text
                         BorderStyle: =""
                         Color: =fxPalette.TextPrimary
                         Font: =fxTheme.Font.Family
@@ -2374,6 +2397,7 @@ scrTicketDetail As screen:
                         ZIndex: =1
 
                     lblDetResResLbl As modernText:
+                        AccessibleLabel: =Self.Text
                         BorderStyle: =""
                         Color: =fxPalette.TextLabel
                         Font: =fxTheme.Font.Family
@@ -2417,6 +2441,7 @@ scrTicketDetail As screen:
                         ZIndex: =3
 
                     lblDetCommentLbl As modernText:
+                        AccessibleLabel: =Self.Text
                         BorderStyle: =""
                         Color: =fxPalette.TextLabel
                         Font: =fxTheme.Font.Family
@@ -2547,6 +2572,7 @@ scrTicketDetail As screen:
             ZIndex: =1
 
             lblDetDlgTitle As modernText:
+                AccessibleLabel: =Self.Text
                 BorderStyle: =""
                 Color: =fxPalette.TextPrimary
                 Font: =fxTheme.Font.Family
@@ -2571,6 +2597,7 @@ scrTicketDetail As screen:
                 ZIndex: =1
 
             lblDetDlgBody As modernText:
+                AccessibleLabel: =Self.Text
                 BorderStyle: =""
                 Color: =fxPalette.TextSecondary
                 FillPortions: =1

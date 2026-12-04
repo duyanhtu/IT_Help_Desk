@@ -11,53 +11,38 @@ scrKnowledge As screen:
         If(IsBlank(varSelectedArticle), Set(varSelectedArticle, First(colKnowledgeArticles)))
 
     cmpSideBar_Know As cmpSideBar:
-        AccentColor: =fxPalette.Accent
-        AccentHex: =fxPalette.AccentHex
         AppColorMode: =Coalesce(gblAppColorMode, "light")
-        BrandTitle: =fxTheme.Brand.Title
+        BaseIconColor: =fxPalette.NavIconBase
+        BaseIconColor_Text: =fxPalette.NavIconBaseHex
         CollapsedWidth: =fxTheme.Comp.SideBar.Collapsed
+        CurrentMenuID: =3
+        DefaultExpanded: =Coalesce(gblSideBarExpanded, false)
         ExpandedWidth: =fxTheme.Comp.SideBar.Expanded
         HoverFill: =fxPalette.NavHover
-        MenuItems: |-
-            =Table(
-                {
-                    Id: 1,
-                    MenuName: "Dashboard",
-                    Screen: scrHome,
-                    ActiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><rect x='3' y='3' width='8' height='8' rx='2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/><rect x='13' y='3' width='8' height='5' rx='2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/><rect x='13' y='10' width='8' height='11' rx='2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/><rect x='3' y='13' width='8' height='8' rx='2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/></svg>",
-                    InactiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><rect x='3' y='3' width='8' height='8' rx='2' stroke='COLOR_TOKEN' stroke-width='1.6'/><rect x='13' y='3' width='8' height='5' rx='2' stroke='COLOR_TOKEN' stroke-width='1.6'/><rect x='13' y='10' width='8' height='11' rx='2' stroke='COLOR_TOKEN' stroke-width='1.6'/><rect x='3' y='13' width='8' height='8' rx='2' stroke='COLOR_TOKEN' stroke-width='1.6'/></svg>"
-                },
-                {
-                    Id: 2,
-                    MenuName: "Tickets",
-                    Screen: scrTicketList,
-                    ActiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M12 2L3 7v10l9 5 9-5V7l-9-5z' fill='COLOR_TOKEN' fill-opacity='0.22' stroke='COLOR_TOKEN' stroke-width='1.8' stroke-linejoin='round'/><path d='M3 7l9 5 9-5M12 12v10' stroke='COLOR_TOKEN' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>",
-                    InactiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M12 2L3 7v10l9 5 9-5V7l-9-5z' stroke='COLOR_TOKEN' stroke-width='1.6' stroke-linejoin='round'/><path d='M3 7l9 5 9-5M12 12v10' stroke='COLOR_TOKEN' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>"
-                },
-                {
-                    Id: 3,
-                    MenuName: "Knowledge",
-                    Screen: scrKnowledge,
-                    ActiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5z' fill='COLOR_TOKEN' fill-opacity='0.22' stroke='COLOR_TOKEN' stroke-width='1.8'/><path d='M8 7h8M8 11h6' stroke='COLOR_TOKEN' stroke-width='1.8' stroke-linecap='round'/></svg>",
-                    InactiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5z' stroke='COLOR_TOKEN' stroke-width='1.6'/><path d='M8 7h8M8 11h6' stroke='COLOR_TOKEN' stroke-width='1.6' stroke-linecap='round'/></svg>"
-                },
-                {
-                    Id: 4,
-                    MenuName: "Admin",
-                    Screen: scrAdmin,
-                    ActiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><circle cx='12' cy='12' r='3.2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z' stroke='COLOR_TOKEN' stroke-width='1.7'/></svg>",
-                    InactiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><circle cx='12' cy='12' r='3.2' stroke='COLOR_TOKEN' stroke-width='1.6'/><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z' stroke='COLOR_TOKEN' stroke-width='1.5'/></svg>"
-                }
-            )
+        Logo_Compact: =fxPalette.LogoCompact
+        Logo_Expanded: =fxPalette.LogoExpanded
+        LogoPadding_Per: =If(Self.MenuExpanded, 0.08, 0.12)
+        MenuContent: =fxNavigation
+        MenuExpanded: =
         NavBG: =fxPalette.NavBg
+        NavBorderColor: =fxPalette.Border
+        NavWidth: =
+        OnExpandToggle: =Set(gblSideBarExpanded, Self.MenuExpanded)
         OnMenuSelect: |-
-            =Set(varCurrentModule, Self.SelectedMenuItem.MenuName);
+            =Set(varCurrentModule, Coalesce(LookUp(fxNavigation, MenuID = Self.SelectedMenuID).MenuName, "Dashboard"));
             Navigate(Self.SelectedScreen, ScreenTransition.None)
+        OnReset: =
         OnThemeToggle: =Set(gblAppColorMode, Self.SelectedColorMode)
         PressedFill: =fxPalette.NavPressed
-        SelectedMenuId: =3
-        TextColor: =fxTheme.Light.NavText
-        Width: =If(Self.IsExpanded, fxTheme.Comp.SideBar.Expanded, fxTheme.Comp.SideBar.Collapsed)
+        SelectedColorMode: =
+        SelectedIconBG: =fxPalette.NavActiveBg
+        SelectedIconColor: =fxPalette.Accent
+        SelectedIconColor_Text: =fxPalette.AccentHex
+        SelectedMenuID: =
+        SelectedMenuItem: =
+        SelectedScreen: =
+        TextActiveColor: =fxPalette.TextPrimary
+        TextColor: =fxPalette.NavText
         ZIndex: =1
 
     conKnbMain As groupContainer.horizontalAutoLayoutContainer:
@@ -116,6 +101,7 @@ scrKnowledge As screen:
                 ZIndex: =1
 
                 lblKnbCrumb As modernText:
+                    AccessibleLabel: =Self.Text
                     BorderStyle: =""
                     Color: =fxPalette.TextSecondary
                     Font: =fxTheme.Font.Family
@@ -133,6 +119,7 @@ scrKnowledge As screen:
                     ZIndex: =1
 
                 lblKnbTitle As modernText:
+                    AccessibleLabel: =Self.Text
                     AlignInContainer: =AlignInContainer.Stretch
                     BorderStyle: =""
                     Color: =fxPalette.TextPrimary
@@ -369,6 +356,7 @@ scrKnowledge As screen:
                         ZIndex: =1
 
                         lblKnbListHead As modernText:
+                            AccessibleLabel: =Self.Text
                             BorderStyle: =""
                             Color: =fxPalette.TextPrimary
                             Font: =fxTheme.Font.Family
@@ -404,6 +392,7 @@ scrKnowledge As screen:
                             ZIndex: =2
 
                         lblKnbListSub As modernText:
+                            AccessibleLabel: =Self.Text
                             Align: =Align.Right
                             BorderStyle: =""
                             Color: =fxPalette.TextSecondary
@@ -492,6 +481,7 @@ scrKnowledge As screen:
                                 ZIndex: =1
 
                                 lblKnbRowMeta As modernText:
+                                    AccessibleLabel: =Self.Text
                                     BorderStyle: =""
                                     Color: =fxPalette.TextSecondary
                                     Font: =fxTheme.Font.Family
@@ -527,6 +517,7 @@ scrKnowledge As screen:
                                     ZIndex: =2
 
                                 lblKnbRowState As modernText:
+                                    AccessibleLabel: =Self.Text
                                     Align: =Align.Right
                                     BorderStyle: =""
                                     Color: =If(ThisItem.ArticleId = varSelectedArticle.ArticleId, fxPalette.Primary, fxPalette.TextSecondary)
@@ -545,6 +536,7 @@ scrKnowledge As screen:
                                     ZIndex: =3
 
                             lblKnbRowTitle As modernText:
+                                AccessibleLabel: =Self.Text
                                 BorderStyle: =""
                                 Color: =fxPalette.TextPrimary
                                 Font: =fxTheme.Font.Family
@@ -561,6 +553,7 @@ scrKnowledge As screen:
                                 ZIndex: =2
 
                             lblKnbRowSummary As modernText:
+                                AccessibleLabel: =Self.Text
                                 BorderStyle: =""
                                 Color: =fxPalette.TextSecondary
                                 Font: =fxTheme.Font.Family
@@ -673,6 +666,7 @@ scrKnowledge As screen:
                                 ZIndex: =1
 
                             lblKnbDetId As modernText:
+                                AccessibleLabel: =Self.Text
                                 BorderStyle: =""
                                 Color: =fxPalette.Primary
                                 Font: =fxTheme.Font.Family
@@ -708,6 +702,7 @@ scrKnowledge As screen:
                                 ZIndex: =3
 
                         lblKnbDetUpdated As modernText:
+                            AccessibleLabel: =Self.Text
                             Align: =Align.Right
                             BorderStyle: =""
                             Color: =fxPalette.TextSecondary
@@ -727,6 +722,7 @@ scrKnowledge As screen:
                             ZIndex: =2
 
                     lblKnbDetTitle As modernText:
+                        AccessibleLabel: =Self.Text
                         BorderStyle: =""
                         Color: =fxPalette.TextPrimary
                         Font: =fxTheme.Font.Family
@@ -772,6 +768,7 @@ scrKnowledge As screen:
                         ZIndex: =3
 
                         lblKnbDetSummary As modernText:
+                            AccessibleLabel: =Self.Text
                             BorderStyle: =""
                             Color: =fxPalette.TextBody
                             Font: =fxTheme.Font.Family
@@ -789,6 +786,7 @@ scrKnowledge As screen:
                             ZIndex: =1
 
                     lblKnbStepsHead As modernText:
+                        AccessibleLabel: =Self.Text
                         BorderStyle: =""
                         Color: =fxPalette.Primary
                         Font: =fxTheme.Font.Family
@@ -877,6 +875,7 @@ scrKnowledge As screen:
                                 ZIndex: =1
 
                             lblKnbStepBody As modernText:
+                                AccessibleLabel: =Self.Text
                                 BorderStyle: =""
                                 Color: =fxPalette.TextPrimary
                                 FillPortions: =1

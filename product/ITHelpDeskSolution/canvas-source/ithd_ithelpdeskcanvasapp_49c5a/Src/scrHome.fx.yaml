@@ -12,52 +12,37 @@ scrHome As screen:
         If(IsBlank(gblAppColorMode), Set(gblAppColorMode, "light"))
 
     cmpSideBar_Home As cmpSideBar:
-        AccentColor: =fxPalette.Accent
-        AccentHex: =fxPalette.AccentHex
         AppColorMode: =Coalesce(gblAppColorMode, "light")
-        BrandTitle: =fxTheme.Brand.Title
+        BaseIconColor: =fxPalette.NavIconBase
+        BaseIconColor_Text: =fxPalette.NavIconBaseHex
         CollapsedWidth: =fxTheme.Comp.SideBar.Collapsed
+        DefaultExpanded: =Coalesce(gblSideBarExpanded, false)
         ExpandedWidth: =fxTheme.Comp.SideBar.Expanded
         HoverFill: =fxPalette.NavHover
-        MenuItems: |-
-            =Table(
-                {
-                    Id: 1,
-                    MenuName: "Dashboard",
-                    Screen: scrHome,
-                    ActiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><rect x='3' y='3' width='8' height='8' rx='2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/><rect x='13' y='3' width='8' height='5' rx='2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/><rect x='13' y='10' width='8' height='11' rx='2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/><rect x='3' y='13' width='8' height='8' rx='2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/></svg>",
-                    InactiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><rect x='3' y='3' width='8' height='8' rx='2' stroke='COLOR_TOKEN' stroke-width='1.6'/><rect x='13' y='3' width='8' height='5' rx='2' stroke='COLOR_TOKEN' stroke-width='1.6'/><rect x='13' y='10' width='8' height='11' rx='2' stroke='COLOR_TOKEN' stroke-width='1.6'/><rect x='3' y='13' width='8' height='8' rx='2' stroke='COLOR_TOKEN' stroke-width='1.6'/></svg>"
-                },
-                {
-                    Id: 2,
-                    MenuName: "Tickets",
-                    Screen: scrTicketList,
-                    ActiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M12 2L3 7v10l9 5 9-5V7l-9-5z' fill='COLOR_TOKEN' fill-opacity='0.22' stroke='COLOR_TOKEN' stroke-width='1.8' stroke-linejoin='round'/><path d='M3 7l9 5 9-5M12 12v10' stroke='COLOR_TOKEN' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>",
-                    InactiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M12 2L3 7v10l9 5 9-5V7l-9-5z' stroke='COLOR_TOKEN' stroke-width='1.6' stroke-linejoin='round'/><path d='M3 7l9 5 9-5M12 12v10' stroke='COLOR_TOKEN' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>"
-                },
-                {
-                    Id: 3,
-                    MenuName: "Knowledge",
-                    Screen: scrKnowledge,
-                    ActiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5z' fill='COLOR_TOKEN' fill-opacity='0.22' stroke='COLOR_TOKEN' stroke-width='1.8'/><path d='M8 7h8M8 11h6' stroke='COLOR_TOKEN' stroke-width='1.8' stroke-linecap='round'/></svg>",
-                    InactiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5z' stroke='COLOR_TOKEN' stroke-width='1.6'/><path d='M8 7h8M8 11h6' stroke='COLOR_TOKEN' stroke-width='1.6' stroke-linecap='round'/></svg>"
-                },
-                {
-                    Id: 4,
-                    MenuName: "Admin",
-                    Screen: scrAdmin,
-                    ActiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><circle cx='12' cy='12' r='3.2' fill='COLOR_TOKEN' fill-opacity='0.25' stroke='COLOR_TOKEN' stroke-width='1.8'/><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z' stroke='COLOR_TOKEN' stroke-width='1.7'/></svg>",
-                    InactiveIconSVG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><circle cx='12' cy='12' r='3.2' stroke='COLOR_TOKEN' stroke-width='1.6'/><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z' stroke='COLOR_TOKEN' stroke-width='1.5'/></svg>"
-                }
-            )
+        Logo_Compact: =fxPalette.LogoCompact
+        Logo_Expanded: =fxPalette.LogoExpanded
+        LogoPadding_Per: =If(Self.MenuExpanded, 0.08, 0.12)
+        MenuContent: =fxNavigation
+        MenuExpanded: =
         NavBG: =fxPalette.NavBg
+        NavBorderColor: =fxPalette.Border
+        NavWidth: =
+        OnExpandToggle: =Set(gblSideBarExpanded, Self.MenuExpanded)
         OnMenuSelect: |-
-            =Set(varCurrentModule, Self.SelectedMenuItem.MenuName);
+            =Set(varCurrentModule, Coalesce(LookUp(fxNavigation, MenuID = Self.SelectedMenuID).MenuName, "Dashboard"));
             Navigate(Self.SelectedScreen, ScreenTransition.None)
+        OnReset: =
         OnThemeToggle: =Set(gblAppColorMode, Self.SelectedColorMode)
         PressedFill: =fxPalette.NavPressed
-        TextColor: =fxTheme.Light.NavText
-        Width: =If(Self.IsExpanded, fxTheme.Comp.SideBar.Expanded, fxTheme.Comp.SideBar.Collapsed)
+        SelectedColorMode: =
+        SelectedIconBG: =fxPalette.NavActiveBg
+        SelectedIconColor: =fxPalette.Accent
+        SelectedIconColor_Text: =fxPalette.AccentHex
+        SelectedMenuID: =
+        SelectedMenuItem: =
+        SelectedScreen: =
+        TextActiveColor: =fxPalette.TextPrimary
+        TextColor: =fxPalette.NavText
         ZIndex: =1
 
     conHomMain As groupContainer.horizontalAutoLayoutContainer:
@@ -120,6 +105,7 @@ scrHome As screen:
                 ZIndex: =1
 
                 lblHomCrumb As modernText:
+                    AccessibleLabel: =Self.Text
                     BorderStyle: =""
                     Color: =fxPalette.TextSecondary
                     Font: =fxTheme.Font.Family
@@ -137,6 +123,7 @@ scrHome As screen:
                     ZIndex: =1
 
                 lblHomTitle As modernText:
+                    AccessibleLabel: =Self.Text
                     AlignInContainer: =AlignInContainer.Stretch
                     BorderStyle: =""
                     Color: =fxPalette.TextPrimary
@@ -206,6 +193,7 @@ scrHome As screen:
                     ZIndex: =1
 
                 PersonaHomAvatar As modernPersona:
+                    AccessibleLabel: =Coalesce(User().FullName, "User profile")
                     AlignInContainer: =AlignInContainer.Stretch
                     BasePaletteColor: =fxPalette.Primary
                     BorderStyle: =""
@@ -369,6 +357,7 @@ scrHome As screen:
                         ZIndex: =2
 
                         lblHomKPI1Title As modernText:
+                            AccessibleLabel: =Self.Text
                             BorderStyle: =""
                             Color: =fxPalette.TextSecondary
                             Font: =fxTheme.Font.Family
@@ -385,6 +374,7 @@ scrHome As screen:
                             ZIndex: =1
 
                         lblHomKPI1Val As modernText:
+                            AccessibleLabel: =Self.Text
                             AutoHeight: =true
                             BorderStyle: =""
                             Color: =fxPalette.TextPrimary
@@ -413,6 +403,7 @@ scrHome As screen:
                             ZIndex: =2
 
                         lblHomKPI1Sub As modernText:
+                            AccessibleLabel: =Self.Text
                             BorderStyle: =""
                             Color: =fxPalette.TextSecondary
                             Font: =fxTheme.Font.Family
@@ -426,7 +417,7 @@ scrHome As screen:
                             PaddingTop: =0
                             Size: =fxTheme.Size.Caption
                             Text: =If(varUserRole = "Employee", "Yêu cầu đang mở của tôi", "Đang phụ trách xử lý")
-                            ZIndex: =4
+                            ZIndex: =3
 
                     bdgHomKPI1Tag As modernBadge:
                         AccessibleLabel: ="Active status"
@@ -446,7 +437,7 @@ scrHome As screen:
                         Width: =54
                         X: =40
                         Y: =40
-                        ZIndex: =4
+                        ZIndex: =3
 
                 conHomKPI2 As groupContainer.horizontalAutoLayoutContainer:
                     BorderColor: =fxPalette.Border
@@ -514,6 +505,7 @@ scrHome As screen:
                         ZIndex: =2
 
                         lblHomKPI2Title As modernText:
+                            AccessibleLabel: =Self.Text
                             BorderStyle: =""
                             Color: =fxPalette.TextSecondary
                             Font: =fxTheme.Font.Family
@@ -530,6 +522,7 @@ scrHome As screen:
                             ZIndex: =1
 
                         lblHomKPI2Val As modernText:
+                            AccessibleLabel: =Self.Text
                             AutoHeight: =true
                             BorderStyle: =""
                             Color: =fxPalette.TextPrimary
@@ -558,6 +551,7 @@ scrHome As screen:
                             ZIndex: =2
 
                         lblHomKPI2Sub As modernText:
+                            AccessibleLabel: =Self.Text
                             BorderStyle: =""
                             Color: =fxPalette.WarningText
                             Font: =fxTheme.Font.Family
@@ -571,7 +565,7 @@ scrHome As screen:
                             PaddingTop: =0
                             Size: =fxTheme.Size.Caption
                             Text: =If(varUserRole = "Employee", "Chờ bộ phận IT phản hồi", "Cần phân phối kỹ thuật viên")
-                            ZIndex: =4
+                            ZIndex: =3
 
                     bdgHomKPI2Tag As modernBadge:
                         AccessibleLabel: ="Pending status"
@@ -591,7 +585,7 @@ scrHome As screen:
                         Width: =60
                         X: =40
                         Y: =40
-                        ZIndex: =4
+                        ZIndex: =3
 
                 conHomKPI3 As groupContainer.horizontalAutoLayoutContainer:
                     BorderColor: =fxPalette.Border
@@ -659,6 +653,7 @@ scrHome As screen:
                         ZIndex: =2
 
                         lblHomKPI3Title As modernText:
+                            AccessibleLabel: =Self.Text
                             BorderStyle: =""
                             Color: =fxPalette.TextSecondary
                             Font: =fxTheme.Font.Family
@@ -677,6 +672,7 @@ scrHome As screen:
                             ZIndex: =1
 
                         lblHomKPI3Val As modernText:
+                            AccessibleLabel: =Self.Text
                             AutoHeight: =true
                             BorderStyle: =""
                             Color: =If(varUserRole = "Employee", fxPalette.Success, fxPalette.WarningText)
@@ -705,6 +701,7 @@ scrHome As screen:
                             ZIndex: =2
 
                         lblHomKPI3Sub As modernText:
+                            AccessibleLabel: =Self.Text
                             BorderStyle: =""
                             Color: =If(varUserRole = "Employee", fxPalette.Success, fxPalette.WarningText)
                             Font: =fxTheme.Font.Family
@@ -738,7 +735,7 @@ scrHome As screen:
                         Width: =56
                         X: =40
                         Y: =40
-                        ZIndex: =4
+                        ZIndex: =3
 
                 conHomKPI4 As groupContainer.horizontalAutoLayoutContainer:
                     BorderColor: =fxPalette.Border
@@ -764,7 +761,7 @@ scrHome As screen:
                     RadiusBottomRight: =fxTheme.Radius.Card
                     RadiusTopLeft: =fxTheme.Radius.Card
                     RadiusTopRight: =fxTheme.Radius.Card
-                    ZIndex: =5
+                    ZIndex: =4
 
                     conHomKPI4Bar As groupContainer.manualLayoutContainer:
                         DropShadow: =DropShadow.None
@@ -806,6 +803,7 @@ scrHome As screen:
                         ZIndex: =2
 
                         lblHomKPI4Title As modernText:
+                            AccessibleLabel: =Self.Text
                             BorderStyle: =""
                             Color: =fxPalette.TextSecondary
                             Font: =fxTheme.Font.Family
@@ -822,6 +820,7 @@ scrHome As screen:
                             ZIndex: =1
 
                         lblHomKPI4Val As modernText:
+                            AccessibleLabel: =Self.Text
                             AutoHeight: =true
                             BorderStyle: =""
                             Color: =fxPalette.DangerText
@@ -850,6 +849,7 @@ scrHome As screen:
                             ZIndex: =2
 
                         lblHomKPI4Sub As modernText:
+                            AccessibleLabel: =Self.Text
                             BorderStyle: =""
                             Color: =fxPalette.DangerText
                             Font: =fxTheme.Font.Family
@@ -863,7 +863,7 @@ scrHome As screen:
                             PaddingTop: =0
                             Size: =fxTheme.Size.Caption
                             Text: =If(varUserRole = "Employee", "Mức ưu tiên cao / khẩn cấp", "Quá hạn giải quyết P1/SLA")
-                            ZIndex: =4
+                            ZIndex: =3
 
                     bdgHomKPI4Tag As modernBadge:
                         AccessibleLabel: ="Critical status"
@@ -975,6 +975,7 @@ scrHome As screen:
                             ZIndex: =1
 
                             lblHomRecentTitle As modernText:
+                                AccessibleLabel: =Self.Text
                                 BorderStyle: =""
                                 Color: =fxPalette.TextPrimary
                                 Font: =fxTheme.Font.Family
@@ -1106,6 +1107,7 @@ scrHome As screen:
                                 ZIndex: =1
 
                                 lblHomRecId As modernText:
+                                    AccessibleLabel: =Self.Text
                                     Align: =Align.Center
                                     BorderStyle: =""
                                     Color: =fxPalette.Primary
@@ -1143,6 +1145,7 @@ scrHome As screen:
                                 ZIndex: =2
 
                                 lblHomRecTitle As modernText:
+                                    AccessibleLabel: =Self.Text
                                     BorderStyle: =""
                                     Color: =fxPalette.TextPrimary
                                     Font: =fxTheme.Font.Family
@@ -1160,6 +1163,7 @@ scrHome As screen:
                                     ZIndex: =1
 
                                 lblHomRecSub As modernText:
+                                    AccessibleLabel: =Self.Text
                                     BorderStyle: =""
                                     Color: =fxPalette.TextSecondary
                                     Font: =fxTheme.Font.Family
@@ -1333,6 +1337,7 @@ scrHome As screen:
                         ZIndex: =3
 
                         lblHomSLAFootLbl As modernText:
+                            AccessibleLabel: =Self.Text
                             BorderStyle: =""
                             Color: =fxPalette.TextBody
                             FillPortions: =1
@@ -1393,6 +1398,7 @@ scrHome As screen:
                                 ZIndex: =1
 
                         lblHomSLAFootPct As modernText:
+                            AccessibleLabel: =Self.Text
                             Align: =Align.Right
                             BorderStyle: =""
                             Color: =fxPalette.TextPrimary
@@ -1468,6 +1474,7 @@ scrHome As screen:
                         ZIndex: =1
 
                         lblHomQuickHead As modernText:
+                            AccessibleLabel: =Self.Text
                             BorderStyle: =""
                             Color: =fxPalette.TextPrimary
                             Font: =fxTheme.Font.Family
@@ -1649,6 +1656,7 @@ scrHome As screen:
                             ZIndex: =1
 
                             lblHomSLAHead As modernText:
+                                AccessibleLabel: =Self.Text
                                 BorderStyle: =""
                                 Color: =fxPalette.Primary
                                 FillPortions: =1
@@ -1666,6 +1674,7 @@ scrHome As screen:
                                 ZIndex: =1
 
                             lblHomSLAVer As modernText:
+                                AccessibleLabel: =Self.Text
                                 Align: =Align.Right
                                 BorderStyle: =""
                                 Color: =fxPalette.TextSecondary
@@ -1742,6 +1751,7 @@ scrHome As screen:
                                 ZIndex: =1
 
                                 lblHomSLASev As modernText:
+                                    AccessibleLabel: =Self.Text
                                     BorderStyle: =""
                                     Color: |-
                                         =Switch(
@@ -1766,6 +1776,7 @@ scrHome As screen:
                                     ZIndex: =1
 
                                 lblHomSLATarget As modernText:
+                                    AccessibleLabel: =Self.Text
                                     Align: =Align.Right
                                     BorderStyle: =""
                                     Color: |-

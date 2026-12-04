@@ -164,66 +164,6 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "cmpSideBar.MainSideNav_Container.MenuItems_Gallery.conMenuRowPill.lblMenuName.FocusedBorderThickness"
-                }
-              ],
-              "physicalLocation": {
-                "address": {
-                  "fullyQualifiedName": "cmpSideBar.MainSideNav_Container.MenuItems_Gallery.conMenuRowPill.lblMenuName.FocusedBorderThickness",
-                  "relativeAddress": 0
-                }
-              },
-              "properties": {
-                "member": "FocusedBorderThickness",
-                "module": "cmpSideBar",
-                "type": "cmpSideBar.MainSideNav_Container.MenuItems_Gallery.conMenuRowPill.lblMenuName"
-              }
-            }
-          ],
-          "message": {
-            "id": "issue"
-          },
-          "properties": {
-            "level": "Medium"
-          },
-          "ruleId": "acc-FocusBorderShouldBeVisible",
-          "ruleIndex": 2
-        },
-        {
-          "locations": [
-            {
-              "logicalLocations": [
-                {
-                  "fullyQualifiedName": "cmpSideBar.MainSideNav_Container.MenuItems_Gallery.conMenuRowPill.lblMenuName.TabIndex"
-                }
-              ],
-              "physicalLocation": {
-                "address": {
-                  "fullyQualifiedName": "cmpSideBar.MainSideNav_Container.MenuItems_Gallery.conMenuRowPill.lblMenuName.TabIndex",
-                  "relativeAddress": 0
-                }
-              },
-              "properties": {
-                "member": "TabIndex",
-                "module": "cmpSideBar",
-                "type": "cmpSideBar.MainSideNav_Container.MenuItems_Gallery.conMenuRowPill.lblMenuName"
-              }
-            }
-          ],
-          "message": {
-            "id": "issue"
-          },
-          "properties": {
-            "level": "Medium"
-          },
-          "ruleId": "acc-TabIndexShouldBeDefinedForInteractiveControl",
-          "ruleIndex": 0
-        },
-        {
-          "locations": [
-            {
-              "logicalLocations": [
-                {
                   "fullyQualifiedName": "cmpSideBar.MainSideNav_Container.MenuItems_Gallery.conMenuRowPill.imgMenuIcon.AccessibleLabel"
                 }
               ],
@@ -284,19 +224,79 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "cmpSideBar.MainSideNav_Container.ThemeToggleWrapper_Container.ThemeTogglePill_Container.imgThemeToggleSVG.AccessibleLabel"
+                  "fullyQualifiedName": "cmpSideBar.MainSideNav_Container.MenuItems_Gallery.conMenuRowPill.lblMenuName.FocusedBorderThickness"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "cmpSideBar.MainSideNav_Container.ThemeToggleWrapper_Container.ThemeTogglePill_Container.imgThemeToggleSVG.AccessibleLabel",
+                  "fullyQualifiedName": "cmpSideBar.MainSideNav_Container.MenuItems_Gallery.conMenuRowPill.lblMenuName.FocusedBorderThickness",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "FocusedBorderThickness",
+                "module": "cmpSideBar",
+                "type": "cmpSideBar.MainSideNav_Container.MenuItems_Gallery.conMenuRowPill.lblMenuName"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-FocusBorderShouldBeVisible",
+          "ruleIndex": 2
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "cmpSideBar.MainSideNav_Container.MenuItems_Gallery.conMenuRowPill.lblMenuName.TabIndex"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "cmpSideBar.MainSideNav_Container.MenuItems_Gallery.conMenuRowPill.lblMenuName.TabIndex",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "TabIndex",
+                "module": "cmpSideBar",
+                "type": "cmpSideBar.MainSideNav_Container.MenuItems_Gallery.conMenuRowPill.lblMenuName"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-TabIndexShouldBeDefinedForInteractiveControl",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "cmpSideBar.MainSideNav_Container.ThemeToggleWrapper_Container.ThemeTogglePill_Container.ThemeToggleInner_Container.conLightModeToggle.imgSunIcon.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "cmpSideBar.MainSideNav_Container.ThemeToggleWrapper_Container.ThemeTogglePill_Container.ThemeToggleInner_Container.conLightModeToggle.imgSunIcon.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
                 "module": "cmpSideBar",
-                "type": "cmpSideBar.MainSideNav_Container.ThemeToggleWrapper_Container.ThemeTogglePill_Container.imgThemeToggleSVG"
+                "type": "cmpSideBar.MainSideNav_Container.ThemeToggleWrapper_Container.ThemeTogglePill_Container.ThemeToggleInner_Container.conLightModeToggle.imgSunIcon"
               }
             }
           ],
@@ -314,19 +314,109 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "cmpSideBar.MainSideNav_Container.ThemeToggleWrapper_Container.ThemeTogglePill_Container.imgThemeToggleSVG.TabIndex"
+                  "fullyQualifiedName": "cmpSideBar.MainSideNav_Container.ThemeToggleWrapper_Container.ThemeTogglePill_Container.ThemeToggleInner_Container.conLightModeToggle.imgSunIcon.TabIndex"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "cmpSideBar.MainSideNav_Container.ThemeToggleWrapper_Container.ThemeTogglePill_Container.imgThemeToggleSVG.TabIndex",
+                  "fullyQualifiedName": "cmpSideBar.MainSideNav_Container.ThemeToggleWrapper_Container.ThemeTogglePill_Container.ThemeToggleInner_Container.conLightModeToggle.imgSunIcon.TabIndex",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "TabIndex",
                 "module": "cmpSideBar",
-                "type": "cmpSideBar.MainSideNav_Container.ThemeToggleWrapper_Container.ThemeTogglePill_Container.imgThemeToggleSVG"
+                "type": "cmpSideBar.MainSideNav_Container.ThemeToggleWrapper_Container.ThemeTogglePill_Container.ThemeToggleInner_Container.conLightModeToggle.imgSunIcon"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-TabIndexShouldBeDefinedForInteractiveControl",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "cmpSideBar.MainSideNav_Container.ThemeToggleWrapper_Container.ThemeTogglePill_Container.ThemeToggleInner_Container.conDarkModeToggle.imgMoonIcon.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "cmpSideBar.MainSideNav_Container.ThemeToggleWrapper_Container.ThemeTogglePill_Container.ThemeToggleInner_Container.conDarkModeToggle.imgMoonIcon.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "cmpSideBar",
+                "type": "cmpSideBar.MainSideNav_Container.ThemeToggleWrapper_Container.ThemeTogglePill_Container.ThemeToggleInner_Container.conDarkModeToggle.imgMoonIcon"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "cmpSideBar.MainSideNav_Container.ThemeToggleWrapper_Container.ThemeTogglePill_Container.ThemeToggleInner_Container.conDarkModeToggle.imgMoonIcon.TabIndex"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "cmpSideBar.MainSideNav_Container.ThemeToggleWrapper_Container.ThemeTogglePill_Container.ThemeToggleInner_Container.conDarkModeToggle.imgMoonIcon.TabIndex",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "TabIndex",
+                "module": "cmpSideBar",
+                "type": "cmpSideBar.MainSideNav_Container.ThemeToggleWrapper_Container.ThemeTogglePill_Container.ThemeToggleInner_Container.conDarkModeToggle.imgMoonIcon"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-TabIndexShouldBeDefinedForInteractiveControl",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "cmpSideBar.MainSideNav_Container.Profile_Container.conAvatarRing.imgUserProfile.TabIndex"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "cmpSideBar.MainSideNav_Container.Profile_Container.conAvatarRing.imgUserProfile.TabIndex",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "TabIndex",
+                "module": "cmpSideBar",
+                "type": "cmpSideBar.MainSideNav_Container.Profile_Container.conAvatarRing.imgUserProfile"
               }
             }
           ],
@@ -404,36 +494,6 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "cmpSideBar.MainSideNav_Container.Profile_Container.imgUserProfile.TabIndex"
-                }
-              ],
-              "physicalLocation": {
-                "address": {
-                  "fullyQualifiedName": "cmpSideBar.MainSideNav_Container.Profile_Container.imgUserProfile.TabIndex",
-                  "relativeAddress": 0
-                }
-              },
-              "properties": {
-                "member": "TabIndex",
-                "module": "cmpSideBar",
-                "type": "cmpSideBar.MainSideNav_Container.Profile_Container.imgUserProfile"
-              }
-            }
-          ],
-          "message": {
-            "id": "issue"
-          },
-          "properties": {
-            "level": "Medium"
-          },
-          "ruleId": "acc-TabIndexShouldBeDefinedForInteractiveControl",
-          "ruleIndex": 0
-        },
-        {
-          "locations": [
-            {
-              "logicalLocations": [
-                {
                   "fullyQualifiedName": "Screen1"
                 }
               ],
@@ -457,66 +517,6 @@
           },
           "ruleId": "acc-ReadableScreenNameNeeded",
           "ruleIndex": 3
-        },
-        {
-          "locations": [
-            {
-              "logicalLocations": [
-                {
-                  "fullyQualifiedName": "App.varDemoTheme"
-                }
-              ],
-              "physicalLocation": {
-                "address": {
-                  "fullyQualifiedName": "App.varDemoTheme",
-                  "relativeAddress": 0
-                }
-              },
-              "properties": {
-                "member": "varDemoTheme",
-                "module": "App",
-                "type": "App"
-              }
-            }
-          ],
-          "message": {
-            "id": "issue"
-          },
-          "properties": {
-            "level": "Medium"
-          },
-          "ruleId": "app-UnusedVariables",
-          "ruleIndex": 4
-        },
-        {
-          "locations": [
-            {
-              "logicalLocations": [
-                {
-                  "fullyQualifiedName": "App.varDemoSelectedId"
-                }
-              ],
-              "physicalLocation": {
-                "address": {
-                  "fullyQualifiedName": "App.varDemoSelectedId",
-                  "relativeAddress": 0
-                }
-              },
-              "properties": {
-                "member": "varDemoSelectedId",
-                "module": "App",
-                "type": "App"
-              }
-            }
-          ],
-          "message": {
-            "id": "issue"
-          },
-          "properties": {
-            "level": "Medium"
-          },
-          "ruleId": "app-UnusedVariables",
-          "ruleIndex": 4
         }
       ],
       "tool": {
@@ -590,23 +590,6 @@
                 "level": "Low",
                 "primaryCategory": "accessibility",
                 "whyFix": "People who are blind, have low vision, or a reading disability rely on screen titles to navigate using the screen reader. "
-              }
-            },
-            {
-              "id": "app-UnusedVariables",
-              "messageStrings": {
-                "issue": {
-                  "text": "Unused variable"
-                }
-              },
-              "properties": {
-                "componentType": "app",
-                "howToFix": [
-                  "Remove the unused variable."
-                ],
-                "level": "Medium",
-                "primaryCategory": "performance",
-                "whyFix": "This variable is declared but is not referenced by any control, so it is not needed."
               }
             }
           ],

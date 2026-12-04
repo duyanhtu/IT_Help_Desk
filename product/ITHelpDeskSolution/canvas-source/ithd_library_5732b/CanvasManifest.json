@@ -11,7 +11,7 @@
   },
   "Properties": {
     "AppCreationSource": "AppFromScratch",
-    "AppDescription": "Publish Cmpt_Side_Bar\nversion v1.0.0.0 - 27/11/2026 11:10\n- Sửa DelayItemLoading trong MenuItems_Gallery bằng false",
+    "AppDescription": "Publish Cmpt_Side_Bar\nversion v1.0.0.0 - 04/12/2026 15:43",
     "AppPreviewFlagsMap": {
       "adaptivepaging": false,
       "aibuilderserviceenrollment": false,
@@ -41,6 +41,7 @@
       "enablecomponentscopeoldbehavior": false,
       "enablecopilotanswercontrol": false,
       "enablecopilotcontrol": false,
+      "enablecopilotknowledgesource": false,
       "enablecreateaformula": true,
       "enabledataverseoffline": false,
       "enableeditinmcs": true,

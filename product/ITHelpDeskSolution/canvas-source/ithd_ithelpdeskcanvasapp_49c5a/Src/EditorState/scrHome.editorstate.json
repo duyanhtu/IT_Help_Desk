@@ -1,6 +1,6 @@
 {
   "ControlStates": {
-    "381ce321-df6a-4c8f-b27f-4dd067bd1075": {
+    "2ccee809-7170-4bbd-acf7-4da99257de07": {
       "AllowAccessToGlobals": true,
       "ControlPropertyState": [
         "TemplateFill"
@@ -14,7 +14,7 @@
       "IsLocked": false,
       "LayoutName": "",
       "MetaDataIDKey": "",
-      "Name": "381ce321-df6a-4c8f-b27f-4dd067bd1075",
+      "Name": "2ccee809-7170-4bbd-acf7-4da99257de07",
       "OptimizeForDevices": "Off",
       "ParentIndex": 0,
       "PersistMetaDataIDKey": false,
@@ -28,7 +28,7 @@
       "StyleName": "",
       "Type": "ControlInfo"
     },
-    "432daacc-8145-4166-80f0-53a97625fd3b": {
+    "afaf7e0b-50e7-4a10-8574-06d5d0601b16": {
       "AllowAccessToGlobals": true,
       "ControlPropertyState": [
         "TemplateFill"
@@ -42,7 +42,7 @@
       "IsLocked": false,
       "LayoutName": "",
       "MetaDataIDKey": "",
-      "Name": "432daacc-8145-4166-80f0-53a97625fd3b",
+      "Name": "afaf7e0b-50e7-4a10-8574-06d5d0601b16",
       "OptimizeForDevices": "Off",
       "ParentIndex": 0,
       "PersistMetaDataIDKey": false,
@@ -4339,25 +4339,88 @@
         "AppColorMode",
         "PressedFill",
         "CollapsedWidth",
-        "AccentHex",
         "TextColor",
-        "MenuItems",
         "OnThemeToggle",
-        "OnMenuSelect",
+        {
+          "AFDDataSourceName": "",
+          "AutoRuleBindingEnabled": false,
+          "AutoRuleBindingString": "Set(varCurrentModule, Self.SelectedMenuItem.MenuName);\nNavigate(Self.SelectedScreen, ScreenTransition.None)",
+          "InvariantPropertyName": "OnMenuSelect",
+          "IsLockable": false,
+          "NameMapSourceSchema": "?"
+        },
         "DefaultExpanded",
-        "AccentColor",
-        "BrandTitle",
         "NavBG",
         "HoverFill",
-        "SelectedMenuId",
-        "OnReset",
-        "IsDarkMode",
-        "IsExpanded",
-        "SelectedColorMode",
-        "NavWidth",
-        "SelectedScreen",
-        "SelectedMenu",
-        "SelectedMenuItem"
+        "BaseIconColor",
+        "BaseIconColor_Text",
+        "CurrentMenuID",
+        "LogoPadding_Per",
+        "Logo_Compact",
+        "Logo_Expanded",
+        "MenuContent",
+        "NavBorderColor",
+        "OnExpandToggle",
+        "SelectedIconBG",
+        "SelectedIconColor",
+        "SelectedIconColor_Text",
+        "TextActiveColor",
+        {
+          "AFDDataSourceName": "",
+          "AutoRuleBindingEnabled": false,
+          "AutoRuleBindingString": "Set(vHasToggledExpand, false);\nSet(vMenuExpanded, cmpSideBar_Home.DefaultExpanded);\nSet(vHasToggledTheme, false);\nSet(vAppColorMode, Lower(cmpSideBar_Home.AppColorMode));\nSet(vSelectedItem, Blank())",
+          "InvariantPropertyName": "OnReset",
+          "IsLockable": false,
+          "NameMapSourceSchema": "?"
+        },
+        {
+          "AFDDataSourceName": "",
+          "AutoRuleBindingEnabled": false,
+          "AutoRuleBindingString": "If(\n    vHasToggledTheme,\n    vAppColorMode,\n    Lower(cmpSideBar_Home.AppColorMode)\n)",
+          "InvariantPropertyName": "SelectedColorMode",
+          "IsLockable": false,
+          "NameMapSourceSchema": "?"
+        },
+        {
+          "AFDDataSourceName": "",
+          "AutoRuleBindingEnabled": false,
+          "AutoRuleBindingString": "If(Self.MenuExpanded, Self.ExpandedWidth, Self.CollapsedWidth)",
+          "InvariantPropertyName": "NavWidth",
+          "IsLockable": false,
+          "NameMapSourceSchema": "?"
+        },
+        {
+          "AFDDataSourceName": "",
+          "AutoRuleBindingEnabled": false,
+          "AutoRuleBindingString": "Coalesce(\n    vSelectedItem.PageNav,\n    LookUp(\n        cmpSideBar_Home.MenuContent,\n        MenuID = cmpSideBar_Home.CurrentMenuID\n    ).PageNav,\n    First(cmpSideBar_Home.MenuContent).PageNav\n)",
+          "InvariantPropertyName": "SelectedScreen",
+          "IsLockable": false,
+          "NameMapSourceSchema": "?"
+        },
+        {
+          "AFDDataSourceName": "",
+          "AutoRuleBindingEnabled": false,
+          "AutoRuleBindingString": "Coalesce(\n    vSelectedItem,\n    LookUp(\n        cmpSideBar_Home.MenuContent,\n        MenuID = cmpSideBar_Home.CurrentMenuID\n    ),\n    First(cmpSideBar_Home.MenuContent)\n)",
+          "InvariantPropertyName": "SelectedMenuItem",
+          "IsLockable": false,
+          "NameMapSourceSchema": "?"
+        },
+        {
+          "AFDDataSourceName": "",
+          "AutoRuleBindingEnabled": false,
+          "AutoRuleBindingString": "If(\n    vHasToggledExpand,\n    vMenuExpanded,\n    cmpSideBar_Home.DefaultExpanded\n)",
+          "InvariantPropertyName": "MenuExpanded",
+          "IsLockable": false,
+          "NameMapSourceSchema": "?"
+        },
+        {
+          "AFDDataSourceName": "",
+          "AutoRuleBindingEnabled": false,
+          "AutoRuleBindingString": "Coalesce(\n    vSelectedItem.MenuID,\n    LookUp(\n        cmpSideBar_Home.MenuContent,\n        MenuID = cmpSideBar_Home.CurrentMenuID\n    ).MenuID,\n    First(cmpSideBar_Home.MenuContent).MenuID\n)",
+          "InvariantPropertyName": "SelectedMenuID",
+          "IsLockable": false,
+          "NameMapSourceSchema": "?"
+        }
       ],
       "HasDynamicProperties": false,
       "IsAutoGenerated": false,
@@ -4370,7 +4433,7 @@
       "Metadata": {
         "AllowAccessToGlobals": false,
         "AllowCustomization": true,
-        "Description": "Modern Collapsible Side Menu (Tolu Victor design) with SVG icons, adaptive Light/Dark pill switch, user profile, and reusable Input/Output/Event properties.",
+        "Description": "Modern Collapsible Side Menu (Tolu Victor I/O architecture + ITHD Google Stitch Cobalt/Gold v3.1, 20% compact scale).",
         "IsWidget": false
       },
       "MetaDataIDKey": "",
@@ -4406,32 +4469,12 @@
         },
         {
           "Category": "Data",
-          "PropertyName": "AccentHex",
-          "RuleProviderType": "Unknown"
-        },
-        {
-          "Category": "Data",
           "PropertyName": "TextColor",
           "RuleProviderType": "Unknown"
         },
         {
           "Category": "Data",
-          "PropertyName": "MenuItems",
-          "RuleProviderType": "Unknown"
-        },
-        {
-          "Category": "Data",
           "PropertyName": "DefaultExpanded",
-          "RuleProviderType": "Unknown"
-        },
-        {
-          "Category": "Data",
-          "PropertyName": "AccentColor",
-          "RuleProviderType": "Unknown"
-        },
-        {
-          "Category": "Data",
-          "PropertyName": "BrandTitle",
           "RuleProviderType": "Unknown"
         },
         {
@@ -4446,43 +4489,93 @@
         },
         {
           "Category": "Data",
-          "PropertyName": "SelectedMenuId",
+          "PropertyName": "BaseIconColor",
           "RuleProviderType": "Unknown"
         },
         {
           "Category": "Data",
-          "PropertyName": "IsDarkMode",
-          "RuleProviderType": "System"
+          "PropertyName": "BaseIconColor_Text",
+          "RuleProviderType": "Unknown"
         },
         {
           "Category": "Data",
-          "PropertyName": "IsExpanded",
-          "RuleProviderType": "System"
+          "PropertyName": "CurrentMenuID",
+          "RuleProviderType": "Unknown"
+        },
+        {
+          "Category": "Data",
+          "PropertyName": "LogoPadding_Per",
+          "RuleProviderType": "Unknown"
+        },
+        {
+          "Category": "Data",
+          "PropertyName": "Logo_Compact",
+          "RuleProviderType": "Unknown"
+        },
+        {
+          "Category": "Data",
+          "PropertyName": "Logo_Expanded",
+          "RuleProviderType": "Unknown"
+        },
+        {
+          "Category": "Data",
+          "PropertyName": "MenuContent",
+          "RuleProviderType": "Unknown"
+        },
+        {
+          "Category": "Data",
+          "PropertyName": "NavBorderColor",
+          "RuleProviderType": "Unknown"
+        },
+        {
+          "Category": "Data",
+          "PropertyName": "SelectedIconBG",
+          "RuleProviderType": "Unknown"
+        },
+        {
+          "Category": "Data",
+          "PropertyName": "SelectedIconColor",
+          "RuleProviderType": "Unknown"
+        },
+        {
+          "Category": "Data",
+          "PropertyName": "SelectedIconColor_Text",
+          "RuleProviderType": "Unknown"
+        },
+        {
+          "Category": "Data",
+          "PropertyName": "TextActiveColor",
+          "RuleProviderType": "Unknown"
         },
         {
           "Category": "Data",
           "PropertyName": "SelectedColorMode",
-          "RuleProviderType": "System"
+          "RuleProviderType": "Unknown"
         },
         {
           "Category": "Data",
           "PropertyName": "NavWidth",
-          "RuleProviderType": "System"
+          "RuleProviderType": "Unknown"
         },
         {
           "Category": "Data",
           "PropertyName": "SelectedScreen",
-          "RuleProviderType": "System"
-        },
-        {
-          "Category": "Data",
-          "PropertyName": "SelectedMenu",
-          "RuleProviderType": "System"
+          "RuleProviderType": "Unknown"
         },
         {
           "Category": "Data",
           "PropertyName": "SelectedMenuItem",
-          "RuleProviderType": "System"
+          "RuleProviderType": "Unknown"
+        },
+        {
+          "Category": "Data",
+          "PropertyName": "MenuExpanded",
+          "RuleProviderType": "Unknown"
+        },
+        {
+          "Category": "Data",
+          "PropertyName": "SelectedMenuID",
+          "RuleProviderType": "Unknown"
         },
         {
           "Category": "Design",
@@ -4541,8 +4634,13 @@
         },
         {
           "Category": "Behavior",
+          "PropertyName": "OnExpandToggle",
+          "RuleProviderType": "Unknown"
+        },
+        {
+          "Category": "Behavior",
           "PropertyName": "OnReset",
-          "RuleProviderType": "System"
+          "RuleProviderType": "Unknown"
         }
       ],
       "StyleName": "",
@@ -4583,14 +4681,7 @@
         "LayoutGridRowMinHeight",
         "PaddingTop",
         "PaddingRight",
-        {
-          "AFDDataSourceName": "",
-          "AutoRuleBindingEnabled": false,
-          "AutoRuleBindingString": "fxTheme.Space.Lg",
-          "InvariantPropertyName": "PaddingBottom",
-          "IsLockable": false,
-          "NameMapSourceSchema": "?"
-        },
+        "PaddingBottom",
         "PaddingLeft",
         "minimumWidth",
         "minimumHeight",
@@ -4831,7 +4922,7 @@
         {
           "Category": "Design",
           "PropertyName": "PaddingBottom",
-          "RuleProviderType": "User"
+          "RuleProviderType": "Unknown"
         },
         {
           "Category": "Design",
@@ -5187,38 +5278,10 @@
         "BorderColor",
         "BorderStyle",
         "BorderThickness",
-        {
-          "AFDDataSourceName": "",
-          "AutoRuleBindingEnabled": false,
-          "AutoRuleBindingString": "",
-          "InvariantPropertyName": "RadiusTopLeft",
-          "IsLockable": false,
-          "NameMapSourceSchema": "?"
-        },
-        {
-          "AFDDataSourceName": "",
-          "AutoRuleBindingEnabled": false,
-          "AutoRuleBindingString": "",
-          "InvariantPropertyName": "RadiusTopRight",
-          "IsLockable": false,
-          "NameMapSourceSchema": "?"
-        },
-        {
-          "AFDDataSourceName": "",
-          "AutoRuleBindingEnabled": false,
-          "AutoRuleBindingString": "",
-          "InvariantPropertyName": "RadiusBottomLeft",
-          "IsLockable": false,
-          "NameMapSourceSchema": "?"
-        },
-        {
-          "AFDDataSourceName": "",
-          "AutoRuleBindingEnabled": false,
-          "AutoRuleBindingString": "",
-          "InvariantPropertyName": "RadiusBottomRight",
-          "IsLockable": false,
-          "NameMapSourceSchema": "?"
-        },
+        "RadiusTopLeft",
+        "RadiusTopRight",
+        "RadiusBottomLeft",
+        "RadiusBottomRight",
         "Fill",
         "X",
         "Y",
@@ -5560,14 +5623,7 @@
         "minimumHeight",
         "maximumWidth",
         "maximumHeight",
-        {
-          "AFDDataSourceName": "",
-          "AutoRuleBindingEnabled": false,
-          "AutoRuleBindingString": "",
-          "InvariantPropertyName": "DropShadow",
-          "IsLockable": false,
-          "NameMapSourceSchema": "?"
-        }
+        "DropShadow"
       ],
       "DynamicProperties": [
         {
@@ -6503,14 +6559,7 @@
         "minimumHeight",
         "maximumWidth",
         "maximumHeight",
-        {
-          "AFDDataSourceName": "",
-          "AutoRuleBindingEnabled": false,
-          "AutoRuleBindingString": "",
-          "InvariantPropertyName": "DropShadow",
-          "IsLockable": false,
-          "NameMapSourceSchema": "?"
-        }
+        "DropShadow"
       ],
       "DynamicProperties": [
         {
@@ -7446,14 +7495,7 @@
         "minimumHeight",
         "maximumWidth",
         "maximumHeight",
-        {
-          "AFDDataSourceName": "",
-          "AutoRuleBindingEnabled": false,
-          "AutoRuleBindingString": "",
-          "InvariantPropertyName": "DropShadow",
-          "IsLockable": false,
-          "NameMapSourceSchema": "?"
-        }
+        "DropShadow"
       ],
       "DynamicProperties": [
         {
@@ -8389,14 +8431,7 @@
         "minimumHeight",
         "maximumWidth",
         "maximumHeight",
-        {
-          "AFDDataSourceName": "",
-          "AutoRuleBindingEnabled": false,
-          "AutoRuleBindingString": "",
-          "InvariantPropertyName": "DropShadow",
-          "IsLockable": false,
-          "NameMapSourceSchema": "?"
-        }
+        "DropShadow"
       ],
       "DynamicProperties": [
         {
@@ -9324,38 +9359,10 @@
         "LayoutGridColumns",
         "LayoutGridColumnMinWidth",
         "LayoutGridRowMinHeight",
-        {
-          "AFDDataSourceName": "",
-          "AutoRuleBindingEnabled": false,
-          "AutoRuleBindingString": "fxTheme.Border.Thin",
-          "InvariantPropertyName": "PaddingTop",
-          "IsLockable": false,
-          "NameMapSourceSchema": "?"
-        },
-        {
-          "AFDDataSourceName": "",
-          "AutoRuleBindingEnabled": false,
-          "AutoRuleBindingString": "fxTheme.Border.Thin",
-          "InvariantPropertyName": "PaddingRight",
-          "IsLockable": false,
-          "NameMapSourceSchema": "?"
-        },
-        {
-          "AFDDataSourceName": "",
-          "AutoRuleBindingEnabled": false,
-          "AutoRuleBindingString": "fxTheme.Border.Thin",
-          "InvariantPropertyName": "PaddingBottom",
-          "IsLockable": false,
-          "NameMapSourceSchema": "?"
-        },
-        {
-          "AFDDataSourceName": "",
-          "AutoRuleBindingEnabled": false,
-          "AutoRuleBindingString": "fxTheme.Border.Thin",
-          "InvariantPropertyName": "PaddingLeft",
-          "IsLockable": false,
-          "NameMapSourceSchema": "?"
-        },
+        "PaddingTop",
+        "PaddingRight",
+        "PaddingBottom",
+        "PaddingLeft",
         "minimumWidth",
         "minimumHeight",
         "maximumWidth",
@@ -9585,22 +9592,22 @@
         {
           "Category": "Design",
           "PropertyName": "PaddingTop",
-          "RuleProviderType": "User"
+          "RuleProviderType": "Unknown"
         },
         {
           "Category": "Design",
           "PropertyName": "PaddingRight",
-          "RuleProviderType": "User"
+          "RuleProviderType": "Unknown"
         },
         {
           "Category": "Design",
           "PropertyName": "PaddingBottom",
-          "RuleProviderType": "User"
+          "RuleProviderType": "Unknown"
         },
         {
           "Category": "Design",
           "PropertyName": "PaddingLeft",
-          "RuleProviderType": "User"
+          "RuleProviderType": "Unknown"
         },
         {
           "Category": "Design",
@@ -9928,14 +9935,7 @@
         "minimumHeight",
         "maximumWidth",
         "maximumHeight",
-        {
-          "AFDDataSourceName": "",
-          "AutoRuleBindingEnabled": false,
-          "AutoRuleBindingString": "",
-          "InvariantPropertyName": "DropShadow",
-          "IsLockable": false,
-          "NameMapSourceSchema": "?"
-        }
+        "DropShadow"
       ],
       "DynamicProperties": [
         {
@@ -10247,14 +10247,7 @@
         "minimumHeight",
         "maximumWidth",
         "maximumHeight",
-        {
-          "AFDDataSourceName": "",
-          "AutoRuleBindingEnabled": false,
-          "AutoRuleBindingString": "",
-          "InvariantPropertyName": "DropShadow",
-          "IsLockable": false,
-          "NameMapSourceSchema": "?"
-        }
+        "DropShadow"
       ],
       "DynamicProperties": [
         {
@@ -10489,7 +10482,7 @@
         {
           "Category": "Design",
           "PropertyName": "PaddingBottom",
-          "RuleProviderType": "User"
+          "RuleProviderType": "Unknown"
         },
         {
           "Category": "Design",
@@ -11165,14 +11158,7 @@
         "X",
         "Y",
         "Width",
-        {
-          "AFDDataSourceName": "",
-          "AutoRuleBindingEnabled": false,
-          "AutoRuleBindingString": "",
-          "InvariantPropertyName": "Height",
-          "IsLockable": false,
-          "NameMapSourceSchema": "?"
-        },
+        "Height",
         "Visible",
         "DisplayMode",
         "ChildTabPriority",
@@ -11210,14 +11196,7 @@
           "PropertyName": "FillPortions"
         },
         {
-          "ControlPropertyState": {
-            "AFDDataSourceName": "",
-            "AutoRuleBindingEnabled": false,
-            "AutoRuleBindingString": "",
-            "InvariantPropertyName": "AlignInContainer",
-            "IsLockable": false,
-            "NameMapSourceSchema": "?"
-          },
+          "ControlPropertyState": "AlignInContainer",
           "Property": {
             "Category": "Design",
             "PropertyName": "AlignInContainer",
@@ -12069,59 +12048,17 @@
         "LayoutAlignItems",
         "LayoutJustifyContent",
         "LayoutGap",
-        {
-          "AFDDataSourceName": "",
-          "AutoRuleBindingEnabled": false,
-          "AutoRuleBindingString": "",
-          "InvariantPropertyName": "LayoutOverflowX",
-          "IsLockable": false,
-          "NameMapSourceSchema": "?"
-        },
-        {
-          "AFDDataSourceName": "",
-          "AutoRuleBindingEnabled": false,
-          "AutoRuleBindingString": "",
-          "InvariantPropertyName": "LayoutOverflowY",
-          "IsLockable": false,
-          "NameMapSourceSchema": "?"
-        },
+        "LayoutOverflowX",
+        "LayoutOverflowY",
         "LayoutWrap",
         "LayoutGridRows",
         "LayoutGridColumns",
         "LayoutGridColumnMinWidth",
         "LayoutGridRowMinHeight",
-        {
-          "AFDDataSourceName": "",
-          "AutoRuleBindingEnabled": false,
-          "AutoRuleBindingString": "",
-          "InvariantPropertyName": "PaddingTop",
-          "IsLockable": false,
-          "NameMapSourceSchema": "?"
-        },
-        {
-          "AFDDataSourceName": "",
-          "AutoRuleBindingEnabled": false,
-          "AutoRuleBindingString": "",
-          "InvariantPropertyName": "PaddingRight",
-          "IsLockable": false,
-          "NameMapSourceSchema": "?"
-        },
-        {
-          "AFDDataSourceName": "",
-          "AutoRuleBindingEnabled": false,
-          "AutoRuleBindingString": "",
-          "InvariantPropertyName": "PaddingBottom",
-          "IsLockable": false,
-          "NameMapSourceSchema": "?"
-        },
-        {
-          "AFDDataSourceName": "",
-          "AutoRuleBindingEnabled": false,
-          "AutoRuleBindingString": "",
-          "InvariantPropertyName": "PaddingLeft",
-          "IsLockable": false,
-          "NameMapSourceSchema": "?"
-        },
+        "PaddingTop",
+        "PaddingRight",
+        "PaddingBottom",
+        "PaddingLeft",
         "minimumWidth",
         "minimumHeight",
         "maximumWidth",
@@ -12438,14 +12375,7 @@
         "minimumHeight",
         "maximumWidth",
         "maximumHeight",
-        {
-          "AFDDataSourceName": "",
-          "AutoRuleBindingEnabled": false,
-          "AutoRuleBindingString": "",
-          "InvariantPropertyName": "DropShadow",
-          "IsLockable": false,
-          "NameMapSourceSchema": "?"
-        }
+        "DropShadow"
       ],
       "DynamicProperties": [
         {
@@ -12732,14 +12662,7 @@
         "X",
         "Y",
         "Width",
-        {
-          "AFDDataSourceName": "",
-          "AutoRuleBindingEnabled": false,
-          "AutoRuleBindingString": "",
-          "InvariantPropertyName": "Height",
-          "IsLockable": false,
-          "NameMapSourceSchema": "?"
-        },
+        "Height",
         "Visible",
         "DisplayMode",
         "ChildTabPriority",
@@ -13345,14 +13268,7 @@
           "PropertyName": "FillPortions"
         },
         {
-          "ControlPropertyState": {
-            "AFDDataSourceName": "",
-            "AutoRuleBindingEnabled": false,
-            "AutoRuleBindingString": "",
-            "InvariantPropertyName": "AlignInContainer",
-            "IsLockable": false,
-            "NameMapSourceSchema": "?"
-          },
+          "ControlPropertyState": "AlignInContainer",
           "Property": {
             "Category": "Design",
             "PropertyName": "AlignInContainer",
@@ -15097,14 +15013,7 @@
         "Items",
         "WrapCount",
         "Selectable",
-        {
-          "AFDDataSourceName": "",
-          "AutoRuleBindingEnabled": false,
-          "AutoRuleBindingString": "",
-          "InvariantPropertyName": "TemplateSize",
-          "IsLockable": false,
-          "NameMapSourceSchema": "?"
-        },
+        "TemplateSize",
         "TemplateMaximumWidth",
         "TemplatePadding",
         "MaxTemplateSize",
@@ -15203,7 +15112,7 @@
           "PropertyName": "LayoutMaxHeight"
         }
       ],
-      "GalleryTemplateChildName": "381ce321-df6a-4c8f-b27f-4dd067bd1075",
+      "GalleryTemplateChildName": "afaf7e0b-50e7-4a10-8574-06d5d0601b16",
       "HasDynamicProperties": true,
       "IsAutoGenerated": false,
       "IsComponentDefinition": false,
@@ -15266,7 +15175,7 @@
         {
           "Category": "Design",
           "PropertyName": "TemplatePadding",
-          "RuleProviderType": "User"
+          "RuleProviderType": "Unknown"
         },
         {
           "Category": "Design",
@@ -15558,7 +15467,7 @@
           "PropertyName": "LayoutMaxHeight"
         }
       ],
-      "GalleryTemplateChildName": "432daacc-8145-4166-80f0-53a97625fd3b",
+      "GalleryTemplateChildName": "2ccee809-7170-4bbd-acf7-4da99257de07",
       "HasDynamicProperties": true,
       "IsAutoGenerated": false,
       "IsComponentDefinition": false,
@@ -15832,17 +15741,17 @@
         "X",
         "Y",
         "Width",
+        "Height",
+        "Visible",
+        "DisplayMode",
         {
           "AFDDataSourceName": "",
           "AutoRuleBindingEnabled": false,
-          "AutoRuleBindingString": "",
-          "InvariantPropertyName": "Height",
+          "AutoRuleBindingString": "\"\"",
+          "InvariantPropertyName": "AccessibleLabel",
           "IsLockable": false,
           "NameMapSourceSchema": "?"
         },
-        "Visible",
-        "DisplayMode",
-        "AccessibleLabel",
         "OnSelect",
         "maximumHeight",
         "maximumWidth",
@@ -16103,17 +16012,17 @@
         "X",
         "Y",
         "Width",
+        "Height",
+        "Visible",
+        "DisplayMode",
         {
           "AFDDataSourceName": "",
           "AutoRuleBindingEnabled": false,
-          "AutoRuleBindingString": "",
-          "InvariantPropertyName": "Height",
+          "AutoRuleBindingString": "\"\"",
+          "InvariantPropertyName": "AccessibleLabel",
           "IsLockable": false,
           "NameMapSourceSchema": "?"
         },
-        "Visible",
-        "DisplayMode",
-        "AccessibleLabel",
         "OnSelect",
         "maximumHeight",
         "maximumWidth",
@@ -16377,7 +16286,14 @@
         "Height",
         "Visible",
         "DisplayMode",
-        "AccessibleLabel",
+        {
+          "AFDDataSourceName": "",
+          "AutoRuleBindingEnabled": false,
+          "AutoRuleBindingString": "\"\"",
+          "InvariantPropertyName": "AccessibleLabel",
+          "IsLockable": false,
+          "NameMapSourceSchema": "?"
+        },
         "OnSelect",
         "maximumHeight",
         "maximumWidth",
@@ -16617,14 +16533,7 @@
       "AllowAccessToGlobals": true,
       "ControlPropertyState": [
         "ZIndex",
-        {
-          "AFDDataSourceName": "",
-          "AutoRuleBindingEnabled": false,
-          "AutoRuleBindingString": "",
-          "InvariantPropertyName": "AutoHeight",
-          "IsLockable": false,
-          "NameMapSourceSchema": "?"
-        },
+        "AutoHeight",
         "Wrap",
         "Text",
         "ContentLanguage",
@@ -16648,7 +16557,14 @@
         "Height",
         "Visible",
         "DisplayMode",
-        "AccessibleLabel",
+        {
+          "AFDDataSourceName": "",
+          "AutoRuleBindingEnabled": false,
+          "AutoRuleBindingString": "\"\"",
+          "InvariantPropertyName": "AccessibleLabel",
+          "IsLockable": false,
+          "NameMapSourceSchema": "?"
+        },
         "OnSelect",
         "maximumHeight",
         "maximumWidth",
@@ -16912,7 +16828,14 @@
         "Height",
         "Visible",
         "DisplayMode",
-        "AccessibleLabel",
+        {
+          "AFDDataSourceName": "",
+          "AutoRuleBindingEnabled": false,
+          "AutoRuleBindingString": "\"\"",
+          "InvariantPropertyName": "AccessibleLabel",
+          "IsLockable": false,
+          "NameMapSourceSchema": "?"
+        },
         "OnSelect",
         "maximumHeight",
         "maximumWidth",
@@ -17176,7 +17099,14 @@
         "Height",
         "Visible",
         "DisplayMode",
-        "AccessibleLabel",
+        {
+          "AFDDataSourceName": "",
+          "AutoRuleBindingEnabled": false,
+          "AutoRuleBindingString": "\"\"",
+          "InvariantPropertyName": "AccessibleLabel",
+          "IsLockable": false,
+          "NameMapSourceSchema": "?"
+        },
         "OnSelect",
         "maximumHeight",
         "maximumWidth",
@@ -17416,14 +17346,7 @@
       "AllowAccessToGlobals": true,
       "ControlPropertyState": [
         "ZIndex",
-        {
-          "AFDDataSourceName": "",
-          "AutoRuleBindingEnabled": false,
-          "AutoRuleBindingString": "",
-          "InvariantPropertyName": "AutoHeight",
-          "IsLockable": false,
-          "NameMapSourceSchema": "?"
-        },
+        "AutoHeight",
         "Wrap",
         "Text",
         "ContentLanguage",
@@ -17447,7 +17370,14 @@
         "Height",
         "Visible",
         "DisplayMode",
-        "AccessibleLabel",
+        {
+          "AFDDataSourceName": "",
+          "AutoRuleBindingEnabled": false,
+          "AutoRuleBindingString": "\"\"",
+          "InvariantPropertyName": "AccessibleLabel",
+          "IsLockable": false,
+          "NameMapSourceSchema": "?"
+        },
         "OnSelect",
         "maximumHeight",
         "maximumWidth",
@@ -17711,7 +17641,14 @@
         "Height",
         "Visible",
         "DisplayMode",
-        "AccessibleLabel",
+        {
+          "AFDDataSourceName": "",
+          "AutoRuleBindingEnabled": false,
+          "AutoRuleBindingString": "\"\"",
+          "InvariantPropertyName": "AccessibleLabel",
+          "IsLockable": false,
+          "NameMapSourceSchema": "?"
+        },
         "OnSelect",
         "maximumHeight",
         "maximumWidth",
@@ -17975,7 +17912,14 @@
         "Height",
         "Visible",
         "DisplayMode",
-        "AccessibleLabel",
+        {
+          "AFDDataSourceName": "",
+          "AutoRuleBindingEnabled": false,
+          "AutoRuleBindingString": "\"\"",
+          "InvariantPropertyName": "AccessibleLabel",
+          "IsLockable": false,
+          "NameMapSourceSchema": "?"
+        },
         "OnSelect",
         "maximumHeight",
         "maximumWidth",
@@ -18215,14 +18159,7 @@
       "AllowAccessToGlobals": true,
       "ControlPropertyState": [
         "ZIndex",
-        {
-          "AFDDataSourceName": "",
-          "AutoRuleBindingEnabled": false,
-          "AutoRuleBindingString": "",
-          "InvariantPropertyName": "AutoHeight",
-          "IsLockable": false,
-          "NameMapSourceSchema": "?"
-        },
+        "AutoHeight",
         "Wrap",
         "Text",
         "ContentLanguage",
@@ -18246,7 +18183,14 @@
         "Height",
         "Visible",
         "DisplayMode",
-        "AccessibleLabel",
+        {
+          "AFDDataSourceName": "",
+          "AutoRuleBindingEnabled": false,
+          "AutoRuleBindingString": "\"\"",
+          "InvariantPropertyName": "AccessibleLabel",
+          "IsLockable": false,
+          "NameMapSourceSchema": "?"
+        },
         "OnSelect",
         "maximumHeight",
         "maximumWidth",
@@ -18510,7 +18454,14 @@
         "Height",
         "Visible",
         "DisplayMode",
-        "AccessibleLabel",
+        {
+          "AFDDataSourceName": "",
+          "AutoRuleBindingEnabled": false,
+          "AutoRuleBindingString": "\"\"",
+          "InvariantPropertyName": "AccessibleLabel",
+          "IsLockable": false,
+          "NameMapSourceSchema": "?"
+        },
         "OnSelect",
         "maximumHeight",
         "maximumWidth",
@@ -18774,7 +18725,14 @@
         "Height",
         "Visible",
         "DisplayMode",
-        "AccessibleLabel",
+        {
+          "AFDDataSourceName": "",
+          "AutoRuleBindingEnabled": false,
+          "AutoRuleBindingString": "\"\"",
+          "InvariantPropertyName": "AccessibleLabel",
+          "IsLockable": false,
+          "NameMapSourceSchema": "?"
+        },
         "OnSelect",
         "maximumHeight",
         "maximumWidth",
@@ -19014,14 +18972,7 @@
       "AllowAccessToGlobals": true,
       "ControlPropertyState": [
         "ZIndex",
-        {
-          "AFDDataSourceName": "",
-          "AutoRuleBindingEnabled": false,
-          "AutoRuleBindingString": "",
-          "InvariantPropertyName": "AutoHeight",
-          "IsLockable": false,
-          "NameMapSourceSchema": "?"
-        },
+        "AutoHeight",
         "Wrap",
         "Text",
         "ContentLanguage",
@@ -19045,7 +18996,14 @@
         "Height",
         "Visible",
         "DisplayMode",
-        "AccessibleLabel",
+        {
+          "AFDDataSourceName": "",
+          "AutoRuleBindingEnabled": false,
+          "AutoRuleBindingString": "\"\"",
+          "InvariantPropertyName": "AccessibleLabel",
+          "IsLockable": false,
+          "NameMapSourceSchema": "?"
+        },
         "OnSelect",
         "maximumHeight",
         "maximumWidth",
@@ -19125,7 +19083,7 @@
         {
           "Category": "Data",
           "PropertyName": "Text",
-          "RuleProviderType": "User"
+          "RuleProviderType": "Unknown"
         },
         {
           "Category": "Data",
@@ -19309,7 +19267,14 @@
         "Height",
         "Visible",
         "DisplayMode",
-        "AccessibleLabel",
+        {
+          "AFDDataSourceName": "",
+          "AutoRuleBindingEnabled": false,
+          "AutoRuleBindingString": "\"\"",
+          "InvariantPropertyName": "AccessibleLabel",
+          "IsLockable": false,
+          "NameMapSourceSchema": "?"
+        },
         "OnSelect",
         "maximumHeight",
         "maximumWidth",
@@ -19569,18 +19534,18 @@
         "PaddingLeft",
         "X",
         "Y",
-        {
-          "AFDDataSourceName": "",
-          "AutoRuleBindingEnabled": false,
-          "AutoRuleBindingString": "",
-          "InvariantPropertyName": "Width",
-          "IsLockable": false,
-          "NameMapSourceSchema": "?"
-        },
+        "Width",
         "Height",
         "Visible",
         "DisplayMode",
-        "AccessibleLabel",
+        {
+          "AFDDataSourceName": "",
+          "AutoRuleBindingEnabled": false,
+          "AutoRuleBindingString": "\"\"",
+          "InvariantPropertyName": "AccessibleLabel",
+          "IsLockable": false,
+          "NameMapSourceSchema": "?"
+        },
         "OnSelect",
         "maximumHeight",
         "maximumWidth",
@@ -19844,7 +19809,14 @@
         "Height",
         "Visible",
         "DisplayMode",
-        "AccessibleLabel",
+        {
+          "AFDDataSourceName": "",
+          "AutoRuleBindingEnabled": false,
+          "AutoRuleBindingString": "\"\"",
+          "InvariantPropertyName": "AccessibleLabel",
+          "IsLockable": false,
+          "NameMapSourceSchema": "?"
+        },
         "OnSelect",
         "maximumHeight",
         "maximumWidth",
@@ -20108,7 +20080,14 @@
         "Height",
         "Visible",
         "DisplayMode",
-        "AccessibleLabel",
+        {
+          "AFDDataSourceName": "",
+          "AutoRuleBindingEnabled": false,
+          "AutoRuleBindingString": "\"\"",
+          "InvariantPropertyName": "AccessibleLabel",
+          "IsLockable": false,
+          "NameMapSourceSchema": "?"
+        },
         "OnSelect",
         "maximumHeight",
         "maximumWidth",
@@ -20372,7 +20351,14 @@
         "Height",
         "Visible",
         "DisplayMode",
-        "AccessibleLabel",
+        {
+          "AFDDataSourceName": "",
+          "AutoRuleBindingEnabled": false,
+          "AutoRuleBindingString": "\"\"",
+          "InvariantPropertyName": "AccessibleLabel",
+          "IsLockable": false,
+          "NameMapSourceSchema": "?"
+        },
         "OnSelect",
         "maximumHeight",
         "maximumWidth",
@@ -20636,7 +20622,14 @@
         "Height",
         "Visible",
         "DisplayMode",
-        "AccessibleLabel",
+        {
+          "AFDDataSourceName": "",
+          "AutoRuleBindingEnabled": false,
+          "AutoRuleBindingString": "\"\"",
+          "InvariantPropertyName": "AccessibleLabel",
+          "IsLockable": false,
+          "NameMapSourceSchema": "?"
+        },
         "OnSelect",
         "maximumHeight",
         "maximumWidth",
@@ -20900,7 +20893,14 @@
         "Height",
         "Visible",
         "DisplayMode",
-        "AccessibleLabel",
+        {
+          "AFDDataSourceName": "",
+          "AutoRuleBindingEnabled": false,
+          "AutoRuleBindingString": "\"\"",
+          "InvariantPropertyName": "AccessibleLabel",
+          "IsLockable": false,
+          "NameMapSourceSchema": "?"
+        },
         "OnSelect",
         "maximumHeight",
         "maximumWidth",
@@ -21164,7 +21164,14 @@
         "Height",
         "Visible",
         "DisplayMode",
-        "AccessibleLabel",
+        {
+          "AFDDataSourceName": "",
+          "AutoRuleBindingEnabled": false,
+          "AutoRuleBindingString": "\"\"",
+          "InvariantPropertyName": "AccessibleLabel",
+          "IsLockable": false,
+          "NameMapSourceSchema": "?"
+        },
         "OnSelect",
         "maximumHeight",
         "maximumWidth",
@@ -21428,7 +21435,14 @@
         "Height",
         "Visible",
         "DisplayMode",
-        "AccessibleLabel",
+        {
+          "AFDDataSourceName": "",
+          "AutoRuleBindingEnabled": false,
+          "AutoRuleBindingString": "\"\"",
+          "InvariantPropertyName": "AccessibleLabel",
+          "IsLockable": false,
+          "NameMapSourceSchema": "?"
+        },
         "OnSelect",
         "maximumHeight",
         "maximumWidth",
@@ -21692,7 +21706,14 @@
         "Height",
         "Visible",
         "DisplayMode",
-        "AccessibleLabel",
+        {
+          "AFDDataSourceName": "",
+          "AutoRuleBindingEnabled": false,
+          "AutoRuleBindingString": "\"\"",
+          "InvariantPropertyName": "AccessibleLabel",
+          "IsLockable": false,
+          "NameMapSourceSchema": "?"
+        },
         "OnSelect",
         "maximumHeight",
         "maximumWidth",
@@ -21956,7 +21977,14 @@
         "Height",
         "Visible",
         "DisplayMode",
-        "AccessibleLabel",
+        {
+          "AFDDataSourceName": "",
+          "AutoRuleBindingEnabled": false,
+          "AutoRuleBindingString": "\"\"",
+          "InvariantPropertyName": "AccessibleLabel",
+          "IsLockable": false,
+          "NameMapSourceSchema": "?"
+        },
         "OnSelect",
         "maximumHeight",
         "maximumWidth",
@@ -22197,14 +22225,7 @@
       "ControlPropertyState": [
         "ZIndex",
         "AutoHeight",
-        {
-          "AFDDataSourceName": "",
-          "AutoRuleBindingEnabled": false,
-          "AutoRuleBindingString": "",
-          "InvariantPropertyName": "Wrap",
-          "IsLockable": false,
-          "NameMapSourceSchema": "?"
-        },
+        "Wrap",
         "Text",
         "ContentLanguage",
         "BorderStyle",
@@ -22227,7 +22248,14 @@
         "Height",
         "Visible",
         "DisplayMode",
-        "AccessibleLabel",
+        {
+          "AFDDataSourceName": "",
+          "AutoRuleBindingEnabled": false,
+          "AutoRuleBindingString": "\"\"",
+          "InvariantPropertyName": "AccessibleLabel",
+          "IsLockable": false,
+          "NameMapSourceSchema": "?"
+        },
         "OnSelect",
         "maximumHeight",
         "maximumWidth",
@@ -22480,32 +22508,11 @@
         "Align",
         "VerticalAlign",
         "NameColor",
-        {
-          "AFDDataSourceName": "",
-          "AutoRuleBindingEnabled": false,
-          "AutoRuleBindingString": "16",
-          "InvariantPropertyName": "NameSize",
-          "IsLockable": false,
-          "NameMapSourceSchema": "?"
-        },
+        "NameSize",
         "CaptionColor",
-        {
-          "AFDDataSourceName": "",
-          "AutoRuleBindingEnabled": false,
-          "AutoRuleBindingString": "14",
-          "InvariantPropertyName": "CaptionSize",
-          "IsLockable": false,
-          "NameMapSourceSchema": "?"
-        },
+        "CaptionSize",
         "DetailsColor",
-        {
-          "AFDDataSourceName": "",
-          "AutoRuleBindingEnabled": false,
-          "AutoRuleBindingString": "12",
-          "InvariantPropertyName": "DetailsSize",
-          "IsLockable": false,
-          "NameMapSourceSchema": "?"
-        },
+        "DetailsSize",
         "ContentLanguage",
         "DisplayMode",
         "OnSelect",
@@ -22521,17 +22528,17 @@
         "PaddingLeft",
         "X",
         "Y",
+        "Width",
+        "Height",
+        "Visible",
         {
           "AFDDataSourceName": "",
           "AutoRuleBindingEnabled": false,
-          "AutoRuleBindingString": "",
-          "InvariantPropertyName": "Width",
+          "AutoRuleBindingString": "\"\"",
+          "InvariantPropertyName": "AccessibleLabel",
           "IsLockable": false,
           "NameMapSourceSchema": "?"
         },
-        "Height",
-        "Visible",
-        "AccessibleLabel",
         "Tooltip",
         "BasePaletteColor",
         "maximumHeight",
@@ -22541,14 +22548,7 @@
       ],
       "DynamicProperties": [
         {
-          "ControlPropertyState": {
-            "AFDDataSourceName": "",
-            "AutoRuleBindingEnabled": false,
-            "AutoRuleBindingString": "",
-            "InvariantPropertyName": "FillPortions",
-            "IsLockable": false,
-            "NameMapSourceSchema": "?"
-          },
+          "ControlPropertyState": "FillPortions",
           "Property": {
             "Category": "Design",
             "PropertyName": "FillPortions",
@@ -22566,14 +22566,7 @@
           "PropertyName": "AlignInContainer"
         },
         {
-          "ControlPropertyState": {
-            "AFDDataSourceName": "",
-            "AutoRuleBindingEnabled": false,
-            "AutoRuleBindingString": "",
-            "InvariantPropertyName": "LayoutMinWidth",
-            "IsLockable": false,
-            "NameMapSourceSchema": "?"
-          },
+          "ControlPropertyState": "LayoutMinWidth",
           "Property": {
             "Category": "Design",
             "PropertyName": "LayoutMinWidth",
@@ -22711,7 +22704,7 @@
         {
           "Category": "Design",
           "PropertyName": "NameSize",
-          "RuleProviderType": "User"
+          "RuleProviderType": "Unknown"
         },
         {
           "Category": "Design",
@@ -22721,7 +22714,7 @@
         {
           "Category": "Design",
           "PropertyName": "CaptionSize",
-          "RuleProviderType": "User"
+          "RuleProviderType": "Unknown"
         },
         {
           "Category": "Design",
@@ -22731,7 +22724,7 @@
         {
           "Category": "Design",
           "PropertyName": "DetailsSize",
-          "RuleProviderType": "User"
+          "RuleProviderType": "Unknown"
         },
         {
           "Category": "Design",

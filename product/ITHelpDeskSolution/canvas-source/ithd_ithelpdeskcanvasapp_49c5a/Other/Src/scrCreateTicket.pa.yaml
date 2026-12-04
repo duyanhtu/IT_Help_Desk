@@ -1,3 +1,11 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
 Screens:
   scrCreateTicket:
     Properties:
@@ -42,7 +50,7 @@ Screens:
             TextColor: =fxPalette.NavText
             Width: =Self.NavWidth
       - conCrtMain:
-          Control: GroupContainer
+          Control: GroupContainer@1.5.0
           Variant: AutoLayout
           Properties:
             DropShadow: =DropShadow.None
@@ -54,7 +62,7 @@ Screens:
             X: =If(cmpSideBar_Create.Width > 0, cmpSideBar_Create.Width, 56)
           Children:
             - conCrtHeader:
-                Control: GroupContainer
+                Control: GroupContainer@1.5.0
                 Variant: AutoLayout
                 Properties:
                   BorderColor: =fxPalette.Border
@@ -75,7 +83,7 @@ Screens:
                   RadiusTopRight: =0
                 Children:
                   - conCrtTitleWrap:
-                      Control: GroupContainer
+                      Control: GroupContainer@1.5.0
                       Variant: AutoLayout
                       Properties:
                         DropShadow: =DropShadow.None
@@ -88,7 +96,7 @@ Screens:
                         LayoutMinWidth: =192
                       Children:
                         - lblCrtCrumb:
-                            Control: ModernText
+                            Control: ModernText@1.0.0
                             Properties:
                               AccessibleLabel: =Self.Text
                               Color: =fxPalette.TextSecondary
@@ -103,7 +111,7 @@ Screens:
                               Text: ="IT Help Desk  /  Tickets  /  Create New Ticket"
                               Width: =336
                         - lblCrtTitle:
-                            Control: ModernText
+                            Control: ModernText@1.0.0
                             Properties:
                               AccessibleLabel: =Self.Text
                               AlignInContainer: =AlignInContainer.Stretch
@@ -119,7 +127,7 @@ Screens:
                               Text: ="Tạo mới Yêu cầu Hỗ trợ CNTT"
                               Width: =336
                   - bdgCrtSLAPreview:
-                      Control: ModernBadge
+                      Control: ModernBadge@1.0.0
                       Properties:
                         AccessibleLabel: ="Cam kết SLA dự kiến"
                         BorderColor: =fxPalette.BadgeInfoBorder
@@ -138,7 +146,7 @@ Screens:
                         Size: =fxTheme.Size.Caption
                         Width: =208
             - conCrtBody:
-                Control: GroupContainer
+                Control: GroupContainer@1.5.0
                 Variant: AutoLayout
                 Properties:
                   DropShadow: =DropShadow.None
@@ -153,7 +161,7 @@ Screens:
                   PaddingTop: =fxTheme.Space.Md
                 Children:
                   - conCrtFormCard:
-                      Control: GroupContainer
+                      Control: GroupContainer@1.5.0
                       Variant: AutoLayout
                       Properties:
                         BorderColor: =fxPalette.Border
@@ -177,7 +185,7 @@ Screens:
                         RadiusTopRight: =fxTheme.Radius.Card
                       Children:
                         - conCrtFormHdr:
-                            Control: GroupContainer
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               BorderColor: =fxPalette.BorderSoft
@@ -198,7 +206,7 @@ Screens:
                               RadiusTopRight: =fxTheme.Radius.Sm
                             Children:
                               - lblCrtFormHdrTitle:
-                                  Control: ModernText
+                                  Control: ModernText@1.0.0
                                   Properties:
                                     AccessibleLabel: =Self.Text
                                     Color: =fxPalette.Primary
@@ -213,7 +221,7 @@ Screens:
                                     Size: =fxTheme.Size.Caption
                                     Text: ="THÔNG TIN CHI TIẾT TICKET"
                               - lblCrtFormHdrNote:
-                                  Control: ModernText
+                                  Control: ModernText@1.0.0
                                   Properties:
                                     AccessibleLabel: =Self.Text
                                     Align: =Align.Right
@@ -229,7 +237,7 @@ Screens:
                                     Text: ="Mẫu chuẩn ITSM"
                                     Width: =96
                         - conCrtRow1:
-                            Control: GroupContainer
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               DropShadow: =DropShadow.None
@@ -242,7 +250,7 @@ Screens:
                               LayoutMinHeight: =51
                             Children:
                               - conCrtFldReq:
-                                  Control: GroupContainer
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     DropShadow: =DropShadow.None
@@ -253,7 +261,7 @@ Screens:
                                     LayoutMinWidth: =120
                                   Children:
                                     - lblCrtReq:
-                                        Control: ModernText
+                                        Control: ModernText@1.0.0
                                         Properties:
                                           AccessibleLabel: =Self.Text
                                           Color: =fxPalette.TextLabel
@@ -267,7 +275,7 @@ Screens:
                                           Size: =fxTheme.Size.Label
                                           Text: ="Người yêu cầu (Requester)"
                                     - txtCrtRequester:
-                                        Control: ModernTextInput
+                                        Control: ModernTextInput@1.1.3
                                         Properties:
                                           AccessibleLabel: ="Người gửi yêu cầu"
                                           BasePaletteColor: =fxPalette.Primary
@@ -286,7 +294,7 @@ Screens:
                                           RadiusTopRight: =fxTheme.Radius.Md
                                           Size: =fxTheme.Size.Body
                               - conCrtFldDept:
-                                  Control: GroupContainer
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     DropShadow: =DropShadow.None
@@ -297,7 +305,7 @@ Screens:
                                     LayoutMinWidth: =104
                                   Children:
                                     - lblCrtDept:
-                                        Control: ModernText
+                                        Control: ModernText@1.0.0
                                         Properties:
                                           AccessibleLabel: =Self.Text
                                           Color: =fxPalette.TextLabel
@@ -311,7 +319,7 @@ Screens:
                                           Size: =fxTheme.Size.Label
                                           Text: ="Khối phòng ban"
                                     - txtCrtDept:
-                                        Control: ModernTextInput
+                                        Control: ModernTextInput@1.1.3
                                         Properties:
                                           AccessibleLabel: ="Phòng ban"
                                           Appearance: =Appearance.Outline
@@ -331,7 +339,7 @@ Screens:
                                           RadiusTopRight: =fxTheme.Radius.Md
                                           Size: =fxTheme.Size.Body
                               - conCrtFldLoc:
-                                  Control: GroupContainer
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     DropShadow: =DropShadow.None
@@ -342,7 +350,7 @@ Screens:
                                     LayoutMinWidth: =120
                                   Children:
                                     - lblCrtLoc:
-                                        Control: ModernText
+                                        Control: ModernText@1.0.0
                                         Properties:
                                           AccessibleLabel: =Self.Text
                                           Color: =fxPalette.TextLabel
@@ -356,7 +364,7 @@ Screens:
                                           Size: =fxTheme.Size.Label
                                           Text: ="Vị trí làm việc"
                                     - drpCrtLocation:
-                                        Control: ModernDropdown
+                                        Control: ModernDropdown@1.0.3
                                         Properties:
                                           AccessibleLabel: ="Vị trí làm việc"
                                           Appearance: =Appearance.Outline
@@ -377,7 +385,7 @@ Screens:
                                           RadiusTopRight: =fxTheme.Radius.Md
                                           Size: =fxTheme.Size.Body
                         - conCrtRow2:
-                            Control: GroupContainer
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               DropShadow: =DropShadow.None
@@ -390,7 +398,7 @@ Screens:
                               LayoutMinHeight: =51
                             Children:
                               - conCrtFldCat:
-                                  Control: GroupContainer
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     DropShadow: =DropShadow.None
@@ -401,7 +409,7 @@ Screens:
                                     LayoutMinWidth: =112
                                   Children:
                                     - lblCrtCat:
-                                        Control: ModernText
+                                        Control: ModernText@1.0.0
                                         Properties:
                                           AccessibleLabel: =Self.Text
                                           Color: =fxPalette.TextLabel
@@ -415,7 +423,7 @@ Screens:
                                           Size: =fxTheme.Size.Label
                                           Text: ="Danh mục (Category) *"
                                     - drpCrtCategory:
-                                        Control: ModernDropdown
+                                        Control: ModernDropdown@1.0.3
                                         Properties:
                                           AccessibleLabel: ="Danh mục sự cố"
                                           Appearance: =Appearance.Outline
@@ -436,7 +444,7 @@ Screens:
                                           RadiusTopRight: =fxTheme.Radius.Md
                                           Size: =fxTheme.Size.Body
                               - conCrtFldType:
-                                  Control: GroupContainer
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     DropShadow: =DropShadow.None
@@ -447,7 +455,7 @@ Screens:
                                     LayoutMinWidth: =112
                                   Children:
                                     - lblCrtType:
-                                        Control: ModernText
+                                        Control: ModernText@1.0.0
                                         Properties:
                                           AccessibleLabel: =Self.Text
                                           Color: =fxPalette.TextLabel
@@ -461,7 +469,7 @@ Screens:
                                           Size: =fxTheme.Size.Label
                                           Text: ="Phân loại (Type) *"
                                     - drpCrtType:
-                                        Control: ModernDropdown
+                                        Control: ModernDropdown@1.0.3
                                         Properties:
                                           AccessibleLabel: ="Loại yêu cầu"
                                           Appearance: =Appearance.Outline
@@ -484,7 +492,7 @@ Screens:
                                           RadiusTopRight: =fxTheme.Radius.Md
                                           Size: =fxTheme.Size.Body
                               - conCrtFldSev:
-                                  Control: GroupContainer
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     DropShadow: =DropShadow.None
@@ -495,7 +503,7 @@ Screens:
                                     LayoutMinWidth: =104
                                   Children:
                                     - lblCrtSev:
-                                        Control: ModernText
+                                        Control: ModernText@1.0.0
                                         Properties:
                                           AccessibleLabel: =Self.Text
                                           Color: =fxPalette.TextLabel
@@ -509,7 +517,7 @@ Screens:
                                           Size: =fxTheme.Size.Label
                                           Text: ="Mức độ ưu tiên *"
                                     - drpCrtSeverity:
-                                        Control: ModernDropdown
+                                        Control: ModernDropdown@1.0.3
                                         Properties:
                                           AccessibleLabel: ="Mức độ nghiêm trọng"
                                           Appearance: =Appearance.Outline
@@ -530,7 +538,7 @@ Screens:
                                           RadiusTopRight: =fxTheme.Radius.Md
                                           Size: =fxTheme.Size.Body
                         - conCrtFldSubj:
-                            Control: GroupContainer
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               DropShadow: =DropShadow.None
@@ -543,7 +551,7 @@ Screens:
                               LayoutMinHeight: =51
                             Children:
                               - lblCrtSubj:
-                                  Control: ModernText
+                                  Control: ModernText@1.0.0
                                   Properties:
                                     AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextLabel
@@ -557,7 +565,7 @@ Screens:
                                     Size: =fxTheme.Size.Label
                                     Text: ="Tiêu đề Ticket (Subject) *"
                               - txtCrtSubject:
-                                  Control: ModernTextInput
+                                  Control: ModernTextInput@1.1.3
                                   Properties:
                                     AccessibleLabel: ="Tiêu đề Ticket"
                                     Appearance: =Appearance.Outline
@@ -576,7 +584,7 @@ Screens:
                                     RadiusTopRight: =fxTheme.Radius.Md
                                     Size: =fxTheme.Size.Body
                         - conCrtFldDesc:
-                            Control: GroupContainer
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               DropShadow: =DropShadow.None
@@ -587,7 +595,7 @@ Screens:
                               LayoutMinHeight: =96
                             Children:
                               - lblCrtDesc:
-                                  Control: ModernText
+                                  Control: ModernText@1.0.0
                                   Properties:
                                     AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextLabel
@@ -601,7 +609,7 @@ Screens:
                                     Size: =fxTheme.Size.Label
                                     Text: ="Mô tả chi tiết sự cố & yêu cầu *"
                               - txtCrtDescription:
-                                  Control: ModernTextInput
+                                  Control: ModernTextInput@1.1.3
                                   Properties:
                                     AccessibleLabel: ="Mô tả chi tiết"
                                     Appearance: =Appearance.Outline
@@ -621,7 +629,7 @@ Screens:
                                     Size: =fxTheme.Size.Body
                                     Type: =TextInputType.Multiline
                         - conCrtAttachStrip:
-                            Control: GroupContainer
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               BorderColor: =fxPalette.BorderStrong
@@ -642,7 +650,7 @@ Screens:
                               RadiusTopRight: =fxTheme.Radius.Md
                             Children:
                               - lblCrtAttachStripTxt:
-                                  Control: ModernText
+                                  Control: ModernText@1.0.0
                                   Properties:
                                     AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextSecondary
@@ -658,7 +666,7 @@ Screens:
                                     Text: |-
                                       ="📎 Đính kèm ảnh chụp màn hình / log (tối đa " & Coalesce(LookUp(colAppConfig, Key = "MaxAttachmentMB").Value, "25") & " MB) sau khi khởi tạo Ticket trên SharePoint."
                         - conCrtActions:
-                            Control: GroupContainer
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               DropShadow: =DropShadow.None
@@ -671,7 +679,7 @@ Screens:
                               LayoutMinHeight: =35
                             Children:
                               - btnCrtCancel:
-                                  Control: ModernButton
+                                  Control: ModernButton@1.0.0
                                   Properties:
                                     AccessibleLabel: ="Hủy tạo Ticket"
                                     Appearance: =ButtonAppearance.Subtle
@@ -689,7 +697,7 @@ Screens:
                                     Text: ="← Quay lại Dashboard"
                                     Width: =140
                               - conCrtSubmitBtns:
-                                  Control: GroupContainer
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     DropShadow: =DropShadow.None
@@ -704,7 +712,7 @@ Screens:
                                     Width: =264
                                   Children:
                                     - btnCrtDraft:
-                                        Control: ModernButton
+                                        Control: ModernButton@1.0.0
                                         Properties:
                                           AccessibleLabel: ="Lưu nháp"
                                           Appearance: =ButtonAppearance.Outline
@@ -758,7 +766,7 @@ Screens:
                                           Text: ="Lưu nháp (Draft)"
                                           Width: =114
                                     - btnCrtSubmit:
-                                        Control: ModernButton
+                                        Control: ModernButton@1.0.0
                                         Properties:
                                           AccessibleLabel: ="Gửi Ticket hỗ trợ"
                                           BasePaletteColor: =fxPalette.Primary
@@ -814,7 +822,7 @@ Screens:
                                           Text: ="Tạo mới Ticket →"
                                           Width: =138
                   - conCrtSideCol:
-                      Control: GroupContainer
+                      Control: GroupContainer@1.5.0
                       Variant: AutoLayout
                       Properties:
                         DropShadow: =DropShadow.None
@@ -831,7 +839,7 @@ Screens:
                         PaddingTop: =1
                       Children:
                         - conCrtSideInfo:
-                            Control: GroupContainer
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               BorderColor: =fxPalette.Border
@@ -854,7 +862,7 @@ Screens:
                               RadiusTopRight: =fxTheme.Radius.Card
                             Children:
                               - conCrtSideHdrRow:
-                                  Control: GroupContainer
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     DropShadow: =DropShadow.None
@@ -867,7 +875,7 @@ Screens:
                                     LayoutMinHeight: =22
                                   Children:
                                     - lblCrtSideHead:
-                                        Control: ModernText
+                                        Control: ModernText@1.0.0
                                         Properties:
                                           AccessibleLabel: =Self.Text
                                           Color: =fxPalette.Primary
@@ -882,7 +890,7 @@ Screens:
                                           Size: =fxTheme.Size.Caption
                                           Text: ="ROUTING & SLA PREVIEW"
                                     - bdgCrtAutoTag:
-                                        Control: ModernBadge
+                                        Control: ModernBadge@1.0.0
                                         Properties:
                                           AccessibleLabel: ="Auto dispatch"
                                           BorderColor: =fxPalette.BadgeInfoBorder
@@ -897,7 +905,7 @@ Screens:
                                           Size: =fxTheme.Size.Caption
                                           Width: =96
                               - lblCrtSideRoute:
-                                  Control: ModernText
+                                  Control: ModernText@1.0.0
                                   Properties:
                                     AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextBody
@@ -920,7 +928,7 @@ Screens:
                                           "Quy trình duyệt: " & If(Coalesce(cat.RequiresApproval, false), "Cần quản lý duyệt (Pending Approval)", "Tự động mở (Auto-Approved)")
                                       )
                               - conCrtSLABox:
-                                  Control: GroupContainer
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     BorderColor: =fxPalette.BadgeCautionBorder
@@ -943,7 +951,7 @@ Screens:
                                     RadiusTopRight: =fxTheme.Radius.Md
                                   Children:
                                     - lblCrtSLABoxTitle:
-                                        Control: ModernText
+                                        Control: ModernText@1.0.0
                                         Properties:
                                           AccessibleLabel: =Self.Text
                                           Color: =fxPalette.BadgeCautionFg
@@ -957,7 +965,7 @@ Screens:
                                           Size: =fxTheme.Size.Caption
                                           Text: ="⏱ Cam kết SLA (" & Coalesce(drpCrtSeverity.Selected.Value, "Medium") & ")"
                                     - conCrtSLABoxCols:
-                                        Control: GroupContainer
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           DropShadow: =DropShadow.None
@@ -968,7 +976,7 @@ Screens:
                                           LayoutMinHeight: =0
                                         Children:
                                           - conCrtSLAAssignMini:
-                                              Control: GroupContainer
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 BorderColor: =fxPalette.BadgeCautionBorder
@@ -986,7 +994,7 @@ Screens:
                                                 RadiusTopRight: =fxTheme.Radius.Sm
                                               Children:
                                                 - lblCrtSLAAssignCap:
-                                                    Control: ModernText
+                                                    Control: ModernText@1.0.0
                                                     Properties:
                                                       AccessibleLabel: =Self.Text
                                                       Align: =Align.Center
@@ -1001,7 +1009,7 @@ Screens:
                                                       Size: =fxTheme.Size.Caption
                                                       Text: ="Tiếp nhận (Assign)"
                                                 - lblCrtSLAAssignVal:
-                                                    Control: ModernText
+                                                    Control: ModernText@1.0.0
                                                     Properties:
                                                       AccessibleLabel: =Self.Text
                                                       Align: =Align.Center
@@ -1017,7 +1025,7 @@ Screens:
                                                       Text: |-
                                                         =With({ sla: LookUp(colSLAMatrix, Severity = Coalesce(drpCrtSeverity.Selected.Value, "Medium")) }, "≤ " & Coalesce(Text(sla.AssignmentMins), "60") & " Phút")
                                           - conCrtSLAResMini:
-                                              Control: GroupContainer
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 BorderColor: =fxPalette.BadgeCautionBorder
@@ -1035,7 +1043,7 @@ Screens:
                                                 RadiusTopRight: =fxTheme.Radius.Sm
                                               Children:
                                                 - lblCrtSLAResCap:
-                                                    Control: ModernText
+                                                    Control: ModernText@1.0.0
                                                     Properties:
                                                       AccessibleLabel: =Self.Text
                                                       Align: =Align.Center
@@ -1050,7 +1058,7 @@ Screens:
                                                       Size: =fxTheme.Size.Caption
                                                       Text: ="Xử lý (Resolve)"
                                                 - lblCrtSLAResVal:
-                                                    Control: ModernText
+                                                    Control: ModernText@1.0.0
                                                     Properties:
                                                       AccessibleLabel: =Self.Text
                                                       Align: =Align.Center
@@ -1066,7 +1074,7 @@ Screens:
                                                       Text: |-
                                                         =With({ sla: LookUp(colSLAMatrix, Severity = Coalesce(drpCrtSeverity.Selected.Value, "Medium")) }, "≤ " & Coalesce(Text(Round(sla.ResolutionMins / 60, 0)), "24") & " Giờ")
                         - conCrtKBCard:
-                            Control: GroupContainer
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               BorderColor: =fxPalette.Border
@@ -1088,7 +1096,7 @@ Screens:
                               RadiusTopRight: =fxTheme.Radius.Card
                             Children:
                               - lblCrtAttachHead:
-                                  Control: ModernText
+                                  Control: ModernText@1.0.0
                                   Properties:
                                     AccessibleLabel: =Self.Text
                                     Color: =fxPalette.WarningText
@@ -1102,7 +1110,7 @@ Screens:
                                     Size: =fxTheme.Size.Caption
                                     Text: ="SELF-SERVICE & GỢI Ý KB"
                               - lblCrtAttachInfo:
-                                  Control: ModernText
+                                  Control: ModernText@1.0.0
                                   Properties:
                                     AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextSecondary
@@ -1115,7 +1123,7 @@ Screens:
                                     Size: =fxTheme.Size.Caption
                                     Text: ="Bạn có thể tự khắc phục nhanh với các bài hướng dẫn chuẩn liên quan đến danh mục " & Coalesce(drpCrtCategory.Selected.Name, "CNTT") & ":"
                               - galCrtKBSuggest:
-                                  Control: Gallery
+                                  Control: Gallery@2.15.0
                                   Variant: Vertical
                                   Properties:
                                     AccessibleLabel: ="Bài viết KB gợi ý"
@@ -1130,7 +1138,7 @@ Screens:
                                     TemplateSize: =30
                                   Children:
                                     - btnCrtKBSugItem:
-                                        Control: ModernButton
+                                        Control: ModernButton@1.0.0
                                         Properties:
                                           AccessibleLabel: =ThisItem.Title
                                           Appearance: =ButtonAppearance.Outline
@@ -1154,7 +1162,7 @@ Screens:
                                             =ThisItem.ArticleId & ": " & Left(ThisItem.Title, 38) & " ›"
                                           Width: =Parent.TemplateWidth
                               - btnCrtCheckKB:
-                                  Control: ModernButton
+                                  Control: ModernButton@1.0.0
                                   Properties:
                                     AccessibleLabel: ="Xem Knowledge Base"
                                     Appearance: =ButtonAppearance.Outline
@@ -1175,7 +1183,7 @@ Screens:
                                     Size: =fxTheme.Size.Caption
                                     Text: ="Tra cứu Knowledge Base Portal →"
       - conCrtLoadingOverlay:
-          Control: GroupContainer
+          Control: GroupContainer@1.5.0
           Variant: AutoLayout
           Properties:
             DropShadow: =DropShadow.None
@@ -1188,7 +1196,7 @@ Screens:
             Width: =Parent.Width
           Children:
             - conCrtLoadingCard:
-                Control: GroupContainer
+                Control: GroupContainer@1.5.0
                 Variant: AutoLayout
                 Properties:
                   BorderColor: =fxPalette.BorderStrong
@@ -1210,7 +1218,7 @@ Screens:
                   Width: =240
                 Children:
                   - bdgCrtLoadingPill:
-                      Control: ModernBadge
+                      Control: ModernBadge@1.0.0
                       Properties:
                         AccessibleLabel: ="Đang tạo Ticket"
                         BorderColor: =fxPalette.BadgeInfoBorder

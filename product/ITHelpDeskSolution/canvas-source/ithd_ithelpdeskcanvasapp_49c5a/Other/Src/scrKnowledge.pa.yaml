@@ -1,3 +1,11 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
 Screens:
   scrKnowledge:
     Properties:
@@ -42,7 +50,7 @@ Screens:
             TextColor: =fxPalette.NavText
             Width: =Self.NavWidth
       - conKnbMain:
-          Control: GroupContainer
+          Control: GroupContainer@1.5.0
           Variant: AutoLayout
           Properties:
             DropShadow: =DropShadow.None
@@ -54,7 +62,7 @@ Screens:
             X: =If(cmpSideBar_Know.Width > 0, cmpSideBar_Know.Width, 56)
           Children:
             - conKnbHeader:
-                Control: GroupContainer
+                Control: GroupContainer@1.5.0
                 Variant: AutoLayout
                 Properties:
                   BorderColor: =fxPalette.Border
@@ -71,7 +79,7 @@ Screens:
                   PaddingRight: =fxTheme.Space.Xl
                 Children:
                   - conKnbTitleWrap:
-                      Control: GroupContainer
+                      Control: GroupContainer@1.5.0
                       Variant: AutoLayout
                       Properties:
                         DropShadow: =DropShadow.None
@@ -84,7 +92,7 @@ Screens:
                         LayoutMinWidth: =192
                       Children:
                         - lblKnbCrumb:
-                            Control: ModernText
+                            Control: ModernText@1.0.0
                             Properties:
                               AccessibleLabel: =Self.Text
                               Color: =fxPalette.TextSecondary
@@ -99,7 +107,7 @@ Screens:
                               Text: ="IT Help Desk  /  Knowledge Base"
                               Width: =288
                         - lblKnbTitle:
-                            Control: ModernText
+                            Control: ModernText@1.0.0
                             Properties:
                               AccessibleLabel: =Self.Text
                               AlignInContainer: =AlignInContainer.Stretch
@@ -115,7 +123,7 @@ Screens:
                               Text: ="Cơ sở Tri thức & Tự khắc phục Sự cố (KB)"
                               Width: =368
                   - btnKnbCreate:
-                      Control: ModernButton
+                      Control: ModernButton@1.0.0
                       Properties:
                         AccessibleLabel: ="Tạo Ticket mới"
                         BasePaletteColor: =fxPalette.Primary
@@ -134,7 +142,7 @@ Screens:
                         Text: ="+ Create Ticket"
                         Width: =124
             - conKnbBody:
-                Control: GroupContainer
+                Control: GroupContainer@1.5.0
                 Variant: AutoLayout
                 Properties:
                   DropShadow: =DropShadow.None
@@ -149,7 +157,7 @@ Screens:
                   PaddingTop: =fxTheme.Space.Md
                 Children:
                   - conKnbFilterBar:
-                      Control: GroupContainer
+                      Control: GroupContainer@1.5.0
                       Variant: AutoLayout
                       Properties:
                         BorderColor: =fxPalette.Border
@@ -170,7 +178,7 @@ Screens:
                         RadiusTopRight: =fxTheme.Radius.Card
                       Children:
                         - txtKnbSearch:
-                            Control: ModernTextInput
+                            Control: ModernTextInput@1.1.3
                             Properties:
                               AccessibleLabel: ="Tìm kiếm bài hướng dẫn"
                               Appearance: =Appearance.Outline
@@ -190,7 +198,7 @@ Screens:
                               RadiusTopRight: =fxTheme.Radius.Md
                               Size: =fxTheme.Size.Body
                         - drpKnbCategory:
-                            Control: ModernDropdown
+                            Control: ModernDropdown@1.0.3
                             Properties:
                               AccessibleLabel: ="Lọc danh mục KB"
                               Appearance: =Appearance.Outline
@@ -216,7 +224,7 @@ Screens:
                               RadiusTopRight: =fxTheme.Radius.Md
                               Size: =fxTheme.Size.Body
                         - btnKnbReset:
-                            Control: ModernButton
+                            Control: ModernButton@1.0.0
                             Properties:
                               AccessibleLabel: ="Đặt lại tìm kiếm KB"
                               Appearance: =ButtonAppearance.Subtle
@@ -236,7 +244,7 @@ Screens:
                               Text: ="↺ Đặt lại"
                               Width: =74
                   - conKnbSplit:
-                      Control: GroupContainer
+                      Control: GroupContainer@1.5.0
                       Variant: AutoLayout
                       Properties:
                         DropShadow: =DropShadow.None
@@ -251,7 +259,7 @@ Screens:
                         PaddingTop: =1
                       Children:
                         - conKnbListCard:
-                            Control: GroupContainer
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               BorderColor: =fxPalette.Border
@@ -274,7 +282,7 @@ Screens:
                               RadiusTopRight: =fxTheme.Radius.Card
                             Children:
                               - conKnbListHdr:
-                                  Control: GroupContainer
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     DropShadow: =DropShadow.None
@@ -290,7 +298,7 @@ Screens:
                                     PaddingRight: =fxTheme.Space.Xxs
                                   Children:
                                     - lblKnbListHead:
-                                        Control: ModernText
+                                        Control: ModernText@1.0.0
                                         Properties:
                                           AccessibleLabel: =Self.Text
                                           Color: =fxPalette.TextPrimary
@@ -305,7 +313,7 @@ Screens:
                                           Text: ="DANH MỤC HƯỚNG DẪN"
                                           Width: =126
                                     - bdgKnbListCount:
-                                        Control: ModernBadge
+                                        Control: ModernBadge@1.0.0
                                         Properties:
                                           AccessibleLabel: ="Số bài viết KB"
                                           BorderColor: =fxPalette.BadgeInfoBorder
@@ -320,7 +328,7 @@ Screens:
                                           Size: =fxTheme.Size.Caption
                                           Width: =66
                                     - lblKnbListSub:
-                                        Control: ModernText
+                                        Control: ModernText@1.0.0
                                         Properties:
                                           AccessibleLabel: =Self.Text
                                           Align: =Align.Right
@@ -336,7 +344,7 @@ Screens:
                                           Size: =fxTheme.Size.Caption
                                           Text: ="Cập nhật liên tục"
                               - galKnbArticles:
-                                  Control: Gallery
+                                  Control: Gallery@2.15.0
                                   Variant: Vertical
                                   Properties:
                                     AccessibleLabel: ="Danh sách bài viết Knowledge Base"
@@ -356,7 +364,7 @@ Screens:
                                     TemplateSize: =80
                                   Children:
                                     - conKnbRow:
-                                        Control: GroupContainer
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           BorderColor: =If(ThisItem.ArticleId = varSelectedArticle.ArticleId, fxPalette.Primary, fxPalette.BorderSoft)
@@ -378,7 +386,7 @@ Screens:
                                           Width: =Parent.TemplateWidth
                                         Children:
                                           - conKnbRowTop:
-                                              Control: GroupContainer
+                                              Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 DropShadow: =DropShadow.None
@@ -392,7 +400,7 @@ Screens:
                                                 LayoutMinHeight: =18
                                               Children:
                                                 - lblKnbRowMeta:
-                                                    Control: ModernText
+                                                    Control: ModernText@1.0.0
                                                     Properties:
                                                       AccessibleLabel: =Self.Text
                                                       Color: =fxPalette.TextSecondary
@@ -407,7 +415,7 @@ Screens:
                                                       Text: =ThisItem.ArticleId
                                                       Width: =46
                                                 - bdgKnbRowCat:
-                                                    Control: ModernBadge
+                                                    Control: ModernBadge@1.0.0
                                                     Properties:
                                                       AccessibleLabel: ="Danh mục"
                                                       BorderColor: =fxPalette.BadgeInfoBorder
@@ -422,7 +430,7 @@ Screens:
                                                       Size: =fxTheme.Size.Caption
                                                       Width: =88
                                                 - lblKnbRowState:
-                                                    Control: ModernText
+                                                    Control: ModernText@1.0.0
                                                     Properties:
                                                       AccessibleLabel: =Self.Text
                                                       Align: =Align.Right
@@ -438,7 +446,7 @@ Screens:
                                                       Size: =fxTheme.Size.Caption
                                                       Text: =If(ThisItem.ArticleId = varSelectedArticle.ArticleId, "Đang xem →", "Đọc →")
                                           - lblKnbRowTitle:
-                                              Control: ModernText
+                                              Control: ModernText@1.0.0
                                               Properties:
                                                 AccessibleLabel: =Self.Text
                                                 Color: =fxPalette.TextPrimary
@@ -452,7 +460,7 @@ Screens:
                                                 Size: =fxTheme.Size.Label
                                                 Text: =ThisItem.Title
                                           - lblKnbRowSummary:
-                                              Control: ModernText
+                                              Control: ModernText@1.0.0
                                               Properties:
                                                 AccessibleLabel: =Self.Text
                                                 Color: =fxPalette.TextSecondary
@@ -467,7 +475,7 @@ Screens:
                                                 Text: =ThisItem.Summary
                                                 Wrap: =false
                                     - btnKnbRowRead:
-                                        Control: ModernButton
+                                        Control: ModernButton@1.0.0
                                         Properties:
                                           AccessibleLabel: ="Đọc bài viết"
                                           Appearance: =ButtonAppearance.Transparent
@@ -481,7 +489,7 @@ Screens:
                                           Text: =
                                           Width: =Parent.TemplateWidth
                         - conKnbDetailCard:
-                            Control: GroupContainer
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               BorderColor: =fxPalette.Border
@@ -505,7 +513,7 @@ Screens:
                               RadiusTopRight: =fxTheme.Radius.Card
                             Children:
                               - conKnbDetTop:
-                                  Control: GroupContainer
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     DropShadow: =DropShadow.None
@@ -518,7 +526,7 @@ Screens:
                                     LayoutMinHeight: =22
                                   Children:
                                     - conKnbDetMetaLeft:
-                                        Control: GroupContainer
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           DropShadow: =DropShadow.None
@@ -530,7 +538,7 @@ Screens:
                                           LayoutMinHeight: =22
                                         Children:
                                           - bdgKnbDetCat:
-                                              Control: ModernBadge
+                                              Control: ModernBadge@1.0.0
                                               Properties:
                                                 AccessibleLabel: ="Danh mục bài viết"
                                                 BorderColor: =fxPalette.BadgeInfoBorder
@@ -545,7 +553,7 @@ Screens:
                                                 Size: =fxTheme.Size.Caption
                                                 Width: =104
                                           - lblKnbDetId:
-                                              Control: ModernText
+                                              Control: ModernText@1.0.0
                                               Properties:
                                                 AccessibleLabel: =Self.Text
                                                 Color: =fxPalette.Primary
@@ -560,7 +568,7 @@ Screens:
                                                 Text: ="#" & Coalesce(varSelectedArticle.ArticleId, "KB")
                                                 Width: =52
                                           - bdgKnbDetVerified:
-                                              Control: ModernBadge
+                                              Control: ModernBadge@1.0.0
                                               Properties:
                                                 AccessibleLabel: ="Đã kiểm duyệt"
                                                 BorderColor: =fxPalette.BadgePositiveBorder
@@ -574,7 +582,7 @@ Screens:
                                                 Size: =fxTheme.Size.Caption
                                                 Width: =96
                                     - lblKnbDetUpdated:
-                                        Control: ModernText
+                                        Control: ModernText@1.0.0
                                         Properties:
                                           AccessibleLabel: =Self.Text
                                           Align: =Align.Right
@@ -591,7 +599,7 @@ Screens:
                                             ="Cập nhật lần cuối: " & Coalesce(varSelectedArticle.UpdatedAt, "-")
                                           Width: =164
                               - lblKnbDetTitle:
-                                  Control: ModernText
+                                  Control: ModernText@1.0.0
                                   Properties:
                                     AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextPrimary
@@ -605,7 +613,7 @@ Screens:
                                     Size: =fxTheme.Size.PageTitle
                                     Text: =Coalesce(varSelectedArticle.Title, "Chọn một bài viết ở danh sách bên trái")
                               - conKnbSummaryBox:
-                                  Control: GroupContainer
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     BorderColor: =fxPalette.BorderSoft
@@ -628,7 +636,7 @@ Screens:
                                     RadiusTopRight: =fxTheme.Radius.Md
                                   Children:
                                     - lblKnbDetSummary:
-                                        Control: ModernText
+                                        Control: ModernText@1.0.0
                                         Properties:
                                           AccessibleLabel: =Self.Text
                                           Color: =fxPalette.TextBody
@@ -643,7 +651,7 @@ Screens:
                                           Text: |-
                                             ="Mô tả hiện tượng: " & Coalesce(varSelectedArticle.Summary, "")
                               - lblKnbStepsHead:
-                                  Control: ModernText
+                                  Control: ModernText@1.0.0
                                   Properties:
                                     AccessibleLabel: =Self.Text
                                     Color: =fxPalette.Primary
@@ -657,7 +665,7 @@ Screens:
                                     Size: =fxTheme.Size.Caption
                                     Text: ="CÁC BƯỚC HƯỚNG DẪN XỬ LÝ"
                               - galKnbSteps:
-                                  Control: Gallery
+                                  Control: Gallery@2.15.0
                                   Variant: Vertical
                                   Properties:
                                     AccessibleLabel: ="Danh sách các bước xử lý"
@@ -682,7 +690,7 @@ Screens:
                                     TemplateSize: =44
                                   Children:
                                     - conKnbStepCard:
-                                        Control: GroupContainer
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           BorderColor: =fxPalette.BorderSoft
@@ -702,7 +710,7 @@ Screens:
                                           Width: =Parent.TemplateWidth
                                         Children:
                                           - bdgKnbStepNum:
-                                              Control: ModernBadge
+                                              Control: ModernBadge@1.0.0
                                               Properties:
                                                 AccessibleLabel: ="Số bước"
                                                 BorderColor: =fxPalette.Primary
@@ -717,7 +725,7 @@ Screens:
                                                 Size: =fxTheme.Size.Caption
                                                 Width: =22
                                           - lblKnbStepBody:
-                                              Control: ModernText
+                                              Control: ModernText@1.0.0
                                               Properties:
                                                 AccessibleLabel: =Self.Text
                                                 Color: =fxPalette.TextPrimary
@@ -732,7 +740,7 @@ Screens:
                                                 Size: =fxTheme.Size.Label
                                                 Text: =ThisItem.StepText
                               - conKnbDetFoot:
-                                  Control: GroupContainer
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     DropShadow: =DropShadow.None
@@ -745,7 +753,7 @@ Screens:
                                     LayoutMinHeight: =32
                                   Children:
                                     - btnKnbHelpful:
-                                        Control: ModernButton
+                                        Control: ModernButton@1.0.0
                                         Properties:
                                           AccessibleLabel: ="Đánh dấu bài viết hữu ích"
                                           Appearance: =ButtonAppearance.Outline
@@ -778,7 +786,7 @@ Screens:
                                             ="👍 Hữu ích (" & Text(Coalesce(varSelectedArticle.HelpfulCount, 0)) & ")"
                                           Width: =124
                                     - btnKnbEscalateTicket:
-                                        Control: ModernButton
+                                        Control: ModernButton@1.0.0
                                         Properties:
                                           AccessibleLabel: ="Tạo Ticket theo danh mục bài viết"
                                           BasePaletteColor: =fxPalette.Primary

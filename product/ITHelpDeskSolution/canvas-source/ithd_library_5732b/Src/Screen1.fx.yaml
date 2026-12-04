@@ -3,11 +3,24 @@ Screen1 As screen:
     CopilotContext: |-
         ={ ScreenName: Self.Name }
     CopilotPromptSuggestions: =[]
-    Fill: =If(cmpSideBarDemo.IsDarkMode, RGBA(15, 18, 26, 1), RGBA(255, 255, 255, 1))
+    Fill: =If(varDemoTheme = "dark", RGBA(11, 14, 20, 1), RGBA(248, 250, 252, 1))
+    LoadingSpinnerColor: =RGBA(37, 99, 235, 1)
 
     cmpSideBarDemo As cmpSideBar:
+        AppColorMode: =Coalesce(varDemoTheme, "light")
+        BaseIconColor: =If(varDemoTheme = "dark", RGBA(148, 163, 184, 1), RGBA(100, 116, 139, 1))
+        BaseIconColor_Text: |-
+            =If(varDemoTheme = "dark", "#94A3B8", "#64748B")
+        CurrentMenuID: =Coalesce(varDemoSelectedId, 1)
+        DefaultExpanded: =Coalesce(varDemoExpanded, false)
         Fill: =RGBA(0, 0, 0, 0)
-        OnMenuSelect: =Set(varDemoSelectedId, Self.SelectedMenu)
+        NavBG: =If(varDemoTheme = "dark", RGBA(14, 19, 29, 1), RGBA(248, 250, 252, 1))
+        NavBorderColor: =If(varDemoTheme = "dark", RGBA(31, 41, 59, 1), RGBA(226, 232, 240, 1))
+        OnExpandToggle: =Set(varDemoExpanded, Self.MenuExpanded)
+        OnMenuSelect: =Set(varDemoSelectedId, Self.SelectedMenuID)
         OnThemeToggle: =Set(varDemoTheme, Self.SelectedColorMode)
+        SelectedIconBG: =If(varDemoTheme = "dark", RGBA(30, 38, 56, 1), RGBA(255, 255, 255, 1))
+        TextActiveColor: =If(varDemoTheme = "dark", RGBA(248, 250, 252, 1), RGBA(15, 23, 42, 1))
+        TextColor: =If(varDemoTheme = "dark", RGBA(203, 213, 225, 1), RGBA(51, 65, 85, 1))
         ZIndex: =1
 

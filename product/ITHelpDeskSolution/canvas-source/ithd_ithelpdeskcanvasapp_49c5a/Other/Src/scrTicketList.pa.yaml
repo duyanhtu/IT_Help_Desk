@@ -1,3 +1,11 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
 Screens:
   scrTicketList:
     Properties:
@@ -45,7 +53,7 @@ Screens:
             TextColor: =fxPalette.NavText
             Width: =Self.NavWidth
       - conLstMain:
-          Control: GroupContainer
+          Control: GroupContainer@1.5.0
           Variant: AutoLayout
           Properties:
             DropShadow: =DropShadow.None
@@ -57,7 +65,7 @@ Screens:
             X: =If(cmpSideBar_List.Width > 0, cmpSideBar_List.Width, 56)
           Children:
             - conLstHeader:
-                Control: GroupContainer
+                Control: GroupContainer@1.5.0
                 Variant: AutoLayout
                 Properties:
                   BorderColor: =fxPalette.Border
@@ -78,7 +86,7 @@ Screens:
                   RadiusTopRight: =0
                 Children:
                   - conLstTitleWrap:
-                      Control: GroupContainer
+                      Control: GroupContainer@1.5.0
                       Variant: AutoLayout
                       Properties:
                         DropShadow: =DropShadow.None
@@ -91,7 +99,7 @@ Screens:
                         LayoutMinWidth: =176
                       Children:
                         - lblLstCrumb:
-                            Control: ModernText
+                            Control: ModernText@1.0.0
                             Properties:
                               AccessibleLabel: =Self.Text
                               Color: =fxPalette.TextSecondary
@@ -106,7 +114,7 @@ Screens:
                               Text: ="IT Help Desk  /  " & Coalesce(varCurrentModule, "Tickets") & "  /  " & varTicketView
                               Width: =304
                         - conLstTitleRow:
-                            Control: GroupContainer
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               DropShadow: =DropShadow.None
@@ -119,7 +127,7 @@ Screens:
                               LayoutMinHeight: =22
                             Children:
                               - lblLstTitle:
-                                  Control: ModernText
+                                  Control: ModernText@1.0.0
                                   Properties:
                                     AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextPrimary
@@ -141,7 +149,7 @@ Screens:
                                       )
                                     Width: =140
                               - bdgLstLiveTag:
-                                  Control: ModernBadge
+                                  Control: ModernBadge@1.0.0
                                   Properties:
                                     AccessibleLabel: ="Live sync indicator"
                                     BorderColor: =fxPalette.BadgeInfoBorder
@@ -156,7 +164,7 @@ Screens:
                                     Size: =fxTheme.Size.Caption
                                     Width: =76
                   - conLstHdrRight:
-                      Control: GroupContainer
+                      Control: GroupContainer@1.5.0
                       Variant: AutoLayout
                       Properties:
                         DropShadow: =DropShadow.None
@@ -172,7 +180,7 @@ Screens:
                         Width: =416
                       Children:
                         - bdgLstRole:
-                            Control: ModernBadge
+                            Control: ModernBadge@1.0.0
                             Properties:
                               AccessibleLabel: ="Vai trò hiện tại"
                               BorderColor: =fxPalette.BadgeInfoBorder
@@ -191,7 +199,7 @@ Screens:
                               Size: =fxTheme.Size.Caption
                               Width: =104
                         - PersonaLstAvatar:
-                            Control: ModernPersona
+                            Control: ModernPersona@1.2.2
                             Properties:
                               AccessibleLabel: =Coalesce(User().FullName, "User profile")
                               AlignInContainer: =AlignInContainer.Stretch
@@ -207,7 +215,7 @@ Screens:
                               NameColor: =fxPalette.TextPrimary
                               NameSize: =fxTheme.Size.Title
                         - btnLstCreate:
-                            Control: ModernButton
+                            Control: ModernButton@1.0.0
                             Properties:
                               AccessibleLabel: =Self.Text
                               BasePaletteColor: =fxPalette.Primary
@@ -229,7 +237,7 @@ Screens:
                               Text: ="+ Create Ticket"
                               Width: =120
             - conLstBody:
-                Control: GroupContainer
+                Control: GroupContainer@1.5.0
                 Variant: AutoLayout
                 Properties:
                   DropShadow: =DropShadow.None
@@ -244,7 +252,7 @@ Screens:
                   PaddingTop: =fxTheme.Space.Md
                 Children:
                   - conLstTabBar:
-                      Control: GroupContainer
+                      Control: GroupContainer@1.5.0
                       Variant: AutoLayout
                       Properties:
                         BorderColor: =fxPalette.Border
@@ -265,7 +273,7 @@ Screens:
                         RadiusTopRight: =fxTheme.Radius.Card
                       Children:
                         - tabLstTicketView:
-                            Control: ModernTabList
+                            Control: ModernTabList@1.0.2
                             Properties:
                               AccessibleLabel: ="Chế độ danh sách Ticket"
                               BasePaletteColor: =fxPalette.Primary
@@ -295,7 +303,7 @@ Screens:
                               Size: =fxTheme.Size.Body
                               TabSize: =TabSize.Small
                         - conLstViewToggle:
-                            Control: GroupContainer
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               DropShadow: =DropShadow.None
@@ -310,7 +318,7 @@ Screens:
                               Width: =236
                             Children:
                               - bdgLstCount:
-                                  Control: ModernBadge
+                                  Control: ModernBadge@1.0.0
                                   Properties:
                                     AccessibleLabel: ="Số lượng Ticket"
                                     BorderColor: =fxPalette.BadgeNeutralBorder
@@ -325,7 +333,7 @@ Screens:
                                     Size: =fxTheme.Size.Caption
                                     Width: =80
                               - btnLstModeList:
-                                  Control: ModernButton
+                                  Control: ModernButton@1.0.0
                                   Properties:
                                     AccessibleLabel: ="Chế độ bảng"
                                     Appearance: =If(locLstViewMode = "list", ButtonAppearance.Primary, ButtonAppearance.Outline)
@@ -345,7 +353,7 @@ Screens:
                                     Text: ="☰ Bảng"
                                     Width: =69
                               - btnLstModeCard:
-                                  Control: ModernButton
+                                  Control: ModernButton@1.0.0
                                   Properties:
                                     AccessibleLabel: ="Chế độ thẻ"
                                     Appearance: =If(locLstViewMode = "card", ButtonAppearance.Primary, ButtonAppearance.Outline)
@@ -365,7 +373,7 @@ Screens:
                                     Text: ="⊞ Thẻ"
                                     Width: =69
                   - conLstFilterBar:
-                      Control: GroupContainer
+                      Control: GroupContainer@1.5.0
                       Variant: AutoLayout
                       Properties:
                         BorderColor: =fxPalette.Border
@@ -385,7 +393,7 @@ Screens:
                         RadiusTopRight: =fxTheme.Radius.Card
                       Children:
                         - txtLstSearch:
-                            Control: ModernTextInput
+                            Control: ModernTextInput@1.1.3
                             Properties:
                               AccessibleLabel: ="Tìm kiếm Ticket theo tiêu đề"
                               Appearance: =Appearance.Outline
@@ -405,7 +413,7 @@ Screens:
                               RadiusTopRight: =fxTheme.Radius.Md
                               Size: =fxTheme.Size.Body
                         - drpLstStatus:
-                            Control: ModernDropdown
+                            Control: ModernDropdown@1.0.3
                             Properties:
                               AccessibleLabel: ="Lọc trạng thái"
                               Appearance: =Appearance.Outline
@@ -430,7 +438,7 @@ Screens:
                               RadiusTopRight: =fxTheme.Radius.Md
                               Size: =fxTheme.Size.Body
                         - drpLstSeverity:
-                            Control: ModernDropdown
+                            Control: ModernDropdown@1.0.3
                             Properties:
                               AccessibleLabel: ="Lọc mức độ"
                               Appearance: =Appearance.Outline
@@ -455,7 +463,7 @@ Screens:
                               RadiusTopRight: =fxTheme.Radius.Md
                               Size: =fxTheme.Size.Body
                         - drpLstCategory:
-                            Control: ModernDropdown
+                            Control: ModernDropdown@1.0.3
                             Properties:
                               AccessibleLabel: ="Lọc danh mục"
                               Appearance: =Appearance.Outline
@@ -480,7 +488,7 @@ Screens:
                               RadiusTopRight: =fxTheme.Radius.Md
                               Size: =fxTheme.Size.Body
                         - btnLstReset:
-                            Control: ModernButton
+                            Control: ModernButton@1.0.0
                             Properties:
                               AccessibleLabel: ="Đặt lại bộ lọc"
                               Appearance: =ButtonAppearance.Subtle
@@ -502,7 +510,7 @@ Screens:
                               Text: ="↺ Đặt lại"
                               Width: =74
                   - conLstTableCard:
-                      Control: GroupContainer
+                      Control: GroupContainer@1.5.0
                       Variant: AutoLayout
                       Properties:
                         BorderColor: =If(locLstViewMode = "card", Color.Transparent, fxPalette.Border)
@@ -518,7 +526,7 @@ Screens:
                         RadiusTopRight: =fxTheme.Radius.Card
                       Children:
                         - conLstTableHdr:
-                            Control: GroupContainer
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               BorderColor: =fxPalette.Border
@@ -536,7 +544,7 @@ Screens:
                               Visible: =locLstViewMode = "list"
                             Children:
                               - lblLstColId:
-                                  Control: ModernText
+                                  Control: ModernText@1.0.0
                                   Properties:
                                     AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextSecondary
@@ -551,7 +559,7 @@ Screens:
                                     Text: ="MÃ TICKET"
                                     Width: =85
                               - lblLstColTitle:
-                                  Control: ModernText
+                                  Control: ModernText@1.0.0
                                   Properties:
                                     AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextSecondary
@@ -567,7 +575,7 @@ Screens:
                                     Size: =fxTheme.Size.Caption
                                     Text: ="TIÊU ĐỀ • DANH MỤC • NGƯỜI GỬI"
                               - lblLstColAssignee:
-                                  Control: ModernText
+                                  Control: ModernText@1.0.0
                                   Properties:
                                     AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextSecondary
@@ -582,7 +590,7 @@ Screens:
                                     Text: ="PHỤ TRÁCH"
                                     Width: =104
                               - lblLstColSev:
-                                  Control: ModernText
+                                  Control: ModernText@1.0.0
                                   Properties:
                                     AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextSecondary
@@ -597,7 +605,7 @@ Screens:
                                     Text: ="MỨC ĐỘ"
                                     Width: =70
                               - lblLstColStatus:
-                                  Control: ModernText
+                                  Control: ModernText@1.0.0
                                   Properties:
                                     AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextSecondary
@@ -612,7 +620,7 @@ Screens:
                                     Text: ="TRẠNG THÁI"
                                     Width: =106
                               - lblLstColAction:
-                                  Control: ModernText
+                                  Control: ModernText@1.0.0
                                   Properties:
                                     AccessibleLabel: =Self.Text
                                     Align: =Align.Center
@@ -628,7 +636,7 @@ Screens:
                                     Text: ="CHI TIẾT"
                                     Width: =83
                         - galTickets:
-                            Control: Gallery
+                            Control: Gallery@2.15.0
                             Variant: Vertical
                             Properties:
                               AccessibleLabel: ="Danh sách Ticket"
@@ -696,7 +704,7 @@ Screens:
                               WrapCount: =If(locLstViewMode = "card", 3, 1)
                             Children:
                               - conLstRow:
-                                  Control: GroupContainer
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     BorderColor: =fxPalette.BorderSoft
@@ -713,7 +721,7 @@ Screens:
                                     Width: =Parent.TemplateWidth
                                   Children:
                                     - conLstRowIdPill:
-                                        Control: GroupContainer
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           AlignInContainer: =AlignInContainer.Center
@@ -735,7 +743,7 @@ Screens:
                                           Width: =85
                                         Children:
                                           - lblLstRowId:
-                                              Control: ModernText
+                                              Control: ModernText@1.0.0
                                               Properties:
                                                 AccessibleLabel: =Self.Text
                                                 Align: =Align.Center
@@ -751,7 +759,7 @@ Screens:
                                                 Text: =Coalesce(ThisItem.TicketID, "INC-" & Text(ThisItem.ID, "000000"))
                                                 Width: =81
                                     - conLstRowInfo:
-                                        Control: GroupContainer
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           DropShadow: =DropShadow.None
@@ -765,7 +773,7 @@ Screens:
                                           LayoutMinWidth: =144
                                         Children:
                                           - lblLstRowTitle:
-                                              Control: ModernText
+                                              Control: ModernText@1.0.0
                                               Properties:
                                                 AccessibleLabel: =Self.Text
                                                 Color: =fxPalette.TextPrimary
@@ -779,7 +787,7 @@ Screens:
                                                 Size: =fxTheme.Size.Body
                                                 Text: =ThisItem.Title
                                           - lblLstRowSub:
-                                              Control: ModernText
+                                              Control: ModernText@1.0.0
                                               Properties:
                                                 AccessibleLabel: =Self.Text
                                                 Color: =fxPalette.TextSecondary
@@ -793,7 +801,7 @@ Screens:
                                                 Size: =fxTheme.Size.Caption
                                                 Text: =Coalesce(ThisItem.Category, "General") & " • " & Coalesce(ThisItem.Author.DisplayName, "Nhân viên") & " • " & Coalesce(ThisItem.Location, "HPT")
                                     - conLstRowAsgnWrap:
-                                        Control: GroupContainer
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           DropShadow: =DropShadow.None
@@ -808,7 +816,7 @@ Screens:
                                           Width: =104
                                         Children:
                                           - bdgLstRowAsgnAv:
-                                              Control: ModernBadge
+                                              Control: ModernBadge@1.0.0
                                               Properties:
                                                 AccessibleLabel: ="Assignee avatar"
                                                 BorderColor: =fxPalette.BadgeInfoBorder
@@ -824,7 +832,7 @@ Screens:
                                                 Visible: =!IsBlank(ThisItem.AssignedTo.DisplayName)
                                                 Width: =22
                                           - lblLstRowAssignee:
-                                              Control: ModernText
+                                              Control: ModernText@1.0.0
                                               Properties:
                                                 AccessibleLabel: =Self.Text
                                                 Color: =If(IsBlank(ThisItem.AssignedTo.DisplayName), fxPalette.TextSecondary, fxPalette.TextBody)
@@ -839,7 +847,7 @@ Screens:
                                                 Size: =fxTheme.Size.Label
                                                 Text: =Coalesce(ThisItem.AssignedTo.DisplayName, "Chưa phân công")
                                     - bdgLstRowSev:
-                                        Control: ModernBadge
+                                        Control: ModernBadge@1.0.0
                                         Properties:
                                           AccessibleLabel: ="Severity"
                                           BorderColor: |-
@@ -882,7 +890,7 @@ Screens:
                                           Size: =fxTheme.Size.Caption
                                           Width: =70
                                     - bdgLstRowStatus:
-                                        Control: ModernBadge
+                                        Control: ModernBadge@1.0.0
                                         Properties:
                                           AccessibleLabel: ="Status"
                                           BorderColor: |-
@@ -945,7 +953,7 @@ Screens:
                                           Size: =fxTheme.Size.Caption
                                           Width: =106
                                     - btnLstRowOpen:
-                                        Control: ModernButton
+                                        Control: ModernButton@1.0.0
                                         Properties:
                                           AccessibleLabel: ="Mở Ticket"
                                           Align: =Align.Center
@@ -967,7 +975,7 @@ Screens:
                                           Text: ="Chi tiết →"
                                           Width: =83
                               - conLstCard:
-                                  Control: GroupContainer
+                                  Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     BorderColor: =If(ThisItem.IsSelected, fxPalette.Primary, fxPalette.Border)
@@ -989,7 +997,7 @@ Screens:
                                     Width: =Parent.TemplateWidth
                                   Children:
                                     - conLstCardTop:
-                                        Control: GroupContainer
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           DropShadow: =DropShadow.None
@@ -1002,7 +1010,7 @@ Screens:
                                           LayoutMinHeight: =19
                                         Children:
                                           - lblLstCardId:
-                                              Control: ModernText
+                                              Control: ModernText@1.0.0
                                               Properties:
                                                 AccessibleLabel: =Self.Text
                                                 Color: =fxPalette.Primary
@@ -1017,7 +1025,7 @@ Screens:
                                                 Text: =Coalesce(ThisItem.TicketID, "INC-" & Text(ThisItem.ID, "000000"))
                                                 Width: =86
                                           - bdgLstCardSev:
-                                              Control: ModernBadge
+                                              Control: ModernBadge@1.0.0
                                               Properties:
                                                 AccessibleLabel: ="Severity"
                                                 BorderColor: |-
@@ -1060,7 +1068,7 @@ Screens:
                                                 Size: =fxTheme.Size.Caption
                                                 Width: =66
                                     - lblLstCardTitle:
-                                        Control: ModernText
+                                        Control: ModernText@1.0.0
                                         Properties:
                                           AccessibleLabel: =Self.Text
                                           Color: =fxPalette.TextPrimary
@@ -1074,7 +1082,7 @@ Screens:
                                           Size: =fxTheme.Size.Body
                                           Text: =ThisItem.Title
                                     - lblLstCardDesc:
-                                        Control: ModernText
+                                        Control: ModernText@1.0.0
                                         Properties:
                                           AccessibleLabel: =Self.Text
                                           Color: =fxPalette.TextSecondary
@@ -1089,7 +1097,7 @@ Screens:
                                           Text: =Coalesce(ThisItem.Description, "Không có mô tả bổ sung.") & Char(10) & Coalesce(ThisItem.Category, "General") & " • " & Coalesce(ThisItem.AssignedTo.DisplayName, "Unassigned")
                                           Wrap: =false
                                     - conLstCardFoot:
-                                        Control: GroupContainer
+                                        Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
                                         Properties:
                                           DropShadow: =DropShadow.None
@@ -1102,7 +1110,7 @@ Screens:
                                           LayoutMinHeight: =26
                                         Children:
                                           - bdgLstCardStatus:
-                                              Control: ModernBadge
+                                              Control: ModernBadge@1.0.0
                                               Properties:
                                                 AccessibleLabel: ="Status"
                                                 BorderColor: |-
@@ -1153,7 +1161,7 @@ Screens:
                                                 Size: =fxTheme.Size.Caption
                                                 Width: =99
                                           - btnLstCardOpen:
-                                              Control: ModernButton
+                                              Control: ModernButton@1.0.0
                                               Properties:
                                                 AccessibleLabel: ="Mở Ticket"
                                                 BasePaletteColor: =fxPalette.Primary
@@ -1173,7 +1181,7 @@ Screens:
                                                 Text: ="Mở →"
                                                 Width: =66
                         - conLstTableFoot:
-                            Control: GroupContainer
+                            Control: GroupContainer@1.5.0
                             Variant: AutoLayout
                             Properties:
                               BorderColor: =fxPalette.BorderSoft
@@ -1191,7 +1199,7 @@ Screens:
                               Visible: =locLstViewMode = "list"
                             Children:
                               - lblLstFootCount:
-                                  Control: ModernText
+                                  Control: ModernText@1.0.0
                                   Properties:
                                     AccessibleLabel: =Self.Text
                                     Color: =fxPalette.TextSecondary

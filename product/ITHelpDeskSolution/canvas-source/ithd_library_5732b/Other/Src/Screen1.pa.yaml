@@ -25,6 +25,10 @@ Screens:
             ExpandedWidth: =128
             Height: =App.Height
             HoverFill: =RGBA(148, 163, 184, 0.14)
+            LogoPadding_Per: =
+            Logo_Compact: =
+            Logo_Expanded: =
+            MenuContent: =
             NavBG: =If(varDemoTheme = "dark", RGBA(14, 19, 29, 1), RGBA(248, 250, 252, 1))
             NavBorderColor: =If(varDemoTheme = "dark", RGBA(31, 41, 59, 1), RGBA(226, 232, 240, 1))
             OnExpandToggle: =Set(varDemoExpanded, Self.MenuExpanded)
