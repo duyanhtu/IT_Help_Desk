@@ -12,7 +12,7 @@ scrAdmin As screen:
         UpdateContext({
             locSelectedSLA: Coalesce(locSelectedSLA, First(colSLAMatrix)),
             locThemeJson: Coalesce(locThemeJson, fxThemeDefaultJson),
-            locThemePrimaryHex: Coalesce(locThemePrimaryHex, "#5E6AD2"),
+            locThemePrimaryHex: Coalesce(locThemePrimaryHex, "#2563EB"),
             locThemeAccentHex: Coalesce(locThemeAccentHex, "#F5B82E")
         })
 
@@ -24,8 +24,6 @@ scrAdmin As screen:
         CollapsedWidth: =fxTheme.Comp.SideBar.Collapsed
         ExpandedWidth: =fxTheme.Comp.SideBar.Expanded
         HoverFill: =fxPalette.NavHover
-        IsDarkMode: =
-        IsExpanded: =
         MenuItems: |-
             =Table(
                 {
@@ -58,18 +56,12 @@ scrAdmin As screen:
                 }
             )
         NavBG: =fxPalette.NavBg
-        NavWidth: =
         OnMenuSelect: |-
             =Set(varCurrentModule, Self.SelectedMenuItem.MenuName);
             Navigate(Self.SelectedScreen, ScreenTransition.None)
-        OnReset: =
         OnThemeToggle: =Set(gblAppColorMode, Self.SelectedColorMode)
         PressedFill: =fxPalette.NavPressed
-        SelectedColorMode: =
-        SelectedMenu: =
         SelectedMenuId: =4
-        SelectedMenuItem: =
-        SelectedScreen: =
         TextColor: =fxTheme.Light.NavText
         Width: =If(Self.IsExpanded, fxTheme.Comp.SideBar.Expanded, fxTheme.Comp.SideBar.Collapsed)
         ZIndex: =1
@@ -85,8 +77,8 @@ scrAdmin As screen:
         LayoutGridRowMinHeight: =0
         LayoutGridRows: =6
         LayoutMode: =LayoutMode.Auto
-        Width: =Parent.Width - If(cmpSideBar_Admin.Width > 0, cmpSideBar_Admin.Width, 70)
-        X: =If(cmpSideBar_Admin.Width > 0, cmpSideBar_Admin.Width, 70)
+        Width: =Parent.Width - If(cmpSideBar_Admin.Width > 0, cmpSideBar_Admin.Width, 56)
+        X: =If(cmpSideBar_Admin.Width > 0, cmpSideBar_Admin.Width, 56)
         ZIndex: =2
 
         conAdmHeader As groupContainer.horizontalAutoLayoutContainer:
@@ -114,7 +106,7 @@ scrAdmin As screen:
             conAdmTitleWrap As groupContainer.horizontalAutoLayoutContainer:
                 DropShadow: =DropShadow.None
                 Fill: =Color.Transparent
-                Height: =52
+                Height: =42
                 LayoutDirection: =LayoutDirection.Vertical
                 LayoutGap: =fxTheme.Space.Xxxs
                 LayoutGridColumnMinWidth: =0
@@ -124,8 +116,8 @@ scrAdmin As screen:
                 LayoutJustifyContent: =LayoutJustifyContent.Center
                 LayoutMaxHeight: =0
                 LayoutMaxWidth: =0
-                LayoutMinHeight: =52
-                LayoutMinWidth: =240
+                LayoutMinHeight: =42
+                LayoutMinWidth: =192
                 LayoutMode: =LayoutMode.Auto
                 ZIndex: =1
 
@@ -134,7 +126,7 @@ scrAdmin As screen:
                     Color: =fxPalette.TextSecondary
                     Font: =fxTheme.Font.Family
                     FontWeight: =fxTheme.Weight.Semibold
-                    Height: =18
+                    Height: =13
                     LayoutMaxHeight: =0
                     LayoutMaxWidth: =0
                     PaddingBottom: =0
@@ -143,15 +135,16 @@ scrAdmin As screen:
                     PaddingTop: =0
                     Size: =fxTheme.Size.Caption
                     Text: ="IT Help Desk  /  Admin  /  " & varAdminTab
-                    Width: =380
+                    Width: =304
                     ZIndex: =1
 
                 lblAdmTitle As modernText:
+                    AlignInContainer: =AlignInContainer.Stretch
                     BorderStyle: =""
                     Color: =fxPalette.TextPrimary
                     Font: =fxTheme.Font.Family
                     FontWeight: =fxTheme.Weight.Bold
-                    Height: =28
+                    Height: =22
                     LayoutMaxHeight: =0
                     LayoutMaxWidth: =0
                     PaddingBottom: =0
@@ -159,8 +152,8 @@ scrAdmin As screen:
                     PaddingRight: =0
                     PaddingTop: =0
                     Size: =fxTheme.Size.PageTitle
-                    Text: ="Quản trị Cấu hình Hệ thống (Single Screen)"
-                    Width: =520
+                    Text: ="Quản trị Cấu hình Hệ thống"
+                    Width: =416
                     ZIndex: =2
 
             bdgAdmRoleStatus As modernBadge:
@@ -173,12 +166,12 @@ scrAdmin As screen:
                 Fill: =If(varUserRole = "Manager", fxPalette.BadgePositiveBg, fxPalette.BadgeCautionBg)
                 Font: =fxTheme.Font.Family
                 FontWeight: =fxTheme.Weight.Semibold
-                Height: =28
+                Height: =22
                 Intent: =If(varUserRole = "Manager", BadgeIntent.Positive, BadgeIntent.Caution)
                 LayoutMaxHeight: =0
                 LayoutMaxWidth: =0
                 Size: =fxTheme.Size.Caption
-                Width: =195
+                Width: =156
                 ZIndex: =2
 
         conAdmTabWrap As groupContainer.horizontalAutoLayoutContainer:
@@ -187,7 +180,7 @@ scrAdmin As screen:
             DropShadow: =DropShadow.None
             Fill: =fxPalette.Surface
             FillPortions: =0
-            Height: =48
+            Height: =38
             LayoutAlignItems: =LayoutAlignItems.Center
             LayoutGridColumnMinWidth: =0
             LayoutGridColumns: =6
@@ -196,7 +189,7 @@ scrAdmin As screen:
             LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
             LayoutMaxHeight: =0
             LayoutMaxWidth: =0
-            LayoutMinHeight: =48
+            LayoutMinHeight: =38
             LayoutMinWidth: =250
             LayoutMode: =LayoutMode.Auto
             PaddingLeft: =fxTheme.Space.Xl
@@ -219,7 +212,7 @@ scrAdmin As screen:
                 FillPortions: =1
                 Font: =fxTheme.Font.Family
                 FontWeight: =fxTheme.Weight.Semibold
-                Height: =38
+                Height: =30
                 ItemDisplayText: =ThisItem.Label
                 Items: |-
                     =Table(
@@ -231,7 +224,7 @@ scrAdmin As screen:
                     )
                 LayoutMaxHeight: =0
                 LayoutMaxWidth: =0
-                LayoutMinWidth: =440
+                LayoutMinWidth: =352
                 OnChange: =Set(varAdminTab, Self.Selected.Key)
                 Size: =fxTheme.Size.Body
                 TabSize: =TabSize.Medium
@@ -281,6 +274,7 @@ scrAdmin As screen:
                     FillPortions: =3
                     LayoutAlignItems: =LayoutAlignItems.Stretch
                     LayoutDirection: =LayoutDirection.Vertical
+                    LayoutGap: =fxTheme.Space.Xs
                     LayoutGridColumnMinWidth: =0
                     LayoutGridColumns: =6
                     LayoutGridRowMinHeight: =0
@@ -288,7 +282,7 @@ scrAdmin As screen:
                     LayoutMaxHeight: =0
                     LayoutMaxWidth: =0
                     LayoutMinHeight: =0
-                    LayoutMinWidth: =360
+                    LayoutMinWidth: =288
                     LayoutMode: =LayoutMode.Auto
                     PaddingBottom: =fxTheme.Space.Md
                     PaddingLeft: =fxTheme.Space.Md
@@ -299,6 +293,93 @@ scrAdmin As screen:
                     RadiusTopLeft: =fxTheme.Radius.Card
                     RadiusTopRight: =fxTheme.Radius.Card
                     ZIndex: =1
+
+                    conAdmSLAListHdr As groupContainer.horizontalAutoLayoutContainer:
+                        DropShadow: =DropShadow.None
+                        Fill: =Color.Transparent
+                        FillPortions: =0
+                        Height: =36
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutGridColumnMinWidth: =0
+                        LayoutGridColumns: =6
+                        LayoutGridRowMinHeight: =0
+                        LayoutGridRows: =6
+                        LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                        LayoutMaxHeight: =0
+                        LayoutMaxWidth: =0
+                        LayoutMinHeight: =36
+                        LayoutMinWidth: =250
+                        LayoutMode: =LayoutMode.Auto
+                        ZIndex: =1
+
+                        conAdmSLAListTitleGrp As groupContainer.horizontalAutoLayoutContainer:
+                            DropShadow: =DropShadow.None
+                            Fill: =Color.Transparent
+                            Height: =34
+                            LayoutAlignItems: =LayoutAlignItems.Stretch
+                            LayoutDirection: =LayoutDirection.Vertical
+                            LayoutGap: =fxTheme.Space.Xxxs
+                            LayoutGridColumnMinWidth: =0
+                            LayoutGridColumns: =6
+                            LayoutGridRowMinHeight: =0
+                            LayoutGridRows: =6
+                            LayoutJustifyContent: =LayoutJustifyContent.Center
+                            LayoutMaxHeight: =0
+                            LayoutMaxWidth: =0
+                            LayoutMinHeight: =34
+                            LayoutMinWidth: =250
+                            LayoutMode: =LayoutMode.Auto
+                            ZIndex: =1
+
+                            lblAdmSLAListHead As modernText:
+                                BorderStyle: =""
+                                Color: =fxPalette.TextPrimary
+                                Font: =fxTheme.Font.Family
+                                FontWeight: =fxTheme.Weight.Bold
+                                Height: =18
+                                LayoutMaxHeight: =0
+                                LayoutMaxWidth: =0
+                                PaddingBottom: =0
+                                PaddingLeft: =0
+                                PaddingRight: =0
+                                PaddingTop: =0
+                                Size: =fxTheme.Size.Title
+                                Text: ="Danh mục Định mức SLA (Service Level Agreement)"
+                                ZIndex: =1
+
+                            lblAdmSLAListSub As modernText:
+                                BorderStyle: =""
+                                Color: =fxPalette.TextSecondary
+                                Font: =fxTheme.Font.Family
+                                FontWeight: =fxTheme.Weight.Normal
+                                Height: =15
+                                LayoutMaxHeight: =0
+                                LayoutMaxWidth: =0
+                                PaddingBottom: =0
+                                PaddingLeft: =0
+                                PaddingRight: =0
+                                PaddingTop: =0
+                                Size: =fxTheme.Size.Caption
+                                Text: ="Quy định thời gian phản hồi (Assign), giải quyết (Resolve) và tầng hỗ trợ"
+                                ZIndex: =2
+
+                        bdgAdmSLACount As modernBadge:
+                            AccessibleLabel: ="Số mức SLA"
+                            BorderColor: =fxPalette.BadgeNeutralBorder
+                            BorderStyle: =""
+                            BorderThickness: =fxTheme.Border.Thin
+                            Color: =fxPalette.BadgeNeutralFg
+                            Content: =Text(CountRows(colSLAMatrix)) & " Mức độ ưu tiên"
+                            Fill: =fxPalette.BadgeNeutralBg
+                            Font: =fxTheme.Font.Family
+                            FontWeight: =fxTheme.Weight.Semibold
+                            Height: =20
+                            Intent: =BadgeIntent.Neutral
+                            LayoutMaxHeight: =0
+                            LayoutMaxWidth: =0
+                            Size: =fxTheme.Size.Caption
+                            Width: =108
+                            ZIndex: =2
 
                     galAdmSLA As gallery.galleryVertical:
                         '#CopilotOverlayLabel': ="Filtered"
@@ -311,13 +392,13 @@ scrAdmin As screen:
                         Layout: =Layout.Vertical
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
-                        LayoutMinHeight: =180
+                        LayoutMinHeight: =144
                         LayoutMinWidth: =320
                         LoadingSpinner: =LoadingSpinner.Data
                         TabIndex: =0
                         TemplateFill: =Color.Transparent
                         TemplatePadding: =fxTheme.Space.Xxs
-                        TemplateSize: =74
+                        TemplateSize: =62
                         ZIndex: =2
 
                         conAdmSLARow As groupContainer.horizontalAutoLayoutContainer:
@@ -362,7 +443,7 @@ scrAdmin As screen:
                                         "Low", fxPalette.BadgeNeutralFg,
                                         fxPalette.BadgeInfoFg
                                     )
-                                Content: =ThisItem.Severity
+                                Content: ="● " & ThisItem.Severity & Switch(ThisItem.Severity, "Critical", " (P1)", "High", " (P2)", "Medium", " (P3)", " (P4)")
                                 Fill: |-
                                     =Switch(
                                         ThisItem.Severity,
@@ -385,13 +466,13 @@ scrAdmin As screen:
                                 LayoutMaxHeight: =0
                                 LayoutMaxWidth: =0
                                 Size: =fxTheme.Size.Caption
-                                Width: =88
+                                Width: =92
                                 ZIndex: =1
 
                             conAdmSLAInfo As groupContainer.horizontalAutoLayoutContainer:
                                 DropShadow: =DropShadow.None
                                 Fill: =Color.Transparent
-                                Height: =50
+                                Height: =40
                                 LayoutAlignItems: =LayoutAlignItems.Stretch
                                 LayoutDirection: =LayoutDirection.Vertical
                                 LayoutGap: =fxTheme.Space.Xxxs
@@ -402,8 +483,8 @@ scrAdmin As screen:
                                 LayoutJustifyContent: =LayoutJustifyContent.Center
                                 LayoutMaxHeight: =0
                                 LayoutMaxWidth: =0
-                                LayoutMinHeight: =50
-                                LayoutMinWidth: =180
+                                LayoutMinHeight: =40
+                                LayoutMinWidth: =144
                                 LayoutMode: =LayoutMode.Auto
                                 ZIndex: =2
 
@@ -412,7 +493,7 @@ scrAdmin As screen:
                                     Color: =fxPalette.TextPrimary
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Semibold
-                                    Height: =24
+                                    Height: =19
                                     LayoutMaxHeight: =0
                                     LayoutMaxWidth: =0
                                     PaddingBottom: =0
@@ -421,7 +502,7 @@ scrAdmin As screen:
                                     PaddingTop: =0
                                     Size: =fxTheme.Size.Body
                                     Text: |-
-                                        ="Assign: " & Text(ThisItem.AssignmentMins) & " phút  •  Resolve: " & Text(ThisItem.ResolutionMins) & " phút (" & Text(Round(ThisItem.ResolutionMins / 60, 1)) & "h)  •  Escalate: " & ThisItem.EscalationTier
+                                        ="Assign: " & Text(ThisItem.AssignmentMins) & " phút  •  Resolve: " & Text(ThisItem.ResolutionMins) & " phút  •  Escalate: " & ThisItem.EscalationTier
                                     ZIndex: =1
 
                                 lblAdmSLADesc As modernText:
@@ -429,7 +510,7 @@ scrAdmin As screen:
                                     Color: =fxPalette.TextSecondary
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Normal
-                                    Height: =22
+                                    Height: =18
                                     LayoutMaxHeight: =0
                                     LayoutMaxWidth: =0
                                     PaddingBottom: =0
@@ -447,7 +528,8 @@ scrAdmin As screen:
                                 BorderColor: =If(ThisItem.Id = locSelectedSLA.Id, fxPalette.Primary, fxPalette.BorderStrong)
                                 BorderStyle: =""
                                 BorderThickness: =fxTheme.Border.Thin
-                                Color: =If(ThisItem.Id = locSelectedSLA.Id, Color.White, fxPalette.TextPrimary)
+                                Color: |-
+                                    =If(ThisItem.Id = locSelectedSLA.Id, ColorValue("#FFFFFF"), fxPalette.TextPrimary)
                                 Font: =fxTheme.Font.Family
                                 FontWeight: =fxTheme.Weight.Semibold
                                 Height: =fxTheme.Comp.Control.HeightSm
@@ -459,9 +541,9 @@ scrAdmin As screen:
                                 RadiusBottomRight: =fxTheme.Radius.Md
                                 RadiusTopLeft: =fxTheme.Radius.Md
                                 RadiusTopRight: =fxTheme.Radius.Md
-                                Size: =fxTheme.Size.Body
+                                Size: =fxTheme.Size.Caption
                                 Text: =If(ThisItem.Id = locSelectedSLA.Id, "✓ Đang chọn", "Chọn")
-                                Width: =104
+                                Width: =82
                                 ZIndex: =3
 
                 conAdmSLAEditCard As groupContainer.horizontalAutoLayoutContainer:
@@ -479,7 +561,7 @@ scrAdmin As screen:
                     LayoutMaxHeight: =0
                     LayoutMaxWidth: =0
                     LayoutMinHeight: =0
-                    LayoutMinWidth: =280
+                    LayoutMinWidth: =224
                     LayoutMode: =LayoutMode.Auto
                     PaddingBottom: =fxTheme.Space.Lg
                     PaddingLeft: =fxTheme.Space.Lg
@@ -491,29 +573,103 @@ scrAdmin As screen:
                     RadiusTopRight: =fxTheme.Radius.Card
                     ZIndex: =2
 
-                    lblAdmSLAEditHead As modernText:
-                        BorderStyle: =""
-                        Color: =fxPalette.TextPrimary
-                        Font: =fxTheme.Font.Family
-                        FontWeight: =fxTheme.Weight.Bold
+                    conAdmSLAEditHdr As groupContainer.horizontalAutoLayoutContainer:
+                        DropShadow: =DropShadow.None
+                        Fill: =Color.Transparent
+                        FillPortions: =0
                         Height: =22
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutGap: =fxTheme.Space.Xs
+                        LayoutGridColumnMinWidth: =0
+                        LayoutGridColumns: =6
+                        LayoutGridRowMinHeight: =0
+                        LayoutGridRows: =6
+                        LayoutMaxHeight: =0
+                        LayoutMaxWidth: =0
+                        LayoutMinHeight: =22
+                        LayoutMinWidth: =250
+                        LayoutMode: =LayoutMode.Auto
+                        ZIndex: =1
+
+                        lblAdmSLAEditHead As modernText:
+                            BorderStyle: =""
+                            Color: =fxPalette.TextPrimary
+                            Font: =fxTheme.Font.Family
+                            FontWeight: =fxTheme.Weight.Bold
+                            Height: =18
+                            LayoutMaxHeight: =0
+                            LayoutMaxWidth: =0
+                            PaddingBottom: =0
+                            PaddingLeft: =0
+                            PaddingRight: =0
+                            PaddingTop: =0
+                            Size: =fxTheme.Size.Title
+                            Text: |-
+                                ="Edit SLA Target:"
+                            Width: =104
+                            ZIndex: =1
+
+                        bdgAdmSLAEditSev As modernBadge:
+                            AccessibleLabel: ="Mức SLA đang sửa"
+                            BorderColor: |-
+                                =Switch(
+                                    Coalesce(locSelectedSLA.Severity, "Critical"),
+                                    "Critical", fxPalette.BadgeCriticalBorder,
+                                    "High", fxPalette.BadgeCautionBorder,
+                                    "Low", fxPalette.BadgeNeutralBorder,
+                                    fxPalette.BadgeInfoBorder
+                                )
+                            BorderStyle: =""
+                            BorderThickness: =fxTheme.Border.Thin
+                            Color: |-
+                                =Switch(
+                                    Coalesce(locSelectedSLA.Severity, "Critical"),
+                                    "Critical", fxPalette.BadgeCriticalFg,
+                                    "High", fxPalette.BadgeCautionFg,
+                                    "Low", fxPalette.BadgeNeutralFg,
+                                    fxPalette.BadgeInfoFg
+                                )
+                            Content: =Coalesce(locSelectedSLA.Severity, "Critical")
+                            Fill: |-
+                                =Switch(
+                                    Coalesce(locSelectedSLA.Severity, "Critical"),
+                                    "Critical", fxPalette.BadgeCriticalBg,
+                                    "High", fxPalette.BadgeCautionBg,
+                                    "Low", fxPalette.BadgeNeutralBg,
+                                    fxPalette.BadgeInfoBg
+                                )
+                            Font: =fxTheme.Font.Family
+                            FontWeight: =fxTheme.Weight.Semibold
+                            Height: =19
+                            Intent: =BadgeIntent.Informative
+                            LayoutMaxHeight: =0
+                            LayoutMaxWidth: =0
+                            Size: =fxTheme.Size.Caption
+                            Width: =70
+                            ZIndex: =2
+
+                    lblAdmSLAEditSub As modernText:
+                        BorderStyle: =""
+                        Color: =fxPalette.TextSecondary
+                        Font: =fxTheme.Font.Family
+                        FontWeight: =fxTheme.Weight.Normal
+                        Height: =16
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
                         PaddingLeft: =0
                         PaddingRight: =0
                         PaddingTop: =0
-                        Size: =fxTheme.Size.Title
-                        Text: |-
-                            ="Edit SLA Target: " & Coalesce(locSelectedSLA.Severity, "Critical")
-                        ZIndex: =1
+                        Size: =fxTheme.Size.Caption
+                        Text: ="Hiệu chỉnh ngưỡng cam kết thời gian cho mức sự cố đang chọn."
+                        ZIndex: =2
 
                     lblAdmSLAAssignLbl As modernText:
                         BorderStyle: =""
                         Color: =fxPalette.TextLabel
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Semibold
-                        Height: =22
+                        Height: =18
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -555,7 +711,7 @@ scrAdmin As screen:
                         Color: =fxPalette.TextLabel
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Semibold
-                        Height: =22
+                        Height: =18
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -597,7 +753,7 @@ scrAdmin As screen:
                         Color: =fxPalette.TextLabel
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Semibold
-                        Height: =22
+                        Height: =18
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -636,6 +792,50 @@ scrAdmin As screen:
                         ValidationState: =ValidationState.None
                         ZIndex: =8
 
+                    conAdmSLANote As groupContainer.horizontalAutoLayoutContainer:
+                        BorderColor: =fxPalette.BorderSoft
+                        BorderThickness: =fxTheme.Border.Thin
+                        DropShadow: =DropShadow.None
+                        Fill: =fxPalette.SurfaceSubtle
+                        FillPortions: =0
+                        Height: =44
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGridColumnMinWidth: =0
+                        LayoutGridColumns: =6
+                        LayoutGridRowMinHeight: =0
+                        LayoutGridRows: =6
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                        LayoutMaxHeight: =0
+                        LayoutMaxWidth: =0
+                        LayoutMinHeight: =44
+                        LayoutMinWidth: =250
+                        LayoutMode: =LayoutMode.Auto
+                        PaddingBottom: =fxTheme.Space.Xs
+                        PaddingLeft: =fxTheme.Space.Sm
+                        PaddingRight: =fxTheme.Space.Sm
+                        PaddingTop: =fxTheme.Space.Xs
+                        RadiusBottomLeft: =fxTheme.Radius.Md
+                        RadiusBottomRight: =fxTheme.Radius.Md
+                        RadiusTopLeft: =fxTheme.Radius.Md
+                        RadiusTopRight: =fxTheme.Radius.Md
+                        ZIndex: =9
+
+                        lblAdmSLANoteTxt As modernText:
+                            BorderStyle: =""
+                            Color: =fxPalette.TextSecondary
+                            Font: =fxTheme.Font.Family
+                            FontWeight: =fxTheme.Weight.Normal
+                            LayoutMaxHeight: =0
+                            LayoutMaxWidth: =0
+                            PaddingBottom: =0
+                            PaddingLeft: =0
+                            PaddingRight: =0
+                            PaddingTop: =0
+                            Size: =fxTheme.Size.Caption
+                            Text: ="ⓘ Tự động cảnh báo khi đạt 80% thời lượng SLA và leo thang khi quá hạn."
+                            ZIndex: =1
+
                     btnAdmSLASave As modernButton:
                         AccessibleLabel: ="Lưu cấu hình SLA"
                         BasePaletteColor: =fxPalette.Primary
@@ -667,8 +867,8 @@ scrAdmin As screen:
                         RadiusTopLeft: =fxTheme.Radius.Md
                         RadiusTopRight: =fxTheme.Radius.Md
                         Size: =fxTheme.Size.Body
-                        Text: ="Lưu định mức SLA"
-                        ZIndex: =9
+                        Text: ="✓ Lưu định mức SLA"
+                        ZIndex: =10
 
             conAssignmentRules As groupContainer.horizontalAutoLayoutContainer:
                 DropShadow: =DropShadow.None
@@ -701,7 +901,7 @@ scrAdmin As screen:
                     LayoutMaxHeight: =0
                     LayoutMaxWidth: =0
                     LayoutMinHeight: =0
-                    LayoutMinWidth: =360
+                    LayoutMinWidth: =288
                     LayoutMode: =LayoutMode.Auto
                     RadiusBottomLeft: =fxTheme.Radius.Card
                     RadiusBottomRight: =fxTheme.Radius.Card
@@ -720,14 +920,14 @@ scrAdmin As screen:
                         Layout: =Layout.Vertical
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
-                        LayoutMinHeight: =180
+                        LayoutMinHeight: =144
                         LayoutMinWidth: =320
                         LoadingSpinner: =LoadingSpinner.Data
                         TabIndex: =0
                         TemplateFill: =Color.Transparent
                         TemplatePadding: =fxTheme.Space.Xxs
-                        TemplateSize: =68
-                        ZIndex: =2
+                        TemplateSize: =54
+                        ZIndex: =1
 
                         conAdmRuleRow As groupContainer.horizontalAutoLayoutContainer:
                             BorderColor: =If(ThisItem.RuleId = varSelectedAssignment.RuleId, fxPalette.Primary, fxPalette.BorderSoft)
@@ -754,7 +954,7 @@ scrAdmin As screen:
                             conAdmRuleInfo As groupContainer.horizontalAutoLayoutContainer:
                                 DropShadow: =DropShadow.None
                                 Fill: =Color.Transparent
-                                Height: =44
+                                Height: =35
                                 LayoutAlignItems: =LayoutAlignItems.Stretch
                                 LayoutDirection: =LayoutDirection.Vertical
                                 LayoutGap: =fxTheme.Space.Xxxs
@@ -765,8 +965,8 @@ scrAdmin As screen:
                                 LayoutJustifyContent: =LayoutJustifyContent.Center
                                 LayoutMaxHeight: =0
                                 LayoutMaxWidth: =0
-                                LayoutMinHeight: =44
-                                LayoutMinWidth: =200
+                                LayoutMinHeight: =35
+                                LayoutMinWidth: =160
                                 LayoutMode: =LayoutMode.Auto
                                 ZIndex: =1
 
@@ -775,7 +975,7 @@ scrAdmin As screen:
                                     Color: =fxPalette.TextPrimary
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Semibold
-                                    Height: =24
+                                    Height: =19
                                     LayoutMaxHeight: =0
                                     LayoutMaxWidth: =0
                                     PaddingBottom: =0
@@ -791,7 +991,7 @@ scrAdmin As screen:
                                     Color: =fxPalette.TextSecondary
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Normal
-                                    Height: =20
+                                    Height: =16
                                     LayoutMaxHeight: =0
                                     LayoutMaxWidth: =0
                                     PaddingBottom: =0
@@ -823,7 +1023,7 @@ scrAdmin As screen:
                                 RadiusTopRight: =fxTheme.Radius.Md
                                 Size: =fxTheme.Size.Body
                                 Text: ="Sửa"
-                                Width: =72
+                                Width: =58
                                 ZIndex: =2
 
                 conAdmRuleEditCard As groupContainer.horizontalAutoLayoutContainer:
@@ -841,7 +1041,7 @@ scrAdmin As screen:
                     LayoutMaxHeight: =0
                     LayoutMaxWidth: =0
                     LayoutMinHeight: =0
-                    LayoutMinWidth: =280
+                    LayoutMinWidth: =224
                     LayoutMode: =LayoutMode.Auto
                     PaddingBottom: =fxTheme.Space.Lg
                     PaddingLeft: =fxTheme.Space.Lg
@@ -858,7 +1058,7 @@ scrAdmin As screen:
                         Color: =fxPalette.TextPrimary
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Bold
-                        Height: =22
+                        Height: =18
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -875,7 +1075,7 @@ scrAdmin As screen:
                         Color: =fxPalette.TextLabel
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Semibold
-                        Height: =22
+                        Height: =18
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -917,7 +1117,7 @@ scrAdmin As screen:
                         Color: =fxPalette.TextLabel
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Semibold
-                        Height: =22
+                        Height: =18
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -1018,7 +1218,7 @@ scrAdmin As screen:
                     LayoutMaxHeight: =0
                     LayoutMaxWidth: =0
                     LayoutMinHeight: =0
-                    LayoutMinWidth: =360
+                    LayoutMinWidth: =288
                     LayoutMode: =LayoutMode.Auto
                     RadiusBottomLeft: =fxTheme.Radius.Card
                     RadiusBottomRight: =fxTheme.Radius.Card
@@ -1037,14 +1237,14 @@ scrAdmin As screen:
                         Layout: =Layout.Vertical
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
-                        LayoutMinHeight: =180
+                        LayoutMinHeight: =144
                         LayoutMinWidth: =320
                         LoadingSpinner: =LoadingSpinner.Data
                         TabIndex: =0
                         TemplateFill: =Color.Transparent
                         TemplatePadding: =fxTheme.Space.Xxs
-                        TemplateSize: =60
-                        ZIndex: =2
+                        TemplateSize: =48
+                        ZIndex: =1
 
                         conAdmCatRow As groupContainer.horizontalAutoLayoutContainer:
                             BorderColor: =fxPalette.BorderSoft
@@ -1083,7 +1283,7 @@ scrAdmin As screen:
                                 LayoutMaxHeight: =0
                                 LayoutMaxWidth: =0
                                 Size: =fxTheme.Size.Caption
-                                Width: =68
+                                Width: =54
                                 ZIndex: =1
 
                             lblAdmCatName As modernText:
@@ -1092,10 +1292,10 @@ scrAdmin As screen:
                                 FillPortions: =1
                                 Font: =fxTheme.Font.Family
                                 FontWeight: =fxTheme.Weight.Semibold
-                                Height: =24
+                                Height: =19
                                 LayoutMaxHeight: =0
                                 LayoutMaxWidth: =0
-                                LayoutMinWidth: =140
+                                LayoutMinWidth: =112
                                 PaddingBottom: =0
                                 PaddingLeft: =0
                                 PaddingRight: =0
@@ -1119,7 +1319,7 @@ scrAdmin As screen:
                                 LayoutMaxHeight: =0
                                 LayoutMaxWidth: =0
                                 Size: =fxTheme.Size.Caption
-                                Width: =110
+                                Width: =88
                                 ZIndex: =3
 
                 conAdmCatAddCard As groupContainer.horizontalAutoLayoutContainer:
@@ -1137,7 +1337,7 @@ scrAdmin As screen:
                     LayoutMaxHeight: =0
                     LayoutMaxWidth: =0
                     LayoutMinHeight: =0
-                    LayoutMinWidth: =280
+                    LayoutMinWidth: =224
                     LayoutMode: =LayoutMode.Auto
                     PaddingBottom: =fxTheme.Space.Lg
                     PaddingLeft: =fxTheme.Space.Lg
@@ -1154,7 +1354,7 @@ scrAdmin As screen:
                         Color: =fxPalette.TextPrimary
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Bold
-                        Height: =22
+                        Height: =18
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -1162,7 +1362,7 @@ scrAdmin As screen:
                         PaddingRight: =0
                         PaddingTop: =0
                         Size: =fxTheme.Size.Title
-                        Text: ="Thêm Danh mục mới (colCategories)"
+                        Text: ="Thêm Danh mục mới"
                         ZIndex: =1
 
                     lblAdmCatCodeLbl As modernText:
@@ -1170,7 +1370,7 @@ scrAdmin As screen:
                         Color: =fxPalette.TextLabel
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Semibold
-                        Height: =22
+                        Height: =18
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -1212,7 +1412,7 @@ scrAdmin As screen:
                         Color: =fxPalette.TextLabel
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Semibold
-                        Height: =22
+                        Height: =18
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -1254,7 +1454,7 @@ scrAdmin As screen:
                         Color: =fxPalette.TextLabel
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Semibold
-                        Height: =22
+                        Height: =18
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -1356,7 +1556,7 @@ scrAdmin As screen:
                     LayoutMaxHeight: =0
                     LayoutMaxWidth: =0
                     LayoutMinHeight: =0
-                    LayoutMinWidth: =360
+                    LayoutMinWidth: =288
                     LayoutMode: =LayoutMode.Auto
                     RadiusBottomLeft: =fxTheme.Radius.Card
                     RadiusBottomRight: =fxTheme.Radius.Card
@@ -1375,14 +1575,14 @@ scrAdmin As screen:
                         Layout: =Layout.Vertical
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
-                        LayoutMinHeight: =180
+                        LayoutMinHeight: =144
                         LayoutMinWidth: =320
                         LoadingSpinner: =LoadingSpinner.Data
                         TabIndex: =0
                         TemplateFill: =Color.Transparent
                         TemplatePadding: =fxTheme.Space.Xxs
-                        TemplateSize: =64
-                        ZIndex: =2
+                        TemplateSize: =51
+                        ZIndex: =1
 
                         conAdmCfgRow As groupContainer.horizontalAutoLayoutContainer:
                             BorderColor: =fxPalette.BorderSoft
@@ -1409,7 +1609,7 @@ scrAdmin As screen:
                             conAdmCfgInfo As groupContainer.horizontalAutoLayoutContainer:
                                 DropShadow: =DropShadow.None
                                 Fill: =Color.Transparent
-                                Height: =44
+                                Height: =35
                                 LayoutAlignItems: =LayoutAlignItems.Stretch
                                 LayoutDirection: =LayoutDirection.Vertical
                                 LayoutGap: =fxTheme.Space.Xxxs
@@ -1420,8 +1620,8 @@ scrAdmin As screen:
                                 LayoutJustifyContent: =LayoutJustifyContent.Center
                                 LayoutMaxHeight: =0
                                 LayoutMaxWidth: =0
-                                LayoutMinHeight: =44
-                                LayoutMinWidth: =200
+                                LayoutMinHeight: =35
+                                LayoutMinWidth: =160
                                 LayoutMode: =LayoutMode.Auto
                                 ZIndex: =1
 
@@ -1430,7 +1630,7 @@ scrAdmin As screen:
                                     Color: =fxPalette.TextPrimary
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Semibold
-                                    Height: =24
+                                    Height: =19
                                     LayoutMaxHeight: =0
                                     LayoutMaxWidth: =0
                                     PaddingBottom: =0
@@ -1446,7 +1646,7 @@ scrAdmin As screen:
                                     Color: =fxPalette.TextSecondary
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Normal
-                                    Height: =20
+                                    Height: =16
                                     LayoutMaxHeight: =0
                                     LayoutMaxWidth: =0
                                     PaddingBottom: =0
@@ -1472,7 +1672,7 @@ scrAdmin As screen:
                                 LayoutMaxHeight: =0
                                 LayoutMaxWidth: =0
                                 Size: =fxTheme.Size.Caption
-                                Width: =135
+                                Width: =108
                                 ZIndex: =2
 
                 conAdmThemeCard As groupContainer.horizontalAutoLayoutContainer:
@@ -1490,7 +1690,7 @@ scrAdmin As screen:
                     LayoutMaxHeight: =0
                     LayoutMaxWidth: =0
                     LayoutMinHeight: =0
-                    LayoutMinWidth: =280
+                    LayoutMinWidth: =224
                     LayoutMode: =LayoutMode.Auto
                     LayoutOverflowY: =LayoutOverflow.Scroll
                     PaddingBottom: =fxTheme.Space.Lg
@@ -1508,7 +1708,7 @@ scrAdmin As screen:
                         Color: =fxPalette.TextPrimary
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Bold
-                        Height: =22
+                        Height: =18
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -1524,7 +1724,7 @@ scrAdmin As screen:
                         Color: =fxPalette.TextLabel
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Semibold
-                        Height: =22
+                        Height: =18
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -1568,7 +1768,7 @@ scrAdmin As screen:
                         Color: =fxPalette.TextLabel
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Semibold
-                        Height: =22
+                        Height: =18
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -1612,7 +1812,7 @@ scrAdmin As screen:
                         Color: =fxPalette.TextLabel
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Semibold
-                        Height: =22
+                        Height: =18
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -1627,7 +1827,7 @@ scrAdmin As screen:
                         DropShadow: =DropShadow.None
                         Fill: =Color.Transparent
                         FillPortions: =0
-                        Height: =36
+                        Height: =29
                         LayoutAlignItems: =LayoutAlignItems.Center
                         LayoutGap: =fxTheme.Space.Xs
                         LayoutGridColumnMinWidth: =0
@@ -1636,15 +1836,15 @@ scrAdmin As screen:
                         LayoutGridRows: =6
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
-                        LayoutMinHeight: =36
+                        LayoutMinHeight: =29
                         LayoutMinWidth: =250
                         LayoutMode: =LayoutMode.Auto
                         ZIndex: =7
 
                         btnAdmClrIndigo As modernButton:
-                            AccessibleLabel: ="Màu Indigo"
+                            AccessibleLabel: ="Màu Cobalt"
                             BasePaletteColor: |-
-                                =ColorValue("#5E6AD2")
+                                =ColorValue("#2563EB")
                             BorderStyle: =""
                             FillPortions: =1
                             Font: =fxTheme.Font.Family
@@ -1653,13 +1853,13 @@ scrAdmin As screen:
                             LayoutMaxHeight: =0
                             LayoutMaxWidth: =0
                             OnSelect: |-
-                                =Set(gblOverridePrimaryHex, "#5E6AD2")
+                                =Set(gblOverridePrimaryHex, "#2563EB")
                             RadiusBottomLeft: =fxTheme.Radius.Md
                             RadiusBottomRight: =fxTheme.Radius.Md
                             RadiusTopLeft: =fxTheme.Radius.Md
                             RadiusTopRight: =fxTheme.Radius.Md
                             Size: =fxTheme.Size.Body
-                            Text: ="Indigo"
+                            Text: ="Cobalt"
                             ZIndex: =1
 
                         btnAdmClrBlue As modernButton:
@@ -1709,7 +1909,7 @@ scrAdmin As screen:
                         Color: =fxPalette.TextSecondary
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Normal
-                        Height: =44
+                        Height: =35
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -1754,7 +1954,7 @@ scrAdmin As screen:
                     LayoutMaxHeight: =0
                     LayoutMaxWidth: =0
                     LayoutMinHeight: =0
-                    LayoutMinWidth: =420
+                    LayoutMinWidth: =336
                     LayoutMode: =LayoutMode.Auto
                     LayoutOverflowY: =LayoutOverflow.Scroll
                     PaddingBottom: =fxTheme.Space.Lg
@@ -1772,7 +1972,7 @@ scrAdmin As screen:
                         Color: =fxPalette.TextPrimary
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Bold
-                        Height: =24
+                        Height: =19
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -1788,7 +1988,7 @@ scrAdmin As screen:
                         Color: =fxPalette.TextSecondary
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Normal
-                        Height: =34
+                        Height: =27
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -1803,7 +2003,7 @@ scrAdmin As screen:
                         DropShadow: =DropShadow.None
                         Fill: =Color.Transparent
                         FillPortions: =0
-                        Height: =62
+                        Height: =50
                         LayoutAlignItems: =LayoutAlignItems.Stretch
                         LayoutGap: =fxTheme.Space.Sm
                         LayoutGridColumnMinWidth: =0
@@ -1812,7 +2012,7 @@ scrAdmin As screen:
                         LayoutGridRows: =6
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
-                        LayoutMinHeight: =62
+                        LayoutMinHeight: =50
                         LayoutMinWidth: =250
                         LayoutMode: =LayoutMode.Auto
                         ZIndex: =3
@@ -1829,8 +2029,8 @@ scrAdmin As screen:
                             LayoutGridRows: =6
                             LayoutMaxHeight: =0
                             LayoutMaxWidth: =0
-                            LayoutMinHeight: =58
-                            LayoutMinWidth: =140
+                            LayoutMinHeight: =46
+                            LayoutMinWidth: =112
                             LayoutMode: =LayoutMode.Auto
                             ZIndex: =1
 
@@ -1839,7 +2039,7 @@ scrAdmin As screen:
                                 Color: =fxPalette.TextLabel
                                 Font: =fxTheme.Font.Family
                                 FontWeight: =fxTheme.Weight.Semibold
-                                Height: =18
+                                Height: =14
                                 LayoutMaxHeight: =0
                                 LayoutMaxWidth: =0
                                 PaddingBottom: =0
@@ -1848,7 +2048,7 @@ scrAdmin As screen:
                                 PaddingTop: =0
                                 Size: =fxTheme.Size.Label
                                 Text: |-
-                                    ="Primary Hex (#5E6AD2)"
+                                    ="Primary Hex (#2563EB)"
                                 ZIndex: =1
 
                             txtAdmThmPrimary As modernTextInput:
@@ -1859,16 +2059,16 @@ scrAdmin As screen:
                                 BorderStyle: =""
                                 Color: =fxPalette.TextPrimary
                                 Default: |-
-                                    =Coalesce(locThemePrimaryHex, "#5E6AD2")
+                                    =Coalesce(locThemePrimaryHex, "#2563EB")
                                 Fill: =fxPalette.InputBg
                                 Font: =fxTheme.Font.Family
                                 FontWeight: =fxTheme.Weight.Normal
                                 Height: =fxTheme.Comp.Control.Height
                                 LayoutMaxHeight: =0
                                 LayoutMaxWidth: =0
-                                LayoutMinWidth: =120
+                                LayoutMinWidth: =96
                                 Placeholder: |-
-                                    ="#5E6AD2"
+                                    ="#2563EB"
                                 RadiusBottomLeft: =fxTheme.Radius.Md
                                 RadiusBottomRight: =fxTheme.Radius.Md
                                 RadiusTopLeft: =fxTheme.Radius.Md
@@ -1891,8 +2091,8 @@ scrAdmin As screen:
                             LayoutGridRows: =6
                             LayoutMaxHeight: =0
                             LayoutMaxWidth: =0
-                            LayoutMinHeight: =58
-                            LayoutMinWidth: =140
+                            LayoutMinHeight: =46
+                            LayoutMinWidth: =112
                             LayoutMode: =LayoutMode.Auto
                             ZIndex: =2
 
@@ -1901,7 +2101,7 @@ scrAdmin As screen:
                                 Color: =fxPalette.TextLabel
                                 Font: =fxTheme.Font.Family
                                 FontWeight: =fxTheme.Weight.Semibold
-                                Height: =18
+                                Height: =14
                                 LayoutMaxHeight: =0
                                 LayoutMaxWidth: =0
                                 PaddingBottom: =0
@@ -1928,7 +2128,7 @@ scrAdmin As screen:
                                 Height: =fxTheme.Comp.Control.Height
                                 LayoutMaxHeight: =0
                                 LayoutMaxWidth: =0
-                                LayoutMinWidth: =120
+                                LayoutMinWidth: =96
                                 Placeholder: |-
                                     ="#F5B82E"
                                 RadiusBottomLeft: =fxTheme.Radius.Md
@@ -1946,7 +2146,7 @@ scrAdmin As screen:
                         Color: =fxPalette.TextLabel
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Semibold
-                        Height: =20
+                        Height: =16
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -1968,10 +2168,10 @@ scrAdmin As screen:
                         Fill: =fxPalette.InputBg
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Normal
-                        Height: =180
+                        Height: =144
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
-                        LayoutMinHeight: =180
+                        LayoutMinHeight: =144
                         Placeholder: ="Enter text"
                         RadiusBottomLeft: =fxTheme.Radius.Md
                         RadiusBottomRight: =fxTheme.Radius.Md
@@ -1988,7 +2188,7 @@ scrAdmin As screen:
                         DropShadow: =DropShadow.None
                         Fill: =Color.Transparent
                         FillPortions: =0
-                        Height: =40
+                        Height: =32
                         LayoutAlignItems: =LayoutAlignItems.Center
                         LayoutGap: =fxTheme.Space.Xs
                         LayoutGridColumnMinWidth: =0
@@ -1997,7 +2197,6 @@ scrAdmin As screen:
                         LayoutGridRows: =6
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
-                        LayoutMinHeight: =40
                         LayoutMinWidth: =250
                         LayoutMode: =LayoutMode.Auto
                         ZIndex: =6
@@ -2026,7 +2225,7 @@ scrAdmin As screen:
                             RadiusTopRight: =fxTheme.Radius.Md
                             Size: =fxTheme.Size.Body
                             Text: ="Áp dụng xem thử"
-                            Width: =150
+                            Width: =120
                             ZIndex: =1
 
                         btnAdmThmReset As modernButton:
@@ -2045,7 +2244,7 @@ scrAdmin As screen:
                             OnSelect: |-
                                 =UpdateContext({
                                     locThemeJson: fxThemeDefaultJson,
-                                    locThemePrimaryHex: "#5E6AD2",
+                                    locThemePrimaryHex: "#2563EB",
                                     locThemeAccentHex: "#F5B82E"
                                 });
                                 Set(gblOverridePrimaryHex, "");
@@ -2057,7 +2256,7 @@ scrAdmin As screen:
                             RadiusTopRight: =fxTheme.Radius.Md
                             Size: =fxTheme.Size.Body
                             Text: ="Khôi phục mặc định"
-                            Width: =165
+                            Width: =132
                             ZIndex: =2
 
                         btnAdmThmSaveSP As modernButton:
@@ -2081,7 +2280,7 @@ scrAdmin As screen:
                             Size: =fxTheme.Size.Body
                             Text: ="Lưu SharePoint (Chờ kết nối)"
                             Tooltip: ="Tạo SharePoint List 'App Theme' và thêm vào Data Sources (qua ithd_env_app_theme) để bật nút Lưu trực tiếp."
-                            Width: =215
+                            Width: =172
                             ZIndex: =3
 
                 conAdmThmPreview As groupContainer.horizontalAutoLayoutContainer:
@@ -2100,7 +2299,7 @@ scrAdmin As screen:
                     LayoutMaxHeight: =0
                     LayoutMaxWidth: =0
                     LayoutMinHeight: =0
-                    LayoutMinWidth: =280
+                    LayoutMinWidth: =224
                     LayoutMode: =LayoutMode.Auto
                     LayoutOverflowY: =LayoutOverflow.Scroll
                     PaddingBottom: =fxTheme.Space.Lg
@@ -2118,7 +2317,7 @@ scrAdmin As screen:
                         Color: =fxPalette.TextPrimary
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Bold
-                        Height: =24
+                        Height: =19
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -2134,7 +2333,7 @@ scrAdmin As screen:
                         Color: =fxPalette.TextSecondary
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Normal
-                        Height: =92
+                        Height: =74
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -2152,7 +2351,7 @@ scrAdmin As screen:
                         DropShadow: =DropShadow.None
                         Fill: =fxPalette.SurfaceSubtle
                         FillPortions: =0
-                        Height: =152
+                        Height: =122
                         LayoutAlignItems: =LayoutAlignItems.Stretch
                         LayoutDirection: =LayoutDirection.Vertical
                         LayoutGap: =fxTheme.Space.Xs
@@ -2162,7 +2361,7 @@ scrAdmin As screen:
                         LayoutGridRows: =6
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
-                        LayoutMinHeight: =152
+                        LayoutMinHeight: =122
                         LayoutMinWidth: =250
                         LayoutMode: =LayoutMode.Auto
                         PaddingBottom: =fxTheme.Space.Md
@@ -2180,7 +2379,7 @@ scrAdmin As screen:
                             Color: =fxPalette.TextPrimary
                             Font: =fxTheme.Font.Family
                             FontWeight: =fxTheme.Weight.Bold
-                            Height: =22
+                            Height: =18
                             LayoutMaxHeight: =0
                             LayoutMaxWidth: =0
                             PaddingBottom: =0
@@ -2196,7 +2395,7 @@ scrAdmin As screen:
                             Color: =fxPalette.TextBody
                             Font: =fxTheme.Font.Family
                             FontWeight: =fxTheme.Weight.Normal
-                            Height: =36
+                            Height: =29
                             LayoutMaxHeight: =0
                             LayoutMaxWidth: =0
                             PaddingBottom: =0
@@ -2211,7 +2410,7 @@ scrAdmin As screen:
                             DropShadow: =DropShadow.None
                             Fill: =Color.Transparent
                             FillPortions: =0
-                            Height: =40
+                            Height: =32
                             LayoutAlignItems: =LayoutAlignItems.Center
                             LayoutGap: =fxTheme.Space.Xs
                             LayoutGridColumnMinWidth: =0
@@ -2220,7 +2419,6 @@ scrAdmin As screen:
                             LayoutGridRows: =6
                             LayoutMaxHeight: =0
                             LayoutMaxWidth: =0
-                            LayoutMinHeight: =40
                             LayoutMinWidth: =250
                             LayoutMode: =LayoutMode.Auto
                             ZIndex: =3
@@ -2240,7 +2438,7 @@ scrAdmin As screen:
                                 RadiusTopRight: =fxTheme.Radius.Md
                                 Size: =fxTheme.Size.Body
                                 Text: ="Primary CTA"
-                                Width: =125
+                                Width: =100
                                 ZIndex: =1
 
                             bdgAdmThmPrevTag As modernBadge:
@@ -2258,7 +2456,7 @@ scrAdmin As screen:
                                 LayoutMaxHeight: =0
                                 LayoutMaxWidth: =0
                                 Size: =fxTheme.Size.Caption
-                                Width: =120
+                                Width: =96
                                 ZIndex: =2
 
                     lblAdmThmSPNote As modernText:
@@ -2266,7 +2464,7 @@ scrAdmin As screen:
                         Color: =fxPalette.TextSecondary
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Normal
-                        Height: =54
+                        Height: =43
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0

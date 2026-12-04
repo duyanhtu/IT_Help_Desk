@@ -1,3 +1,11 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
 Screens:
   scrTicketDetail:
     Properties:
@@ -117,14 +125,14 @@ Screens:
                               Font: =fxTheme.Font.Family
                               FontWeight: =fxTheme.Weight.Semibold
                               Height: =fxTheme.Comp.Control.Height
+                              Icon: ="ArrowLeft"
                               OnSelect: =Navigate(scrTicketList, ScreenTransition.None)
                               RadiusBottomLeft: =fxTheme.Radius.Md
                               RadiusBottomRight: =fxTheme.Radius.Md
                               RadiusTopLeft: =fxTheme.Radius.Md
                               RadiusTopRight: =fxTheme.Radius.Md
                               Size: =fxTheme.Size.Body
-                              Text: ="← Danh sách"
-                              Width: =96
+                              Text: ="Danh sách"
                         - conDetTitleWrap:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -178,8 +186,7 @@ Screens:
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           Size: =fxTheme.Size.Caption
-                                          Text: |-
-                                            ="•  " & Upper(Coalesce(varSelectedTicket.Category, "GENERAL"))
+                                          Text: ="•  " & Upper(Coalesce(varSelectedTicket.Category, "GENERAL"))
                                           Width: =240
                               - lblDetTicketTitle:
                                   Control: ModernText@1.0.0
@@ -482,7 +489,6 @@ Screens:
                                         Properties:
                                           DropShadow: =DropShadow.None
                                           Fill: =Color.Transparent
-                                          FillPortions: =1
                                           Height: =24
                                           LayoutAlignItems: =LayoutAlignItems.Center
                                           LayoutDirection: =LayoutDirection.Horizontal
@@ -553,7 +559,7 @@ Screens:
                                     Size: =fxTheme.Size.Caption
                                     Text: ="REQUESTER • DEPARTMENT • LOCATION"
                               - txtDetOvMeta:
-                                  Control: ModernTextInput@1.1.2
+                                  Control: ModernTextInput@1.1.3
                                   Properties:
                                     AccessibleLabel: ="Thông tin người gửi"
                                     BasePaletteColor: =fxPalette.Primary
@@ -584,7 +590,7 @@ Screens:
                                     Size: =fxTheme.Size.Caption
                                     Text: ="SUBJECT (TITLE)"
                               - txtDetOvTitle:
-                                  Control: ModernTextInput@1.1.2
+                                  Control: ModernTextInput@1.1.3
                                   Properties:
                                     AccessibleLabel: ="Tiêu đề Ticket"
                                     Appearance: =Appearance.Outline
@@ -616,7 +622,7 @@ Screens:
                                     Size: =fxTheme.Size.Caption
                                     Text: ="DESCRIPTION"
                               - txtDetOvDesc:
-                                  Control: ModernTextInput@1.1.2
+                                  Control: ModernTextInput@1.1.3
                                   Properties:
                                     AccessibleLabel: ="Mô tả sự cố"
                                     Appearance: =Appearance.Outline
@@ -857,7 +863,7 @@ Screens:
                                     Size: =fxTheme.Size.Caption
                                     Text: ="CURRENT RESOLUTION / WORK NOTES"
                               - txtDetOvResView:
-                                  Control: ModernTextInput@1.1.2
+                                  Control: ModernTextInput@1.1.3
                                   Properties:
                                     AccessibleLabel: ="Kết quả xử lý hiện tại"
                                     BasePaletteColor: =fxPalette.Primary
@@ -1316,7 +1322,7 @@ Screens:
                                     Text: ="Assignment / Dispatch Note"
                                     Visible: =varUserRole in ["Tier1", "Tier2", "Manager"]
                               - txtDetAsgnNote:
-                                  Control: ModernTextInput@1.1.2
+                                  Control: ModernTextInput@1.1.3
                                   Properties:
                                     AccessibleLabel: ="Ghi chú phân công"
                                     Appearance: =Appearance.Outline
@@ -1910,7 +1916,7 @@ Screens:
                                     Size: =fxTheme.Size.Caption
                                     Text: ="RESOLUTION & COMMENT HISTORY"
                               - txtDetActHistory:
-                                  Control: ModernTextInput@1.1.2
+                                  Control: ModernTextInput@1.1.3
                                   Properties:
                                     AccessibleLabel: ="Nhật ký bình luận và khắc phục"
                                     BasePaletteColor: =fxPalette.Primary
@@ -2013,7 +2019,7 @@ Screens:
                                     Size: =fxTheme.Size.Label
                                     Text: ="New Comment / Resolution Note *"
                               - txtDetNewComment:
-                                  Control: ModernTextInput@1.1.2
+                                  Control: ModernTextInput@1.1.3
                                   Properties:
                                     AccessibleLabel: ="Nhập bình luận mới"
                                     Appearance: =Appearance.Outline

@@ -434,19 +434,19 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmHeader.conAdmTitleWrap.lblAdmCrumb.AccessibleLabel"
+                  "fullyQualifiedName": "scrHome.conHomMain.conHomHeader.conHomTitleWrap.lblHomCrumb.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmHeader.conAdmTitleWrap.lblAdmCrumb.AccessibleLabel",
+                  "fullyQualifiedName": "scrHome.conHomMain.conHomHeader.conHomTitleWrap.lblHomCrumb.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
-                "module": "scrAdmin",
-                "type": "scrAdmin.conAdmMain.conAdmHeader.conAdmTitleWrap.lblAdmCrumb"
+                "module": "scrHome",
+                "type": "scrHome.conHomMain.conHomHeader.conHomTitleWrap.lblHomCrumb"
               }
             }
           ],
@@ -464,19 +464,19 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmHeader.conAdmTitleWrap.lblAdmTitle.AccessibleLabel"
+                  "fullyQualifiedName": "scrHome.conHomMain.conHomHeader.conHomTitleWrap.lblHomTitle.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmHeader.conAdmTitleWrap.lblAdmTitle.AccessibleLabel",
+                  "fullyQualifiedName": "scrHome.conHomMain.conHomHeader.conHomTitleWrap.lblHomTitle.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
-                "module": "scrAdmin",
-                "type": "scrAdmin.conAdmMain.conAdmHeader.conAdmTitleWrap.lblAdmTitle"
+                "module": "scrHome",
+                "type": "scrHome.conHomMain.conHomHeader.conHomTitleWrap.lblHomTitle"
               }
             }
           ],
@@ -494,19 +494,19 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAListCard.galAdmSLA.conAdmSLARow.conAdmSLAInfo.lblAdmSLATimes.AccessibleLabel"
+                  "fullyQualifiedName": "scrHome.conHomMain.conHomHeader.conHomHdrRight.PersonaHomAvatar.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAListCard.galAdmSLA.conAdmSLARow.conAdmSLAInfo.lblAdmSLATimes.AccessibleLabel",
+                  "fullyQualifiedName": "scrHome.conHomMain.conHomHeader.conHomHdrRight.PersonaHomAvatar.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
-                "module": "scrAdmin",
-                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAListCard.galAdmSLA.conAdmSLARow.conAdmSLAInfo.lblAdmSLATimes"
+                "module": "scrHome",
+                "type": "scrHome.conHomMain.conHomHeader.conHomHdrRight.PersonaHomAvatar"
               }
             }
           ],
@@ -524,19 +524,19 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAListCard.galAdmSLA.conAdmSLARow.conAdmSLAInfo.lblAdmSLADesc.AccessibleLabel"
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI1.conHomKPI1Body.lblHomKPI1Title.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAListCard.galAdmSLA.conAdmSLARow.conAdmSLAInfo.lblAdmSLADesc.AccessibleLabel",
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI1.conHomKPI1Body.lblHomKPI1Title.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
-                "module": "scrAdmin",
-                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAListCard.galAdmSLA.conAdmSLARow.conAdmSLAInfo.lblAdmSLADesc"
+                "module": "scrHome",
+                "type": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI1.conHomKPI1Body.lblHomKPI1Title"
               }
             }
           ],
@@ -554,19 +554,19 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAEditCard.lblAdmSLAEditHead.AccessibleLabel"
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI1.conHomKPI1Body.lblHomKPI1Val.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAEditCard.lblAdmSLAEditHead.AccessibleLabel",
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI1.conHomKPI1Body.lblHomKPI1Val.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
-                "module": "scrAdmin",
-                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAEditCard.lblAdmSLAEditHead"
+                "module": "scrHome",
+                "type": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI1.conHomKPI1Body.lblHomKPI1Val"
               }
             }
           ],
@@ -584,19 +584,19 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAEditCard.lblAdmSLAAssignLbl.AccessibleLabel"
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI1.conHomKPI1Body.lblHomKPI1Sub.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAEditCard.lblAdmSLAAssignLbl.AccessibleLabel",
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI1.conHomKPI1Body.lblHomKPI1Sub.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
-                "module": "scrAdmin",
-                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAEditCard.lblAdmSLAAssignLbl"
+                "module": "scrHome",
+                "type": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI1.conHomKPI1Body.lblHomKPI1Sub"
               }
             }
           ],
@@ -614,19 +614,19 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAEditCard.lblAdmSLAResLbl.AccessibleLabel"
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI2.conHomKPI2Body.lblHomKPI2Title.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAEditCard.lblAdmSLAResLbl.AccessibleLabel",
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI2.conHomKPI2Body.lblHomKPI2Title.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
-                "module": "scrAdmin",
-                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAEditCard.lblAdmSLAResLbl"
+                "module": "scrHome",
+                "type": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI2.conHomKPI2Body.lblHomKPI2Title"
               }
             }
           ],
@@ -644,19 +644,19 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAEditCard.lblAdmSLAEscLbl.AccessibleLabel"
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI3.conHomKPI3Body.lblHomKPI3Title.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAEditCard.lblAdmSLAEscLbl.AccessibleLabel",
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI3.conHomKPI3Body.lblHomKPI3Title.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
-                "module": "scrAdmin",
-                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAEditCard.lblAdmSLAEscLbl"
+                "module": "scrHome",
+                "type": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI3.conHomKPI3Body.lblHomKPI3Title"
               }
             }
           ],
@@ -674,19 +674,19 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conAssignmentRules.conAdmRulesListCard.galAdmRules.conAdmRuleRow.conAdmRuleInfo.lblAdmRuleTitle.AccessibleLabel"
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI2.conHomKPI2Body.lblHomKPI2Sub.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conAssignmentRules.conAdmRulesListCard.galAdmRules.conAdmRuleRow.conAdmRuleInfo.lblAdmRuleTitle.AccessibleLabel",
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI2.conHomKPI2Body.lblHomKPI2Sub.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
-                "module": "scrAdmin",
-                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conAssignmentRules.conAdmRulesListCard.galAdmRules.conAdmRuleRow.conAdmRuleInfo.lblAdmRuleTitle"
+                "module": "scrHome",
+                "type": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI2.conHomKPI2Body.lblHomKPI2Sub"
               }
             }
           ],
@@ -704,19 +704,19 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conAssignmentRules.conAdmRulesListCard.galAdmRules.conAdmRuleRow.conAdmRuleInfo.lblAdmRuleSub.AccessibleLabel"
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI2.conHomKPI2Body.lblHomKPI2Val.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conAssignmentRules.conAdmRulesListCard.galAdmRules.conAdmRuleRow.conAdmRuleInfo.lblAdmRuleSub.AccessibleLabel",
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI2.conHomKPI2Body.lblHomKPI2Val.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
-                "module": "scrAdmin",
-                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conAssignmentRules.conAdmRulesListCard.galAdmRules.conAdmRuleRow.conAdmRuleInfo.lblAdmRuleSub"
+                "module": "scrHome",
+                "type": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI2.conHomKPI2Body.lblHomKPI2Val"
               }
             }
           ],
@@ -734,19 +734,19 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conAssignmentRules.conAdmRuleEditCard.lblAdmRuleEditHead.AccessibleLabel"
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI3.conHomKPI3Body.lblHomKPI3Val.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conAssignmentRules.conAdmRuleEditCard.lblAdmRuleEditHead.AccessibleLabel",
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI3.conHomKPI3Body.lblHomKPI3Val.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
-                "module": "scrAdmin",
-                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conAssignmentRules.conAdmRuleEditCard.lblAdmRuleEditHead"
+                "module": "scrHome",
+                "type": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI3.conHomKPI3Body.lblHomKPI3Val"
               }
             }
           ],
@@ -764,19 +764,19 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conAssignmentRules.conAdmRuleEditCard.lblAdmRuleGrpLbl.AccessibleLabel"
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI3.conHomKPI3Body.lblHomKPI3Sub.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conAssignmentRules.conAdmRuleEditCard.lblAdmRuleGrpLbl.AccessibleLabel",
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI3.conHomKPI3Body.lblHomKPI3Sub.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
-                "module": "scrAdmin",
-                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conAssignmentRules.conAdmRuleEditCard.lblAdmRuleGrpLbl"
+                "module": "scrHome",
+                "type": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI3.conHomKPI3Body.lblHomKPI3Sub"
               }
             }
           ],
@@ -794,19 +794,19 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conAssignmentRules.conAdmRuleEditCard.lblAdmRuleTierLbl.AccessibleLabel"
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI4.conHomKPI4Body.lblHomKPI4Title.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conAssignmentRules.conAdmRuleEditCard.lblAdmRuleTierLbl.AccessibleLabel",
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI4.conHomKPI4Body.lblHomKPI4Title.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
-                "module": "scrAdmin",
-                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conAssignmentRules.conAdmRuleEditCard.lblAdmRuleTierLbl"
+                "module": "scrHome",
+                "type": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI4.conHomKPI4Body.lblHomKPI4Title"
               }
             }
           ],
@@ -824,19 +824,19 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conCategories.conAdmCatListCard.galAdmCategories.conAdmCatRow.lblAdmCatName.AccessibleLabel"
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI4.conHomKPI4Body.lblHomKPI4Val.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conCategories.conAdmCatListCard.galAdmCategories.conAdmCatRow.lblAdmCatName.AccessibleLabel",
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI4.conHomKPI4Body.lblHomKPI4Val.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
-                "module": "scrAdmin",
-                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conCategories.conAdmCatListCard.galAdmCategories.conAdmCatRow.lblAdmCatName"
+                "module": "scrHome",
+                "type": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI4.conHomKPI4Body.lblHomKPI4Val"
               }
             }
           ],
@@ -854,19 +854,19 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conCategories.conAdmCatAddCard.lblAdmCatAddHead.AccessibleLabel"
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI4.conHomKPI4Body.lblHomKPI4Sub.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conCategories.conAdmCatAddCard.lblAdmCatAddHead.AccessibleLabel",
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI4.conHomKPI4Body.lblHomKPI4Sub.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
-                "module": "scrAdmin",
-                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conCategories.conAdmCatAddCard.lblAdmCatAddHead"
+                "module": "scrHome",
+                "type": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI4.conHomKPI4Body.lblHomKPI4Sub"
               }
             }
           ],
@@ -884,19 +884,19 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conCategories.conAdmCatAddCard.lblAdmCatCodeLbl.AccessibleLabel"
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomRecentCard.conHomRecentHdr.conHomRecentTitleGrp.lblHomRecentTitle.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conCategories.conAdmCatAddCard.lblAdmCatCodeLbl.AccessibleLabel",
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomRecentCard.conHomRecentHdr.conHomRecentTitleGrp.lblHomRecentTitle.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
-                "module": "scrAdmin",
-                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conCategories.conAdmCatAddCard.lblAdmCatCodeLbl"
+                "module": "scrHome",
+                "type": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomRecentCard.conHomRecentHdr.conHomRecentTitleGrp.lblHomRecentTitle"
               }
             }
           ],
@@ -914,19 +914,19 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conCategories.conAdmCatAddCard.lblAdmCatNameLbl.AccessibleLabel"
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomRecentCard.galHomRecent.conHomRecRow.conHomRecIdPill.lblHomRecId.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conCategories.conAdmCatAddCard.lblAdmCatNameLbl.AccessibleLabel",
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomRecentCard.galHomRecent.conHomRecRow.conHomRecIdPill.lblHomRecId.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
-                "module": "scrAdmin",
-                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conCategories.conAdmCatAddCard.lblAdmCatNameLbl"
+                "module": "scrHome",
+                "type": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomRecentCard.galHomRecent.conHomRecRow.conHomRecIdPill.lblHomRecId"
               }
             }
           ],
@@ -944,19 +944,19 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conCategories.conAdmCatAddCard.lblAdmCatSevLbl.AccessibleLabel"
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomRecentCard.galHomRecent.conHomRecRow.conHomRecMeta.lblHomRecTitle.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conCategories.conAdmCatAddCard.lblAdmCatSevLbl.AccessibleLabel",
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomRecentCard.galHomRecent.conHomRecRow.conHomRecMeta.lblHomRecTitle.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
-                "module": "scrAdmin",
-                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conCategories.conAdmCatAddCard.lblAdmCatSevLbl"
+                "module": "scrHome",
+                "type": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomRecentCard.galHomRecent.conHomRecRow.conHomRecMeta.lblHomRecTitle"
               }
             }
           ],
@@ -974,19 +974,19 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conConfiguration.conAdmCfgListCard.galAdmAppConfig.conAdmCfgRow.conAdmCfgInfo.lblAdmCfgKey.AccessibleLabel"
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomRecentCard.galHomRecent.conHomRecRow.conHomRecMeta.lblHomRecSub.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conConfiguration.conAdmCfgListCard.galAdmAppConfig.conAdmCfgRow.conAdmCfgInfo.lblAdmCfgKey.AccessibleLabel",
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomRecentCard.galHomRecent.conHomRecRow.conHomRecMeta.lblHomRecSub.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
-                "module": "scrAdmin",
-                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conConfiguration.conAdmCfgListCard.galAdmAppConfig.conAdmCfgRow.conAdmCfgInfo.lblAdmCfgKey"
+                "module": "scrHome",
+                "type": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomRecentCard.galHomRecent.conHomRecRow.conHomRecMeta.lblHomRecSub"
               }
             }
           ],
@@ -1004,19 +1004,19 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conConfiguration.conAdmCfgListCard.galAdmAppConfig.conAdmCfgRow.conAdmCfgInfo.lblAdmCfgDesc.AccessibleLabel"
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomRecentCard.conHomSLAFooter.lblHomSLAFootLbl.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conConfiguration.conAdmCfgListCard.galAdmAppConfig.conAdmCfgRow.conAdmCfgInfo.lblAdmCfgDesc.AccessibleLabel",
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomRecentCard.conHomSLAFooter.lblHomSLAFootLbl.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
-                "module": "scrAdmin",
-                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conConfiguration.conAdmCfgListCard.galAdmAppConfig.conAdmCfgRow.conAdmCfgInfo.lblAdmCfgDesc"
+                "module": "scrHome",
+                "type": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomRecentCard.conHomSLAFooter.lblHomSLAFootLbl"
               }
             }
           ],
@@ -1034,19 +1034,19 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conConfiguration.conAdmThemeCard.lblAdmThemeHead.AccessibleLabel"
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomRecentCard.conHomSLAFooter.lblHomSLAFootPct.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conConfiguration.conAdmThemeCard.lblAdmThemeHead.AccessibleLabel",
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomRecentCard.conHomSLAFooter.lblHomSLAFootPct.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
-                "module": "scrAdmin",
-                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conConfiguration.conAdmThemeCard.lblAdmThemeHead"
+                "module": "scrHome",
+                "type": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomRecentCard.conHomSLAFooter.lblHomSLAFootPct"
               }
             }
           ],
@@ -1064,19 +1064,19 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conConfiguration.conAdmThemeCard.lblAdmModeLbl.AccessibleLabel"
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomRightCol.conHomQuickCard.lblHomQuickHead.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conConfiguration.conAdmThemeCard.lblAdmModeLbl.AccessibleLabel",
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomRightCol.conHomQuickCard.lblHomQuickHead.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
-                "module": "scrAdmin",
-                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conConfiguration.conAdmThemeCard.lblAdmModeLbl"
+                "module": "scrHome",
+                "type": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomRightCol.conHomQuickCard.lblHomQuickHead"
               }
             }
           ],
@@ -1094,19 +1094,19 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conConfiguration.conAdmThemeCard.lblAdmRoleSimLbl.AccessibleLabel"
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomRightCol.conHomSLACard.conHomSLAHdr.lblHomSLAHead.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conConfiguration.conAdmThemeCard.lblAdmRoleSimLbl.AccessibleLabel",
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomRightCol.conHomSLACard.conHomSLAHdr.lblHomSLAHead.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
-                "module": "scrAdmin",
-                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conConfiguration.conAdmThemeCard.lblAdmRoleSimLbl"
+                "module": "scrHome",
+                "type": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomRightCol.conHomSLACard.conHomSLAHdr.lblHomSLAHead"
               }
             }
           ],
@@ -1124,19 +1124,19 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conConfiguration.conAdmThemeCard.lblAdmColorPresetLbl.AccessibleLabel"
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomRightCol.conHomSLACard.conHomSLAHdr.lblHomSLAVer.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conConfiguration.conAdmThemeCard.lblAdmColorPresetLbl.AccessibleLabel",
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomRightCol.conHomSLACard.conHomSLAHdr.lblHomSLAVer.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
-                "module": "scrAdmin",
-                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conConfiguration.conAdmThemeCard.lblAdmColorPresetLbl"
+                "module": "scrHome",
+                "type": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomRightCol.conHomSLACard.conHomSLAHdr.lblHomSLAVer"
               }
             }
           ],
@@ -1154,19 +1154,49 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conConfiguration.conAdmThemeCard.lblAdmSecurityNote.AccessibleLabel"
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomRightCol.conHomSLACard.galHomSLASummary.conHomSLARow.lblHomSLASev.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conConfiguration.conAdmThemeCard.lblAdmSecurityNote.AccessibleLabel",
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomRightCol.conHomSLACard.galHomSLASummary.conHomSLARow.lblHomSLASev.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
-                "module": "scrAdmin",
-                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conConfiguration.conAdmThemeCard.lblAdmSecurityNote"
+                "module": "scrHome",
+                "type": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomRightCol.conHomSLACard.galHomSLASummary.conHomSLARow.lblHomSLASev"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomRightCol.conHomSLACard.galHomSLASummary.conHomSLARow.lblHomSLATarget.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomRightCol.conHomSLACard.galHomSLASummary.conHomSLARow.lblHomSLATarget.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrHome",
+                "type": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomRightCol.conHomSLACard.galHomSLASummary.conHomSLARow.lblHomSLATarget"
               }
             }
           ],
@@ -1214,19 +1244,19 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrTicketList.conLstMain.conLstHeader.conLstTitleWrap.lblLstTitle.AccessibleLabel"
+                  "fullyQualifiedName": "scrTicketList.conLstMain.conLstHeader.conLstTitleWrap.conLstTitleRow.lblLstTitle.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrTicketList.conLstMain.conLstHeader.conLstTitleWrap.lblLstTitle.AccessibleLabel",
+                  "fullyQualifiedName": "scrTicketList.conLstMain.conLstHeader.conLstTitleWrap.conLstTitleRow.lblLstTitle.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
                 "module": "scrTicketList",
-                "type": "scrTicketList.conLstMain.conLstHeader.conLstTitleWrap.lblLstTitle"
+                "type": "scrTicketList.conLstMain.conLstHeader.conLstTitleWrap.conLstTitleRow.lblLstTitle"
               }
             }
           ],
@@ -1454,6 +1484,36 @@
             {
               "logicalLocations": [
                 {
+                  "fullyQualifiedName": "scrTicketList.conLstMain.conLstBody.conLstTableCard.galTickets.conLstRow.conLstRowIdPill.lblLstRowId.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrTicketList.conLstMain.conLstBody.conLstTableCard.galTickets.conLstRow.conLstRowIdPill.lblLstRowId.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrTicketList",
+                "type": "scrTicketList.conLstMain.conLstBody.conLstTableCard.galTickets.conLstRow.conLstRowIdPill.lblLstRowId"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
                   "fullyQualifiedName": "scrTicketList.conLstMain.conLstBody.conLstTableCard.galTickets.conLstRow.conLstRowInfo.lblLstRowTitle.AccessibleLabel"
                 }
               ],
@@ -1514,49 +1574,19 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrTicketList.conLstMain.conLstBody.conLstTableCard.galTickets.conLstRow.lblLstRowId.AccessibleLabel"
+                  "fullyQualifiedName": "scrTicketList.conLstMain.conLstBody.conLstTableCard.galTickets.conLstRow.conLstRowAsgnWrap.lblLstRowAssignee.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrTicketList.conLstMain.conLstBody.conLstTableCard.galTickets.conLstRow.lblLstRowId.AccessibleLabel",
+                  "fullyQualifiedName": "scrTicketList.conLstMain.conLstBody.conLstTableCard.galTickets.conLstRow.conLstRowAsgnWrap.lblLstRowAssignee.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
                 "module": "scrTicketList",
-                "type": "scrTicketList.conLstMain.conLstBody.conLstTableCard.galTickets.conLstRow.lblLstRowId"
-              }
-            }
-          ],
-          "message": {
-            "id": "issue"
-          },
-          "properties": {
-            "level": "Medium"
-          },
-          "ruleId": "acc-AccessibleLabelNeeded",
-          "ruleIndex": 1
-        },
-        {
-          "locations": [
-            {
-              "logicalLocations": [
-                {
-                  "fullyQualifiedName": "scrTicketList.conLstMain.conLstBody.conLstTableCard.galTickets.conLstRow.lblLstRowAssignee.AccessibleLabel"
-                }
-              ],
-              "physicalLocation": {
-                "address": {
-                  "fullyQualifiedName": "scrTicketList.conLstMain.conLstBody.conLstTableCard.galTickets.conLstRow.lblLstRowAssignee.AccessibleLabel",
-                  "relativeAddress": 0
-                }
-              },
-              "properties": {
-                "member": "AccessibleLabel",
-                "module": "scrTicketList",
-                "type": "scrTicketList.conLstMain.conLstBody.conLstTableCard.galTickets.conLstRow.lblLstRowAssignee"
+                "type": "scrTicketList.conLstMain.conLstBody.conLstTableCard.galTickets.conLstRow.conLstRowAsgnWrap.lblLstRowAssignee"
               }
             }
           ],
@@ -1664,19 +1694,19 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrHome.conHomMain.conHomHeader.conHomTitleWrap.lblHomCrumb.AccessibleLabel"
+                  "fullyQualifiedName": "scrTicketList.conLstMain.conLstBody.conLstTableCard.conLstTableFoot.lblLstFootCount.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrHome.conHomMain.conHomHeader.conHomTitleWrap.lblHomCrumb.AccessibleLabel",
+                  "fullyQualifiedName": "scrTicketList.conLstMain.conLstBody.conLstTableCard.conLstTableFoot.lblLstFootCount.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
-                "module": "scrHome",
-                "type": "scrHome.conHomMain.conHomHeader.conHomTitleWrap.lblHomCrumb"
+                "module": "scrTicketList",
+                "type": "scrTicketList.conLstMain.conLstBody.conLstTableCard.conLstTableFoot.lblLstFootCount"
               }
             }
           ],
@@ -1694,589 +1724,19 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrHome.conHomMain.conHomHeader.conHomTitleWrap.lblHomTitle.AccessibleLabel"
+                  "fullyQualifiedName": "scrTicketDetail.conDetMain.conTicketHeader.conDetHdrLeft.conDetTitleWrap.conDetMetaTop.lblDetTicketNum.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrHome.conHomMain.conHomHeader.conHomTitleWrap.lblHomTitle.AccessibleLabel",
-                  "relativeAddress": 0
-                }
-              },
-              "properties": {
-                "member": "AccessibleLabel",
-                "module": "scrHome",
-                "type": "scrHome.conHomMain.conHomHeader.conHomTitleWrap.lblHomTitle"
-              }
-            }
-          ],
-          "message": {
-            "id": "issue"
-          },
-          "properties": {
-            "level": "Medium"
-          },
-          "ruleId": "acc-AccessibleLabelNeeded",
-          "ruleIndex": 1
-        },
-        {
-          "locations": [
-            {
-              "logicalLocations": [
-                {
-                  "fullyQualifiedName": "scrHome.conHomMain.conHomHeader.conHomHdrRight.PersonaHomAvatar.AccessibleLabel"
-                }
-              ],
-              "physicalLocation": {
-                "address": {
-                  "fullyQualifiedName": "scrHome.conHomMain.conHomHeader.conHomHdrRight.PersonaHomAvatar.AccessibleLabel",
-                  "relativeAddress": 0
-                }
-              },
-              "properties": {
-                "member": "AccessibleLabel",
-                "module": "scrHome",
-                "type": "scrHome.conHomMain.conHomHeader.conHomHdrRight.PersonaHomAvatar"
-              }
-            }
-          ],
-          "message": {
-            "id": "issue"
-          },
-          "properties": {
-            "level": "Medium"
-          },
-          "ruleId": "acc-AccessibleLabelNeeded",
-          "ruleIndex": 1
-        },
-        {
-          "locations": [
-            {
-              "logicalLocations": [
-                {
-                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI1.conHomKPI1Body.lblHomKPI1Title.AccessibleLabel"
-                }
-              ],
-              "physicalLocation": {
-                "address": {
-                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI1.conHomKPI1Body.lblHomKPI1Title.AccessibleLabel",
-                  "relativeAddress": 0
-                }
-              },
-              "properties": {
-                "member": "AccessibleLabel",
-                "module": "scrHome",
-                "type": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI1.conHomKPI1Body.lblHomKPI1Title"
-              }
-            }
-          ],
-          "message": {
-            "id": "issue"
-          },
-          "properties": {
-            "level": "Medium"
-          },
-          "ruleId": "acc-AccessibleLabelNeeded",
-          "ruleIndex": 1
-        },
-        {
-          "locations": [
-            {
-              "logicalLocations": [
-                {
-                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI1.conHomKPI1Body.lblHomKPI1Val.AccessibleLabel"
-                }
-              ],
-              "physicalLocation": {
-                "address": {
-                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI1.conHomKPI1Body.lblHomKPI1Val.AccessibleLabel",
-                  "relativeAddress": 0
-                }
-              },
-              "properties": {
-                "member": "AccessibleLabel",
-                "module": "scrHome",
-                "type": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI1.conHomKPI1Body.lblHomKPI1Val"
-              }
-            }
-          ],
-          "message": {
-            "id": "issue"
-          },
-          "properties": {
-            "level": "Medium"
-          },
-          "ruleId": "acc-AccessibleLabelNeeded",
-          "ruleIndex": 1
-        },
-        {
-          "locations": [
-            {
-              "logicalLocations": [
-                {
-                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI2.conHomKPI2Body.lblHomKPI2Title.AccessibleLabel"
-                }
-              ],
-              "physicalLocation": {
-                "address": {
-                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI2.conHomKPI2Body.lblHomKPI2Title.AccessibleLabel",
-                  "relativeAddress": 0
-                }
-              },
-              "properties": {
-                "member": "AccessibleLabel",
-                "module": "scrHome",
-                "type": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI2.conHomKPI2Body.lblHomKPI2Title"
-              }
-            }
-          ],
-          "message": {
-            "id": "issue"
-          },
-          "properties": {
-            "level": "Medium"
-          },
-          "ruleId": "acc-AccessibleLabelNeeded",
-          "ruleIndex": 1
-        },
-        {
-          "locations": [
-            {
-              "logicalLocations": [
-                {
-                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI2.conHomKPI2Body.lblHomKPI2Val.AccessibleLabel"
-                }
-              ],
-              "physicalLocation": {
-                "address": {
-                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI2.conHomKPI2Body.lblHomKPI2Val.AccessibleLabel",
-                  "relativeAddress": 0
-                }
-              },
-              "properties": {
-                "member": "AccessibleLabel",
-                "module": "scrHome",
-                "type": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI2.conHomKPI2Body.lblHomKPI2Val"
-              }
-            }
-          ],
-          "message": {
-            "id": "issue"
-          },
-          "properties": {
-            "level": "Medium"
-          },
-          "ruleId": "acc-AccessibleLabelNeeded",
-          "ruleIndex": 1
-        },
-        {
-          "locations": [
-            {
-              "logicalLocations": [
-                {
-                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI3.conHomKPI3Body.lblHomKPI3Title.AccessibleLabel"
-                }
-              ],
-              "physicalLocation": {
-                "address": {
-                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI3.conHomKPI3Body.lblHomKPI3Title.AccessibleLabel",
-                  "relativeAddress": 0
-                }
-              },
-              "properties": {
-                "member": "AccessibleLabel",
-                "module": "scrHome",
-                "type": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI3.conHomKPI3Body.lblHomKPI3Title"
-              }
-            }
-          ],
-          "message": {
-            "id": "issue"
-          },
-          "properties": {
-            "level": "Medium"
-          },
-          "ruleId": "acc-AccessibleLabelNeeded",
-          "ruleIndex": 1
-        },
-        {
-          "locations": [
-            {
-              "logicalLocations": [
-                {
-                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI3.conHomKPI3Body.lblHomKPI3Val.AccessibleLabel"
-                }
-              ],
-              "physicalLocation": {
-                "address": {
-                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI3.conHomKPI3Body.lblHomKPI3Val.AccessibleLabel",
-                  "relativeAddress": 0
-                }
-              },
-              "properties": {
-                "member": "AccessibleLabel",
-                "module": "scrHome",
-                "type": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI3.conHomKPI3Body.lblHomKPI3Val"
-              }
-            }
-          ],
-          "message": {
-            "id": "issue"
-          },
-          "properties": {
-            "level": "Medium"
-          },
-          "ruleId": "acc-AccessibleLabelNeeded",
-          "ruleIndex": 1
-        },
-        {
-          "locations": [
-            {
-              "logicalLocations": [
-                {
-                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI4.conHomKPI4Body.lblHomKPI4Title.AccessibleLabel"
-                }
-              ],
-              "physicalLocation": {
-                "address": {
-                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI4.conHomKPI4Body.lblHomKPI4Title.AccessibleLabel",
-                  "relativeAddress": 0
-                }
-              },
-              "properties": {
-                "member": "AccessibleLabel",
-                "module": "scrHome",
-                "type": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI4.conHomKPI4Body.lblHomKPI4Title"
-              }
-            }
-          ],
-          "message": {
-            "id": "issue"
-          },
-          "properties": {
-            "level": "Medium"
-          },
-          "ruleId": "acc-AccessibleLabelNeeded",
-          "ruleIndex": 1
-        },
-        {
-          "locations": [
-            {
-              "logicalLocations": [
-                {
-                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI4.conHomKPI4Body.lblHomKPI4Val.AccessibleLabel"
-                }
-              ],
-              "physicalLocation": {
-                "address": {
-                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI4.conHomKPI4Body.lblHomKPI4Val.AccessibleLabel",
-                  "relativeAddress": 0
-                }
-              },
-              "properties": {
-                "member": "AccessibleLabel",
-                "module": "scrHome",
-                "type": "scrHome.conHomMain.conDashboard.conHomKPIRow.conHomKPI4.conHomKPI4Body.lblHomKPI4Val"
-              }
-            }
-          ],
-          "message": {
-            "id": "issue"
-          },
-          "properties": {
-            "level": "Medium"
-          },
-          "ruleId": "acc-AccessibleLabelNeeded",
-          "ruleIndex": 1
-        },
-        {
-          "locations": [
-            {
-              "logicalLocations": [
-                {
-                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomRecentCard.galHomRecent.conHomRecRow.conHomRecMeta.lblHomRecTitle.AccessibleLabel"
-                }
-              ],
-              "physicalLocation": {
-                "address": {
-                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomRecentCard.galHomRecent.conHomRecRow.conHomRecMeta.lblHomRecTitle.AccessibleLabel",
-                  "relativeAddress": 0
-                }
-              },
-              "properties": {
-                "member": "AccessibleLabel",
-                "module": "scrHome",
-                "type": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomRecentCard.galHomRecent.conHomRecRow.conHomRecMeta.lblHomRecTitle"
-              }
-            }
-          ],
-          "message": {
-            "id": "issue"
-          },
-          "properties": {
-            "level": "Medium"
-          },
-          "ruleId": "acc-AccessibleLabelNeeded",
-          "ruleIndex": 1
-        },
-        {
-          "locations": [
-            {
-              "logicalLocations": [
-                {
-                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomRecentCard.galHomRecent.conHomRecRow.conHomRecMeta.lblHomRecSub.AccessibleLabel"
-                }
-              ],
-              "physicalLocation": {
-                "address": {
-                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomRecentCard.galHomRecent.conHomRecRow.conHomRecMeta.lblHomRecSub.AccessibleLabel",
-                  "relativeAddress": 0
-                }
-              },
-              "properties": {
-                "member": "AccessibleLabel",
-                "module": "scrHome",
-                "type": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomRecentCard.galHomRecent.conHomRecRow.conHomRecMeta.lblHomRecSub"
-              }
-            }
-          ],
-          "message": {
-            "id": "issue"
-          },
-          "properties": {
-            "level": "Medium"
-          },
-          "ruleId": "acc-AccessibleLabelNeeded",
-          "ruleIndex": 1
-        },
-        {
-          "locations": [
-            {
-              "logicalLocations": [
-                {
-                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomRecentCard.galHomRecent.conHomRecRow.lblHomRecId.AccessibleLabel"
-                }
-              ],
-              "physicalLocation": {
-                "address": {
-                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomRecentCard.galHomRecent.conHomRecRow.lblHomRecId.AccessibleLabel",
-                  "relativeAddress": 0
-                }
-              },
-              "properties": {
-                "member": "AccessibleLabel",
-                "module": "scrHome",
-                "type": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomRecentCard.galHomRecent.conHomRecRow.lblHomRecId"
-              }
-            }
-          ],
-          "message": {
-            "id": "issue"
-          },
-          "properties": {
-            "level": "Medium"
-          },
-          "ruleId": "acc-AccessibleLabelNeeded",
-          "ruleIndex": 1
-        },
-        {
-          "locations": [
-            {
-              "logicalLocations": [
-                {
-                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomQuickCard.lblHomQuickHead.AccessibleLabel"
-                }
-              ],
-              "physicalLocation": {
-                "address": {
-                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomQuickCard.lblHomQuickHead.AccessibleLabel",
-                  "relativeAddress": 0
-                }
-              },
-              "properties": {
-                "member": "AccessibleLabel",
-                "module": "scrHome",
-                "type": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomQuickCard.lblHomQuickHead"
-              }
-            }
-          ],
-          "message": {
-            "id": "issue"
-          },
-          "properties": {
-            "level": "Medium"
-          },
-          "ruleId": "acc-AccessibleLabelNeeded",
-          "ruleIndex": 1
-        },
-        {
-          "locations": [
-            {
-              "logicalLocations": [
-                {
-                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomQuickCard.lblHomSLAHead.AccessibleLabel"
-                }
-              ],
-              "physicalLocation": {
-                "address": {
-                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomQuickCard.lblHomSLAHead.AccessibleLabel",
-                  "relativeAddress": 0
-                }
-              },
-              "properties": {
-                "member": "AccessibleLabel",
-                "module": "scrHome",
-                "type": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomQuickCard.lblHomSLAHead"
-              }
-            }
-          ],
-          "message": {
-            "id": "issue"
-          },
-          "properties": {
-            "level": "Medium"
-          },
-          "ruleId": "acc-AccessibleLabelNeeded",
-          "ruleIndex": 1
-        },
-        {
-          "locations": [
-            {
-              "logicalLocations": [
-                {
-                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomQuickCard.galHomSLASummary.conHomSLARow.lblHomSLASev.AccessibleLabel"
-                }
-              ],
-              "physicalLocation": {
-                "address": {
-                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomQuickCard.galHomSLASummary.conHomSLARow.lblHomSLASev.AccessibleLabel",
-                  "relativeAddress": 0
-                }
-              },
-              "properties": {
-                "member": "AccessibleLabel",
-                "module": "scrHome",
-                "type": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomQuickCard.galHomSLASummary.conHomSLARow.lblHomSLASev"
-              }
-            }
-          ],
-          "message": {
-            "id": "issue"
-          },
-          "properties": {
-            "level": "Medium"
-          },
-          "ruleId": "acc-AccessibleLabelNeeded",
-          "ruleIndex": 1
-        },
-        {
-          "locations": [
-            {
-              "logicalLocations": [
-                {
-                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomQuickCard.galHomSLASummary.conHomSLARow.lblHomSLATarget.AccessibleLabel"
-                }
-              ],
-              "physicalLocation": {
-                "address": {
-                  "fullyQualifiedName": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomQuickCard.galHomSLASummary.conHomSLARow.lblHomSLATarget.AccessibleLabel",
-                  "relativeAddress": 0
-                }
-              },
-              "properties": {
-                "member": "AccessibleLabel",
-                "module": "scrHome",
-                "type": "scrHome.conHomMain.conDashboard.conHomSplitRow.conHomQuickCard.galHomSLASummary.conHomSLARow.lblHomSLATarget"
-              }
-            }
-          ],
-          "message": {
-            "id": "issue"
-          },
-          "properties": {
-            "level": "Medium"
-          },
-          "ruleId": "acc-AccessibleLabelNeeded",
-          "ruleIndex": 1
-        },
-        {
-          "locations": [
-            {
-              "logicalLocations": [
-                {
-                  "fullyQualifiedName": "scrTicketDetail.conDetConfirmOverlay.conDetConfirmBox.lblDetDlgTitle.AccessibleLabel"
-                }
-              ],
-              "physicalLocation": {
-                "address": {
-                  "fullyQualifiedName": "scrTicketDetail.conDetConfirmOverlay.conDetConfirmBox.lblDetDlgTitle.AccessibleLabel",
+                  "fullyQualifiedName": "scrTicketDetail.conDetMain.conTicketHeader.conDetHdrLeft.conDetTitleWrap.conDetMetaTop.lblDetTicketNum.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
                 "module": "scrTicketDetail",
-                "type": "scrTicketDetail.conDetConfirmOverlay.conDetConfirmBox.lblDetDlgTitle"
-              }
-            }
-          ],
-          "message": {
-            "id": "issue"
-          },
-          "properties": {
-            "level": "Medium"
-          },
-          "ruleId": "acc-AccessibleLabelNeeded",
-          "ruleIndex": 1
-        },
-        {
-          "locations": [
-            {
-              "logicalLocations": [
-                {
-                  "fullyQualifiedName": "scrTicketDetail.conDetConfirmOverlay.conDetConfirmBox.lblDetDlgBody.AccessibleLabel"
-                }
-              ],
-              "physicalLocation": {
-                "address": {
-                  "fullyQualifiedName": "scrTicketDetail.conDetConfirmOverlay.conDetConfirmBox.lblDetDlgBody.AccessibleLabel",
-                  "relativeAddress": 0
-                }
-              },
-              "properties": {
-                "member": "AccessibleLabel",
-                "module": "scrTicketDetail",
-                "type": "scrTicketDetail.conDetConfirmOverlay.conDetConfirmBox.lblDetDlgBody"
-              }
-            }
-          ],
-          "message": {
-            "id": "issue"
-          },
-          "properties": {
-            "level": "Medium"
-          },
-          "ruleId": "acc-AccessibleLabelNeeded",
-          "ruleIndex": 1
-        },
-        {
-          "locations": [
-            {
-              "logicalLocations": [
-                {
-                  "fullyQualifiedName": "scrTicketDetail.conDetMain.conTicketHeader.conDetHdrLeft.conDetTitleWrap.lblDetTicketNum.AccessibleLabel"
-                }
-              ],
-              "physicalLocation": {
-                "address": {
-                  "fullyQualifiedName": "scrTicketDetail.conDetMain.conTicketHeader.conDetHdrLeft.conDetTitleWrap.lblDetTicketNum.AccessibleLabel",
-                  "relativeAddress": 0
-                }
-              },
-              "properties": {
-                "member": "AccessibleLabel",
-                "module": "scrTicketDetail",
-                "type": "scrTicketDetail.conDetMain.conTicketHeader.conDetHdrLeft.conDetTitleWrap.lblDetTicketNum"
+                "type": "scrTicketDetail.conDetMain.conTicketHeader.conDetHdrLeft.conDetTitleWrap.conDetMetaTop.lblDetTicketNum"
               }
             }
           ],
@@ -2337,6 +1797,276 @@
                 "member": "AccessibleLabel",
                 "module": "scrTicketDetail",
                 "type": "scrTicketDetail.conDetMain.conDetTabWrap.lblDetRoleHint"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvLeft.conDetOvLeftHdr.conDetOvHeadGrp.lblDetOvHead.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvLeft.conDetOvLeftHdr.conDetOvHeadGrp.lblDetOvHead.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrTicketDetail",
+                "type": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvLeft.conDetOvLeftHdr.conDetOvHeadGrp.lblDetOvHead"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvLeft.lblDetOvReqLbl.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvLeft.lblDetOvReqLbl.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrTicketDetail",
+                "type": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvLeft.lblDetOvReqLbl"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvLeft.lblDetOvTitleLbl.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvLeft.lblDetOvTitleLbl.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrTicketDetail",
+                "type": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvLeft.lblDetOvTitleLbl"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvLeft.lblDetOvDescLbl.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvLeft.lblDetOvDescLbl.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrTicketDetail",
+                "type": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvLeft.lblDetOvDescLbl"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvLeft.conDetOvFooter.lblDetOvCreated.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvLeft.conDetOvFooter.lblDetOvCreated.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrTicketDetail",
+                "type": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvLeft.conDetOvFooter.lblDetOvCreated"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvRight.conDetAIBox.conDetAIHdr.lblDetAIHead.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvRight.conDetAIBox.conDetAIHdr.lblDetAIHead.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrTicketDetail",
+                "type": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvRight.conDetAIBox.conDetAIHdr.lblDetAIHead"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvRight.conDetAIBox.lblDetAIBody.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvRight.conDetAIBox.lblDetAIBody.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrTicketDetail",
+                "type": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvRight.conDetAIBox.lblDetAIBody"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvRight.lblDetResHead.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvRight.lblDetResHead.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrTicketDetail",
+                "type": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvRight.lblDetResHead"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvRight.lblDetWorkflowActs.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvRight.lblDetWorkflowActs.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrTicketDetail",
+                "type": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvRight.lblDetWorkflowActs"
               }
             }
           ],
@@ -3194,19 +2924,19 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvLeft.conDetOvLeftHdr.lblDetOvHead.AccessibleLabel"
+                  "fullyQualifiedName": "scrTicketDetail.conDetConfirmOverlay.conDetConfirmBox.lblDetDlgTitle.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvLeft.conDetOvLeftHdr.lblDetOvHead.AccessibleLabel",
+                  "fullyQualifiedName": "scrTicketDetail.conDetConfirmOverlay.conDetConfirmBox.lblDetDlgTitle.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
                 "module": "scrTicketDetail",
-                "type": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvLeft.conDetOvLeftHdr.lblDetOvHead"
+                "type": "scrTicketDetail.conDetConfirmOverlay.conDetConfirmBox.lblDetDlgTitle"
               }
             }
           ],
@@ -3224,169 +2954,19 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvLeft.lblDetOvReqLbl.AccessibleLabel"
+                  "fullyQualifiedName": "scrTicketDetail.conDetConfirmOverlay.conDetConfirmBox.lblDetDlgBody.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvLeft.lblDetOvReqLbl.AccessibleLabel",
+                  "fullyQualifiedName": "scrTicketDetail.conDetConfirmOverlay.conDetConfirmBox.lblDetDlgBody.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
                 "module": "scrTicketDetail",
-                "type": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvLeft.lblDetOvReqLbl"
-              }
-            }
-          ],
-          "message": {
-            "id": "issue"
-          },
-          "properties": {
-            "level": "Medium"
-          },
-          "ruleId": "acc-AccessibleLabelNeeded",
-          "ruleIndex": 1
-        },
-        {
-          "locations": [
-            {
-              "logicalLocations": [
-                {
-                  "fullyQualifiedName": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvLeft.lblDetOvTitleLbl.AccessibleLabel"
-                }
-              ],
-              "physicalLocation": {
-                "address": {
-                  "fullyQualifiedName": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvLeft.lblDetOvTitleLbl.AccessibleLabel",
-                  "relativeAddress": 0
-                }
-              },
-              "properties": {
-                "member": "AccessibleLabel",
-                "module": "scrTicketDetail",
-                "type": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvLeft.lblDetOvTitleLbl"
-              }
-            }
-          ],
-          "message": {
-            "id": "issue"
-          },
-          "properties": {
-            "level": "Medium"
-          },
-          "ruleId": "acc-AccessibleLabelNeeded",
-          "ruleIndex": 1
-        },
-        {
-          "locations": [
-            {
-              "logicalLocations": [
-                {
-                  "fullyQualifiedName": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvLeft.lblDetOvDescLbl.AccessibleLabel"
-                }
-              ],
-              "physicalLocation": {
-                "address": {
-                  "fullyQualifiedName": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvLeft.lblDetOvDescLbl.AccessibleLabel",
-                  "relativeAddress": 0
-                }
-              },
-              "properties": {
-                "member": "AccessibleLabel",
-                "module": "scrTicketDetail",
-                "type": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvLeft.lblDetOvDescLbl"
-              }
-            }
-          ],
-          "message": {
-            "id": "issue"
-          },
-          "properties": {
-            "level": "Medium"
-          },
-          "ruleId": "acc-AccessibleLabelNeeded",
-          "ruleIndex": 1
-        },
-        {
-          "locations": [
-            {
-              "logicalLocations": [
-                {
-                  "fullyQualifiedName": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvRight.conDetAIBox.lblDetAIBody.AccessibleLabel"
-                }
-              ],
-              "physicalLocation": {
-                "address": {
-                  "fullyQualifiedName": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvRight.conDetAIBox.lblDetAIBody.AccessibleLabel",
-                  "relativeAddress": 0
-                }
-              },
-              "properties": {
-                "member": "AccessibleLabel",
-                "module": "scrTicketDetail",
-                "type": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvRight.conDetAIBox.lblDetAIBody"
-              }
-            }
-          ],
-          "message": {
-            "id": "issue"
-          },
-          "properties": {
-            "level": "Medium"
-          },
-          "ruleId": "acc-AccessibleLabelNeeded",
-          "ruleIndex": 1
-        },
-        {
-          "locations": [
-            {
-              "logicalLocations": [
-                {
-                  "fullyQualifiedName": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvRight.lblDetResHead.AccessibleLabel"
-                }
-              ],
-              "physicalLocation": {
-                "address": {
-                  "fullyQualifiedName": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvRight.lblDetResHead.AccessibleLabel",
-                  "relativeAddress": 0
-                }
-              },
-              "properties": {
-                "member": "AccessibleLabel",
-                "module": "scrTicketDetail",
-                "type": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvRight.lblDetResHead"
-              }
-            }
-          ],
-          "message": {
-            "id": "issue"
-          },
-          "properties": {
-            "level": "Medium"
-          },
-          "ruleId": "acc-AccessibleLabelNeeded",
-          "ruleIndex": 1
-        },
-        {
-          "locations": [
-            {
-              "logicalLocations": [
-                {
-                  "fullyQualifiedName": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvRight.lblDetWorkflowActs.AccessibleLabel"
-                }
-              ],
-              "physicalLocation": {
-                "address": {
-                  "fullyQualifiedName": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvRight.lblDetWorkflowActs.AccessibleLabel",
-                  "relativeAddress": 0
-                }
-              },
-              "properties": {
-                "member": "AccessibleLabel",
-                "module": "scrTicketDetail",
-                "type": "scrTicketDetail.conDetMain.conDetDynamicArea.conOverview.conDetOvRight.lblDetWorkflowActs"
+                "type": "scrTicketDetail.conDetConfirmOverlay.conDetConfirmBox.lblDetDlgBody"
               }
             }
           ],
@@ -3447,6 +3027,66 @@
                 "member": "AccessibleLabel",
                 "module": "scrCreateTicket",
                 "type": "scrCreateTicket.conCrtMain.conCrtHeader.conCrtTitleWrap.lblCrtTitle"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrCreateTicket.conCrtMain.conCrtBody.conCrtFormCard.conCrtFormHdr.lblCrtFormHdrTitle.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrCreateTicket.conCrtMain.conCrtBody.conCrtFormCard.conCrtFormHdr.lblCrtFormHdrTitle.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrCreateTicket",
+                "type": "scrCreateTicket.conCrtMain.conCrtBody.conCrtFormCard.conCrtFormHdr.lblCrtFormHdrTitle"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrCreateTicket.conCrtMain.conCrtBody.conCrtFormCard.conCrtFormHdr.lblCrtFormHdrNote.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrCreateTicket.conCrtMain.conCrtBody.conCrtFormCard.conCrtFormHdr.lblCrtFormHdrNote.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrCreateTicket",
+                "type": "scrCreateTicket.conCrtMain.conCrtBody.conCrtFormCard.conCrtFormHdr.lblCrtFormHdrNote"
               }
             }
           ],
@@ -3704,19 +3344,19 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrCreateTicket.conCrtMain.conCrtBody.conCrtSideInfo.lblCrtSideHead.AccessibleLabel"
+                  "fullyQualifiedName": "scrCreateTicket.conCrtMain.conCrtBody.conCrtFormCard.conCrtAttachStrip.lblCrtAttachStripTxt.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrCreateTicket.conCrtMain.conCrtBody.conCrtSideInfo.lblCrtSideHead.AccessibleLabel",
+                  "fullyQualifiedName": "scrCreateTicket.conCrtMain.conCrtBody.conCrtFormCard.conCrtAttachStrip.lblCrtAttachStripTxt.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
                 "module": "scrCreateTicket",
-                "type": "scrCreateTicket.conCrtMain.conCrtBody.conCrtSideInfo.lblCrtSideHead"
+                "type": "scrCreateTicket.conCrtMain.conCrtBody.conCrtFormCard.conCrtAttachStrip.lblCrtAttachStripTxt"
               }
             }
           ],
@@ -3734,19 +3374,19 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrCreateTicket.conCrtMain.conCrtBody.conCrtSideInfo.lblCrtSideRoute.AccessibleLabel"
+                  "fullyQualifiedName": "scrCreateTicket.conCrtMain.conCrtBody.conCrtSideCol.conCrtSideInfo.conCrtSideHdrRow.lblCrtSideHead.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrCreateTicket.conCrtMain.conCrtBody.conCrtSideInfo.lblCrtSideRoute.AccessibleLabel",
+                  "fullyQualifiedName": "scrCreateTicket.conCrtMain.conCrtBody.conCrtSideCol.conCrtSideInfo.conCrtSideHdrRow.lblCrtSideHead.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
                 "module": "scrCreateTicket",
-                "type": "scrCreateTicket.conCrtMain.conCrtBody.conCrtSideInfo.lblCrtSideRoute"
+                "type": "scrCreateTicket.conCrtMain.conCrtBody.conCrtSideCol.conCrtSideInfo.conCrtSideHdrRow.lblCrtSideHead"
               }
             }
           ],
@@ -3764,19 +3404,19 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrCreateTicket.conCrtMain.conCrtBody.conCrtSideInfo.lblCrtAttachHead.AccessibleLabel"
+                  "fullyQualifiedName": "scrCreateTicket.conCrtMain.conCrtBody.conCrtSideCol.conCrtSideInfo.lblCrtSideRoute.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrCreateTicket.conCrtMain.conCrtBody.conCrtSideInfo.lblCrtAttachHead.AccessibleLabel",
+                  "fullyQualifiedName": "scrCreateTicket.conCrtMain.conCrtBody.conCrtSideCol.conCrtSideInfo.lblCrtSideRoute.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
                 "module": "scrCreateTicket",
-                "type": "scrCreateTicket.conCrtMain.conCrtBody.conCrtSideInfo.lblCrtAttachHead"
+                "type": "scrCreateTicket.conCrtMain.conCrtBody.conCrtSideCol.conCrtSideInfo.lblCrtSideRoute"
               }
             }
           ],
@@ -3794,19 +3434,199 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrCreateTicket.conCrtMain.conCrtBody.conCrtSideInfo.lblCrtAttachInfo.AccessibleLabel"
+                  "fullyQualifiedName": "scrCreateTicket.conCrtMain.conCrtBody.conCrtSideCol.conCrtSideInfo.conCrtSLABox.lblCrtSLABoxTitle.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrCreateTicket.conCrtMain.conCrtBody.conCrtSideInfo.lblCrtAttachInfo.AccessibleLabel",
+                  "fullyQualifiedName": "scrCreateTicket.conCrtMain.conCrtBody.conCrtSideCol.conCrtSideInfo.conCrtSLABox.lblCrtSLABoxTitle.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
                 "module": "scrCreateTicket",
-                "type": "scrCreateTicket.conCrtMain.conCrtBody.conCrtSideInfo.lblCrtAttachInfo"
+                "type": "scrCreateTicket.conCrtMain.conCrtBody.conCrtSideCol.conCrtSideInfo.conCrtSLABox.lblCrtSLABoxTitle"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrCreateTicket.conCrtMain.conCrtBody.conCrtSideCol.conCrtSideInfo.conCrtSLABox.conCrtSLABoxCols.conCrtSLAAssignMini.lblCrtSLAAssignCap.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrCreateTicket.conCrtMain.conCrtBody.conCrtSideCol.conCrtSideInfo.conCrtSLABox.conCrtSLABoxCols.conCrtSLAAssignMini.lblCrtSLAAssignCap.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrCreateTicket",
+                "type": "scrCreateTicket.conCrtMain.conCrtBody.conCrtSideCol.conCrtSideInfo.conCrtSLABox.conCrtSLABoxCols.conCrtSLAAssignMini.lblCrtSLAAssignCap"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrCreateTicket.conCrtMain.conCrtBody.conCrtSideCol.conCrtSideInfo.conCrtSLABox.conCrtSLABoxCols.conCrtSLAAssignMini.lblCrtSLAAssignVal.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrCreateTicket.conCrtMain.conCrtBody.conCrtSideCol.conCrtSideInfo.conCrtSLABox.conCrtSLABoxCols.conCrtSLAAssignMini.lblCrtSLAAssignVal.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrCreateTicket",
+                "type": "scrCreateTicket.conCrtMain.conCrtBody.conCrtSideCol.conCrtSideInfo.conCrtSLABox.conCrtSLABoxCols.conCrtSLAAssignMini.lblCrtSLAAssignVal"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrCreateTicket.conCrtMain.conCrtBody.conCrtSideCol.conCrtSideInfo.conCrtSLABox.conCrtSLABoxCols.conCrtSLAResMini.lblCrtSLAResCap.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrCreateTicket.conCrtMain.conCrtBody.conCrtSideCol.conCrtSideInfo.conCrtSLABox.conCrtSLABoxCols.conCrtSLAResMini.lblCrtSLAResCap.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrCreateTicket",
+                "type": "scrCreateTicket.conCrtMain.conCrtBody.conCrtSideCol.conCrtSideInfo.conCrtSLABox.conCrtSLABoxCols.conCrtSLAResMini.lblCrtSLAResCap"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrCreateTicket.conCrtMain.conCrtBody.conCrtSideCol.conCrtSideInfo.conCrtSLABox.conCrtSLABoxCols.conCrtSLAResMini.lblCrtSLAResVal.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrCreateTicket.conCrtMain.conCrtBody.conCrtSideCol.conCrtSideInfo.conCrtSLABox.conCrtSLABoxCols.conCrtSLAResMini.lblCrtSLAResVal.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrCreateTicket",
+                "type": "scrCreateTicket.conCrtMain.conCrtBody.conCrtSideCol.conCrtSideInfo.conCrtSLABox.conCrtSLABoxCols.conCrtSLAResMini.lblCrtSLAResVal"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrCreateTicket.conCrtMain.conCrtBody.conCrtSideCol.conCrtKBCard.lblCrtAttachHead.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrCreateTicket.conCrtMain.conCrtBody.conCrtSideCol.conCrtKBCard.lblCrtAttachHead.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrCreateTicket",
+                "type": "scrCreateTicket.conCrtMain.conCrtBody.conCrtSideCol.conCrtKBCard.lblCrtAttachHead"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrCreateTicket.conCrtMain.conCrtBody.conCrtSideCol.conCrtKBCard.lblCrtAttachInfo.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrCreateTicket.conCrtMain.conCrtBody.conCrtSideCol.conCrtKBCard.lblCrtAttachInfo.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrCreateTicket",
+                "type": "scrCreateTicket.conCrtMain.conCrtBody.conCrtSideCol.conCrtKBCard.lblCrtAttachInfo"
               }
             }
           ],
@@ -3884,6 +3704,66 @@
             {
               "logicalLocations": [
                 {
+                  "fullyQualifiedName": "scrKnowledge.conKnbMain.conKnbBody.conKnbSplit.conKnbListCard.conKnbListHdr.lblKnbListHead.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrKnowledge.conKnbMain.conKnbBody.conKnbSplit.conKnbListCard.conKnbListHdr.lblKnbListHead.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrKnowledge",
+                "type": "scrKnowledge.conKnbMain.conKnbBody.conKnbSplit.conKnbListCard.conKnbListHdr.lblKnbListHead"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrKnowledge.conKnbMain.conKnbBody.conKnbSplit.conKnbListCard.conKnbListHdr.lblKnbListSub.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrKnowledge.conKnbMain.conKnbBody.conKnbSplit.conKnbListCard.conKnbListHdr.lblKnbListSub.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrKnowledge",
+                "type": "scrKnowledge.conKnbMain.conKnbBody.conKnbSplit.conKnbListCard.conKnbListHdr.lblKnbListSub"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
                   "fullyQualifiedName": "scrKnowledge.conKnbMain.conKnbBody.conKnbSplit.conKnbListCard.galKnbArticles.conKnbRow.conKnbRowTop.lblKnbRowMeta.AccessibleLabel"
                 }
               ],
@@ -3914,6 +3794,36 @@
             {
               "logicalLocations": [
                 {
+                  "fullyQualifiedName": "scrKnowledge.conKnbMain.conKnbBody.conKnbSplit.conKnbListCard.galKnbArticles.conKnbRow.conKnbRowTop.lblKnbRowState.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrKnowledge.conKnbMain.conKnbBody.conKnbSplit.conKnbListCard.galKnbArticles.conKnbRow.conKnbRowTop.lblKnbRowState.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrKnowledge",
+                "type": "scrKnowledge.conKnbMain.conKnbBody.conKnbSplit.conKnbListCard.galKnbArticles.conKnbRow.conKnbRowTop.lblKnbRowState"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
                   "fullyQualifiedName": "scrKnowledge.conKnbMain.conKnbBody.conKnbSplit.conKnbListCard.galKnbArticles.conKnbRow.lblKnbRowTitle.AccessibleLabel"
                 }
               ],
@@ -3927,6 +3837,66 @@
                 "member": "AccessibleLabel",
                 "module": "scrKnowledge",
                 "type": "scrKnowledge.conKnbMain.conKnbBody.conKnbSplit.conKnbListCard.galKnbArticles.conKnbRow.lblKnbRowTitle"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrKnowledge.conKnbMain.conKnbBody.conKnbSplit.conKnbListCard.galKnbArticles.conKnbRow.lblKnbRowSummary.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrKnowledge.conKnbMain.conKnbBody.conKnbSplit.conKnbListCard.galKnbArticles.conKnbRow.lblKnbRowSummary.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrKnowledge",
+                "type": "scrKnowledge.conKnbMain.conKnbBody.conKnbSplit.conKnbListCard.galKnbArticles.conKnbRow.lblKnbRowSummary"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrKnowledge.conKnbMain.conKnbBody.conKnbSplit.conKnbDetailCard.conKnbDetTop.conKnbDetMetaLeft.lblKnbDetId.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrKnowledge.conKnbMain.conKnbBody.conKnbSplit.conKnbDetailCard.conKnbDetTop.conKnbDetMetaLeft.lblKnbDetId.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrKnowledge",
+                "type": "scrKnowledge.conKnbMain.conKnbBody.conKnbSplit.conKnbDetailCard.conKnbDetTop.conKnbDetMetaLeft.lblKnbDetId"
               }
             }
           ],
@@ -4004,6 +3974,36 @@
             {
               "logicalLocations": [
                 {
+                  "fullyQualifiedName": "scrKnowledge.conKnbMain.conKnbBody.conKnbSplit.conKnbDetailCard.conKnbSummaryBox.lblKnbDetSummary.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrKnowledge.conKnbMain.conKnbBody.conKnbSplit.conKnbDetailCard.conKnbSummaryBox.lblKnbDetSummary.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrKnowledge",
+                "type": "scrKnowledge.conKnbMain.conKnbBody.conKnbSplit.conKnbDetailCard.conKnbSummaryBox.lblKnbDetSummary"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
                   "fullyQualifiedName": "scrKnowledge.conKnbMain.conKnbBody.conKnbSplit.conKnbDetailCard.lblKnbStepsHead.AccessibleLabel"
                 }
               ],
@@ -4034,19 +4034,19 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmPreview.lblAdmThmSPNote.AccessibleLabel"
+                  "fullyQualifiedName": "scrKnowledge.conKnbMain.conKnbBody.conKnbSplit.conKnbDetailCard.galKnbSteps.conKnbStepCard.lblKnbStepBody.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmPreview.lblAdmThmSPNote.AccessibleLabel",
+                  "fullyQualifiedName": "scrKnowledge.conKnbMain.conKnbBody.conKnbSplit.conKnbDetailCard.galKnbSteps.conKnbStepCard.lblKnbStepBody.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
-                "module": "scrAdmin",
-                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmPreview.lblAdmThmSPNote"
+                "module": "scrKnowledge",
+                "type": "scrKnowledge.conKnbMain.conKnbBody.conKnbSplit.conKnbDetailCard.galKnbSteps.conKnbStepCard.lblKnbStepBody"
               }
             }
           ],
@@ -4064,19 +4064,19 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmPreview.conAdmThmPreviewCard.lblAdmThmCardDesc.AccessibleLabel"
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmHeader.conAdmTitleWrap.lblAdmCrumb.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmPreview.conAdmThmPreviewCard.lblAdmThmCardDesc.AccessibleLabel",
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmHeader.conAdmTitleWrap.lblAdmCrumb.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
                 "module": "scrAdmin",
-                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmPreview.conAdmThmPreviewCard.lblAdmThmCardDesc"
+                "type": "scrAdmin.conAdmMain.conAdmHeader.conAdmTitleWrap.lblAdmCrumb"
               }
             }
           ],
@@ -4094,19 +4094,19 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmPreview.conAdmThmPreviewCard.lblAdmThmCardTitle.AccessibleLabel"
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmHeader.conAdmTitleWrap.lblAdmTitle.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmPreview.conAdmThmPreviewCard.lblAdmThmCardTitle.AccessibleLabel",
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmHeader.conAdmTitleWrap.lblAdmTitle.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
                 "module": "scrAdmin",
-                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmPreview.conAdmThmPreviewCard.lblAdmThmCardTitle"
+                "type": "scrAdmin.conAdmMain.conAdmHeader.conAdmTitleWrap.lblAdmTitle"
               }
             }
           ],
@@ -4124,19 +4124,19 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmPreview.lblAdmThmActiveInfo.AccessibleLabel"
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAListCard.conAdmSLAListHdr.conAdmSLAListTitleGrp.lblAdmSLAListHead.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmPreview.lblAdmThmActiveInfo.AccessibleLabel",
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAListCard.conAdmSLAListHdr.conAdmSLAListTitleGrp.lblAdmSLAListHead.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
                 "module": "scrAdmin",
-                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmPreview.lblAdmThmActiveInfo"
+                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAListCard.conAdmSLAListHdr.conAdmSLAListTitleGrp.lblAdmSLAListHead"
               }
             }
           ],
@@ -4154,19 +4154,19 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmPreview.lblAdmThmPrevHead.AccessibleLabel"
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAListCard.conAdmSLAListHdr.conAdmSLAListTitleGrp.lblAdmSLAListSub.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmPreview.lblAdmThmPrevHead.AccessibleLabel",
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAListCard.conAdmSLAListHdr.conAdmSLAListTitleGrp.lblAdmSLAListSub.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
                 "module": "scrAdmin",
-                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmPreview.lblAdmThmPrevHead"
+                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAListCard.conAdmSLAListHdr.conAdmSLAListTitleGrp.lblAdmSLAListSub"
               }
             }
           ],
@@ -4184,19 +4184,19 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmEditor.lblAdmThmJsonLbl.AccessibleLabel"
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAListCard.galAdmSLA.conAdmSLARow.conAdmSLAInfo.lblAdmSLATimes.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmEditor.lblAdmThmJsonLbl.AccessibleLabel",
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAListCard.galAdmSLA.conAdmSLARow.conAdmSLAInfo.lblAdmSLATimes.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
                 "module": "scrAdmin",
-                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmEditor.lblAdmThmJsonLbl"
+                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAListCard.galAdmSLA.conAdmSLARow.conAdmSLAInfo.lblAdmSLATimes"
               }
             }
           ],
@@ -4214,19 +4214,19 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmEditor.conAdmThmColorRow.conAdmThmAccentBox.lblAdmThmAccent.AccessibleLabel"
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAListCard.galAdmSLA.conAdmSLARow.conAdmSLAInfo.lblAdmSLADesc.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmEditor.conAdmThmColorRow.conAdmThmAccentBox.lblAdmThmAccent.AccessibleLabel",
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAListCard.galAdmSLA.conAdmSLARow.conAdmSLAInfo.lblAdmSLADesc.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
                 "module": "scrAdmin",
-                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmEditor.conAdmThmColorRow.conAdmThmAccentBox.lblAdmThmAccent"
+                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAListCard.galAdmSLA.conAdmSLARow.conAdmSLAInfo.lblAdmSLADesc"
               }
             }
           ],
@@ -4244,19 +4244,709 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmEditor.conAdmThmColorRow.conAdmThmPrimaryBox.lblAdmThmPrimary.AccessibleLabel"
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAEditCard.conAdmSLAEditHdr.lblAdmSLAEditHead.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmEditor.conAdmThmColorRow.conAdmThmPrimaryBox.lblAdmThmPrimary.AccessibleLabel",
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAEditCard.conAdmSLAEditHdr.lblAdmSLAEditHead.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
                 "module": "scrAdmin",
-                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmEditor.conAdmThmColorRow.conAdmThmPrimaryBox.lblAdmThmPrimary"
+                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAEditCard.conAdmSLAEditHdr.lblAdmSLAEditHead"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAEditCard.lblAdmSLAEditSub.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAEditCard.lblAdmSLAEditSub.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAEditCard.lblAdmSLAEditSub"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAEditCard.lblAdmSLAAssignLbl.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAEditCard.lblAdmSLAAssignLbl.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAEditCard.lblAdmSLAAssignLbl"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAEditCard.lblAdmSLAResLbl.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAEditCard.lblAdmSLAResLbl.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAEditCard.lblAdmSLAResLbl"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAEditCard.lblAdmSLAEscLbl.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAEditCard.lblAdmSLAEscLbl.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAEditCard.lblAdmSLAEscLbl"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAEditCard.conAdmSLANote.lblAdmSLANoteTxt.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAEditCard.conAdmSLANote.lblAdmSLANoteTxt.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conSLAMatrix.conAdmSLAEditCard.conAdmSLANote.lblAdmSLANoteTxt"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conAssignmentRules.conAdmRulesListCard.galAdmRules.conAdmRuleRow.conAdmRuleInfo.lblAdmRuleTitle.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conAssignmentRules.conAdmRulesListCard.galAdmRules.conAdmRuleRow.conAdmRuleInfo.lblAdmRuleTitle.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conAssignmentRules.conAdmRulesListCard.galAdmRules.conAdmRuleRow.conAdmRuleInfo.lblAdmRuleTitle"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conAssignmentRules.conAdmRulesListCard.galAdmRules.conAdmRuleRow.conAdmRuleInfo.lblAdmRuleSub.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conAssignmentRules.conAdmRulesListCard.galAdmRules.conAdmRuleRow.conAdmRuleInfo.lblAdmRuleSub.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conAssignmentRules.conAdmRulesListCard.galAdmRules.conAdmRuleRow.conAdmRuleInfo.lblAdmRuleSub"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conAssignmentRules.conAdmRuleEditCard.lblAdmRuleEditHead.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conAssignmentRules.conAdmRuleEditCard.lblAdmRuleEditHead.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conAssignmentRules.conAdmRuleEditCard.lblAdmRuleEditHead"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conAssignmentRules.conAdmRuleEditCard.lblAdmRuleGrpLbl.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conAssignmentRules.conAdmRuleEditCard.lblAdmRuleGrpLbl.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conAssignmentRules.conAdmRuleEditCard.lblAdmRuleGrpLbl"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conAssignmentRules.conAdmRuleEditCard.lblAdmRuleTierLbl.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conAssignmentRules.conAdmRuleEditCard.lblAdmRuleTierLbl.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conAssignmentRules.conAdmRuleEditCard.lblAdmRuleTierLbl"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conCategories.conAdmCatListCard.galAdmCategories.conAdmCatRow.lblAdmCatName.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conCategories.conAdmCatListCard.galAdmCategories.conAdmCatRow.lblAdmCatName.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conCategories.conAdmCatListCard.galAdmCategories.conAdmCatRow.lblAdmCatName"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conCategories.conAdmCatAddCard.lblAdmCatAddHead.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conCategories.conAdmCatAddCard.lblAdmCatAddHead.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conCategories.conAdmCatAddCard.lblAdmCatAddHead"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conCategories.conAdmCatAddCard.lblAdmCatCodeLbl.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conCategories.conAdmCatAddCard.lblAdmCatCodeLbl.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conCategories.conAdmCatAddCard.lblAdmCatCodeLbl"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conCategories.conAdmCatAddCard.lblAdmCatNameLbl.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conCategories.conAdmCatAddCard.lblAdmCatNameLbl.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conCategories.conAdmCatAddCard.lblAdmCatNameLbl"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conCategories.conAdmCatAddCard.lblAdmCatSevLbl.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conCategories.conAdmCatAddCard.lblAdmCatSevLbl.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conCategories.conAdmCatAddCard.lblAdmCatSevLbl"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conConfiguration.conAdmCfgListCard.galAdmAppConfig.conAdmCfgRow.conAdmCfgInfo.lblAdmCfgKey.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conConfiguration.conAdmCfgListCard.galAdmAppConfig.conAdmCfgRow.conAdmCfgInfo.lblAdmCfgKey.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conConfiguration.conAdmCfgListCard.galAdmAppConfig.conAdmCfgRow.conAdmCfgInfo.lblAdmCfgKey"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conConfiguration.conAdmCfgListCard.galAdmAppConfig.conAdmCfgRow.conAdmCfgInfo.lblAdmCfgDesc.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conConfiguration.conAdmCfgListCard.galAdmAppConfig.conAdmCfgRow.conAdmCfgInfo.lblAdmCfgDesc.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conConfiguration.conAdmCfgListCard.galAdmAppConfig.conAdmCfgRow.conAdmCfgInfo.lblAdmCfgDesc"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conConfiguration.conAdmThemeCard.lblAdmThemeHead.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conConfiguration.conAdmThemeCard.lblAdmThemeHead.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conConfiguration.conAdmThemeCard.lblAdmThemeHead"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conConfiguration.conAdmThemeCard.lblAdmModeLbl.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conConfiguration.conAdmThemeCard.lblAdmModeLbl.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conConfiguration.conAdmThemeCard.lblAdmModeLbl"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conConfiguration.conAdmThemeCard.lblAdmRoleSimLbl.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conConfiguration.conAdmThemeCard.lblAdmRoleSimLbl.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conConfiguration.conAdmThemeCard.lblAdmRoleSimLbl"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conConfiguration.conAdmThemeCard.lblAdmColorPresetLbl.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conConfiguration.conAdmThemeCard.lblAdmColorPresetLbl.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conConfiguration.conAdmThemeCard.lblAdmColorPresetLbl"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conConfiguration.conAdmThemeCard.lblAdmSecurityNote.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conConfiguration.conAdmThemeCard.lblAdmSecurityNote.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conConfiguration.conAdmThemeCard.lblAdmSecurityNote"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmEditor.lblAdmThmTitle.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmEditor.lblAdmThmTitle.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmEditor.lblAdmThmTitle"
               }
             }
           ],
@@ -4304,19 +4994,229 @@
             {
               "logicalLocations": [
                 {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmEditor.lblAdmThmTitle.AccessibleLabel"
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmEditor.conAdmThmColorRow.conAdmThmPrimaryBox.lblAdmThmPrimary.AccessibleLabel"
                 }
               ],
               "physicalLocation": {
                 "address": {
-                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmEditor.lblAdmThmTitle.AccessibleLabel",
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmEditor.conAdmThmColorRow.conAdmThmPrimaryBox.lblAdmThmPrimary.AccessibleLabel",
                   "relativeAddress": 0
                 }
               },
               "properties": {
                 "member": "AccessibleLabel",
                 "module": "scrAdmin",
-                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmEditor.lblAdmThmTitle"
+                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmEditor.conAdmThmColorRow.conAdmThmPrimaryBox.lblAdmThmPrimary"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmEditor.conAdmThmColorRow.conAdmThmAccentBox.lblAdmThmAccent.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmEditor.conAdmThmColorRow.conAdmThmAccentBox.lblAdmThmAccent.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmEditor.conAdmThmColorRow.conAdmThmAccentBox.lblAdmThmAccent"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmEditor.lblAdmThmJsonLbl.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmEditor.lblAdmThmJsonLbl.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmEditor.lblAdmThmJsonLbl"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmPreview.lblAdmThmPrevHead.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmPreview.lblAdmThmPrevHead.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmPreview.lblAdmThmPrevHead"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmPreview.lblAdmThmActiveInfo.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmPreview.lblAdmThmActiveInfo.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmPreview.lblAdmThmActiveInfo"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmPreview.conAdmThmPreviewCard.lblAdmThmCardTitle.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmPreview.conAdmThmPreviewCard.lblAdmThmCardTitle.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmPreview.conAdmThmPreviewCard.lblAdmThmCardTitle"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmPreview.conAdmThmPreviewCard.lblAdmThmCardDesc.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmPreview.conAdmThmPreviewCard.lblAdmThmCardDesc.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmPreview.conAdmThmPreviewCard.lblAdmThmCardDesc"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-AccessibleLabelNeeded",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmPreview.lblAdmThmSPNote.AccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmPreview.lblAdmThmSPNote.AccessibleLabel",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "AccessibleLabel",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmMain.conAdmDynamicArea.conThemeTokens.conAdmThmPreview.lblAdmThmSPNote"
               }
             }
           ],

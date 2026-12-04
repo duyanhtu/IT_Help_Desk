@@ -14,7 +14,7 @@
     <!-- Persona-specific properties. Defaults match the feature spec
          (src/AppMagic/js/controls/ModernPersona/specs/feature-spec.md): fresh inserts
          show the current user's identity out of the box. -->
-    <property name="Name" localizedName="Name" datatype="String" defaultValue="User().FullName" isExpr="true" direction="in" isPrimaryInputProperty="true" showInFloatie="true" showInCommandBar="true">
+    <property name="Name" localizedName="Name" datatype="String" defaultValue="User().FullName" isExpr="true" direction="in" isPrimaryInputProperty="true" showInFloatie="true">
       <title>##persona_Name_DisplayName##</title>
       <appMagic:category>data</appMagic:category>
       <appMagic:displayName>##persona_Name_DisplayName##</appMagic:displayName>
@@ -32,7 +32,7 @@
       <appMagic:displayName>##persona_Details_DisplayName##</appMagic:displayName>
       <appMagic:tooltip>##persona_Details_Tooltip##</appMagic:tooltip>
     </property>
-    <property name="Image" localizedName="Image" datatype="Image" defaultValue="User().Image" converter="encodeImageUrl" isExpr="true" direction="in" showInFloatie="true" showInCommandBar="true">
+    <property name="Image" localizedName="Image" datatype="Image" defaultValue="User().Image" converter="encodeImageUrl" isExpr="true" direction="in" showInFloatie="true">
       <title>##persona_Image_DisplayName##</title>
       <appMagic:category>data</appMagic:category>
       <appMagic:displayName>##persona_Image_DisplayName##</appMagic:displayName>
@@ -216,7 +216,7 @@
     </appMagic:section>
     <!-- Size and Position section -->
     <appMagic:section type="SizeAndPositioningSection">
-      <appMagic:property name="Align" displayType="EnumButtons" itemsOrder="Left;Center;Right;Justify" labelOverride="##persona_Align_DisplayName##" showInFloatie="true" floatieDisplayType="FaceplateIconEnum" showInCommandBar="true" />
+      <appMagic:property name="Align" displayType="EnumButtons" itemsOrder="Left;Center;Right;Justify" labelOverride="##persona_Align_DisplayName##" showInFloatie="true" floatieDisplayType="FaceplateIconEnum" />
       <appMagic:property name="VerticalAlign" displayType="EnumIcon" itemsOrder="Top;Middle;Bottom" labelOverride="##persona_VerticalAlign_DisplayName##" />
       <!-- Moved from General 2026-09-18: text placement relative to the avatar belongs with
            the other placement/alignment controls in this section. -->
@@ -243,7 +243,7 @@
     <appMagic:section type="StyleAndThemeSection">
       <appMagic:property name="Appearance" />
       <appMagic:property name="Shape" itemsOrder="Circular;Rounded;Square" />
-      <appMagic:property name="Font" displayType="FontEnum" showInFloatie="true" showInCommandBar="true" />
+      <appMagic:property name="Font" displayType="FontEnum" showInFloatie="true" />
       <appMagic:property name="FontWeight" displayType="EnumIcon" itemsOrder="Bold;Semibold;Normal;Lighter" />
       <appMagic:propertyGroup name="Style">
         <appMagic:property name="Italic" displayType="ToggleButton" />

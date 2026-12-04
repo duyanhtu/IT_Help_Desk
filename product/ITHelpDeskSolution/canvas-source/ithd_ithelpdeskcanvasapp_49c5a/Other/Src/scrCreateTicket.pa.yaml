@@ -1,3 +1,11 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
 Screens:
   scrCreateTicket:
     Properties:
@@ -111,7 +119,7 @@ Screens:
                               Color: =fxPalette.TextSecondary
                               Font: =fxTheme.Font.Family
                               FontWeight: =fxTheme.Weight.Semibold
-                              Height: =16
+                              Height: =13
                               PaddingBottom: =0
                               PaddingLeft: =0
                               PaddingRight: =0
@@ -122,10 +130,11 @@ Screens:
                         - lblCrtTitle:
                             Control: ModernText@1.0.0
                             Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
                               Color: =fxPalette.TextPrimary
                               Font: =fxTheme.Font.Family
                               FontWeight: =fxTheme.Weight.Bold
-                              Height: =19
+                              Height: =20
                               PaddingBottom: =0
                               PaddingLeft: =0
                               PaddingRight: =0
@@ -278,7 +287,7 @@ Screens:
                                           Size: =fxTheme.Size.Label
                                           Text: ="Người yêu cầu (Requester)"
                                     - txtCrtRequester:
-                                        Control: ModernTextInput@1.1.2
+                                        Control: ModernTextInput@1.1.3
                                         Properties:
                                           AccessibleLabel: ="Người gửi yêu cầu"
                                           BasePaletteColor: =fxPalette.Primary
@@ -320,7 +329,7 @@ Screens:
                                           Size: =fxTheme.Size.Label
                                           Text: ="Khối phòng ban"
                                     - txtCrtDept:
-                                        Control: ModernTextInput@1.1.2
+                                        Control: ModernTextInput@1.1.3
                                         Properties:
                                           AccessibleLabel: ="Phòng ban"
                                           Appearance: =Appearance.Outline
@@ -556,7 +565,7 @@ Screens:
                                     Size: =fxTheme.Size.Label
                                     Text: ="Tiêu đề Ticket (Subject) *"
                               - txtCrtSubject:
-                                  Control: ModernTextInput@1.1.2
+                                  Control: ModernTextInput@1.1.3
                                   Properties:
                                     AccessibleLabel: ="Tiêu đề Ticket"
                                     Appearance: =Appearance.Outline
@@ -599,7 +608,7 @@ Screens:
                                     Size: =fxTheme.Size.Label
                                     Text: ="Mô tả chi tiết sự cố & yêu cầu *"
                               - txtCrtDescription:
-                                  Control: ModernTextInput@1.1.2
+                                  Control: ModernTextInput@1.1.3
                                   Properties:
                                     AccessibleLabel: ="Mô tả chi tiết"
                                     Appearance: =Appearance.Outline
@@ -829,7 +838,6 @@ Screens:
                             Properties:
                               BorderColor: =fxPalette.Border
                               BorderThickness: =fxTheme.Border.Thin
-                              DropShadow: =DropShadow.Light
                               Fill: =fxPalette.Surface
                               FillPortions: =0
                               Height: =212
@@ -952,7 +960,6 @@ Screens:
                                         Properties:
                                           DropShadow: =DropShadow.None
                                           Fill: =Color.Transparent
-                                          FillPortions: =1
                                           LayoutAlignItems: =LayoutAlignItems.Stretch
                                           LayoutDirection: =LayoutDirection.Horizontal
                                           LayoutGap: =fxTheme.Space.Xs
@@ -965,7 +972,6 @@ Screens:
                                                 BorderThickness: =fxTheme.Border.Thin
                                                 DropShadow: =DropShadow.None
                                                 Fill: =fxPalette.Surface
-                                                FillPortions: =1
                                                 LayoutAlignItems: =LayoutAlignItems.Center
                                                 LayoutDirection: =LayoutDirection.Vertical
                                                 LayoutJustifyContent: =LayoutJustifyContent.Center
@@ -1011,7 +1017,6 @@ Screens:
                                                 BorderThickness: =fxTheme.Border.Thin
                                                 DropShadow: =DropShadow.None
                                                 Fill: =fxPalette.Surface
-                                                FillPortions: =1
                                                 LayoutAlignItems: =LayoutAlignItems.Center
                                                 LayoutDirection: =LayoutDirection.Vertical
                                                 LayoutJustifyContent: =LayoutJustifyContent.Center
@@ -1055,9 +1060,7 @@ Screens:
                             Properties:
                               BorderColor: =fxPalette.Border
                               BorderThickness: =fxTheme.Border.Thin
-                              DropShadow: =DropShadow.Light
                               Fill: =fxPalette.Surface
-                              FillPortions: =1
                               LayoutAlignItems: =LayoutAlignItems.Stretch
                               LayoutDirection: =LayoutDirection.Vertical
                               LayoutGap: =fxTheme.Space.Xs
@@ -1090,14 +1093,12 @@ Screens:
                                     Color: =fxPalette.TextSecondary
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Normal
-                                    Height: =32
                                     PaddingBottom: =0
                                     PaddingLeft: =0
                                     PaddingRight: =0
                                     PaddingTop: =0
                                     Size: =fxTheme.Size.Caption
-                                    Text: |-
-                                      ="Bạn có thể tự khắc phục nhanh với các bài hướng dẫn chuẩn liên quan đến danh mục " & Coalesce(drpCrtCategory.Selected.Name, "CNTT") & ":"
+                                    Text: ="Bạn có thể tự khắc phục nhanh với các bài hướng dẫn chuẩn liên quan đến danh mục " & Coalesce(drpCrtCategory.Selected.Name, "CNTT") & ":"
                               - galCrtKBSuggest:
                                   Control: Gallery@2.15.0
                                   Variant: Vertical
@@ -1105,7 +1106,6 @@ Screens:
                                     AccessibleLabel: ="Bài viết KB gợi ý"
                                     BorderStyle: =BorderStyle.None
                                     Fill: =Color.Transparent
-                                    FillPortions: =1
                                     Items: =FirstN(Filter(colKnowledgeArticles, Category = Coalesce(drpCrtCategory.Selected.Name, "Network")), 2)
                                     LayoutMinHeight: =66
                                     ShowScrollbar: =false

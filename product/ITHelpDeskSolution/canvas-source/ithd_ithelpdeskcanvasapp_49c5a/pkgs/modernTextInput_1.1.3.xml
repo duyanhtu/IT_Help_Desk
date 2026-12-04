@@ -1,4 +1,4 @@
-<widget xmlns="http://openajax.org/metadata" xmlns:appMagic="http://schemas.microsoft.com/appMagic" spec="1.0" id="http://microsoft.com/appmagic/modernTextInput" name="modernTextInput" jsClass="AppMagic.Controls.ModernTextInputControl" enabledForFeatureGate="Controls.ModernTextInputControl" version="1.1.2" styleable="true" runtimeCost="1">
+<widget xmlns="http://openajax.org/metadata" xmlns:appMagic="http://schemas.microsoft.com/appMagic" spec="1.0" id="http://microsoft.com/appmagic/modernTextInput" name="modernTextInput" jsClass="AppMagic.Controls.ModernTextInputControl" enabledForFeatureGate="Controls.ModernTextInputControl" version="1.1.3" styleable="true" runtimeCost="1">
   <author name="Microsoft AppMagic" />
   <license type="text/html"><![CDATA[<p>TODO:  Need license text here.</p>]]></license>
   <description><![CDATA[Modern text input control using Fluent UI v9.]]></description>
@@ -111,6 +111,12 @@
     <appMagic:section type="GeneralSection">
       <appMagic:property name="Default" />
       <appMagic:property name="Placeholder" />
+      <appMagic:property name="Visible" />
+    </appMagic:section>
+    <!-- Theme section -->
+    <appMagic:section type="ThemeSection">
+      <appMagic:property name="Appearance" />
+      <appMagic:property name="BasePaletteColor" displayType="ColorPalette" />
     </appMagic:section>
     <!-- Behavior section -->
     <appMagic:section type="BehaviorSection">
@@ -118,7 +124,6 @@
       <appMagic:property name="TriggerOutput" />
       <appMagic:property name="MaxLength" />
       <appMagic:property name="DisplayMode" />
-      <appMagic:property name="Visible" />
     </appMagic:section>
     <!-- Size and Position section -->
     <appMagic:section type="SizeAndPositioningSection">
@@ -137,15 +142,13 @@
         <appMagic:property name="PaddingLeft" labelOverride="##Padding_Left_Title##" />
       </appMagic:propertyGroup>
     </appMagic:section>
-    <!-- Style and Theme section -->
+    <!-- Styles section -->
     <appMagic:section type="StyleAndThemeSection">
-      <appMagic:property name="Appearance" />
-      <appMagic:property name="BasePaletteColor" displayType="ColorPalette" />
       <appMagic:property name="Font" displayType="FontEnum" showInFloatie="true" />
-      <appMagic:property name="Size" labelOverride="##FontSize_Property##" showInFloatie="true" showInCommandBar="true" />
-      <appMagic:property name="Align" displayType="EnumButtons" itemsOrder="Left;Center;Right;Justify" labelOverride="##FontAlign_Property##" showInFloatie="true" showInCommandBar="true" floatieDisplayType="FaceplateIconEnum" />
-      <appMagic:property name="Color" showInFloatie="true" showInCommandBar="true" />
-      <appMagic:property name="Fill" showInFloatie="true" showInCommandBar="true" />
+      <appMagic:property name="Size" labelOverride="##FontSize_Property##" showInFloatie="true" />
+      <appMagic:property name="Align" displayType="EnumButtons" itemsOrder="Left;Center;Right;Justify" labelOverride="##FontAlign_Property##" showInFloatie="true" floatieDisplayType="FaceplateIconEnum" />
+      <appMagic:property name="Color" showInFloatie="true" />
+      <appMagic:property name="Fill" showInFloatie="true" />
       <appMagic:property name="FontWeight" displayType="EnumIcon" itemsOrder="Bold;Semibold;Normal;Lighter" />
       <appMagic:propertyGroup name="Style">
         <appMagic:property name="Italic" displayType="ToggleButton" />
@@ -177,5 +180,8 @@
   </appMagic:conversion>
   <appMagic:conversion from="1.1.1" to="1.1.2">
     <!-- Metadata update: added supportsAutomation="true" to the Text property -->
+  </appMagic:conversion>
+  <appMagic:conversion from="1.1.2" to="1.1.3">
+    <!-- Metadata only: separate Theme presets from Styles and move Visible to General. -->
   </appMagic:conversion>
 </widget>

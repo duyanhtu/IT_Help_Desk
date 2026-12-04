@@ -20,8 +20,6 @@ scrTicketDetail As screen:
         CollapsedWidth: =fxTheme.Comp.SideBar.Collapsed
         ExpandedWidth: =fxTheme.Comp.SideBar.Expanded
         HoverFill: =fxPalette.NavHover
-        IsDarkMode: =
-        IsExpanded: =
         MenuItems: |-
             =Table(
                 {
@@ -54,18 +52,12 @@ scrTicketDetail As screen:
                 }
             )
         NavBG: =fxPalette.NavBg
-        NavWidth: =
         OnMenuSelect: |-
             =Set(varCurrentModule, Self.SelectedMenuItem.MenuName);
             Navigate(Self.SelectedScreen, ScreenTransition.None)
-        OnReset: =
         OnThemeToggle: =Set(gblAppColorMode, Self.SelectedColorMode)
         PressedFill: =fxPalette.NavPressed
-        SelectedColorMode: =
-        SelectedMenu: =
         SelectedMenuId: =2
-        SelectedMenuItem: =
-        SelectedScreen: =
         TextColor: =fxTheme.Light.NavText
         Width: =If(Self.IsExpanded, fxTheme.Comp.SideBar.Expanded, fxTheme.Comp.SideBar.Collapsed)
         ZIndex: =1
@@ -81,8 +73,8 @@ scrTicketDetail As screen:
         LayoutGridRowMinHeight: =0
         LayoutGridRows: =6
         LayoutMode: =LayoutMode.Auto
-        Width: =Parent.Width - If(cmpSideBar_Detail.Width > 0, cmpSideBar_Detail.Width, 70)
-        X: =If(cmpSideBar_Detail.Width > 0, cmpSideBar_Detail.Width, 70)
+        Width: =Parent.Width - If(cmpSideBar_Detail.Width > 0, cmpSideBar_Detail.Width, 56)
+        X: =If(cmpSideBar_Detail.Width > 0, cmpSideBar_Detail.Width, 56)
         ZIndex: =2
 
         conTicketHeader As groupContainer.horizontalAutoLayoutContainer:
@@ -91,7 +83,7 @@ scrTicketDetail As screen:
             DropShadow: =DropShadow.None
             Fill: =fxPalette.Surface
             FillPortions: =0
-            Height: =68
+            Height: =54
             LayoutAlignItems: =LayoutAlignItems.Center
             LayoutGridColumnMinWidth: =0
             LayoutGridColumns: =6
@@ -100,7 +92,7 @@ scrTicketDetail As screen:
             LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
             LayoutMaxHeight: =0
             LayoutMaxWidth: =0
-            LayoutMinHeight: =68
+            LayoutMinHeight: =54
             LayoutMinWidth: =250
             LayoutMode: =LayoutMode.Auto
             PaddingLeft: =fxTheme.Space.Xl
@@ -110,7 +102,7 @@ scrTicketDetail As screen:
             conDetHdrLeft As groupContainer.horizontalAutoLayoutContainer:
                 DropShadow: =DropShadow.None
                 Fill: =Color.Transparent
-                Height: =50
+                Height: =40
                 LayoutAlignItems: =LayoutAlignItems.Center
                 LayoutGap: =fxTheme.Space.Sm
                 LayoutGridColumnMinWidth: =0
@@ -119,8 +111,8 @@ scrTicketDetail As screen:
                 LayoutGridRows: =6
                 LayoutMaxHeight: =0
                 LayoutMaxWidth: =0
-                LayoutMinHeight: =50
-                LayoutMinWidth: =320
+                LayoutMinHeight: =40
+                LayoutMinWidth: =256
                 LayoutMode: =LayoutMode.Auto
                 ZIndex: =1
 
@@ -133,6 +125,7 @@ scrTicketDetail As screen:
                     Font: =fxTheme.Font.Family
                     FontWeight: =fxTheme.Weight.Semibold
                     Height: =fxTheme.Comp.Control.Height
+                    Icon: ="ArrowLeft"
                     LayoutMaxHeight: =0
                     LayoutMaxWidth: =0
                     OnSelect: =Navigate(scrTicketList, ScreenTransition.None)
@@ -141,14 +134,13 @@ scrTicketDetail As screen:
                     RadiusTopLeft: =fxTheme.Radius.Md
                     RadiusTopRight: =fxTheme.Radius.Md
                     Size: =fxTheme.Size.Body
-                    Text: ="← Tickets"
-                    Width: =98
+                    Text: ="Danh sách"
                     ZIndex: =1
 
                 conDetTitleWrap As groupContainer.horizontalAutoLayoutContainer:
                     DropShadow: =DropShadow.None
                     Fill: =Color.Transparent
-                    Height: =46
+                    Height: =38
                     LayoutDirection: =LayoutDirection.Vertical
                     LayoutGap: =fxTheme.Space.Xxxs
                     LayoutGridColumnMinWidth: =0
@@ -158,35 +150,71 @@ scrTicketDetail As screen:
                     LayoutJustifyContent: =LayoutJustifyContent.Center
                     LayoutMaxHeight: =0
                     LayoutMaxWidth: =0
-                    LayoutMinHeight: =46
-                    LayoutMinWidth: =220
+                    LayoutMinHeight: =38
+                    LayoutMinWidth: =176
                     LayoutMode: =LayoutMode.Auto
                     ZIndex: =2
 
-                    lblDetTicketNum As modernText:
-                        BorderStyle: =""
-                        Color: =fxPalette.Primary
-                        Font: =fxTheme.Font.Family
-                        FontWeight: =fxTheme.Weight.Bold
-                        Height: =20
+                    conDetMetaTop As groupContainer.horizontalAutoLayoutContainer:
+                        DropShadow: =DropShadow.None
+                        Fill: =Color.Transparent
+                        FillPortions: =0
+                        Height: =18
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutGap: =fxTheme.Space.Xs
+                        LayoutGridColumnMinWidth: =0
+                        LayoutGridColumns: =6
+                        LayoutGridRowMinHeight: =0
+                        LayoutGridRows: =6
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
-                        PaddingBottom: =0
-                        PaddingLeft: =0
-                        PaddingRight: =0
-                        PaddingTop: =0
-                        Size: =fxTheme.Size.Caption
-                        Text: |-
-                            ="Ticket #" & Coalesce(varSelectedTicket.TicketID, "INC-" & Text(varSelectedTicket.ID, "000000")) & "  •  " & Coalesce(varSelectedTicket.Category, "General")
-                        Width: =480
+                        LayoutMinHeight: =18
+                        LayoutMinWidth: =250
+                        LayoutMode: =LayoutMode.Auto
                         ZIndex: =1
+
+                        bdgDetHdrId As modernBadge:
+                            AccessibleLabel: ="Mã Ticket"
+                            BorderColor: =fxPalette.BadgeInfoBorder
+                            BorderStyle: =""
+                            BorderThickness: =fxTheme.Border.Thin
+                            Color: =fxPalette.BadgeInfoFg
+                            Content: |-
+                                ="#" & Coalesce(varSelectedTicket.TicketID, "INC-" & Text(varSelectedTicket.ID, "000000"))
+                            Fill: =fxPalette.BadgeInfoBg
+                            Font: =fxTheme.Font.Family
+                            FontWeight: =fxTheme.Weight.Bold
+                            Height: =18
+                            Intent: =BadgeIntent.Informative
+                            LayoutMaxHeight: =0
+                            LayoutMaxWidth: =0
+                            Size: =fxTheme.Size.Caption
+                            Width: =86
+                            ZIndex: =1
+
+                        lblDetTicketNum As modernText:
+                            BorderStyle: =""
+                            Color: =fxPalette.TextSecondary
+                            Font: =fxTheme.Font.Family
+                            FontWeight: =fxTheme.Weight.Semibold
+                            Height: =16
+                            LayoutMaxHeight: =0
+                            LayoutMaxWidth: =0
+                            PaddingBottom: =0
+                            PaddingLeft: =0
+                            PaddingRight: =0
+                            PaddingTop: =0
+                            Size: =fxTheme.Size.Caption
+                            Text: ="•  " & Upper(Coalesce(varSelectedTicket.Category, "GENERAL"))
+                            Width: =240
+                            ZIndex: =2
 
                     lblDetTicketTitle As modernText:
                         BorderStyle: =""
                         Color: =fxPalette.TextPrimary
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Bold
-                        Height: =24
+                        Height: =19
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -195,14 +223,14 @@ scrTicketDetail As screen:
                         PaddingTop: =0
                         Size: =fxTheme.Size.Subtitle
                         Text: =Coalesce(varSelectedTicket.Title, "Chưa chọn Ticket")
-                        Width: =520
+                        Width: =416
                         ZIndex: =2
 
             conDetHdrRight As groupContainer.horizontalAutoLayoutContainer:
                 DropShadow: =DropShadow.None
                 Fill: =Color.Transparent
                 FillPortions: =0
-                Height: =38
+                Height: =30
                 LayoutAlignItems: =LayoutAlignItems.Center
                 LayoutGap: =fxTheme.Space.Xs
                 LayoutGridColumnMinWidth: =0
@@ -212,10 +240,10 @@ scrTicketDetail As screen:
                 LayoutJustifyContent: =LayoutJustifyContent.End
                 LayoutMaxHeight: =0
                 LayoutMaxWidth: =0
-                LayoutMinHeight: =38
-                LayoutMinWidth: =420
+                LayoutMinHeight: =30
+                LayoutMinWidth: =336
                 LayoutMode: =LayoutMode.Auto
-                Width: =470
+                Width: =376
                 ZIndex: =2
 
                 bdgDetSev As modernBadge:
@@ -238,7 +266,7 @@ scrTicketDetail As screen:
                             "Low", fxPalette.BadgeNeutralFg,
                             fxPalette.BadgeInfoFg
                         )
-                    Content: =Coalesce(varSelectedTicket.Severity.Value, "Medium")
+                    Content: ="● " & Coalesce(varSelectedTicket.Severity.Value, "Medium")
                     Fill: |-
                         =Switch(
                             varSelectedTicket.Severity.Value,
@@ -249,7 +277,7 @@ scrTicketDetail As screen:
                         )
                     Font: =fxTheme.Font.Family
                     FontWeight: =fxTheme.Weight.Semibold
-                    Height: =26
+                    Height: =21
                     Intent: |-
                         =Switch(
                             varSelectedTicket.Severity.Value,
@@ -261,7 +289,7 @@ scrTicketDetail As screen:
                     LayoutMaxHeight: =0
                     LayoutMaxWidth: =0
                     Size: =fxTheme.Size.Caption
-                    Width: =86
+                    Width: =69
                     ZIndex: =1
 
                 bdgDetStatus As modernBadge:
@@ -290,7 +318,7 @@ scrTicketDetail As screen:
                             "In Progress", fxPalette.BadgeInfoFg,
                             fxPalette.BadgeNeutralFg
                         )
-                    Content: =Coalesce(varSelectedTicket.Status.Value, "New")
+                    Content: ="● " & Coalesce(varSelectedTicket.Status.Value, "New")
                     Fill: |-
                         =Switch(
                             varSelectedTicket.Status.Value,
@@ -304,7 +332,7 @@ scrTicketDetail As screen:
                         )
                     Font: =fxTheme.Font.Family
                     FontWeight: =fxTheme.Weight.Semibold
-                    Height: =26
+                    Height: =21
                     Intent: |-
                         =Switch(
                             varSelectedTicket.Status.Value,
@@ -319,7 +347,7 @@ scrTicketDetail As screen:
                     LayoutMaxHeight: =0
                     LayoutMaxWidth: =0
                     Size: =fxTheme.Size.Caption
-                    Width: =130
+                    Width: =104
                     ZIndex: =2
 
                 btnDetEscalateHdr As modernButton:
@@ -345,6 +373,7 @@ scrTicketDetail As screen:
                     Size: =fxTheme.Size.Body
                     Text: ="! Escalate"
                     Visible: =varUserRole in ["Tier1", "Tier2"] && !IsBlank(varSelectedTicket) && varSelectedTicket.Status.Value <> "Closed"
+                    Width: =82
                     ZIndex: =3
 
                 btnDetCloseHdr As modernButton:
@@ -366,7 +395,7 @@ scrTicketDetail As screen:
                     Size: =fxTheme.Size.Body
                     Text: ="✓ Close Ticket"
                     Visible: =varUserRole in ["Tier1", "Tier2", "Manager"] && !IsBlank(varSelectedTicket) && varSelectedTicket.Status.Value <> "Closed"
-                    Width: =132
+                    Width: =102
                     ZIndex: =4
 
         conDetTabWrap As groupContainer.horizontalAutoLayoutContainer:
@@ -375,7 +404,7 @@ scrTicketDetail As screen:
             DropShadow: =DropShadow.None
             Fill: =fxPalette.Surface
             FillPortions: =0
-            Height: =48
+            Height: =38
             LayoutAlignItems: =LayoutAlignItems.Center
             LayoutGridColumnMinWidth: =0
             LayoutGridColumns: =6
@@ -384,7 +413,7 @@ scrTicketDetail As screen:
             LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
             LayoutMaxHeight: =0
             LayoutMaxWidth: =0
-            LayoutMinHeight: =48
+            LayoutMinHeight: =38
             LayoutMinWidth: =250
             LayoutMode: =LayoutMode.Auto
             PaddingLeft: =fxTheme.Space.Xl
@@ -406,7 +435,7 @@ scrTicketDetail As screen:
                 FillPortions: =1
                 Font: =fxTheme.Font.Family
                 FontWeight: =fxTheme.Weight.Semibold
-                Height: =38
+                Height: =30
                 ItemDisplayText: =ThisItem.Label
                 Items: |-
                     =Table(
@@ -417,7 +446,7 @@ scrTicketDetail As screen:
                     )
                 LayoutMaxHeight: =0
                 LayoutMaxWidth: =0
-                LayoutMinWidth: =360
+                LayoutMinWidth: =288
                 OnChange: =Set(varTicketDetailTab, Self.Selected.Key)
                 Size: =fxTheme.Size.Body
                 TabSize: =TabSize.Medium
@@ -429,7 +458,7 @@ scrTicketDetail As screen:
                 Color: =fxPalette.TextSecondary
                 Font: =fxTheme.Font.Family
                 FontWeight: =fxTheme.Weight.Normal
-                Height: =22
+                Height: =18
                 LayoutMaxHeight: =0
                 LayoutMaxWidth: =0
                 PaddingBottom: =0
@@ -439,7 +468,7 @@ scrTicketDetail As screen:
                 Size: =fxTheme.Size.Caption
                 Text: |-
                     ="Role: " & varUserRole & "  •  Tab: " & varTicketDetailTab
-                Width: =240
+                Width: =192
                 ZIndex: =2
 
         conDetDynamicArea As groupContainer.horizontalAutoLayoutContainer:
@@ -477,7 +506,7 @@ scrTicketDetail As screen:
                 LayoutMinWidth: =250
                 LayoutMode: =LayoutMode.Auto
                 Visible: =varTicketDetailTab = "Overview"
-                ZIndex: =3
+                ZIndex: =1
 
                 conDetOvLeft As groupContainer.horizontalAutoLayoutContainer:
                     BorderColor: =fxPalette.Border
@@ -494,7 +523,7 @@ scrTicketDetail As screen:
                     LayoutMaxHeight: =0
                     LayoutMaxWidth: =0
                     LayoutMinHeight: =0
-                    LayoutMinWidth: =360
+                    LayoutMinWidth: =288
                     LayoutMode: =LayoutMode.Auto
                     LayoutOverflowY: =LayoutOverflow.Scroll
                     PaddingBottom: =fxTheme.Space.Lg
@@ -511,7 +540,7 @@ scrTicketDetail As screen:
                         DropShadow: =DropShadow.None
                         Fill: =Color.Transparent
                         FillPortions: =0
-                        Height: =34
+                        Height: =27
                         LayoutAlignItems: =LayoutAlignItems.Center
                         LayoutGridColumnMinWidth: =0
                         LayoutGridColumns: =6
@@ -520,27 +549,62 @@ scrTicketDetail As screen:
                         LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
-                        LayoutMinHeight: =34
+                        LayoutMinHeight: =27
                         LayoutMinWidth: =250
                         LayoutMode: =LayoutMode.Auto
                         ZIndex: =1
 
-                        lblDetOvHead As modernText:
-                            BorderStyle: =""
-                            Color: =fxPalette.TextPrimary
-                            Font: =fxTheme.Font.Family
-                            FontWeight: =fxTheme.Weight.Bold
-                            Height: =22
+                        conDetOvHeadGrp As groupContainer.horizontalAutoLayoutContainer:
+                            DropShadow: =DropShadow.None
+                            Fill: =Color.Transparent
+                            Height: =24
+                            LayoutAlignItems: =LayoutAlignItems.Center
+                            LayoutGap: =fxTheme.Space.Xs
+                            LayoutGridColumnMinWidth: =0
+                            LayoutGridColumns: =6
+                            LayoutGridRowMinHeight: =0
+                            LayoutGridRows: =6
                             LayoutMaxHeight: =0
                             LayoutMaxWidth: =0
-                            PaddingBottom: =0
-                            PaddingLeft: =0
-                            PaddingRight: =0
-                            PaddingTop: =0
-                            Size: =fxTheme.Size.Title
-                            Text: ="Ticket Overview"
-                            Width: =220
+                            LayoutMinHeight: =24
+                            LayoutMinWidth: =250
+                            LayoutMode: =LayoutMode.Auto
                             ZIndex: =1
+
+                            lblDetOvHead As modernText:
+                                BorderStyle: =""
+                                Color: =fxPalette.TextPrimary
+                                Font: =fxTheme.Font.Family
+                                FontWeight: =fxTheme.Weight.Bold
+                                Height: =18
+                                LayoutMaxHeight: =0
+                                LayoutMaxWidth: =0
+                                PaddingBottom: =0
+                                PaddingLeft: =0
+                                PaddingRight: =0
+                                PaddingTop: =0
+                                Size: =fxTheme.Size.Title
+                                Text: ="Ticket Overview"
+                                Width: =118
+                                ZIndex: =1
+
+                            bdgDetOvId As modernBadge:
+                                AccessibleLabel: ="Mã Ticket Overview"
+                                BorderColor: =fxPalette.BadgeNeutralBorder
+                                BorderStyle: =""
+                                BorderThickness: =fxTheme.Border.Thin
+                                Color: =fxPalette.BadgeNeutralFg
+                                Content: =Coalesce(varSelectedTicket.TicketID, "INC-" & Text(varSelectedTicket.ID, "000000"))
+                                Fill: =fxPalette.BadgeNeutralBg
+                                Font: =fxTheme.Font.Family
+                                FontWeight: =fxTheme.Weight.Semibold
+                                Height: =19
+                                Intent: =BadgeIntent.Neutral
+                                LayoutMaxHeight: =0
+                                LayoutMaxWidth: =0
+                                Size: =fxTheme.Size.Caption
+                                Width: =82
+                                ZIndex: =2
 
                         btnDetOvToggleEdit As modernButton:
                             AccessibleLabel: ="Chuyển chế độ sửa"
@@ -564,7 +628,7 @@ scrTicketDetail As screen:
                             Size: =fxTheme.Size.Body
                             Text: =If(varIsEditMode, "Hủy sửa", "Chỉnh sửa")
                             Visible: =!IsBlank(varSelectedTicket) && (varSelectedTicket.Author.Email = varCurrentUserEmail || varUserRole = "Manager") && varSelectedTicket.Status.Value <> "Closed"
-                            Width: =110
+                            Width: =88
                             ZIndex: =2
 
                     lblDetOvReqLbl As modernText:
@@ -572,7 +636,7 @@ scrTicketDetail As screen:
                         Color: =fxPalette.TextSecondary
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Semibold
-                        Height: =20
+                        Height: =16
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -592,7 +656,7 @@ scrTicketDetail As screen:
                         Color: =fxPalette.TextPrimary
                         Default: =Coalesce(varSelectedTicket.Author.DisplayName, "Nhân viên") & "  •  " & Coalesce(varSelectedTicket.Department, "HPT") & "  •  " & Coalesce(varSelectedTicket.Location, "HPT Tower")
                         DisplayMode: =DisplayMode.View
-                        Fill: =fxPalette.InputBg
+                        Fill: =fxPalette.SurfaceSubtle
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Normal
                         Height: =fxTheme.Comp.Control.Height
@@ -614,7 +678,7 @@ scrTicketDetail As screen:
                         Color: =fxPalette.TextSecondary
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Semibold
-                        Height: =20
+                        Height: =16
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -656,7 +720,7 @@ scrTicketDetail As screen:
                         Color: =fxPalette.TextSecondary
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Semibold
-                        Height: =20
+                        Height: =16
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -682,7 +746,7 @@ scrTicketDetail As screen:
                         FontWeight: =fxTheme.Weight.Normal
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
-                        LayoutMinHeight: =110
+                        LayoutMinHeight: =88
                         Placeholder: ="Enter text"
                         RadiusBottomLeft: =fxTheme.Radius.Md
                         RadiusBottomRight: =fxTheme.Radius.Md
@@ -699,7 +763,7 @@ scrTicketDetail As screen:
                         DropShadow: =DropShadow.None
                         Fill: =Color.Transparent
                         FillPortions: =0
-                        Height: =38
+                        Height: =30
                         LayoutAlignItems: =LayoutAlignItems.Center
                         LayoutGap: =fxTheme.Space.Sm
                         LayoutGridColumnMinWidth: =0
@@ -709,11 +773,11 @@ scrTicketDetail As screen:
                         LayoutJustifyContent: =LayoutJustifyContent.End
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
-                        LayoutMinHeight: =38
+                        LayoutMinHeight: =30
                         LayoutMinWidth: =250
                         LayoutMode: =LayoutMode.Auto
                         Visible: =varIsEditMode
-                        ZIndex: =9
+                        ZIndex: =8
 
                         btnDetOvSave As modernButton:
                             AccessibleLabel: ="Lưu thay đổi Ticket"
@@ -751,8 +815,74 @@ scrTicketDetail As screen:
                             RadiusTopRight: =fxTheme.Radius.Md
                             Size: =fxTheme.Size.Body
                             Text: ="Lưu thay đổi"
-                            Width: =135
+                            Width: =108
                             ZIndex: =1
+
+                    conDetOvFooter As groupContainer.horizontalAutoLayoutContainer:
+                        BorderColor: =fxPalette.BorderSoft
+                        BorderThickness: =fxTheme.Border.Thin
+                        DropShadow: =DropShadow.None
+                        Fill: =fxPalette.SurfaceSubtle
+                        FillPortions: =0
+                        Height: =30
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutGridColumnMinWidth: =0
+                        LayoutGridColumns: =6
+                        LayoutGridRowMinHeight: =0
+                        LayoutGridRows: =6
+                        LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                        LayoutMaxHeight: =0
+                        LayoutMaxWidth: =0
+                        LayoutMinHeight: =30
+                        LayoutMinWidth: =250
+                        LayoutMode: =LayoutMode.Auto
+                        PaddingLeft: =fxTheme.Space.Sm
+                        PaddingRight: =fxTheme.Space.Sm
+                        RadiusBottomLeft: =fxTheme.Radius.Md
+                        RadiusBottomRight: =fxTheme.Radius.Md
+                        RadiusTopLeft: =fxTheme.Radius.Md
+                        RadiusTopRight: =fxTheme.Radius.Md
+                        ZIndex: =9
+
+                        lblDetOvCreated As modernText:
+                            BorderStyle: =""
+                            Color: =fxPalette.TextSecondary
+                            FillPortions: =1
+                            Font: =fxTheme.Font.Family
+                            FontWeight: =fxTheme.Weight.Normal
+                            Height: =18
+                            LayoutMaxHeight: =0
+                            LayoutMaxWidth: =0
+                            PaddingBottom: =0
+                            PaddingLeft: =0
+                            PaddingRight: =0
+                            PaddingTop: =0
+                            Size: =fxTheme.Size.Caption
+                            Text: |-
+                                ="Ngày tạo: " & If(IsBlank(varSelectedTicket.CreatedDate), "—", Text(varSelectedTicket.CreatedDate, "dd/mm/yyyy hh:mm"))
+                            ZIndex: =1
+
+                        bdgDetOvSLATarget As modernBadge:
+                            AccessibleLabel: ="Mục tiêu SLA"
+                            BorderColor: =fxPalette.BadgeCautionBorder
+                            BorderStyle: =""
+                            BorderThickness: =fxTheme.Border.Thin
+                            Color: =fxPalette.BadgeCautionFg
+                            Content: |-
+                                =With(
+                                    { sla: LookUp(colSLAMatrix, Severity = Coalesce(varSelectedTicket.Severity.Value, "Medium")) },
+                                    "⏳ SLA Target: Resolve " & Coalesce(Text(Round(sla.ResolutionMins / 60, 0)), "24") & "h"
+                                )
+                            Fill: =fxPalette.BadgeCautionBg
+                            Font: =fxTheme.Font.Family
+                            FontWeight: =fxTheme.Weight.Semibold
+                            Height: =20
+                            Intent: =BadgeIntent.Caution
+                            LayoutMaxHeight: =0
+                            LayoutMaxWidth: =0
+                            Size: =fxTheme.Size.Caption
+                            Width: =162
+                            ZIndex: =2
 
                 conDetOvRight As groupContainer.horizontalAutoLayoutContainer:
                     BorderColor: =fxPalette.Border
@@ -769,7 +899,7 @@ scrTicketDetail As screen:
                     LayoutMaxHeight: =0
                     LayoutMaxWidth: =0
                     LayoutMinHeight: =0
-                    LayoutMinWidth: =280
+                    LayoutMinWidth: =224
                     LayoutMode: =LayoutMode.Auto
                     LayoutOverflowY: =LayoutOverflow.Scroll
                     PaddingBottom: =fxTheme.Space.Lg
@@ -788,7 +918,7 @@ scrTicketDetail As screen:
                         DropShadow: =DropShadow.None
                         Fill: =fxPalette.PrimarySoft
                         FillPortions: =0
-                        Height: =116
+                        Height: =98
                         LayoutAlignItems: =LayoutAlignItems.Stretch
                         LayoutDirection: =LayoutDirection.Vertical
                         LayoutGap: =fxTheme.Space.Xxs
@@ -798,34 +928,71 @@ scrTicketDetail As screen:
                         LayoutGridRows: =6
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
-                        LayoutMinHeight: =116
+                        LayoutMinHeight: =98
                         LayoutMinWidth: =250
                         LayoutMode: =LayoutMode.Auto
-                        PaddingBottom: =fxTheme.Space.Md
+                        PaddingBottom: =fxTheme.Space.Sm
                         PaddingLeft: =fxTheme.Space.Md
                         PaddingRight: =fxTheme.Space.Md
-                        PaddingTop: =fxTheme.Space.Md
-                        RadiusBottomLeft: =fxTheme.Radius.Lg
-                        RadiusBottomRight: =fxTheme.Radius.Lg
-                        RadiusTopLeft: =fxTheme.Radius.Lg
-                        RadiusTopRight: =fxTheme.Radius.Lg
+                        PaddingTop: =fxTheme.Space.Sm
+                        RadiusBottomLeft: =fxTheme.Radius.Md
+                        RadiusBottomRight: =fxTheme.Radius.Md
+                        RadiusTopLeft: =fxTheme.Radius.Md
+                        RadiusTopRight: =fxTheme.Radius.Md
                         ZIndex: =1
 
-                        lblDetAIHead As modernText:
-                            BorderStyle: =""
-                            Color: =fxPalette.Primary
-                            Font: =fxTheme.Font.Family
-                            FontWeight: =fxTheme.Weight.Bold
+                        conDetAIHdr As groupContainer.horizontalAutoLayoutContainer:
+                            DropShadow: =DropShadow.None
+                            Fill: =Color.Transparent
+                            FillPortions: =0
                             Height: =20
+                            LayoutAlignItems: =LayoutAlignItems.Center
+                            LayoutGridColumnMinWidth: =0
+                            LayoutGridColumns: =6
+                            LayoutGridRowMinHeight: =0
+                            LayoutGridRows: =6
+                            LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
                             LayoutMaxHeight: =0
                             LayoutMaxWidth: =0
-                            PaddingBottom: =0
-                            PaddingLeft: =0
-                            PaddingRight: =0
-                            PaddingTop: =0
-                            Size: =fxTheme.Size.Caption
-                            Text: ="✦ AI RESOLUTION SUGGESTION (Copilot IT Assist)"
+                            LayoutMinHeight: =20
+                            LayoutMinWidth: =250
+                            LayoutMode: =LayoutMode.Auto
                             ZIndex: =1
+
+                            lblDetAIHead As modernText:
+                                BorderStyle: =""
+                                Color: =fxPalette.Primary
+                                FillPortions: =1
+                                Font: =fxTheme.Font.Family
+                                FontWeight: =fxTheme.Weight.Bold
+                                Height: =16
+                                LayoutMaxHeight: =0
+                                LayoutMaxWidth: =0
+                                PaddingBottom: =0
+                                PaddingLeft: =0
+                                PaddingRight: =0
+                                PaddingTop: =0
+                                Size: =fxTheme.Size.Caption
+                                Text: ="✦ AI RESOLUTION SUGGESTION"
+                                ZIndex: =1
+
+                            bdgDetAICopilot As modernBadge:
+                                AccessibleLabel: ="Copilot IT Assist"
+                                BorderColor: =fxPalette.BadgeInfoBorder
+                                BorderStyle: =""
+                                BorderThickness: =fxTheme.Border.Thin
+                                Color: =fxPalette.BadgeInfoFg
+                                Content: ="Copilot IT Assist"
+                                Fill: =fxPalette.Surface
+                                Font: =fxTheme.Font.Family
+                                FontWeight: =fxTheme.Weight.Semibold
+                                Height: =18
+                                Intent: =BadgeIntent.Informative
+                                LayoutMaxHeight: =0
+                                LayoutMaxWidth: =0
+                                Size: =fxTheme.Size.Caption
+                                Width: =96
+                                ZIndex: =2
 
                         lblDetAIBody As modernText:
                             BorderStyle: =""
@@ -848,7 +1015,7 @@ scrTicketDetail As screen:
                         Color: =fxPalette.TextSecondary
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Semibold
-                        Height: =20
+                        Height: =16
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -874,7 +1041,7 @@ scrTicketDetail As screen:
                         FontWeight: =fxTheme.Weight.Normal
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
-                        LayoutMinHeight: =90
+                        LayoutMinHeight: =72
                         Placeholder: ="Enter text"
                         RadiusBottomLeft: =fxTheme.Radius.Md
                         RadiusBottomRight: =fxTheme.Radius.Md
@@ -892,7 +1059,7 @@ scrTicketDetail As screen:
                         Color: =fxPalette.TextSecondary
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Semibold
-                        Height: =20
+                        Height: =16
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -907,7 +1074,7 @@ scrTicketDetail As screen:
                         DropShadow: =DropShadow.None
                         Fill: =Color.Transparent
                         FillPortions: =0
-                        Height: =38
+                        Height: =30
                         LayoutAlignItems: =LayoutAlignItems.Center
                         LayoutGap: =fxTheme.Space.Xs
                         LayoutGridColumnMinWidth: =0
@@ -916,7 +1083,7 @@ scrTicketDetail As screen:
                         LayoutGridRows: =6
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
-                        LayoutMinHeight: =38
+                        LayoutMinHeight: =30
                         LayoutMinWidth: =250
                         LayoutMode: =LayoutMode.Auto
                         ZIndex: =5
@@ -951,16 +1118,16 @@ scrTicketDetail As screen:
                             RadiusTopLeft: =fxTheme.Radius.Md
                             RadiusTopRight: =fxTheme.Radius.Md
                             Size: =fxTheme.Size.Body
-                            Text: ="In Progress"
+                            Text: ="▷ In Progress"
                             Visible: =varUserRole in ["Tier1", "Tier2", "Manager"] && varSelectedTicket.Status.Value <> "In Progress" && varSelectedTicket.Status.Value <> "Closed"
-                            Width: =118
+                            Width: =98
                             ZIndex: =1
 
                         btnDetMarkResolved As modernButton:
                             AccessibleLabel: ="Đánh dấu đã giải quyết"
                             Appearance: =ButtonAppearance.Outline
                             BasePaletteColor: =fxPalette.Success
-                            BorderColor: =fxPalette.BadgePositiveBorder
+                            BorderColor: =fxPalette.Success
                             BorderStyle: =""
                             BorderThickness: =fxTheme.Border.Thin
                             Color: =fxPalette.Success
@@ -993,16 +1160,16 @@ scrTicketDetail As screen:
                             RadiusTopLeft: =fxTheme.Radius.Md
                             RadiusTopRight: =fxTheme.Radius.Md
                             Size: =fxTheme.Size.Body
-                            Text: ="Mark Resolved"
+                            Text: ="✓ Mark Resolved"
                             Visible: =varUserRole in ["Tier1", "Tier2", "Manager"] && varSelectedTicket.Status.Value <> "Resolved" && varSelectedTicket.Status.Value <> "Closed"
-                            Width: =125
+                            Width: =112
                             ZIndex: =2
 
                         btnDetCancelReq As modernButton:
                             AccessibleLabel: ="Hủy yêu cầu"
                             Appearance: =ButtonAppearance.Outline
                             BasePaletteColor: =fxPalette.Danger
-                            BorderColor: =fxPalette.BadgeCriticalBorder
+                            BorderColor: =fxPalette.Danger
                             BorderStyle: =""
                             BorderThickness: =fxTheme.Border.Thin
                             Color: =fxPalette.DangerText
@@ -1019,9 +1186,9 @@ scrTicketDetail As screen:
                             RadiusTopLeft: =fxTheme.Radius.Md
                             RadiusTopRight: =fxTheme.Radius.Md
                             Size: =fxTheme.Size.Body
-                            Text: ="Cancel Ticket"
+                            Text: ="✕ Cancel Ticket"
                             Visible: =(varSelectedTicket.Author.Email = varCurrentUserEmail || varUserRole = "Manager") && (varSelectedTicket.Status.Value = "New" || varSelectedTicket.Status.Value = "Draft" || varSelectedTicket.Status.Value = "Pending Approval")
-                            Width: =125
+                            Width: =106
                             ZIndex: =3
 
             conAssignment As groupContainer.horizontalAutoLayoutContainer:
@@ -1039,7 +1206,7 @@ scrTicketDetail As screen:
                 LayoutMinWidth: =250
                 LayoutMode: =LayoutMode.Auto
                 Visible: =varTicketDetailTab = "Assignment"
-                ZIndex: =4
+                ZIndex: =2
 
                 conDetAsgnLeft As groupContainer.horizontalAutoLayoutContainer:
                     BorderColor: =fxPalette.Border
@@ -1056,7 +1223,7 @@ scrTicketDetail As screen:
                     LayoutMaxHeight: =0
                     LayoutMaxWidth: =0
                     LayoutMinHeight: =0
-                    LayoutMinWidth: =300
+                    LayoutMinWidth: =240
                     LayoutMode: =LayoutMode.Auto
                     PaddingBottom: =fxTheme.Space.Lg
                     PaddingLeft: =fxTheme.Space.Lg
@@ -1073,7 +1240,7 @@ scrTicketDetail As screen:
                         Color: =fxPalette.TextPrimary
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Bold
-                        Height: =22
+                        Height: =18
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -1089,7 +1256,7 @@ scrTicketDetail As screen:
                         Color: =fxPalette.TextBody
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Normal
-                        Height: =22
+                        Height: =18
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -1106,7 +1273,7 @@ scrTicketDetail As screen:
                         Color: =fxPalette.TextSecondary
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Normal
-                        Height: =24
+                        Height: =19
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -1123,7 +1290,7 @@ scrTicketDetail As screen:
                         Color: =fxPalette.TextSecondary
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Normal
-                        Height: =24
+                        Height: =19
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -1141,7 +1308,7 @@ scrTicketDetail As screen:
                         DropShadow: =DropShadow.None
                         Fill: =fxPalette.SurfaceSubtle
                         FillPortions: =0
-                        Height: =104
+                        Height: =83
                         LayoutAlignItems: =LayoutAlignItems.Stretch
                         LayoutDirection: =LayoutDirection.Vertical
                         LayoutGap: =fxTheme.Space.Xxs
@@ -1151,7 +1318,7 @@ scrTicketDetail As screen:
                         LayoutGridRows: =6
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
-                        LayoutMinHeight: =104
+                        LayoutMinHeight: =83
                         LayoutMinWidth: =250
                         LayoutMode: =LayoutMode.Auto
                         PaddingBottom: =fxTheme.Space.Sm
@@ -1169,7 +1336,7 @@ scrTicketDetail As screen:
                             Color: =fxPalette.Primary
                             Font: =fxTheme.Font.Family
                             FontWeight: =fxTheme.Weight.Bold
-                            Height: =20
+                            Height: =16
                             LayoutMaxHeight: =0
                             LayoutMaxWidth: =0
                             PaddingBottom: =0
@@ -1177,7 +1344,7 @@ scrTicketDetail As screen:
                             PaddingRight: =0
                             PaddingTop: =0
                             Size: =fxTheme.Size.Caption
-                            Text: ="SUGGESTED ASSIGNMENT RULE (colAssignmentRules)"
+                            Text: ="SUGGESTED ASSIGNMENT RULE"
                             ZIndex: =1
 
                         lblDetRuleBody As modernText:
@@ -1219,7 +1386,7 @@ scrTicketDetail As screen:
                     LayoutMaxHeight: =0
                     LayoutMaxWidth: =0
                     LayoutMinHeight: =0
-                    LayoutMinWidth: =340
+                    LayoutMinWidth: =272
                     LayoutMode: =LayoutMode.Auto
                     LayoutOverflowY: =LayoutOverflow.Scroll
                     PaddingBottom: =fxTheme.Space.Lg
@@ -1237,7 +1404,7 @@ scrTicketDetail As screen:
                         Color: =fxPalette.TextPrimary
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Bold
-                        Height: =22
+                        Height: =18
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -1253,7 +1420,7 @@ scrTicketDetail As screen:
                         Color: =fxPalette.WarningText
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Normal
-                        Height: =36
+                        Height: =29
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -1271,7 +1438,7 @@ scrTicketDetail As screen:
                         Color: =fxPalette.TextLabel
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Semibold
-                        Height: =22
+                        Height: =18
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -1316,7 +1483,7 @@ scrTicketDetail As screen:
                         Color: =fxPalette.TextLabel
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Semibold
-                        Height: =22
+                        Height: =18
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -1359,7 +1526,7 @@ scrTicketDetail As screen:
                         Color: =fxPalette.TextLabel
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Semibold
-                        Height: =22
+                        Height: =18
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -1403,7 +1570,7 @@ scrTicketDetail As screen:
                         Color: =fxPalette.TextLabel
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Semibold
-                        Height: =22
+                        Height: =18
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -1425,7 +1592,7 @@ scrTicketDetail As screen:
                         Fill: =fxPalette.InputBg
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Normal
-                        Height: =66
+                        Height: =53
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         Placeholder: ="Nhập hướng dẫn xử lý hoặc lý do từ chối..."
@@ -1445,7 +1612,7 @@ scrTicketDetail As screen:
                         DropShadow: =DropShadow.None
                         Fill: =Color.Transparent
                         FillPortions: =0
-                        Height: =40
+                        Height: =32
                         LayoutAlignItems: =LayoutAlignItems.Center
                         LayoutGap: =fxTheme.Space.Sm
                         LayoutGridColumnMinWidth: =0
@@ -1455,7 +1622,6 @@ scrTicketDetail As screen:
                         LayoutJustifyContent: =LayoutJustifyContent.End
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
-                        LayoutMinHeight: =40
                         LayoutMinWidth: =250
                         LayoutMode: =LayoutMode.Auto
                         Visible: =varUserRole in ["Tier1", "Tier2", "Manager"]
@@ -1483,7 +1649,7 @@ scrTicketDetail As screen:
                             RadiusTopRight: =fxTheme.Radius.Md
                             Size: =fxTheme.Size.Body
                             Text: ="Reject Ticket"
-                            Width: =130
+                            Width: =104
                             ZIndex: =1
 
                         btnDetAsgnSave As modernButton:
@@ -1525,7 +1691,7 @@ scrTicketDetail As screen:
                             RadiusTopRight: =fxTheme.Radius.Md
                             Size: =fxTheme.Size.Body
                             Text: ="Assign & Approve →"
-                            Width: =175
+                            Width: =140
                             ZIndex: =2
 
             conSLA As groupContainer.horizontalAutoLayoutContainer:
@@ -1544,13 +1710,13 @@ scrTicketDetail As screen:
                 LayoutMinWidth: =250
                 LayoutMode: =LayoutMode.Auto
                 Visible: =varTicketDetailTab = "SLA"
-                ZIndex: =5
+                ZIndex: =3
 
                 conDetSLACardsRow As groupContainer.horizontalAutoLayoutContainer:
                     DropShadow: =DropShadow.None
                     Fill: =Color.Transparent
                     FillPortions: =0
-                    Height: =178
+                    Height: =142
                     LayoutAlignItems: =LayoutAlignItems.Stretch
                     LayoutGap: =fxTheme.Space.Md
                     LayoutGridColumnMinWidth: =0
@@ -1559,7 +1725,7 @@ scrTicketDetail As screen:
                     LayoutGridRows: =6
                     LayoutMaxHeight: =0
                     LayoutMaxWidth: =0
-                    LayoutMinHeight: =178
+                    LayoutMinHeight: =142
                     LayoutMinWidth: =250
                     LayoutMode: =LayoutMode.Auto
                     ZIndex: =1
@@ -1578,7 +1744,7 @@ scrTicketDetail As screen:
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         LayoutMinHeight: =100
-                        LayoutMinWidth: =260
+                        LayoutMinWidth: =208
                         LayoutMode: =LayoutMode.Auto
                         PaddingBottom: =fxTheme.Space.Md
                         PaddingLeft: =fxTheme.Space.Lg
@@ -1594,7 +1760,7 @@ scrTicketDetail As screen:
                             DropShadow: =DropShadow.None
                             Fill: =Color.Transparent
                             FillPortions: =0
-                            Height: =28
+                            Height: =22
                             LayoutAlignItems: =LayoutAlignItems.Center
                             LayoutGridColumnMinWidth: =0
                             LayoutGridColumns: =6
@@ -1603,7 +1769,7 @@ scrTicketDetail As screen:
                             LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
                             LayoutMaxHeight: =0
                             LayoutMaxWidth: =0
-                            LayoutMinHeight: =28
+                            LayoutMinHeight: =22
                             LayoutMinWidth: =250
                             LayoutMode: =LayoutMode.Auto
                             ZIndex: =1
@@ -1613,7 +1779,7 @@ scrTicketDetail As screen:
                                 Color: =fxPalette.TextPrimary
                                 Font: =fxTheme.Font.Family
                                 FontWeight: =fxTheme.Weight.Bold
-                                Height: =22
+                                Height: =18
                                 LayoutMaxHeight: =0
                                 LayoutMaxWidth: =0
                                 PaddingBottom: =0
@@ -1622,7 +1788,7 @@ scrTicketDetail As screen:
                                 PaddingTop: =0
                                 Size: =fxTheme.Size.Title
                                 Text: ="Assignment SLA"
-                                Width: =180
+                                Width: =144
                                 ZIndex: =1
 
                             bdgDetSLAAssignStatus As modernBadge:
@@ -1668,21 +1834,21 @@ scrTicketDetail As screen:
                                 LayoutMaxHeight: =0
                                 LayoutMaxWidth: =0
                                 Size: =fxTheme.Size.Caption
-                                Width: =110
+                                Width: =88
                                 ZIndex: =2
 
                         conDetSLAAssignTrack As groupContainer.manualLayoutContainer:
                             DropShadow: =DropShadow.None
                             Fill: =fxPalette.SurfaceMuted
                             FillPortions: =0
-                            Height: =10
+                            Height: =8
                             LayoutGridColumnMinWidth: =0
                             LayoutGridColumns: =6
                             LayoutGridRowMinHeight: =0
                             LayoutGridRows: =6
                             LayoutMaxHeight: =0
                             LayoutMaxWidth: =0
-                            LayoutMinHeight: =10
+                            LayoutMinHeight: =8
                             LayoutMinWidth: =250
                             RadiusBottomLeft: =fxTheme.Radius.Sm
                             RadiusBottomRight: =fxTheme.Radius.Sm
@@ -1724,7 +1890,7 @@ scrTicketDetail As screen:
                             Color: =fxPalette.TextBody
                             Font: =fxTheme.Font.Family
                             FontWeight: =fxTheme.Weight.Normal
-                            Height: =24
+                            Height: =19
                             LayoutMaxHeight: =0
                             LayoutMaxWidth: =0
                             PaddingBottom: =0
@@ -1741,7 +1907,7 @@ scrTicketDetail As screen:
                             Color: =fxPalette.TextSecondary
                             Font: =fxTheme.Font.Family
                             FontWeight: =fxTheme.Weight.Normal
-                            Height: =24
+                            Height: =19
                             LayoutMaxHeight: =0
                             LayoutMaxWidth: =0
                             PaddingBottom: =0
@@ -1767,7 +1933,7 @@ scrTicketDetail As screen:
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         LayoutMinHeight: =100
-                        LayoutMinWidth: =260
+                        LayoutMinWidth: =208
                         LayoutMode: =LayoutMode.Auto
                         PaddingBottom: =fxTheme.Space.Md
                         PaddingLeft: =fxTheme.Space.Lg
@@ -1783,7 +1949,7 @@ scrTicketDetail As screen:
                             DropShadow: =DropShadow.None
                             Fill: =Color.Transparent
                             FillPortions: =0
-                            Height: =28
+                            Height: =22
                             LayoutAlignItems: =LayoutAlignItems.Center
                             LayoutGridColumnMinWidth: =0
                             LayoutGridColumns: =6
@@ -1792,7 +1958,7 @@ scrTicketDetail As screen:
                             LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
                             LayoutMaxHeight: =0
                             LayoutMaxWidth: =0
-                            LayoutMinHeight: =28
+                            LayoutMinHeight: =22
                             LayoutMinWidth: =250
                             LayoutMode: =LayoutMode.Auto
                             ZIndex: =1
@@ -1802,7 +1968,7 @@ scrTicketDetail As screen:
                                 Color: =fxPalette.TextPrimary
                                 Font: =fxTheme.Font.Family
                                 FontWeight: =fxTheme.Weight.Bold
-                                Height: =22
+                                Height: =18
                                 LayoutMaxHeight: =0
                                 LayoutMaxWidth: =0
                                 PaddingBottom: =0
@@ -1811,7 +1977,7 @@ scrTicketDetail As screen:
                                 PaddingTop: =0
                                 Size: =fxTheme.Size.Title
                                 Text: ="Resolution SLA"
-                                Width: =180
+                                Width: =144
                                 ZIndex: =1
 
                             bdgDetSLAResStatus As modernBadge:
@@ -1857,21 +2023,21 @@ scrTicketDetail As screen:
                                 LayoutMaxHeight: =0
                                 LayoutMaxWidth: =0
                                 Size: =fxTheme.Size.Caption
-                                Width: =110
+                                Width: =88
                                 ZIndex: =2
 
                         conDetSLAResTrack As groupContainer.manualLayoutContainer:
                             DropShadow: =DropShadow.None
                             Fill: =fxPalette.SurfaceMuted
                             FillPortions: =0
-                            Height: =10
+                            Height: =8
                             LayoutGridColumnMinWidth: =0
                             LayoutGridColumns: =6
                             LayoutGridRowMinHeight: =0
                             LayoutGridRows: =6
                             LayoutMaxHeight: =0
                             LayoutMaxWidth: =0
-                            LayoutMinHeight: =10
+                            LayoutMinHeight: =8
                             LayoutMinWidth: =250
                             RadiusBottomLeft: =fxTheme.Radius.Sm
                             RadiusBottomRight: =fxTheme.Radius.Sm
@@ -1913,7 +2079,7 @@ scrTicketDetail As screen:
                             Color: =fxPalette.TextBody
                             Font: =fxTheme.Font.Family
                             FontWeight: =fxTheme.Weight.Normal
-                            Height: =24
+                            Height: =19
                             LayoutMaxHeight: =0
                             LayoutMaxWidth: =0
                             PaddingBottom: =0
@@ -1930,7 +2096,7 @@ scrTicketDetail As screen:
                             Color: =fxPalette.TextSecondary
                             Font: =fxTheme.Font.Family
                             FontWeight: =fxTheme.Weight.Normal
-                            Height: =24
+                            Height: =19
                             LayoutMaxHeight: =0
                             LayoutMaxWidth: =0
                             PaddingBottom: =0
@@ -1955,7 +2121,7 @@ scrTicketDetail As screen:
                     LayoutGridRows: =6
                     LayoutMaxHeight: =0
                     LayoutMaxWidth: =0
-                    LayoutMinHeight: =120
+                    LayoutMinHeight: =96
                     LayoutMinWidth: =250
                     LayoutMode: =LayoutMode.Auto
                     PaddingBottom: =fxTheme.Space.Md
@@ -1973,7 +2139,7 @@ scrTicketDetail As screen:
                         Color: =fxPalette.Primary
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Bold
-                        Height: =22
+                        Height: =18
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -2023,7 +2189,7 @@ scrTicketDetail As screen:
                 LayoutMinWidth: =250
                 LayoutMode: =LayoutMode.Auto
                 Visible: =varTicketDetailTab = "Activity"
-                ZIndex: =6
+                ZIndex: =4
 
                 conDetActLogCard As groupContainer.horizontalAutoLayoutContainer:
                     BorderColor: =fxPalette.Border
@@ -2040,7 +2206,7 @@ scrTicketDetail As screen:
                     LayoutMaxHeight: =0
                     LayoutMaxWidth: =0
                     LayoutMinHeight: =0
-                    LayoutMinWidth: =320
+                    LayoutMinWidth: =256
                     LayoutMode: =LayoutMode.Auto
                     LayoutOverflowY: =LayoutOverflow.Scroll
                     PaddingBottom: =fxTheme.Space.Lg
@@ -2058,7 +2224,7 @@ scrTicketDetail As screen:
                         Color: =fxPalette.TextPrimary
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Bold
-                        Height: =22
+                        Height: =18
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -2074,7 +2240,7 @@ scrTicketDetail As screen:
                         Color: =fxPalette.TextBody
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Normal
-                        Height: =24
+                        Height: =19
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -2091,7 +2257,7 @@ scrTicketDetail As screen:
                         Color: =fxPalette.TextBody
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Normal
-                        Height: =24
+                        Height: =19
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -2108,7 +2274,7 @@ scrTicketDetail As screen:
                         Color: =fxPalette.TextBody
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Normal
-                        Height: =24
+                        Height: =19
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -2125,7 +2291,7 @@ scrTicketDetail As screen:
                         Color: =fxPalette.Primary
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Bold
-                        Height: =22
+                        Height: =18
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -2151,7 +2317,7 @@ scrTicketDetail As screen:
                         FontWeight: =fxTheme.Weight.Normal
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
-                        LayoutMinHeight: =120
+                        LayoutMinHeight: =96
                         Placeholder: ="Enter text"
                         RadiusBottomLeft: =fxTheme.Radius.Md
                         RadiusBottomRight: =fxTheme.Radius.Md
@@ -2179,7 +2345,7 @@ scrTicketDetail As screen:
                     LayoutMaxHeight: =0
                     LayoutMaxWidth: =0
                     LayoutMinHeight: =0
-                    LayoutMinWidth: =280
+                    LayoutMinWidth: =224
                     LayoutMode: =LayoutMode.Auto
                     PaddingBottom: =fxTheme.Space.Lg
                     PaddingLeft: =fxTheme.Space.Lg
@@ -2196,7 +2362,7 @@ scrTicketDetail As screen:
                         Color: =fxPalette.TextPrimary
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Bold
-                        Height: =22
+                        Height: =18
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -2212,7 +2378,7 @@ scrTicketDetail As screen:
                         Color: =fxPalette.TextLabel
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Semibold
-                        Height: =22
+                        Height: =18
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -2255,7 +2421,7 @@ scrTicketDetail As screen:
                         Color: =fxPalette.TextLabel
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Semibold
-                        Height: =22
+                        Height: =18
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
                         PaddingBottom: =0
@@ -2279,7 +2445,7 @@ scrTicketDetail As screen:
                         FontWeight: =fxTheme.Weight.Normal
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
-                        LayoutMinHeight: =100
+                        LayoutMinHeight: =80
                         Placeholder: ="Nhập cập nhật tiến độ hoặc phương án khắc phục..."
                         RadiusBottomLeft: =fxTheme.Radius.Md
                         RadiusBottomRight: =fxTheme.Radius.Md
@@ -2352,6 +2518,7 @@ scrTicketDetail As screen:
         ZIndex: =3
 
         conDetConfirmBox As groupContainer.horizontalAutoLayoutContainer:
+            AlignInContainer: =AlignInContainer.SetByContainer
             BorderColor: =fxPalette.BorderStrong
             BorderThickness: =fxTheme.Border.Thin
             Fill: =fxPalette.Surface
@@ -2365,7 +2532,7 @@ scrTicketDetail As screen:
             LayoutGridRows: =6
             LayoutMaxHeight: =0
             LayoutMaxWidth: =0
-            LayoutMinHeight: =200
+            LayoutMinHeight: =160
             LayoutMinWidth: =250
             LayoutMode: =LayoutMode.Auto
             PaddingBottom: =fxTheme.Space.Lg
@@ -2376,7 +2543,7 @@ scrTicketDetail As screen:
             RadiusBottomRight: =fxTheme.Radius.Lg
             RadiusTopLeft: =fxTheme.Radius.Lg
             RadiusTopRight: =fxTheme.Radius.Lg
-            Width: =440
+            Width: =352
             ZIndex: =1
 
             lblDetDlgTitle As modernText:
@@ -2384,7 +2551,7 @@ scrTicketDetail As screen:
                 Color: =fxPalette.TextPrimary
                 Font: =fxTheme.Font.Family
                 FontWeight: =fxTheme.Weight.Bold
-                Height: =24
+                Height: =19
                 LayoutMaxHeight: =0
                 LayoutMaxWidth: =0
                 PaddingBottom: =0
@@ -2428,10 +2595,11 @@ scrTicketDetail As screen:
                 ZIndex: =2
 
             conDetDlgBtns As groupContainer.horizontalAutoLayoutContainer:
+                AlignInContainer: =AlignInContainer.SetByContainer
                 DropShadow: =DropShadow.None
                 Fill: =Color.Transparent
                 FillPortions: =0
-                Height: =38
+                Height: =30
                 LayoutAlignItems: =LayoutAlignItems.Center
                 LayoutGap: =fxTheme.Space.Sm
                 LayoutGridColumnMinWidth: =0
@@ -2441,7 +2609,7 @@ scrTicketDetail As screen:
                 LayoutJustifyContent: =LayoutJustifyContent.End
                 LayoutMaxHeight: =0
                 LayoutMaxWidth: =0
-                LayoutMinHeight: =38
+                LayoutMinHeight: =30
                 LayoutMinWidth: =250
                 LayoutMode: =LayoutMode.Auto
                 ZIndex: =3
@@ -2468,7 +2636,7 @@ scrTicketDetail As screen:
                     RadiusTopRight: =fxTheme.Radius.Md
                     Size: =fxTheme.Size.Body
                     Text: ="Hủy bỏ"
-                    Width: =100
+                    Width: =80
                     ZIndex: =1
 
                 btnDetDlgConfirm As modernButton:
@@ -2545,7 +2713,7 @@ scrTicketDetail As screen:
                     RadiusTopRight: =fxTheme.Radius.Md
                     Size: =fxTheme.Size.Body
                     Text: ="Xác nhận"
-                    Width: =118
+                    Width: =94
                     ZIndex: =2
 
     conDetLoadingOverlay As groupContainer.horizontalAutoLayoutContainer:
@@ -2570,7 +2738,7 @@ scrTicketDetail As screen:
             BorderThickness: =fxTheme.Border.Thin
             Fill: =fxPalette.Surface
             FillPortions: =0
-            Height: =74
+            Height: =59
             LayoutAlignItems: =LayoutAlignItems.Center
             LayoutGap: =fxTheme.Space.Sm
             LayoutGridColumnMinWidth: =0
@@ -2580,7 +2748,7 @@ scrTicketDetail As screen:
             LayoutJustifyContent: =LayoutJustifyContent.Center
             LayoutMaxHeight: =0
             LayoutMaxWidth: =0
-            LayoutMinHeight: =74
+            LayoutMinHeight: =59
             LayoutMinWidth: =250
             LayoutMode: =LayoutMode.Auto
             PaddingLeft: =fxTheme.Space.Xl
@@ -2589,7 +2757,7 @@ scrTicketDetail As screen:
             RadiusBottomRight: =fxTheme.Radius.Lg
             RadiusTopLeft: =fxTheme.Radius.Lg
             RadiusTopRight: =fxTheme.Radius.Lg
-            Width: =300
+            Width: =240
             ZIndex: =1
 
             bdgDetLoadingPill As modernBadge:
@@ -2602,11 +2770,11 @@ scrTicketDetail As screen:
                 Fill: =fxPalette.BadgeInfoBg
                 Font: =fxTheme.Font.Family
                 FontWeight: =fxTheme.Weight.Semibold
-                Height: =30
+                Height: =24
                 Intent: =BadgeIntent.Informative
                 LayoutMaxHeight: =0
                 LayoutMaxWidth: =0
                 Size: =fxTheme.Size.Caption
-                Width: =250
+                Width: =200
                 ZIndex: =1
 
