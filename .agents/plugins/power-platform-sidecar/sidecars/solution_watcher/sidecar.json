@@ -1,0 +1,8 @@
+{
+  "display_name": "IT Help Desk Solution Watcher",
+  "description": "Monitors product/ITHelpDeskSolution/src for invalid files and validates JSON syntax in the background.",
+  "command": "python",
+  "args": ["watcher.py"],
+  "restart_policy": "on-failure",
+  "has_web_ui": false
+}
