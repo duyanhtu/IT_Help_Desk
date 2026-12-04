@@ -326,10 +326,10 @@ scrTicketDetail As screen:
                     AccessibleLabel: ="Leo thang Ticket"
                     Appearance: =ButtonAppearance.Outline
                     BasePaletteColor: =fxPalette.Warning
-                    BorderColor: =fxPalette.BorderStrong
+                    BorderColor: =fxPalette.BadgeCautionBorder
                     BorderStyle: =""
                     BorderThickness: =fxTheme.Border.Thin
-                    Color: =fxPalette.TextPrimary
+                    Color: =fxPalette.BadgeCautionFg
                     Font: =fxTheme.Font.Family
                     FontWeight: =fxTheme.Weight.Semibold
                     Height: =fxTheme.Comp.Control.Height
@@ -343,7 +343,7 @@ scrTicketDetail As screen:
                     RadiusTopLeft: =fxTheme.Radius.Md
                     RadiusTopRight: =fxTheme.Radius.Md
                     Size: =fxTheme.Size.Body
-                    Text: ="Escalate"
+                    Text: ="! Escalate"
                     Visible: =varUserRole in ["Tier1", "Tier2"] && !IsBlank(varSelectedTicket) && varSelectedTicket.Status.Value <> "Closed"
                     ZIndex: =3
 
@@ -364,9 +364,9 @@ scrTicketDetail As screen:
                     RadiusTopLeft: =fxTheme.Radius.Md
                     RadiusTopRight: =fxTheme.Radius.Md
                     Size: =fxTheme.Size.Body
-                    Text: ="Close Ticket"
+                    Text: ="✓ Close Ticket"
                     Visible: =varUserRole in ["Tier1", "Tier2", "Manager"] && !IsBlank(varSelectedTicket) && varSelectedTicket.Status.Value <> "Closed"
-                    Width: =120
+                    Width: =132
                     ZIndex: =4
 
         conDetTabWrap As groupContainer.horizontalAutoLayoutContainer:
@@ -783,12 +783,12 @@ scrTicketDetail As screen:
                     ZIndex: =2
 
                     conDetAIBox As groupContainer.horizontalAutoLayoutContainer:
-                        BorderColor: =fxPalette.Primary
+                        BorderColor: =fxPalette.BadgeInfoBorder
                         BorderThickness: =fxTheme.Border.Thin
                         DropShadow: =DropShadow.None
                         Fill: =fxPalette.PrimarySoft
                         FillPortions: =0
-                        Height: =110
+                        Height: =116
                         LayoutAlignItems: =LayoutAlignItems.Stretch
                         LayoutDirection: =LayoutDirection.Vertical
                         LayoutGap: =fxTheme.Space.Xxs
@@ -798,17 +798,17 @@ scrTicketDetail As screen:
                         LayoutGridRows: =6
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
-                        LayoutMinHeight: =110
+                        LayoutMinHeight: =116
                         LayoutMinWidth: =250
                         LayoutMode: =LayoutMode.Auto
-                        PaddingBottom: =fxTheme.Space.Sm
+                        PaddingBottom: =fxTheme.Space.Md
                         PaddingLeft: =fxTheme.Space.Md
                         PaddingRight: =fxTheme.Space.Md
-                        PaddingTop: =fxTheme.Space.Sm
-                        RadiusBottomLeft: =fxTheme.Radius.Md
-                        RadiusBottomRight: =fxTheme.Radius.Md
-                        RadiusTopLeft: =fxTheme.Radius.Md
-                        RadiusTopRight: =fxTheme.Radius.Md
+                        PaddingTop: =fxTheme.Space.Md
+                        RadiusBottomLeft: =fxTheme.Radius.Lg
+                        RadiusBottomRight: =fxTheme.Radius.Lg
+                        RadiusTopLeft: =fxTheme.Radius.Lg
+                        RadiusTopRight: =fxTheme.Radius.Lg
                         ZIndex: =1
 
                         lblDetAIHead As modernText:
@@ -824,7 +824,7 @@ scrTicketDetail As screen:
                             PaddingRight: =0
                             PaddingTop: =0
                             Size: =fxTheme.Size.Caption
-                            Text: ="✦ AI RESOLUTION SUGGESTION"
+                            Text: ="✦ AI RESOLUTION SUGGESTION (Copilot IT Assist)"
                             ZIndex: =1
 
                         lblDetAIBody As modernText:
@@ -960,10 +960,10 @@ scrTicketDetail As screen:
                             AccessibleLabel: ="Đánh dấu đã giải quyết"
                             Appearance: =ButtonAppearance.Outline
                             BasePaletteColor: =fxPalette.Success
-                            BorderColor: =fxPalette.BorderStrong
+                            BorderColor: =fxPalette.BadgePositiveBorder
                             BorderStyle: =""
                             BorderThickness: =fxTheme.Border.Thin
-                            Color: =fxPalette.TextPrimary
+                            Color: =fxPalette.Success
                             Font: =fxTheme.Font.Family
                             FontWeight: =fxTheme.Weight.Semibold
                             Height: =fxTheme.Comp.Control.Height
@@ -1002,10 +1002,10 @@ scrTicketDetail As screen:
                             AccessibleLabel: ="Hủy yêu cầu"
                             Appearance: =ButtonAppearance.Outline
                             BasePaletteColor: =fxPalette.Danger
-                            BorderColor: =fxPalette.BorderStrong
+                            BorderColor: =fxPalette.BadgeCriticalBorder
                             BorderStyle: =""
                             BorderThickness: =fxTheme.Border.Thin
-                            Color: =fxPalette.TextPrimary
+                            Color: =fxPalette.DangerText
                             Font: =fxTheme.Font.Family
                             FontWeight: =fxTheme.Weight.Semibold
                             Height: =fxTheme.Comp.Control.Height

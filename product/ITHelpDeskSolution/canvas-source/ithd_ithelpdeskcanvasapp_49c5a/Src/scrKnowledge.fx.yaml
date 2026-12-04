@@ -338,6 +338,10 @@ scrKnowledge As screen:
                     LayoutMinHeight: =200
                     LayoutMinWidth: =300
                     LayoutMode: =LayoutMode.Auto
+                    PaddingBottom: =fxTheme.Space.Md
+                    PaddingLeft: =fxTheme.Space.Md
+                    PaddingRight: =fxTheme.Space.Md
+                    PaddingTop: =fxTheme.Space.Md
                     RadiusBottomLeft: =fxTheme.Radius.Card
                     RadiusBottomRight: =fxTheme.Radius.Card
                     RadiusTopLeft: =fxTheme.Radius.Card
@@ -435,7 +439,7 @@ scrKnowledge As screen:
                                     Appearance: =ButtonAppearance.Subtle
                                     BasePaletteColor: =fxPalette.Primary
                                     BorderStyle: =""
-                                    Color: =fxPalette.TextBody
+                                    Color: =fxPalette.Primary
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Semibold
                                     Height: =22
@@ -447,8 +451,7 @@ scrKnowledge As screen:
                                     RadiusTopLeft: =fxTheme.Radius.Md
                                     RadiusTopRight: =fxTheme.Radius.Md
                                     Size: =fxTheme.Size.Body
-                                    Text: ="Đọc →"
-                                    Width: =72
+                                    Text: =If(ThisItem.ArticleId = varSelectedArticle.ArticleId, "Đang xem →", "Đọc →")
                                     ZIndex: =2
 
                             lblKnbRowTitle As modernText:

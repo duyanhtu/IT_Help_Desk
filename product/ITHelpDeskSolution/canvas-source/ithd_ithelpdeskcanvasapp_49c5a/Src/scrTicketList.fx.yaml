@@ -1019,12 +1019,12 @@ scrTicketList As screen:
 
                         btnLstRowOpen As modernButton:
                             AccessibleLabel: ="Mở Ticket"
-                            Appearance: =ButtonAppearance.Outline
+                            Appearance: =ButtonAppearance.Subtle
                             BasePaletteColor: =fxPalette.Primary
-                            BorderColor: =fxPalette.BorderStrong
+                            BorderColor: =Color.Transparent
                             BorderStyle: =""
-                            BorderThickness: =fxTheme.Border.Thin
-                            Color: =fxPalette.TextPrimary
+                            BorderThickness: =0
+                            Color: =fxPalette.Primary
                             Font: =fxTheme.Font.Family
                             FontWeight: =fxTheme.Weight.Semibold
                             LayoutMaxHeight: =0

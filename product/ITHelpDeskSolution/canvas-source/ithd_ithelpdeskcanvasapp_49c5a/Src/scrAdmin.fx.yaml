@@ -290,6 +290,10 @@ scrAdmin As screen:
                     LayoutMinHeight: =0
                     LayoutMinWidth: =360
                     LayoutMode: =LayoutMode.Auto
+                    PaddingBottom: =fxTheme.Space.Md
+                    PaddingLeft: =fxTheme.Space.Md
+                    PaddingRight: =fxTheme.Space.Md
+                    PaddingTop: =fxTheme.Space.Md
                     RadiusBottomLeft: =fxTheme.Radius.Card
                     RadiusBottomRight: =fxTheme.Radius.Card
                     RadiusTopLeft: =fxTheme.Radius.Card
@@ -417,7 +421,7 @@ scrAdmin As screen:
                                     PaddingTop: =0
                                     Size: =fxTheme.Size.Body
                                     Text: |-
-                                        ="Assign: " & Text(ThisItem.AssignmentMins) & " phút  •  Resolve: " & Text(ThisItem.ResolutionMins) & " phút  •  Escalate: " & ThisItem.EscalationTier
+                                        ="Assign: " & Text(ThisItem.AssignmentMins) & " phút  •  Resolve: " & Text(ThisItem.ResolutionMins) & " phút (" & Text(Round(ThisItem.ResolutionMins / 60, 1)) & "h)  •  Escalate: " & ThisItem.EscalationTier
                                     ZIndex: =1
 
                                 lblAdmSLADesc As modernText:
@@ -438,12 +442,12 @@ scrAdmin As screen:
 
                             btnAdmSLASelect As modernButton:
                                 AccessibleLabel: ="Chọn mức SLA"
-                                Appearance: =ButtonAppearance.Outline
+                                Appearance: =If(ThisItem.Id = locSelectedSLA.Id, ButtonAppearance.Primary, ButtonAppearance.Outline)
                                 BasePaletteColor: =fxPalette.Primary
-                                BorderColor: =fxPalette.BorderStrong
+                                BorderColor: =If(ThisItem.Id = locSelectedSLA.Id, fxPalette.Primary, fxPalette.BorderStrong)
                                 BorderStyle: =""
                                 BorderThickness: =fxTheme.Border.Thin
-                                Color: =fxPalette.TextPrimary
+                                Color: =If(ThisItem.Id = locSelectedSLA.Id, Color.White, fxPalette.TextPrimary)
                                 Font: =fxTheme.Font.Family
                                 FontWeight: =fxTheme.Weight.Semibold
                                 Height: =fxTheme.Comp.Control.HeightSm
@@ -456,8 +460,8 @@ scrAdmin As screen:
                                 RadiusTopLeft: =fxTheme.Radius.Md
                                 RadiusTopRight: =fxTheme.Radius.Md
                                 Size: =fxTheme.Size.Body
-                                Text: ="Chọn"
-                                Width: =74
+                                Text: =If(ThisItem.Id = locSelectedSLA.Id, "✓ Đang chọn", "Chọn")
+                                Width: =104
                                 ZIndex: =3
 
                 conAdmSLAEditCard As groupContainer.horizontalAutoLayoutContainer:

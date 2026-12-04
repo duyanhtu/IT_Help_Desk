@@ -1011,10 +1011,10 @@ scrCreateTicket As screen:
                     AccessibleLabel: ="Xem Knowledge Base"
                     Appearance: =ButtonAppearance.Outline
                     BasePaletteColor: =fxPalette.Primary
-                    BorderColor: =fxPalette.BorderStrong
+                    BorderColor: =fxPalette.BadgeInfoBorder
                     BorderStyle: =""
                     BorderThickness: =fxTheme.Border.Thin
-                    Color: =fxPalette.TextPrimary
+                    Color: =fxPalette.Primary
                     Font: =fxTheme.Font.Family
                     FontWeight: =fxTheme.Weight.Semibold
                     Height: =fxTheme.Comp.Control.Height

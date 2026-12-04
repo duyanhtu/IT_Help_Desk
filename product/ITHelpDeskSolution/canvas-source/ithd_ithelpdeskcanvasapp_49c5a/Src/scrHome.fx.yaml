@@ -309,6 +309,8 @@ scrHome As screen:
                     LayoutMinHeight: =84
                     LayoutMinWidth: =160
                     LayoutMode: =LayoutMode.Auto
+                    PaddingLeft: =fxTheme.Space.Sm
+                    PaddingRight: =fxTheme.Space.Md
                     RadiusBottomLeft: =fxTheme.Radius.Card
                     RadiusBottomRight: =fxTheme.Radius.Card
                     RadiusTopLeft: =fxTheme.Radius.Card
@@ -406,6 +408,8 @@ scrHome As screen:
                     LayoutMinHeight: =84
                     LayoutMinWidth: =160
                     LayoutMode: =LayoutMode.Auto
+                    PaddingLeft: =fxTheme.Space.Sm
+                    PaddingRight: =fxTheme.Space.Md
                     RadiusBottomLeft: =fxTheme.Radius.Card
                     RadiusBottomRight: =fxTheme.Radius.Card
                     RadiusTopLeft: =fxTheme.Radius.Card
@@ -503,6 +507,8 @@ scrHome As screen:
                     LayoutMinHeight: =84
                     LayoutMinWidth: =160
                     LayoutMode: =LayoutMode.Auto
+                    PaddingLeft: =fxTheme.Space.Sm
+                    PaddingRight: =fxTheme.Space.Md
                     RadiusBottomLeft: =fxTheme.Radius.Card
                     RadiusBottomRight: =fxTheme.Radius.Card
                     RadiusTopLeft: =fxTheme.Radius.Card
@@ -600,6 +606,8 @@ scrHome As screen:
                     LayoutMinHeight: =84
                     LayoutMinWidth: =160
                     LayoutMode: =LayoutMode.Auto
+                    PaddingLeft: =fxTheme.Space.Sm
+                    PaddingRight: =fxTheme.Space.Md
                     RadiusBottomLeft: =fxTheme.Radius.Card
                     RadiusBottomRight: =fxTheme.Radius.Card
                     RadiusTopLeft: =fxTheme.Radius.Card
@@ -772,7 +780,7 @@ scrHome As screen:
                             Appearance: =ButtonAppearance.Subtle
                             BasePaletteColor: =fxPalette.Primary
                             BorderStyle: =""
-                            Color: =fxPalette.TextBody
+                            Color: =fxPalette.Primary
                             Font: =fxTheme.Font.Family
                             FontWeight: =fxTheme.Weight.Semibold
                             LayoutMaxHeight: =0
@@ -812,15 +820,15 @@ scrHome As screen:
                         ShowScrollbar: =false
                         TabIndex: =0
                         TemplateFill: =Color.Transparent
-                        TemplatePadding: =0
-                        TemplateSize: =62
+                        TemplatePadding: =fxTheme.Space.Xxs
+                        TemplateSize: =66
                         ZIndex: =2
 
                         conHomRecRow As groupContainer.horizontalAutoLayoutContainer:
                             BorderColor: =fxPalette.BorderSoft
                             BorderThickness: =fxTheme.Border.Thin
                             DropShadow: =DropShadow.None
-                            Fill: =fxPalette.Surface
+                            Fill: =fxPalette.SurfaceSubtle
                             Height: =Parent.TemplateHeight
                             LayoutAlignItems: =LayoutAlignItems.Center
                             LayoutGap: =fxTheme.Space.Sm
@@ -829,8 +837,12 @@ scrHome As screen:
                             LayoutGridRowMinHeight: =0
                             LayoutGridRows: =6
                             LayoutMode: =LayoutMode.Auto
-                            PaddingLeft: =fxTheme.Space.Lg
-                            PaddingRight: =fxTheme.Space.Lg
+                            PaddingLeft: =fxTheme.Space.Md
+                            PaddingRight: =fxTheme.Space.Md
+                            RadiusBottomLeft: =fxTheme.Radius.Md
+                            RadiusBottomRight: =fxTheme.Radius.Md
+                            RadiusTopLeft: =fxTheme.Radius.Md
+                            RadiusTopRight: =fxTheme.Radius.Md
                             Width: =Parent.TemplateWidth
                             ZIndex: =1
 
@@ -1181,7 +1193,7 @@ scrHome As screen:
                         Appearance: =ButtonAppearance.Subtle
                         BasePaletteColor: =fxPalette.Primary
                         BorderStyle: =""
-                        Color: =fxPalette.TextBody
+                        Color: =fxPalette.Primary
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Semibold
                         Height: =fxTheme.Comp.Control.Height
@@ -1211,7 +1223,7 @@ scrHome As screen:
                         PaddingRight: =0
                         PaddingTop: =0
                         Size: =fxTheme.Size.Caption
-                        Text: ="CAM KẾT SLA (CACHED COLLECTION)"
+                        Text: ="CAM KẾT SLA"
                         ZIndex: =7
 
                     galHomSLASummary As gallery.galleryVertical:
@@ -1222,25 +1234,39 @@ scrHome As screen:
                         DelayItemLoading: =true
                         Fill: =Color.Transparent
                         FillPortions: =0
-                        Height: =148
+                        Height: =156
                         Items: =colSLAMatrix
                         Layout: =Layout.Vertical
                         LayoutMaxHeight: =0
                         LayoutMaxWidth: =0
-                        LayoutMinHeight: =148
+                        LayoutMinHeight: =156
                         LayoutMinWidth: =320
                         LoadingSpinner: =LoadingSpinner.Data
                         TabIndex: =0
                         TemplateFill: =Color.Transparent
-                        TemplatePadding: =fxTheme.Space.Xxxs
-                        TemplateSize: =34
+                        TemplatePadding: =fxTheme.Space.Xxs
+                        TemplateSize: =36
                         ZIndex: =8
 
                         conHomSLARow As groupContainer.horizontalAutoLayoutContainer:
-                            BorderColor: =fxPalette.BorderSoft
+                            BorderColor: |-
+                                =Switch(
+                                    ThisItem.Severity,
+                                    "Critical", fxPalette.BadgeCriticalBorder,
+                                    "High", fxPalette.BadgeCautionBorder,
+                                    "Medium", fxPalette.BadgeCautionBorder,
+                                    fxPalette.BadgeNeutralBorder
+                                )
                             BorderThickness: =fxTheme.Border.Thin
                             DropShadow: =DropShadow.None
-                            Fill: =fxPalette.SurfaceSubtle
+                            Fill: |-
+                                =Switch(
+                                    ThisItem.Severity,
+                                    "Critical", fxPalette.BadgeCriticalBg,
+                                    "High", fxPalette.BadgeCautionBg,
+                                    "Medium", fxPalette.BadgeCautionBg,
+                                    fxPalette.BadgeNeutralBg
+                                )
                             Height: =Parent.TemplateHeight
                             LayoutAlignItems: =LayoutAlignItems.Center
                             LayoutGridColumnMinWidth: =0
@@ -1251,16 +1277,56 @@ scrHome As screen:
                             LayoutMode: =LayoutMode.Auto
                             PaddingLeft: =fxTheme.Space.Sm
                             PaddingRight: =fxTheme.Space.Sm
-                            RadiusBottomLeft: =fxTheme.Radius.Sm
-                            RadiusBottomRight: =fxTheme.Radius.Sm
-                            RadiusTopLeft: =fxTheme.Radius.Sm
-                            RadiusTopRight: =fxTheme.Radius.Sm
+                            RadiusBottomLeft: =fxTheme.Radius.Md
+                            RadiusBottomRight: =fxTheme.Radius.Md
+                            RadiusTopLeft: =fxTheme.Radius.Md
+                            RadiusTopRight: =fxTheme.Radius.Md
                             Width: =Parent.TemplateWidth
                             ZIndex: =1
 
                             lblHomSLASev As modernText:
                                 BorderStyle: =""
-                                Color: =fxPalette.TextPrimary
+                                Color: |-
+                                    =Switch(
+                                        ThisItem.Severity,
+                                        "Critical", fxPalette.BadgeCriticalFg,
+                                        "High", fxPalette.BadgeCautionFg,
+                                        "Medium", fxPalette.BadgeCautionFg,
+                                        fxPalette.BadgeNeutralFg
+                                    )
+                                Font: =fxTheme.Font.Family
+                                FontWeight: =fxTheme.Weight.Bold
+                                Height: =22
+                                LayoutMaxHeight: =0
+                                LayoutMaxWidth: =0
+                                PaddingBottom: =0
+                                PaddingLeft: =0
+                                PaddingRight: =0
+                                PaddingTop: =0
+                                Size: =fxTheme.Size.Label
+                                Text: |-
+                                    =Switch(
+                                        ThisItem.Severity,
+                                        "Critical", "● Critical (P1)",
+                                        "High", "● High (P2)",
+                                        "Medium", "● Medium (P3)",
+                                        "● Low (P4)"
+                                    )
+                                Width: =120
+                                ZIndex: =1
+
+                            lblHomSLATarget As modernText:
+                                Align: =Align.Right
+                                BorderStyle: =""
+                                Color: |-
+                                    =Switch(
+                                        ThisItem.Severity,
+                                        "Critical", fxPalette.BadgeCriticalFg,
+                                        "High", fxPalette.BadgeCautionFg,
+                                        "Medium", fxPalette.BadgeCautionFg,
+                                        fxPalette.BadgeNeutralFg
+                                    )
+                                FillPortions: =1
                                 Font: =fxTheme.Font.Family
                                 FontWeight: =fxTheme.Weight.Semibold
                                 Height: =22
@@ -1270,27 +1336,7 @@ scrHome As screen:
                                 PaddingLeft: =0
                                 PaddingRight: =0
                                 PaddingTop: =0
-                                Size: =fxTheme.Size.Label
-                                Text: =ThisItem.Severity
-                                Width: =80
-                                ZIndex: =1
-
-                            lblHomSLATarget As modernText:
-                                Align: =Align.Right
-                                BorderStyle: =""
-                                Color: =fxPalette.TextSecondary
-                                FillPortions: =1
-                                Font: =fxTheme.Font.Family
-                                FontWeight: =fxTheme.Weight.Normal
-                                Height: =22
-                                LayoutMaxHeight: =0
-                                LayoutMaxWidth: =0
-                                PaddingBottom: =0
-                                PaddingLeft: =0
-                                PaddingRight: =0
-                                PaddingTop: =0
                                 Size: =fxTheme.Size.Caption
-                                Text: |-
-                                    ="Assign: " & Text(ThisItem.AssignmentMins) & "m  •  Resolve: " & Text(Round(ThisItem.ResolutionMins / 60, 0)) & "h"
+                                Text: ="Assign " & Text(ThisItem.AssignmentMins) & "m • Resolve " & Text(Round(ThisItem.ResolutionMins / 60, 0)) & "h"
                                 ZIndex: =2
 
