@@ -100,6 +100,10 @@ Screens:
                   LayoutMinHeight: =fxTheme.Comp.Header.Height
                   PaddingLeft: =fxTheme.Space.Xl
                   PaddingRight: =fxTheme.Space.Xl
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
                 Children:
                   - conHomTitleWrap:
                       Control: GroupContainer@1.5.0
@@ -143,6 +147,7 @@ Screens:
                               Size: =fxTheme.Size.PageTitle
                               Text: =If(varUserRole = "Employee", "Trung tâm Hỗ trợ CNTT của tôi", "Bảng điều khiển Vận hành IT Help Desk")
                               Width: =336
+                              Wrap: =false
                   - conHomHdrRight:
                       Control: GroupContainer@1.5.0
                       Variant: AutoLayout
@@ -192,12 +197,16 @@ Screens:
                               AlignInContainer: =AlignInContainer.Stretch
                               BasePaletteColor: =fxPalette.Primary
                               CaptionColor: =fxPalette.TextSecondary
+                              CaptionSize: =fxTheme.Size.Label
                               DetailsColor: =fxPalette.TextSecondary
+                              DetailsSize: =
                               FillPortions: =1
                               Font: =fxTheme.Font.Family
                               LayoutMinHeight: =16
-                              LayoutMinWidth: =16
+                              LayoutMinWidth: =0
                               NameColor: =fxPalette.TextPrimary
+                              NameSize: =fxTheme.Size.Title
+                              Width: =160
                         - btnHomCreate:
                             Control: ModernButton@1.0.0
                             Properties:
@@ -270,6 +279,7 @@ Screens:
                             Properties:
                               BorderColor: =fxPalette.Border
                               BorderThickness: =fxTheme.Border.Thin
+                              DropShadow: =DropShadow.None
                               Fill: =fxPalette.Surface
                               LayoutAlignItems: =LayoutAlignItems.Center
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -388,6 +398,7 @@ Screens:
                             Properties:
                               BorderColor: =fxPalette.Border
                               BorderThickness: =fxTheme.Border.Thin
+                              DropShadow: =DropShadow.None
                               Fill: =fxPalette.Surface
                               LayoutAlignItems: =LayoutAlignItems.Center
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -506,6 +517,7 @@ Screens:
                             Properties:
                               BorderColor: =fxPalette.Border
                               BorderThickness: =fxTheme.Border.Thin
+                              DropShadow: =DropShadow.None
                               Fill: =fxPalette.Surface
                               LayoutAlignItems: =LayoutAlignItems.Center
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -626,6 +638,7 @@ Screens:
                             Properties:
                               BorderColor: =fxPalette.Border
                               BorderThickness: =fxTheme.Border.Thin
+                              DropShadow: =DropShadow.None
                               Fill: =fxPalette.Surface
                               LayoutAlignItems: =LayoutAlignItems.Center
                               LayoutDirection: =LayoutDirection.Horizontal
@@ -763,6 +776,7 @@ Screens:
                             Properties:
                               BorderColor: =fxPalette.Border
                               BorderThickness: =fxTheme.Border.Thin
+                              DropShadow: =DropShadow.None
                               Fill: =fxPalette.Surface
                               FillPortions: =3
                               LayoutAlignItems: =LayoutAlignItems.Stretch
@@ -1201,6 +1215,8 @@ Screens:
                               LayoutMinHeight: =160
                               LayoutMinWidth: =224
                               LayoutOverflowY: =LayoutOverflow.Scroll
+                              PaddingLeft: =1
+                              PaddingRight: =1
                             Children:
                               - conHomQuickCard:
                                   Control: GroupContainer@1.5.0
@@ -1208,6 +1224,7 @@ Screens:
                                   Properties:
                                     BorderColor: =fxPalette.Border
                                     BorderThickness: =fxTheme.Border.Thin
+                                    DropShadow: =DropShadow.None
                                     Fill: =fxPalette.Surface
                                     FillPortions: =0
                                     Height: =If(varUserRole in ["Tier1", "Tier2", "Manager"], 216, 138)
@@ -1348,6 +1365,7 @@ Screens:
                                   Properties:
                                     BorderColor: =fxPalette.Border
                                     BorderThickness: =fxTheme.Border.Thin
+                                    DropShadow: =DropShadow.None
                                     Fill: =fxPalette.Surface
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutDirection: =LayoutDirection.Vertical

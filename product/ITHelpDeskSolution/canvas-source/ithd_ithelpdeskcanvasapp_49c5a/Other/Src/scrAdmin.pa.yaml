@@ -179,11 +179,16 @@ Screens:
                   LayoutMinHeight: =38
                   PaddingLeft: =fxTheme.Space.Xl
                   PaddingRight: =fxTheme.Space.Xl
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
                 Children:
                   - tabAdmTabs:
                       Control: ModernTabList@1.0.2
                       Properties:
                         AccessibleLabel: ="Tab quản trị hệ thống"
+                        AlignInContainer: =AlignInContainer.Center
                         BasePaletteColor: =fxPalette.Primary
                         Color: =fxPalette.TextPrimary
                         Default: |-
@@ -198,7 +203,7 @@ Screens:
                         FillPortions: =1
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Semibold
-                        Height: =30
+                        Height: =29
                         ItemDisplayText: =ThisItem.Label
                         Items: |-
                           =Table(
@@ -211,7 +216,7 @@ Screens:
                         LayoutMinWidth: =352
                         OnChange: =Set(varAdminTab, Self.Selected.Key)
                         Size: =fxTheme.Size.Body
-                        TabSize: =TabSize.Medium
+                        TabSize: =TabSize.Small
             - conAdmDynamicArea:
                 Control: GroupContainer@1.5.0
                 Variant: AutoLayout

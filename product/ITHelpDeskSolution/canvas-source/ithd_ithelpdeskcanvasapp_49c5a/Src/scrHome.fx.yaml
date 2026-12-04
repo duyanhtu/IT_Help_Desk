@@ -95,6 +95,10 @@ scrHome As screen:
             LayoutMode: =LayoutMode.Auto
             PaddingLeft: =fxTheme.Space.Xl
             PaddingRight: =fxTheme.Space.Xl
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
             ZIndex: =1
 
             conHomTitleWrap As groupContainer.horizontalAutoLayoutContainer:
@@ -148,6 +152,7 @@ scrHome As screen:
                     Size: =fxTheme.Size.PageTitle
                     Text: =If(varUserRole = "Employee", "Trung tâm Hỗ trợ CNTT của tôi", "Bảng điều khiển Vận hành IT Help Desk")
                     Width: =336
+                    Wrap: =false
                     ZIndex: =2
 
             conHomHdrRight As groupContainer.horizontalAutoLayoutContainer:
@@ -205,14 +210,18 @@ scrHome As screen:
                     BasePaletteColor: =fxPalette.Primary
                     BorderStyle: =""
                     CaptionColor: =fxPalette.TextSecondary
+                    CaptionSize: =fxTheme.Size.Label
                     DetailsColor: =fxPalette.TextSecondary
+                    DetailsSize: =
                     FillPortions: =1
                     Font: =fxTheme.Font.Family
                     LayoutMaxHeight: =0
                     LayoutMaxWidth: =0
                     LayoutMinHeight: =16
-                    LayoutMinWidth: =16
+                    LayoutMinWidth: =0
                     NameColor: =fxPalette.TextPrimary
+                    NameSize: =fxTheme.Size.Title
+                    Width: =160
                     ZIndex: =2
 
                 btnHomCreate As modernButton:
@@ -297,6 +306,7 @@ scrHome As screen:
                 conHomKPI1 As groupContainer.horizontalAutoLayoutContainer:
                     BorderColor: =fxPalette.Border
                     BorderThickness: =fxTheme.Border.Thin
+                    DropShadow: =DropShadow.None
                     Fill: =fxPalette.Surface
                     LayoutAlignItems: =LayoutAlignItems.Center
                     LayoutGap: =fxTheme.Space.Sm
@@ -441,6 +451,7 @@ scrHome As screen:
                 conHomKPI2 As groupContainer.horizontalAutoLayoutContainer:
                     BorderColor: =fxPalette.Border
                     BorderThickness: =fxTheme.Border.Thin
+                    DropShadow: =DropShadow.None
                     Fill: =fxPalette.Surface
                     LayoutAlignItems: =LayoutAlignItems.Center
                     LayoutGap: =fxTheme.Space.Sm
@@ -585,6 +596,7 @@ scrHome As screen:
                 conHomKPI3 As groupContainer.horizontalAutoLayoutContainer:
                     BorderColor: =fxPalette.Border
                     BorderThickness: =fxTheme.Border.Thin
+                    DropShadow: =DropShadow.None
                     Fill: =fxPalette.Surface
                     LayoutAlignItems: =LayoutAlignItems.Center
                     LayoutGap: =fxTheme.Space.Sm
@@ -731,6 +743,7 @@ scrHome As screen:
                 conHomKPI4 As groupContainer.horizontalAutoLayoutContainer:
                     BorderColor: =fxPalette.Border
                     BorderThickness: =fxTheme.Border.Thin
+                    DropShadow: =DropShadow.None
                     Fill: =fxPalette.Surface
                     LayoutAlignItems: =LayoutAlignItems.Center
                     LayoutGap: =fxTheme.Space.Sm
@@ -899,6 +912,7 @@ scrHome As screen:
                 conHomRecentCard As groupContainer.horizontalAutoLayoutContainer:
                     BorderColor: =fxPalette.Border
                     BorderThickness: =fxTheme.Border.Thin
+                    DropShadow: =DropShadow.None
                     Fill: =fxPalette.Surface
                     FillPortions: =3
                     LayoutAlignItems: =LayoutAlignItems.Stretch
@@ -1420,11 +1434,14 @@ scrHome As screen:
                     LayoutMinWidth: =224
                     LayoutMode: =LayoutMode.Auto
                     LayoutOverflowY: =LayoutOverflow.Scroll
+                    PaddingLeft: =1
+                    PaddingRight: =1
                     ZIndex: =2
 
                     conHomQuickCard As groupContainer.horizontalAutoLayoutContainer:
                         BorderColor: =fxPalette.Border
                         BorderThickness: =fxTheme.Border.Thin
+                        DropShadow: =DropShadow.None
                         Fill: =fxPalette.Surface
                         FillPortions: =0
                         Height: =If(varUserRole in ["Tier1", "Tier2", "Manager"], 216, 138)
@@ -1589,6 +1606,7 @@ scrHome As screen:
                     conHomSLACard As groupContainer.horizontalAutoLayoutContainer:
                         BorderColor: =fxPalette.Border
                         BorderThickness: =fxTheme.Border.Thin
+                        DropShadow: =DropShadow.None
                         Fill: =fxPalette.Surface
                         LayoutAlignItems: =LayoutAlignItems.Stretch
                         LayoutDirection: =LayoutDirection.Vertical

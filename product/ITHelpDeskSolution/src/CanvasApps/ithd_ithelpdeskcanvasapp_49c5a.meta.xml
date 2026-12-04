@@ -1,18 +1,18 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <CanvasApp xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <Name>ithd_ithelpdeskcanvasapp_49c5a</Name>
-  <AppVersion>2026-12-04T06:34:22Z</AppVersion>
+  <AppVersion>2026-12-04T07:33:24Z</AppVersion>
   <Status>Ready</Status>
   <CreatedByClientVersion>3.26112.12.0</CreatedByClientVersion>
   <MinClientVersion>3.26112.12.0</MinClientVersion>
-  <Tags>{"primaryDeviceWidth":"1271","primaryDeviceHeight":"451","supportsPortrait":"true","supportsLandscape":"true","primaryFormFactor":"Tablet","showStatusBar":"false","publisherVersion":"3.26112.12","minimumRequiredApiVersion":"2.2.0","hasComponent":"true","hasUnlockedComponent":"false","isUnifiedRootApp":"false","m365CopilotSettingValue":"0","coauthoringEnabled":"true","multipleWritersEnabled":"true","acceptedCoauthoringTerms":"true","sienaVersion":"20261204T045908Z-3.26103.35.0"}</Tags>
+  <Tags>{"primaryDeviceWidth":"1271","primaryDeviceHeight":"451","supportsPortrait":"true","supportsLandscape":"true","primaryFormFactor":"Tablet","showStatusBar":"false","publisherVersion":"3.26112.12","minimumRequiredApiVersion":"2.2.0","hasComponent":"true","hasUnlockedComponent":"false","isUnifiedRootApp":"false","m365CopilotSettingValue":"0","coauthoringEnabled":"true","multipleWritersEnabled":"true","acceptedCoauthoringTerms":"true","sienaVersion":"20261204T063422Z-3.26112.12.0"}</Tags>
   <IsCdsUpgraded>0</IsCdsUpgraded>
   <GalleryItemId xsi:nil="true"></GalleryItemId>
   <BackgroundColor>RGBA(0,176,240,1)</BackgroundColor>
   <DisplayName>IT Help Desk Canvas App</DisplayName>
   <Description>Published IT_Help_Desk_Canvas_App 
-Version 1.0.0.0 - 28/11/2026 12:10</Description>
-  <CommitMessage xsi:nil="true"></CommitMessage>
+Version 1.0.0.0 - 04/12/2026 14:33</Description>
+  <CommitMessage>Save app with description provided in publish dialog.</CommitMessage>
   <Publisher></Publisher>
   <AuthorizationReferences>[]</AuthorizationReferences>
   <ConnectionReferences>{"b580be83-62a1-4fee-a1bd-3444408bde85":{"id":"/providers/microsoft.powerapps/apis/shared_sharepointonline","displayName":"SharePoint","iconUri":"https://static.powerapps.com/resource/ppcr/releases/v1.0.1834/1.0.1834.5089/sharepointonline/icon.png","dataSources":["IT Support Ticket"],"dependencies":[],"dependents":[],"parameterHints":{},"parameterHintsV2":{},"isOnPremiseConnection":false,"bypassConsent":false,"dataSets":{"https://hptvn.sharepoint.com/teams/Research_Agent_ithd_env_site":{"datasetOverride":{"name":"https://hptvn.sharepoint.com/teams/Research_Agent","environmentVariableName":"ithd_env_site"},"dataSources":{"IT Support Ticket":{"tableName":"e2a18a27-1f16-4bfd-8c0a-7c3508334f30","tableNameOverride":{"name":"e2a18a27-1f16-4bfd-8c0a-7c3508334f30","environmentVariableName":"ithd_env_it_support_ticket"}}}}},"apiTier":"Standard","actions":["providers/PowerPlatform.Governance/Operations/Read","providers/PowerPlatform.Governance/Operations/Write"]}}</ConnectionReferences>

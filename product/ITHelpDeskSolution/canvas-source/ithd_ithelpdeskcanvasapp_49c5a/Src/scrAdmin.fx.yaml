@@ -194,10 +194,15 @@ scrAdmin As screen:
             LayoutMode: =LayoutMode.Auto
             PaddingLeft: =fxTheme.Space.Xl
             PaddingRight: =fxTheme.Space.Xl
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
             ZIndex: =2
 
             tabAdmTabs As modernTabList:
                 AccessibleLabel: ="Tab quản trị hệ thống"
+                AlignInContainer: =AlignInContainer.Center
                 BasePaletteColor: =fxPalette.Primary
                 Color: =fxPalette.TextPrimary
                 Default: |-
@@ -212,7 +217,7 @@ scrAdmin As screen:
                 FillPortions: =1
                 Font: =fxTheme.Font.Family
                 FontWeight: =fxTheme.Weight.Semibold
-                Height: =30
+                Height: =29
                 ItemDisplayText: =ThisItem.Label
                 Items: |-
                     =Table(
@@ -227,7 +232,7 @@ scrAdmin As screen:
                 LayoutMinWidth: =352
                 OnChange: =Set(varAdminTab, Self.Selected.Key)
                 Size: =fxTheme.Size.Body
-                TabSize: =TabSize.Medium
+                TabSize: =TabSize.Small
                 ZIndex: =1
 
         conAdmDynamicArea As groupContainer.horizontalAutoLayoutContainer:

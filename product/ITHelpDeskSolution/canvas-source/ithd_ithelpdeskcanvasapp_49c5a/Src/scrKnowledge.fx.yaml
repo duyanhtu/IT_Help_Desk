@@ -196,6 +196,7 @@ scrKnowledge As screen:
             conKnbFilterBar As groupContainer.horizontalAutoLayoutContainer:
                 BorderColor: =fxPalette.Border
                 BorderThickness: =fxTheme.Border.Thin
+                DropShadow: =DropShadow.None
                 Fill: =fxPalette.Surface
                 FillPortions: =0
                 Height: =42
@@ -312,11 +313,16 @@ scrKnowledge As screen:
                 LayoutMinHeight: =160
                 LayoutMinWidth: =250
                 LayoutMode: =LayoutMode.Auto
+                PaddingBottom: =1
+                PaddingLeft: =1
+                PaddingRight: =1
+                PaddingTop: =1
                 ZIndex: =2
 
                 conKnbListCard As groupContainer.horizontalAutoLayoutContainer:
                     BorderColor: =fxPalette.Border
                     BorderThickness: =fxTheme.Border.Thin
+                    DropShadow: =DropShadow.None
                     Fill: =fxPalette.Surface
                     FillPortions: =2
                     LayoutAlignItems: =LayoutAlignItems.Stretch
@@ -587,6 +593,7 @@ scrKnowledge As screen:
                 conKnbDetailCard As groupContainer.horizontalAutoLayoutContainer:
                     BorderColor: =fxPalette.Border
                     BorderThickness: =fxTheme.Border.Thin
+                    DropShadow: =DropShadow.None
                     Fill: =fxPalette.Surface
                     FillPortions: =3
                     LayoutAlignItems: =LayoutAlignItems.Stretch

@@ -102,6 +102,10 @@ Screens:
                   LayoutMinHeight: =fxTheme.Comp.Header.Height
                   PaddingLeft: =fxTheme.Space.Xl
                   PaddingRight: =fxTheme.Space.Xl
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
                 Children:
                   - conLstTitleWrap:
                       Control: GroupContainer@1.5.0
@@ -220,6 +224,7 @@ Screens:
                               AlignInContainer: =AlignInContainer.Stretch
                               BasePaletteColor: =fxPalette.Primary
                               CaptionColor: =fxPalette.TextSecondary
+                              CaptionSize: =fxTheme.Size.Label
                               DetailsColor: =fxPalette.TextSecondary
                               FillPortions: =1
                               Font: =fxTheme.Font.Family
@@ -227,6 +232,7 @@ Screens:
                               LayoutMinHeight: =16
                               LayoutMinWidth: =0
                               NameColor: =fxPalette.TextPrimary
+                              NameSize: =fxTheme.Size.Title
                         - btnLstCreate:
                             Control: ModernButton@1.0.0
                             Properties:
@@ -630,7 +636,7 @@ Screens:
                               - lblLstColAction:
                                   Control: ModernText@1.0.0
                                   Properties:
-                                    Align: =Align.Right
+                                    Align: =Align.Center
                                     Color: =fxPalette.TextSecondary
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Semibold
@@ -737,7 +743,7 @@ Screens:
                                           DropShadow: =DropShadow.None
                                           Fill: =fxPalette.PrimarySoft
                                           FillPortions: =0
-                                          Height: =53
+                                          Height: =22
                                           LayoutAlignItems: =LayoutAlignItems.Center
                                           LayoutDirection: =LayoutDirection.Horizontal
                                           LayoutJustifyContent: =LayoutJustifyContent.Center
@@ -849,7 +855,6 @@ Screens:
                                                 PaddingTop: =0
                                                 Size: =fxTheme.Size.Label
                                                 Text: =Coalesce(ThisItem.AssignedTo.DisplayName, "Chưa phân công")
-                                                Wrap: =false
                                     - bdgLstRowSev:
                                         Control: ModernBadge@1.0.0
                                         Properties:
@@ -960,6 +965,7 @@ Screens:
                                         Control: ModernButton@1.0.0
                                         Properties:
                                           AccessibleLabel: ="Mở Ticket"
+                                          Align: =Align.Center
                                           Appearance: =ButtonAppearance.Subtle
                                           BasePaletteColor: =fxPalette.Primary
                                           Color: =fxPalette.Primary

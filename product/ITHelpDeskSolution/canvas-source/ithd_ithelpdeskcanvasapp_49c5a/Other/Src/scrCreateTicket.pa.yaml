@@ -99,6 +99,10 @@ Screens:
                   LayoutMinHeight: =fxTheme.Comp.Header.Height
                   PaddingLeft: =fxTheme.Space.Xl
                   PaddingRight: =fxTheme.Space.Xl
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
                 Children:
                   - conCrtTitleWrap:
                       Control: GroupContainer@1.5.0
@@ -182,6 +186,7 @@ Screens:
                       Properties:
                         BorderColor: =fxPalette.Border
                         BorderThickness: =fxTheme.Border.Thin
+                        DropShadow: =DropShadow.None
                         Fill: =fxPalette.Surface
                         FillPortions: =3
                         LayoutAlignItems: =LayoutAlignItems.Stretch
@@ -299,6 +304,7 @@ Screens:
                                           Font: =fxTheme.Font.Family
                                           FontWeight: =fxTheme.Weight.Normal
                                           Height: =fxTheme.Comp.Control.Height
+                                          LayoutMinWidth: =0
                                           RadiusBottomLeft: =fxTheme.Radius.Md
                                           RadiusBottomRight: =fxTheme.Radius.Md
                                           RadiusTopLeft: =fxTheme.Radius.Md
@@ -341,6 +347,7 @@ Screens:
                                           Font: =fxTheme.Font.Family
                                           FontWeight: =fxTheme.Weight.Normal
                                           Height: =fxTheme.Comp.Control.Height
+                                          LayoutMinWidth: =0
                                           Placeholder: ="Nhập tên phòng ban..."
                                           RadiusBottomLeft: =fxTheme.Radius.Md
                                           RadiusBottomRight: =fxTheme.Radius.Md
@@ -386,6 +393,7 @@ Screens:
                                           Height: =fxTheme.Comp.Control.Height
                                           ItemDisplayText: =ThisItem.Name
                                           Items: =colLocations
+                                          LayoutMinWidth: =0
                                           RadiusBottomLeft: =fxTheme.Radius.Md
                                           RadiusBottomRight: =fxTheme.Radius.Md
                                           RadiusTopLeft: =fxTheme.Radius.Md
@@ -443,6 +451,7 @@ Screens:
                                           Height: =fxTheme.Comp.Control.Height
                                           ItemDisplayText: =ThisItem.Name
                                           Items: =Filter(colCategories, IsActive)
+                                          LayoutMinWidth: =0
                                           RadiusBottomLeft: =fxTheme.Radius.Md
                                           RadiusBottomRight: =fxTheme.Radius.Md
                                           RadiusTopLeft: =fxTheme.Radius.Md
@@ -489,6 +498,7 @@ Screens:
                                           ItemDisplayText: =ThisItem.Value
                                           Items: |-
                                             =Table({ Value: "Service Request" }, { Value: "Incident" }, { Value: "Security Incident" })
+                                          LayoutMinWidth: =0
                                           RadiusBottomLeft: =fxTheme.Radius.Md
                                           RadiusBottomRight: =fxTheme.Radius.Md
                                           RadiusTopLeft: =fxTheme.Radius.Md
@@ -533,6 +543,7 @@ Screens:
                                           Height: =fxTheme.Comp.Control.Height
                                           ItemDisplayText: =ThisItem.Value
                                           Items: =Choices('IT Support Ticket'.Severity)
+                                          LayoutMinWidth: =0
                                           RadiusBottomLeft: =fxTheme.Radius.Md
                                           RadiusBottomRight: =fxTheme.Radius.Md
                                           RadiusTopLeft: =fxTheme.Radius.Md
@@ -831,6 +842,10 @@ Screens:
                         LayoutGap: =fxTheme.Space.Md
                         LayoutMinHeight: =0
                         LayoutMinWidth: =204
+                        PaddingBottom: =1
+                        PaddingLeft: =1
+                        PaddingRight: =1
+                        PaddingTop: =1
                       Children:
                         - conCrtSideInfo:
                             Control: GroupContainer@1.5.0
@@ -838,6 +853,7 @@ Screens:
                             Properties:
                               BorderColor: =fxPalette.Border
                               BorderThickness: =fxTheme.Border.Thin
+                              DropShadow: =DropShadow.None
                               Fill: =fxPalette.Surface
                               FillPortions: =0
                               Height: =212
@@ -963,6 +979,7 @@ Screens:
                                           LayoutAlignItems: =LayoutAlignItems.Stretch
                                           LayoutDirection: =LayoutDirection.Horizontal
                                           LayoutGap: =fxTheme.Space.Xs
+                                          LayoutMinHeight: =0
                                         Children:
                                           - conCrtSLAAssignMini:
                                               Control: GroupContainer@1.5.0
@@ -975,6 +992,8 @@ Screens:
                                                 LayoutAlignItems: =LayoutAlignItems.Center
                                                 LayoutDirection: =LayoutDirection.Vertical
                                                 LayoutJustifyContent: =LayoutJustifyContent.Center
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
                                                 RadiusBottomLeft: =fxTheme.Radius.Sm
                                                 RadiusBottomRight: =fxTheme.Radius.Sm
                                                 RadiusTopLeft: =fxTheme.Radius.Sm
@@ -1020,6 +1039,8 @@ Screens:
                                                 LayoutAlignItems: =LayoutAlignItems.Center
                                                 LayoutDirection: =LayoutDirection.Vertical
                                                 LayoutJustifyContent: =LayoutJustifyContent.Center
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
                                                 RadiusBottomLeft: =fxTheme.Radius.Sm
                                                 RadiusBottomRight: =fxTheme.Radius.Sm
                                                 RadiusTopLeft: =fxTheme.Radius.Sm
@@ -1060,11 +1081,13 @@ Screens:
                             Properties:
                               BorderColor: =fxPalette.Border
                               BorderThickness: =fxTheme.Border.Thin
+                              DropShadow: =DropShadow.None
                               Fill: =fxPalette.Surface
                               LayoutAlignItems: =LayoutAlignItems.Stretch
                               LayoutDirection: =LayoutDirection.Vertical
                               LayoutGap: =fxTheme.Space.Xs
                               LayoutMinHeight: =140
+                              LayoutOverflowY: =LayoutOverflow.Scroll
                               PaddingBottom: =fxTheme.Space.Md
                               PaddingLeft: =fxTheme.Space.Md
                               PaddingRight: =fxTheme.Space.Md

@@ -182,6 +182,7 @@ Screens:
                       Properties:
                         BorderColor: =fxPalette.Border
                         BorderThickness: =fxTheme.Border.Thin
+                        DropShadow: =DropShadow.None
                         Fill: =fxPalette.Surface
                         FillPortions: =0
                         Height: =42
@@ -272,6 +273,10 @@ Screens:
                         LayoutDirection: =LayoutDirection.Horizontal
                         LayoutGap: =fxTheme.Space.Md
                         LayoutMinHeight: =160
+                        PaddingBottom: =1
+                        PaddingLeft: =1
+                        PaddingRight: =1
+                        PaddingTop: =1
                       Children:
                         - conKnbListCard:
                             Control: GroupContainer@1.5.0
@@ -279,6 +284,7 @@ Screens:
                             Properties:
                               BorderColor: =fxPalette.Border
                               BorderThickness: =fxTheme.Border.Thin
+                              DropShadow: =DropShadow.None
                               Fill: =fxPalette.Surface
                               FillPortions: =2
                               LayoutAlignItems: =LayoutAlignItems.Stretch
@@ -502,6 +508,7 @@ Screens:
                             Properties:
                               BorderColor: =fxPalette.Border
                               BorderThickness: =fxTheme.Border.Thin
+                              DropShadow: =DropShadow.None
                               Fill: =fxPalette.Surface
                               FillPortions: =3
                               LayoutAlignItems: =LayoutAlignItems.Stretch

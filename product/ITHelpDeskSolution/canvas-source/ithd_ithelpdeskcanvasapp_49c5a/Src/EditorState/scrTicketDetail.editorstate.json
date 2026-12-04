@@ -1797,7 +1797,7 @@
       "MetaDataIDKey": "",
       "Name": "bdgDetSLAAssignStatus",
       "OptimizeForDevices": "Off",
-      "ParentIndex": 1,
+      "ParentIndex": 0,
       "PersistMetaDataIDKey": false,
       "Properties": [
         {
@@ -2079,7 +2079,7 @@
       "MetaDataIDKey": "",
       "Name": "bdgDetSLAResStatus",
       "OptimizeForDevices": "Off",
-      "ParentIndex": 1,
+      "ParentIndex": 0,
       "PersistMetaDataIDKey": false,
       "Properties": [
         {
@@ -6908,7 +6908,7 @@
       "MetaDataIDKey": "",
       "Name": "conActivity",
       "OptimizeForDevices": "Off",
-      "ParentIndex": 2,
+      "ParentIndex": 0,
       "PersistMetaDataIDKey": false,
       "Properties": [
         {
@@ -7220,7 +7220,7 @@
       "MetaDataIDKey": "",
       "Name": "conAssignment",
       "OptimizeForDevices": "Off",
-      "ParentIndex": 0,
+      "ParentIndex": 2,
       "PersistMetaDataIDKey": false,
       "Properties": [
         {
@@ -13604,7 +13604,7 @@
       "MetaDataIDKey": "",
       "Name": "conDetOvLeft",
       "OptimizeForDevices": "Off",
-      "ParentIndex": 0,
+      "ParentIndex": 1,
       "PersistMetaDataIDKey": false,
       "Properties": [
         {
@@ -14228,7 +14228,7 @@
       "MetaDataIDKey": "",
       "Name": "conDetOvRight",
       "OptimizeForDevices": "Off",
-      "ParentIndex": 1,
+      "ParentIndex": 0,
       "PersistMetaDataIDKey": false,
       "Properties": [
         {
@@ -18796,7 +18796,7 @@
       "MetaDataIDKey": "",
       "Name": "conOverview",
       "OptimizeForDevices": "Off",
-      "ParentIndex": 3,
+      "ParentIndex": 1,
       "PersistMetaDataIDKey": false,
       "Properties": [
         {
@@ -19108,7 +19108,7 @@
       "MetaDataIDKey": "",
       "Name": "conSLA",
       "OptimizeForDevices": "Off",
-      "ParentIndex": 1,
+      "ParentIndex": 3,
       "PersistMetaDataIDKey": false,
       "Properties": [
         {
@@ -23756,7 +23756,7 @@
       "MetaDataIDKey": "",
       "Name": "lblDetAsgnFormHead",
       "OptimizeForDevices": "Off",
-      "ParentIndex": 0,
+      "ParentIndex": 1,
       "PersistMetaDataIDKey": false,
       "Properties": [
         {
@@ -24020,7 +24020,7 @@
       "MetaDataIDKey": "",
       "Name": "lblDetAsgnNoPerm",
       "OptimizeForDevices": "Off",
-      "ParentIndex": 1,
+      "ParentIndex": 0,
       "PersistMetaDataIDKey": false,
       "Properties": [
         {
@@ -29300,7 +29300,7 @@
       "MetaDataIDKey": "",
       "Name": "lblDetSLAAssignTitle",
       "OptimizeForDevices": "Off",
-      "ParentIndex": 0,
+      "ParentIndex": 1,
       "PersistMetaDataIDKey": false,
       "Properties": [
         {
@@ -30620,7 +30620,7 @@
       "MetaDataIDKey": "",
       "Name": "lblDetSLAResTitle",
       "OptimizeForDevices": "Off",
-      "ParentIndex": 0,
+      "ParentIndex": 1,
       "PersistMetaDataIDKey": false,
       "Properties": [
         {
@@ -31676,7 +31676,14 @@
         "Items",
         "TabSize",
         "Alignment",
-        "Appearance",
+        {
+          "AFDDataSourceName": "",
+          "AutoRuleBindingEnabled": false,
+          "AutoRuleBindingString": "",
+          "InvariantPropertyName": "Appearance",
+          "IsLockable": false,
+          "NameMapSourceSchema": "?"
+        },
         "ContentLanguage",
         "BasePaletteColor",
         "Font",

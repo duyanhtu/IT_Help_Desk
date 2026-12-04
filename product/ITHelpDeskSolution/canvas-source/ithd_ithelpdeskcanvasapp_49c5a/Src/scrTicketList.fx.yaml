@@ -98,6 +98,10 @@ scrTicketList As screen:
             LayoutMode: =LayoutMode.Auto
             PaddingLeft: =fxTheme.Space.Xl
             PaddingRight: =fxTheme.Space.Xl
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
             ZIndex: =1
 
             conLstTitleWrap As groupContainer.horizontalAutoLayoutContainer:
@@ -241,6 +245,7 @@ scrTicketList As screen:
                     BasePaletteColor: =fxPalette.Primary
                     BorderStyle: =""
                     CaptionColor: =fxPalette.TextSecondary
+                    CaptionSize: =fxTheme.Size.Label
                     DetailsColor: =fxPalette.TextSecondary
                     FillPortions: =1
                     Font: =fxTheme.Font.Family
@@ -249,6 +254,7 @@ scrTicketList As screen:
                     LayoutMinHeight: =16
                     LayoutMinWidth: =0
                     NameColor: =fxPalette.TextPrimary
+                    NameSize: =fxTheme.Size.Title
                     ZIndex: =2
 
                 btnLstCreate As modernButton:
@@ -737,7 +743,7 @@ scrTicketList As screen:
                         ZIndex: =5
 
                     lblLstColAction As modernText:
-                        Align: =Align.Right
+                        Align: =Align.Center
                         BorderStyle: =""
                         Color: =fxPalette.TextSecondary
                         Font: =fxTheme.Font.Family
@@ -854,7 +860,7 @@ scrTicketList As screen:
                             DropShadow: =DropShadow.None
                             Fill: =fxPalette.PrimarySoft
                             FillPortions: =0
-                            Height: =53
+                            Height: =22
                             LayoutAlignItems: =LayoutAlignItems.Center
                             LayoutGridColumnMinWidth: =0
                             LayoutGridColumns: =6
@@ -995,7 +1001,6 @@ scrTicketList As screen:
                                 PaddingTop: =0
                                 Size: =fxTheme.Size.Label
                                 Text: =Coalesce(ThisItem.AssignedTo.DisplayName, "Chưa phân công")
-                                Wrap: =false
                                 ZIndex: =2
 
                         bdgLstRowSev As modernBadge:
@@ -1112,6 +1117,7 @@ scrTicketList As screen:
 
                         btnLstRowOpen As modernButton:
                             AccessibleLabel: ="Mở Ticket"
+                            Align: =Align.Center
                             Appearance: =ButtonAppearance.Subtle
                             BasePaletteColor: =fxPalette.Primary
                             BorderStyle: =""

@@ -95,6 +95,10 @@ scrCreateTicket As screen:
             LayoutMode: =LayoutMode.Auto
             PaddingLeft: =fxTheme.Space.Xl
             PaddingRight: =fxTheme.Space.Xl
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
             ZIndex: =1
 
             conCrtTitleWrap As groupContainer.horizontalAutoLayoutContainer:
@@ -195,6 +199,7 @@ scrCreateTicket As screen:
             conCrtFormCard As groupContainer.horizontalAutoLayoutContainer:
                 BorderColor: =fxPalette.Border
                 BorderThickness: =fxTheme.Border.Thin
+                DropShadow: =DropShadow.None
                 Fill: =fxPalette.Surface
                 FillPortions: =3
                 LayoutAlignItems: =LayoutAlignItems.Stretch
@@ -347,6 +352,7 @@ scrCreateTicket As screen:
                             Height: =fxTheme.Comp.Control.Height
                             LayoutMaxHeight: =0
                             LayoutMaxWidth: =0
+                            LayoutMinWidth: =0
                             Placeholder: ="Enter text"
                             RadiusBottomLeft: =fxTheme.Radius.Md
                             RadiusBottomRight: =fxTheme.Radius.Md
@@ -405,6 +411,7 @@ scrCreateTicket As screen:
                             Height: =fxTheme.Comp.Control.Height
                             LayoutMaxHeight: =0
                             LayoutMaxWidth: =0
+                            LayoutMinWidth: =0
                             Placeholder: ="Nhập tên phòng ban..."
                             RadiusBottomLeft: =fxTheme.Radius.Md
                             RadiusBottomRight: =fxTheme.Radius.Md
@@ -465,6 +472,7 @@ scrCreateTicket As screen:
                             Items: =colLocations
                             LayoutMaxHeight: =0
                             LayoutMaxWidth: =0
+                            LayoutMinWidth: =0
                             RadiusBottomLeft: =fxTheme.Radius.Md
                             RadiusBottomRight: =fxTheme.Radius.Md
                             RadiusTopLeft: =fxTheme.Radius.Md
@@ -541,6 +549,7 @@ scrCreateTicket As screen:
                             Items: =Filter(colCategories, IsActive)
                             LayoutMaxHeight: =0
                             LayoutMaxWidth: =0
+                            LayoutMinWidth: =0
                             RadiusBottomLeft: =fxTheme.Radius.Md
                             RadiusBottomRight: =fxTheme.Radius.Md
                             RadiusTopLeft: =fxTheme.Radius.Md
@@ -601,6 +610,7 @@ scrCreateTicket As screen:
                                 =Table({ Value: "Service Request" }, { Value: "Incident" }, { Value: "Security Incident" })
                             LayoutMaxHeight: =0
                             LayoutMaxWidth: =0
+                            LayoutMinWidth: =0
                             RadiusBottomLeft: =fxTheme.Radius.Md
                             RadiusBottomRight: =fxTheme.Radius.Md
                             RadiusTopLeft: =fxTheme.Radius.Md
@@ -659,6 +669,7 @@ scrCreateTicket As screen:
                             Items: =Choices('IT Support Ticket'.Severity)
                             LayoutMaxHeight: =0
                             LayoutMaxWidth: =0
+                            LayoutMinWidth: =0
                             RadiusBottomLeft: =fxTheme.Radius.Md
                             RadiusBottomRight: =fxTheme.Radius.Md
                             RadiusTopLeft: =fxTheme.Radius.Md
@@ -1020,11 +1031,16 @@ scrCreateTicket As screen:
                 LayoutMinHeight: =0
                 LayoutMinWidth: =204
                 LayoutMode: =LayoutMode.Auto
+                PaddingBottom: =1
+                PaddingLeft: =1
+                PaddingRight: =1
+                PaddingTop: =1
                 ZIndex: =2
 
                 conCrtSideInfo As groupContainer.horizontalAutoLayoutContainer:
                     BorderColor: =fxPalette.Border
                     BorderThickness: =fxTheme.Border.Thin
+                    DropShadow: =DropShadow.None
                     Fill: =fxPalette.Surface
                     FillPortions: =0
                     Height: =212
@@ -1184,7 +1200,7 @@ scrCreateTicket As screen:
                             LayoutGridRows: =6
                             LayoutMaxHeight: =0
                             LayoutMaxWidth: =0
-                            LayoutMinHeight: =100
+                            LayoutMinHeight: =0
                             LayoutMinWidth: =250
                             LayoutMode: =LayoutMode.Auto
                             ZIndex: =2
@@ -1203,8 +1219,8 @@ scrCreateTicket As screen:
                                 LayoutJustifyContent: =LayoutJustifyContent.Center
                                 LayoutMaxHeight: =0
                                 LayoutMaxWidth: =0
-                                LayoutMinHeight: =100
-                                LayoutMinWidth: =250
+                                LayoutMinHeight: =0
+                                LayoutMinWidth: =0
                                 LayoutMode: =LayoutMode.Auto
                                 RadiusBottomLeft: =fxTheme.Radius.Sm
                                 RadiusBottomRight: =fxTheme.Radius.Sm
@@ -1261,8 +1277,8 @@ scrCreateTicket As screen:
                                 LayoutJustifyContent: =LayoutJustifyContent.Center
                                 LayoutMaxHeight: =0
                                 LayoutMaxWidth: =0
-                                LayoutMinHeight: =100
-                                LayoutMinWidth: =250
+                                LayoutMinHeight: =0
+                                LayoutMinWidth: =0
                                 LayoutMode: =LayoutMode.Auto
                                 RadiusBottomLeft: =fxTheme.Radius.Sm
                                 RadiusBottomRight: =fxTheme.Radius.Sm
@@ -1308,6 +1324,7 @@ scrCreateTicket As screen:
                 conCrtKBCard As groupContainer.horizontalAutoLayoutContainer:
                     BorderColor: =fxPalette.Border
                     BorderThickness: =fxTheme.Border.Thin
+                    DropShadow: =DropShadow.None
                     Fill: =fxPalette.Surface
                     LayoutAlignItems: =LayoutAlignItems.Stretch
                     LayoutDirection: =LayoutDirection.Vertical
@@ -1321,6 +1338,7 @@ scrCreateTicket As screen:
                     LayoutMinHeight: =140
                     LayoutMinWidth: =250
                     LayoutMode: =LayoutMode.Auto
+                    LayoutOverflowY: =LayoutOverflow.Scroll
                     PaddingBottom: =fxTheme.Space.Md
                     PaddingLeft: =fxTheme.Space.Md
                     PaddingRight: =fxTheme.Space.Md
