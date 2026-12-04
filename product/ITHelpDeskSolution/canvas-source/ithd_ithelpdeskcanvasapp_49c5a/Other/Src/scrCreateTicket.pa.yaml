@@ -1,11 +1,3 @@
-# ************************************************************************************************
-# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
-# Use the maker portal to create and edit your Power Apps.
-# 
-# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
-# 
-# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
-# ************************************************************************************************
 Screens:
   scrCreateTicket:
     Properties:
@@ -80,8 +72,8 @@ Screens:
             Height: =Parent.Height
             LayoutAlignItems: =LayoutAlignItems.Stretch
             LayoutDirection: =LayoutDirection.Vertical
-            Width: =Parent.Width - If(cmpSideBar_Create.Width > 0, cmpSideBar_Create.Width, 70)
-            X: =If(cmpSideBar_Create.Width > 0, cmpSideBar_Create.Width, 70)
+            Width: =Parent.Width - If(cmpSideBar_Create.Width > 0, cmpSideBar_Create.Width, 56)
+            X: =If(cmpSideBar_Create.Width > 0, cmpSideBar_Create.Width, 56)
           Children:
             - conCrtHeader:
                 Control: GroupContainer@1.5.0
@@ -106,12 +98,12 @@ Screens:
                       Properties:
                         DropShadow: =DropShadow.None
                         Fill: =Color.Transparent
-                        Height: =46
+                        Height: =37
                         LayoutDirection: =LayoutDirection.Vertical
                         LayoutGap: =fxTheme.Space.Xxxs
                         LayoutJustifyContent: =LayoutJustifyContent.Center
-                        LayoutMinHeight: =46
-                        LayoutMinWidth: =240
+                        LayoutMinHeight: =37
+                        LayoutMinWidth: =192
                       Children:
                         - lblCrtCrumb:
                             Control: ModernText@1.0.0
@@ -119,28 +111,28 @@ Screens:
                               Color: =fxPalette.TextSecondary
                               Font: =fxTheme.Font.Family
                               FontWeight: =fxTheme.Weight.Semibold
-                              Height: =20
+                              Height: =16
                               PaddingBottom: =0
                               PaddingLeft: =0
                               PaddingRight: =0
                               PaddingTop: =0
                               Size: =fxTheme.Size.Caption
                               Text: ="IT Help Desk  /  Tickets  /  Create New Ticket"
-                              Width: =420
+                              Width: =336
                         - lblCrtTitle:
                             Control: ModernText@1.0.0
                             Properties:
                               Color: =fxPalette.TextPrimary
                               Font: =fxTheme.Font.Family
                               FontWeight: =fxTheme.Weight.Bold
-                              Height: =24
+                              Height: =19
                               PaddingBottom: =0
                               PaddingLeft: =0
                               PaddingRight: =0
                               PaddingTop: =0
                               Size: =fxTheme.Size.PageTitle
                               Text: ="Tạo mới Yêu cầu Hỗ trợ CNTT"
-                              Width: =420
+                              Width: =336
                   - bdgCrtSLAPreview:
                       Control: ModernBadge@1.0.0
                       Properties:
@@ -156,10 +148,10 @@ Screens:
                         Fill: =fxPalette.BadgeInfoBg
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Semibold
-                        Height: =28
+                        Height: =22
                         Intent: =BadgeIntent.Informative
                         Size: =fxTheme.Size.Caption
-                        Width: =260
+                        Width: =208
             - conCrtBody:
                 Control: GroupContainer@1.5.0
                 Variant: AutoLayout
@@ -187,7 +179,7 @@ Screens:
                         LayoutDirection: =LayoutDirection.Vertical
                         LayoutGap: =fxTheme.Space.Sm
                         LayoutMinHeight: =0
-                        LayoutMinWidth: =480
+                        LayoutMinWidth: =384
                         LayoutOverflowY: =LayoutOverflow.Scroll
                         PaddingBottom: =fxTheme.Space.Lg
                         PaddingLeft: =fxTheme.Space.Xl
@@ -198,6 +190,56 @@ Screens:
                         RadiusTopLeft: =fxTheme.Radius.Card
                         RadiusTopRight: =fxTheme.Radius.Card
                       Children:
+                        - conCrtFormHdr:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderColor: =fxPalette.BorderSoft
+                              BorderThickness: =fxTheme.Border.Thin
+                              DropShadow: =DropShadow.None
+                              Fill: =fxPalette.SurfaceSubtle
+                              FillPortions: =0
+                              Height: =28
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                              LayoutMinHeight: =28
+                              PaddingLeft: =fxTheme.Space.Sm
+                              PaddingRight: =fxTheme.Space.Sm
+                              RadiusBottomLeft: =fxTheme.Radius.Sm
+                              RadiusBottomRight: =fxTheme.Radius.Sm
+                              RadiusTopLeft: =fxTheme.Radius.Sm
+                              RadiusTopRight: =fxTheme.Radius.Sm
+                            Children:
+                              - lblCrtFormHdrTitle:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Color: =fxPalette.Primary
+                                    FillPortions: =1
+                                    Font: =fxTheme.Font.Family
+                                    FontWeight: =fxTheme.Weight.Bold
+                                    Height: =18
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =fxTheme.Size.Caption
+                                    Text: ="THÔNG TIN CHI TIẾT TICKET"
+                              - lblCrtFormHdrNote:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Align: =Align.Right
+                                    Color: =fxPalette.TextSecondary
+                                    Font: =fxTheme.Font.Family
+                                    FontWeight: =fxTheme.Weight.Normal
+                                    Height: =16
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =fxTheme.Size.Caption
+                                    Text: ="Mẫu chuẩn ITSM"
+                                    Width: =96
                         - conCrtRow1:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -205,11 +247,11 @@ Screens:
                               DropShadow: =DropShadow.None
                               Fill: =Color.Transparent
                               FillPortions: =0
-                              Height: =64
+                              Height: =51
                               LayoutAlignItems: =LayoutAlignItems.Stretch
                               LayoutDirection: =LayoutDirection.Horizontal
                               LayoutGap: =fxTheme.Space.Md
-                              LayoutMinHeight: =64
+                              LayoutMinHeight: =51
                             Children:
                               - conCrtFldReq:
                                   Control: GroupContainer@1.5.0
@@ -220,7 +262,7 @@ Screens:
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutGap: =fxTheme.Space.Xxs
-                                    LayoutMinWidth: =150
+                                    LayoutMinWidth: =120
                                   Children:
                                     - lblCrtReq:
                                         Control: ModernText@1.0.0
@@ -228,23 +270,23 @@ Screens:
                                           Color: =fxPalette.TextLabel
                                           Font: =fxTheme.Font.Family
                                           FontWeight: =fxTheme.Weight.Semibold
-                                          Height: =22
+                                          Height: =18
                                           PaddingBottom: =0
                                           PaddingLeft: =0
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           Size: =fxTheme.Size.Label
-                                          Text: ="Requester"
+                                          Text: ="Người yêu cầu (Requester)"
                                     - txtCrtRequester:
                                         Control: ModernTextInput@1.1.2
                                         Properties:
                                           AccessibleLabel: ="Người gửi yêu cầu"
                                           BasePaletteColor: =fxPalette.Primary
-                                          BorderColor: =fxPalette.BorderStrong
-                                          Color: =fxPalette.TextPrimary
+                                          BorderColor: =fxPalette.Border
+                                          Color: =fxPalette.TextSecondary
                                           Default: =Coalesce(varCurrentUser.FullName, User().FullName) & " (" & Coalesce(varCurrentUserEmail, User().Email) & ")"
                                           DisplayMode: =DisplayMode.View
-                                          Fill: =fxPalette.InputBg
+                                          Fill: =fxPalette.SurfaceSubtle
                                           Font: =fxTheme.Font.Family
                                           FontWeight: =fxTheme.Weight.Normal
                                           Height: =fxTheme.Comp.Control.Height
@@ -262,7 +304,7 @@ Screens:
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutGap: =fxTheme.Space.Xxs
-                                    LayoutMinWidth: =130
+                                    LayoutMinWidth: =104
                                   Children:
                                     - lblCrtDept:
                                         Control: ModernText@1.0.0
@@ -270,13 +312,13 @@ Screens:
                                           Color: =fxPalette.TextLabel
                                           Font: =fxTheme.Font.Family
                                           FontWeight: =fxTheme.Weight.Semibold
-                                          Height: =22
+                                          Height: =18
                                           PaddingBottom: =0
                                           PaddingLeft: =0
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           Size: =fxTheme.Size.Label
-                                          Text: ="Department"
+                                          Text: ="Khối phòng ban"
                                     - txtCrtDept:
                                         Control: ModernTextInput@1.1.2
                                         Properties:
@@ -305,7 +347,7 @@ Screens:
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutGap: =fxTheme.Space.Xxs
-                                    LayoutMinWidth: =150
+                                    LayoutMinWidth: =120
                                   Children:
                                     - lblCrtLoc:
                                         Control: ModernText@1.0.0
@@ -313,13 +355,13 @@ Screens:
                                           Color: =fxPalette.TextLabel
                                           Font: =fxTheme.Font.Family
                                           FontWeight: =fxTheme.Weight.Semibold
-                                          Height: =22
+                                          Height: =18
                                           PaddingBottom: =0
                                           PaddingLeft: =0
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           Size: =fxTheme.Size.Label
-                                          Text: ="Location"
+                                          Text: ="Vị trí làm việc"
                                     - drpCrtLocation:
                                         Control: ModernDropdown@1.0.3
                                         Properties:
@@ -347,11 +389,11 @@ Screens:
                               DropShadow: =DropShadow.None
                               Fill: =Color.Transparent
                               FillPortions: =0
-                              Height: =64
+                              Height: =51
                               LayoutAlignItems: =LayoutAlignItems.Stretch
                               LayoutDirection: =LayoutDirection.Horizontal
                               LayoutGap: =fxTheme.Space.Md
-                              LayoutMinHeight: =64
+                              LayoutMinHeight: =51
                             Children:
                               - conCrtFldCat:
                                   Control: GroupContainer@1.5.0
@@ -362,7 +404,7 @@ Screens:
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutGap: =fxTheme.Space.Xxs
-                                    LayoutMinWidth: =140
+                                    LayoutMinWidth: =112
                                   Children:
                                     - lblCrtCat:
                                         Control: ModernText@1.0.0
@@ -370,13 +412,13 @@ Screens:
                                           Color: =fxPalette.TextLabel
                                           Font: =fxTheme.Font.Family
                                           FontWeight: =fxTheme.Weight.Semibold
-                                          Height: =22
+                                          Height: =18
                                           PaddingBottom: =0
                                           PaddingLeft: =0
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           Size: =fxTheme.Size.Label
-                                          Text: ="Category *"
+                                          Text: ="Danh mục (Category) *"
                                     - drpCrtCategory:
                                         Control: ModernDropdown@1.0.3
                                         Properties:
@@ -406,7 +448,7 @@ Screens:
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutGap: =fxTheme.Space.Xxs
-                                    LayoutMinWidth: =140
+                                    LayoutMinWidth: =112
                                   Children:
                                     - lblCrtType:
                                         Control: ModernText@1.0.0
@@ -414,13 +456,13 @@ Screens:
                                           Color: =fxPalette.TextLabel
                                           Font: =fxTheme.Font.Family
                                           FontWeight: =fxTheme.Weight.Semibold
-                                          Height: =22
+                                          Height: =18
                                           PaddingBottom: =0
                                           PaddingLeft: =0
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           Size: =fxTheme.Size.Label
-                                          Text: ="Ticket Type *"
+                                          Text: ="Phân loại (Type) *"
                                     - drpCrtType:
                                         Control: ModernDropdown@1.0.3
                                         Properties:
@@ -452,7 +494,7 @@ Screens:
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutGap: =fxTheme.Space.Xxs
-                                    LayoutMinWidth: =130
+                                    LayoutMinWidth: =104
                                   Children:
                                     - lblCrtSev:
                                         Control: ModernText@1.0.0
@@ -460,13 +502,13 @@ Screens:
                                           Color: =fxPalette.TextLabel
                                           Font: =fxTheme.Font.Family
                                           FontWeight: =fxTheme.Weight.Semibold
-                                          Height: =22
+                                          Height: =18
                                           PaddingBottom: =0
                                           PaddingLeft: =0
                                           PaddingRight: =0
                                           PaddingTop: =0
                                           Size: =fxTheme.Size.Label
-                                          Text: ="Severity *"
+                                          Text: ="Mức độ ưu tiên *"
                                     - drpCrtSeverity:
                                         Control: ModernDropdown@1.0.3
                                         Properties:
@@ -494,11 +536,11 @@ Screens:
                               DropShadow: =DropShadow.None
                               Fill: =Color.Transparent
                               FillPortions: =0
-                              Height: =64
+                              Height: =51
                               LayoutAlignItems: =LayoutAlignItems.Stretch
                               LayoutDirection: =LayoutDirection.Vertical
                               LayoutGap: =fxTheme.Space.Xxs
-                              LayoutMinHeight: =64
+                              LayoutMinHeight: =51
                             Children:
                               - lblCrtSubj:
                                   Control: ModernText@1.0.0
@@ -506,13 +548,13 @@ Screens:
                                     Color: =fxPalette.TextLabel
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Semibold
-                                    Height: =22
+                                    Height: =18
                                     PaddingBottom: =0
                                     PaddingLeft: =0
                                     PaddingRight: =0
                                     PaddingTop: =0
                                     Size: =fxTheme.Size.Label
-                                    Text: ="Subject (Tiêu đề Ticket) *"
+                                    Text: ="Tiêu đề Ticket (Subject) *"
                               - txtCrtSubject:
                                   Control: ModernTextInput@1.1.2
                                   Properties:
@@ -541,7 +583,7 @@ Screens:
                               LayoutAlignItems: =LayoutAlignItems.Stretch
                               LayoutDirection: =LayoutDirection.Vertical
                               LayoutGap: =fxTheme.Space.Xxs
-                              LayoutMinHeight: =120
+                              LayoutMinHeight: =96
                             Children:
                               - lblCrtDesc:
                                   Control: ModernText@1.0.0
@@ -549,13 +591,13 @@ Screens:
                                     Color: =fxPalette.TextLabel
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Semibold
-                                    Height: =22
+                                    Height: =18
                                     PaddingBottom: =0
                                     PaddingLeft: =0
                                     PaddingRight: =0
                                     PaddingTop: =0
                                     Size: =fxTheme.Size.Label
-                                    Text: ="Description (Mô tả chi tiết) *"
+                                    Text: ="Mô tả chi tiết sự cố & yêu cầu *"
                               - txtCrtDescription:
                                   Control: ModernTextInput@1.1.2
                                   Properties:
@@ -568,7 +610,7 @@ Screens:
                                     FillPortions: =1
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Normal
-                                    LayoutMinHeight: =94
+                                    LayoutMinHeight: =75
                                     Placeholder: ="Mô tả triệu chứng, mã lỗi, ảnh hưởng công việc và các bước bạn đã thử..."
                                     RadiusBottomLeft: =fxTheme.Radius.Md
                                     RadiusBottomRight: =fxTheme.Radius.Md
@@ -576,6 +618,42 @@ Screens:
                                     RadiusTopRight: =fxTheme.Radius.Md
                                     Size: =fxTheme.Size.Body
                                     Type: =TextInputType.Multiline
+                        - conCrtAttachStrip:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderColor: =fxPalette.BorderStrong
+                              BorderThickness: =fxTheme.Border.Thin
+                              DropShadow: =DropShadow.None
+                              Fill: =fxPalette.SurfaceSubtle
+                              FillPortions: =0
+                              Height: =34
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =fxTheme.Space.Sm
+                              LayoutMinHeight: =34
+                              PaddingLeft: =fxTheme.Space.Md
+                              PaddingRight: =fxTheme.Space.Md
+                              RadiusBottomLeft: =fxTheme.Radius.Md
+                              RadiusBottomRight: =fxTheme.Radius.Md
+                              RadiusTopLeft: =fxTheme.Radius.Md
+                              RadiusTopRight: =fxTheme.Radius.Md
+                            Children:
+                              - lblCrtAttachStripTxt:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Color: =fxPalette.TextSecondary
+                                    FillPortions: =1
+                                    Font: =fxTheme.Font.Family
+                                    FontWeight: =fxTheme.Weight.Normal
+                                    Height: =18
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =fxTheme.Size.Caption
+                                    Text: |-
+                                      ="📎 Đính kèm ảnh chụp màn hình / log (tối đa " & Coalesce(LookUp(colAppConfig, Key = "MaxAttachmentMB").Value, "25") & " MB) sau khi khởi tạo Ticket trên SharePoint."
                         - conCrtActions:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -583,11 +661,11 @@ Screens:
                               DropShadow: =DropShadow.None
                               Fill: =Color.Transparent
                               FillPortions: =0
-                              Height: =44
+                              Height: =35
                               LayoutAlignItems: =LayoutAlignItems.Center
                               LayoutDirection: =LayoutDirection.Horizontal
                               LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
-                              LayoutMinHeight: =44
+                              LayoutMinHeight: =35
                             Children:
                               - btnCrtCancel:
                                   Control: ModernButton@1.0.0
@@ -606,7 +684,7 @@ Screens:
                                     RadiusTopRight: =fxTheme.Radius.Md
                                     Size: =fxTheme.Size.Body
                                     Text: ="← Quay lại Dashboard"
-                                    Width: =175
+                                    Width: =140
                               - conCrtSubmitBtns:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -614,13 +692,13 @@ Screens:
                                     DropShadow: =DropShadow.None
                                     Fill: =Color.Transparent
                                     FillPortions: =0
-                                    Height: =38
+                                    Height: =30
                                     LayoutAlignItems: =LayoutAlignItems.Center
                                     LayoutDirection: =LayoutDirection.Horizontal
                                     LayoutGap: =fxTheme.Space.Sm
-                                    LayoutMinHeight: =38
-                                    LayoutMinWidth: =320
-                                    Width: =330
+                                    LayoutMinHeight: =30
+                                    LayoutMinWidth: =256
+                                    Width: =264
                                   Children:
                                     - btnCrtDraft:
                                         Control: ModernButton@1.0.0
@@ -674,8 +752,8 @@ Screens:
                                           RadiusTopLeft: =fxTheme.Radius.Md
                                           RadiusTopRight: =fxTheme.Radius.Md
                                           Size: =fxTheme.Size.Body
-                                          Text: ="Save Draft"
-                                          Width: =135
+                                          Text: ="Lưu nháp (Draft)"
+                                          Width: =114
                                     - btnCrtSubmit:
                                         Control: ModernButton@1.0.0
                                         Properties:
@@ -730,112 +808,357 @@ Screens:
                                           RadiusTopLeft: =fxTheme.Radius.Md
                                           RadiusTopRight: =fxTheme.Radius.Md
                                           Size: =fxTheme.Size.Body
-                                          Text: ="Submit Ticket →"
-                                          Width: =180
-                  - conCrtSideInfo:
+                                          Text: ="Tạo mới Ticket →"
+                                          Width: =138
+                  - conCrtSideCol:
                       Control: GroupContainer@1.5.0
                       Variant: AutoLayout
                       Properties:
-                        BorderColor: =fxPalette.Border
-                        BorderThickness: =fxTheme.Border.Thin
-                        Fill: =fxPalette.Surface
+                        DropShadow: =DropShadow.None
+                        Fill: =Color.Transparent
+                        FillPortions: =2
                         LayoutAlignItems: =LayoutAlignItems.Stretch
                         LayoutDirection: =LayoutDirection.Vertical
-                        LayoutGap: =fxTheme.Space.Sm
+                        LayoutGap: =fxTheme.Space.Md
                         LayoutMinHeight: =0
-                        LayoutMinWidth: =240
-                        PaddingBottom: =fxTheme.Space.Lg
-                        PaddingLeft: =fxTheme.Space.Lg
-                        PaddingRight: =fxTheme.Space.Lg
-                        PaddingTop: =fxTheme.Space.Md
-                        RadiusBottomLeft: =fxTheme.Radius.Card
-                        RadiusBottomRight: =fxTheme.Radius.Card
-                        RadiusTopLeft: =fxTheme.Radius.Card
-                        RadiusTopRight: =fxTheme.Radius.Card
+                        LayoutMinWidth: =204
                       Children:
-                        - lblCrtSideHead:
-                            Control: ModernText@1.0.0
+                        - conCrtSideInfo:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
                             Properties:
-                              Color: =fxPalette.Primary
-                              Font: =fxTheme.Font.Family
-                              FontWeight: =fxTheme.Weight.Bold
-                              Height: =22
-                              PaddingBottom: =0
-                              PaddingLeft: =0
-                              PaddingRight: =0
-                              PaddingTop: =0
-                              Size: =fxTheme.Size.Caption
-                              Text: ="ROUTING & SLA PREVIEW"
-                        - lblCrtSideRoute:
-                            Control: ModernText@1.0.0
-                            Properties:
-                              Color: =fxPalette.TextBody
-                              Font: =fxTheme.Font.Family
-                              FontWeight: =fxTheme.Weight.Normal
-                              Height: =90
-                              PaddingBottom: =0
-                              PaddingLeft: =0
-                              PaddingRight: =0
-                              PaddingTop: =0
-                              Size: =fxTheme.Size.Label
-                              Text: |-
-                                =With(
-                                    {
-                                        cat: LookUp(colCategories, Name = drpCrtCategory.Selected.Name),
-                                        rule: LookUp(colAssignmentRules, Category = drpCrtCategory.Selected.Name)
-                                    },
-                                    "Nhóm tiếp nhận: " & Coalesce(rule.DefaultGroup, "Service Desk") & Char(10) &
-                                    "Tầng xử lý: " & Coalesce(rule.TargetTier, "Tier1") & Char(10) &
-                                    "Phê duyệt: " & If(Coalesce(cat.RequiresApproval, false), "Cần quản lý duyệt (Pending Approval)", "Tự động mở (New)")
-                                )
-                        - lblCrtAttachHead:
-                            Control: ModernText@1.0.0
-                            Properties:
-                              Color: =fxPalette.Primary
-                              Font: =fxTheme.Font.Family
-                              FontWeight: =fxTheme.Weight.Bold
-                              Height: =22
-                              PaddingBottom: =0
-                              PaddingLeft: =0
-                              PaddingRight: =0
-                              PaddingTop: =0
-                              Size: =fxTheme.Size.Caption
-                              Text: ="ATTACHMENTS & SELF-SERVICE"
-                        - lblCrtAttachInfo:
-                            Control: ModernText@1.0.0
-                            Properties:
-                              Color: =fxPalette.TextSecondary
-                              Font: =fxTheme.Font.Family
-                              FontWeight: =fxTheme.Weight.Normal
-                              Height: =72
-                              PaddingBottom: =0
-                              PaddingLeft: =0
-                              PaddingRight: =0
-                              PaddingTop: =0
-                              Size: =fxTheme.Size.Label
-                              Text: |-
-                                ="Giới hạn tệp đính kèm: " & Coalesce(LookUp(colAppConfig, Key = "MaxAttachmentMB").Value, "25") & " MB trên SharePoint List. Sau khi Submit, bạn sẽ được chuyển thẳng tới scrTicketDetail."
-                        - btnCrtCheckKB:
-                            Control: ModernButton@1.0.0
-                            Properties:
-                              AccessibleLabel: ="Xem Knowledge Base"
-                              Appearance: =ButtonAppearance.Outline
-                              BasePaletteColor: =fxPalette.Primary
-                              BorderColor: =fxPalette.BorderStrong
+                              BorderColor: =fxPalette.Border
                               BorderThickness: =fxTheme.Border.Thin
-                              Color: =fxPalette.TextPrimary
-                              Font: =fxTheme.Font.Family
-                              FontWeight: =fxTheme.Weight.Semibold
-                              Height: =fxTheme.Comp.Control.Height
-                              OnSelect: |-
-                                =Set(varCurrentModule, "Knowledge");
-                                Navigate(scrKnowledge, ScreenTransition.None)
-                              RadiusBottomLeft: =fxTheme.Radius.Md
-                              RadiusBottomRight: =fxTheme.Radius.Md
-                              RadiusTopLeft: =fxTheme.Radius.Md
-                              RadiusTopRight: =fxTheme.Radius.Md
-                              Size: =fxTheme.Size.Body
-                              Text: ="Tra cứu Knowledge Base"
+                              DropShadow: =DropShadow.Light
+                              Fill: =fxPalette.Surface
+                              FillPortions: =0
+                              Height: =212
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =fxTheme.Space.Xs
+                              LayoutMinHeight: =200
+                              PaddingBottom: =fxTheme.Space.Md
+                              PaddingLeft: =fxTheme.Space.Md
+                              PaddingRight: =fxTheme.Space.Md
+                              PaddingTop: =fxTheme.Space.Md
+                              RadiusBottomLeft: =fxTheme.Radius.Card
+                              RadiusBottomRight: =fxTheme.Radius.Card
+                              RadiusTopLeft: =fxTheme.Radius.Card
+                              RadiusTopRight: =fxTheme.Radius.Card
+                            Children:
+                              - conCrtSideHdrRow:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    Fill: =Color.Transparent
+                                    FillPortions: =0
+                                    Height: =22
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                                    LayoutMinHeight: =22
+                                  Children:
+                                    - lblCrtSideHead:
+                                        Control: ModernText@1.0.0
+                                        Properties:
+                                          Color: =fxPalette.Primary
+                                          FillPortions: =1
+                                          Font: =fxTheme.Font.Family
+                                          FontWeight: =fxTheme.Weight.Bold
+                                          Height: =18
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =fxTheme.Size.Caption
+                                          Text: ="ROUTING & SLA PREVIEW"
+                                    - bdgCrtAutoTag:
+                                        Control: ModernBadge@1.0.0
+                                        Properties:
+                                          AccessibleLabel: ="Auto dispatch"
+                                          BorderColor: =fxPalette.BadgeInfoBorder
+                                          BorderThickness: =fxTheme.Border.Thin
+                                          Color: =fxPalette.BadgeInfoFg
+                                          Content: ="AUTO-DISPATCH"
+                                          Fill: =fxPalette.BadgeInfoBg
+                                          Font: =fxTheme.Font.Family
+                                          FontWeight: =fxTheme.Weight.Bold
+                                          Height: =18
+                                          Intent: =BadgeIntent.Informative
+                                          Size: =fxTheme.Size.Caption
+                                          Width: =96
+                              - lblCrtSideRoute:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Color: =fxPalette.TextBody
+                                    Font: =fxTheme.Font.Family
+                                    FontWeight: =fxTheme.Weight.Normal
+                                    Height: =68
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =fxTheme.Size.Label
+                                    Text: |-
+                                      =With(
+                                          {
+                                              cat: LookUp(colCategories, Name = drpCrtCategory.Selected.Name),
+                                              rule: LookUp(colAssignmentRules, Category = drpCrtCategory.Selected.Name)
+                                          },
+                                          "Nhóm tiếp nhận: " & Coalesce(rule.DefaultGroup, "Service Desk") & Char(10) &
+                                          "Tầng xử lý: " & Coalesce(rule.TargetTier, "Tier1") & Char(10) &
+                                          "Quy trình duyệt: " & If(Coalesce(cat.RequiresApproval, false), "Cần quản lý duyệt (Pending Approval)", "Tự động mở (Auto-Approved)")
+                                      )
+                              - conCrtSLABox:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    BorderColor: =fxPalette.BadgeCautionBorder
+                                    BorderThickness: =fxTheme.Border.Thin
+                                    DropShadow: =DropShadow.None
+                                    Fill: =fxPalette.BadgeCautionBg
+                                    FillPortions: =0
+                                    Height: =78
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =fxTheme.Space.Xxs
+                                    LayoutMinHeight: =78
+                                    PaddingBottom: =fxTheme.Space.Xs
+                                    PaddingLeft: =fxTheme.Space.Sm
+                                    PaddingRight: =fxTheme.Space.Sm
+                                    PaddingTop: =fxTheme.Space.Xs
+                                    RadiusBottomLeft: =fxTheme.Radius.Md
+                                    RadiusBottomRight: =fxTheme.Radius.Md
+                                    RadiusTopLeft: =fxTheme.Radius.Md
+                                    RadiusTopRight: =fxTheme.Radius.Md
+                                  Children:
+                                    - lblCrtSLABoxTitle:
+                                        Control: ModernText@1.0.0
+                                        Properties:
+                                          Color: =fxPalette.BadgeCautionFg
+                                          Font: =fxTheme.Font.Family
+                                          FontWeight: =fxTheme.Weight.Bold
+                                          Height: =16
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =fxTheme.Size.Caption
+                                          Text: ="⏱ Cam kết SLA (" & Coalesce(drpCrtSeverity.Selected.Value, "Medium") & ")"
+                                    - conCrtSLABoxCols:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          DropShadow: =DropShadow.None
+                                          Fill: =Color.Transparent
+                                          FillPortions: =1
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutGap: =fxTheme.Space.Xs
+                                        Children:
+                                          - conCrtSLAAssignMini:
+                                              Control: GroupContainer@1.5.0
+                                              Variant: AutoLayout
+                                              Properties:
+                                                BorderColor: =fxPalette.BadgeCautionBorder
+                                                BorderThickness: =fxTheme.Border.Thin
+                                                DropShadow: =DropShadow.None
+                                                Fill: =fxPalette.Surface
+                                                FillPortions: =1
+                                                LayoutAlignItems: =LayoutAlignItems.Center
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                LayoutJustifyContent: =LayoutJustifyContent.Center
+                                                RadiusBottomLeft: =fxTheme.Radius.Sm
+                                                RadiusBottomRight: =fxTheme.Radius.Sm
+                                                RadiusTopLeft: =fxTheme.Radius.Sm
+                                                RadiusTopRight: =fxTheme.Radius.Sm
+                                              Children:
+                                                - lblCrtSLAAssignCap:
+                                                    Control: ModernText@1.0.0
+                                                    Properties:
+                                                      Align: =Align.Center
+                                                      Color: =fxPalette.TextSecondary
+                                                      Font: =fxTheme.Font.Family
+                                                      FontWeight: =fxTheme.Weight.Normal
+                                                      Height: =15
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      PaddingTop: =0
+                                                      Size: =fxTheme.Size.Caption
+                                                      Text: ="Tiếp nhận (Assign)"
+                                                - lblCrtSLAAssignVal:
+                                                    Control: ModernText@1.0.0
+                                                    Properties:
+                                                      Align: =Align.Center
+                                                      Color: =fxPalette.TextPrimary
+                                                      Font: =fxTheme.Font.Family
+                                                      FontWeight: =fxTheme.Weight.Bold
+                                                      Height: =19
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      PaddingTop: =0
+                                                      Size: =fxTheme.Size.Body
+                                                      Text: |-
+                                                        =With({ sla: LookUp(colSLAMatrix, Severity = Coalesce(drpCrtSeverity.Selected.Value, "Medium")) }, "≤ " & Coalesce(Text(sla.AssignmentMins), "60") & " Phút")
+                                          - conCrtSLAResMini:
+                                              Control: GroupContainer@1.5.0
+                                              Variant: AutoLayout
+                                              Properties:
+                                                BorderColor: =fxPalette.BadgeCautionBorder
+                                                BorderThickness: =fxTheme.Border.Thin
+                                                DropShadow: =DropShadow.None
+                                                Fill: =fxPalette.Surface
+                                                FillPortions: =1
+                                                LayoutAlignItems: =LayoutAlignItems.Center
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                LayoutJustifyContent: =LayoutJustifyContent.Center
+                                                RadiusBottomLeft: =fxTheme.Radius.Sm
+                                                RadiusBottomRight: =fxTheme.Radius.Sm
+                                                RadiusTopLeft: =fxTheme.Radius.Sm
+                                                RadiusTopRight: =fxTheme.Radius.Sm
+                                              Children:
+                                                - lblCrtSLAResCap:
+                                                    Control: ModernText@1.0.0
+                                                    Properties:
+                                                      Align: =Align.Center
+                                                      Color: =fxPalette.TextSecondary
+                                                      Font: =fxTheme.Font.Family
+                                                      FontWeight: =fxTheme.Weight.Normal
+                                                      Height: =15
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      PaddingTop: =0
+                                                      Size: =fxTheme.Size.Caption
+                                                      Text: ="Xử lý (Resolve)"
+                                                - lblCrtSLAResVal:
+                                                    Control: ModernText@1.0.0
+                                                    Properties:
+                                                      Align: =Align.Center
+                                                      Color: =fxPalette.TextPrimary
+                                                      Font: =fxTheme.Font.Family
+                                                      FontWeight: =fxTheme.Weight.Bold
+                                                      Height: =19
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      PaddingTop: =0
+                                                      Size: =fxTheme.Size.Body
+                                                      Text: |-
+                                                        =With({ sla: LookUp(colSLAMatrix, Severity = Coalesce(drpCrtSeverity.Selected.Value, "Medium")) }, "≤ " & Coalesce(Text(Round(sla.ResolutionMins / 60, 0)), "24") & " Giờ")
+                        - conCrtKBCard:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderColor: =fxPalette.Border
+                              BorderThickness: =fxTheme.Border.Thin
+                              DropShadow: =DropShadow.Light
+                              Fill: =fxPalette.Surface
+                              FillPortions: =1
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =fxTheme.Space.Xs
+                              LayoutMinHeight: =140
+                              PaddingBottom: =fxTheme.Space.Md
+                              PaddingLeft: =fxTheme.Space.Md
+                              PaddingRight: =fxTheme.Space.Md
+                              PaddingTop: =fxTheme.Space.Md
+                              RadiusBottomLeft: =fxTheme.Radius.Card
+                              RadiusBottomRight: =fxTheme.Radius.Card
+                              RadiusTopLeft: =fxTheme.Radius.Card
+                              RadiusTopRight: =fxTheme.Radius.Card
+                            Children:
+                              - lblCrtAttachHead:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Color: =fxPalette.WarningText
+                                    Font: =fxTheme.Font.Family
+                                    FontWeight: =fxTheme.Weight.Bold
+                                    Height: =18
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =fxTheme.Size.Caption
+                                    Text: ="SELF-SERVICE & GỢI Ý KB"
+                              - lblCrtAttachInfo:
+                                  Control: ModernText@1.0.0
+                                  Properties:
+                                    Color: =fxPalette.TextSecondary
+                                    Font: =fxTheme.Font.Family
+                                    FontWeight: =fxTheme.Weight.Normal
+                                    Height: =32
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =fxTheme.Size.Caption
+                                    Text: |-
+                                      ="Bạn có thể tự khắc phục nhanh với các bài hướng dẫn chuẩn liên quan đến danh mục " & Coalesce(drpCrtCategory.Selected.Name, "CNTT") & ":"
+                              - galCrtKBSuggest:
+                                  Control: Gallery@2.15.0
+                                  Variant: Vertical
+                                  Properties:
+                                    AccessibleLabel: ="Bài viết KB gợi ý"
+                                    BorderStyle: =BorderStyle.None
+                                    Fill: =Color.Transparent
+                                    FillPortions: =1
+                                    Items: =FirstN(Filter(colKnowledgeArticles, Category = Coalesce(drpCrtCategory.Selected.Name, "Network")), 2)
+                                    LayoutMinHeight: =66
+                                    ShowScrollbar: =false
+                                    TabIndex: =0
+                                    TemplateFill: =Color.Transparent
+                                    TemplatePadding: =fxTheme.Space.Xxxs
+                                    TemplateSize: =30
+                                  Children:
+                                    - btnCrtKBSugItem:
+                                        Control: ModernButton@1.0.0
+                                        Properties:
+                                          AccessibleLabel: =ThisItem.Title
+                                          Appearance: =ButtonAppearance.Outline
+                                          BasePaletteColor: =fxPalette.Primary
+                                          BorderColor: =fxPalette.BorderSoft
+                                          BorderThickness: =fxTheme.Border.Thin
+                                          Color: =fxPalette.TextPrimary
+                                          Font: =fxTheme.Font.Family
+                                          FontWeight: =fxTheme.Weight.Semibold
+                                          Height: =Parent.TemplateHeight
+                                          OnSelect: |-
+                                            =Set(varSelectedArticle, ThisItem);
+                                            Set(varCurrentModule, "Knowledge");
+                                            Navigate(scrKnowledge, ScreenTransition.None)
+                                          RadiusBottomLeft: =fxTheme.Radius.Sm
+                                          RadiusBottomRight: =fxTheme.Radius.Sm
+                                          RadiusTopLeft: =fxTheme.Radius.Sm
+                                          RadiusTopRight: =fxTheme.Radius.Sm
+                                          Size: =fxTheme.Size.Caption
+                                          Text: |-
+                                            =ThisItem.ArticleId & ": " & Left(ThisItem.Title, 38) & " ›"
+                                          Width: =Parent.TemplateWidth
+                              - btnCrtCheckKB:
+                                  Control: ModernButton@1.0.0
+                                  Properties:
+                                    AccessibleLabel: ="Xem Knowledge Base"
+                                    Appearance: =ButtonAppearance.Outline
+                                    BasePaletteColor: =fxPalette.Primary
+                                    BorderColor: =fxPalette.BadgeInfoBorder
+                                    BorderThickness: =fxTheme.Border.Thin
+                                    Color: =fxPalette.Primary
+                                    Font: =fxTheme.Font.Family
+                                    FontWeight: =fxTheme.Weight.Semibold
+                                    Height: =fxTheme.Comp.Control.HeightSm
+                                    OnSelect: |-
+                                      =Set(varCurrentModule, "Knowledge");
+                                      Navigate(scrKnowledge, ScreenTransition.None)
+                                    RadiusBottomLeft: =fxTheme.Radius.Md
+                                    RadiusBottomRight: =fxTheme.Radius.Md
+                                    RadiusTopLeft: =fxTheme.Radius.Md
+                                    RadiusTopRight: =fxTheme.Radius.Md
+                                    Size: =fxTheme.Size.Caption
+                                    Text: ="Tra cứu Knowledge Base Portal →"
       - conCrtLoadingOverlay:
           Control: GroupContainer@1.5.0
           Variant: AutoLayout
@@ -857,19 +1180,19 @@ Screens:
                   BorderThickness: =fxTheme.Border.Thin
                   Fill: =fxPalette.Surface
                   FillPortions: =0
-                  Height: =74
+                  Height: =59
                   LayoutAlignItems: =LayoutAlignItems.Center
                   LayoutDirection: =LayoutDirection.Horizontal
                   LayoutGap: =fxTheme.Space.Sm
                   LayoutJustifyContent: =LayoutJustifyContent.Center
-                  LayoutMinHeight: =74
+                  LayoutMinHeight: =59
                   PaddingLeft: =fxTheme.Space.Xl
                   PaddingRight: =fxTheme.Space.Xl
                   RadiusBottomLeft: =fxTheme.Radius.Lg
                   RadiusBottomRight: =fxTheme.Radius.Lg
                   RadiusTopLeft: =fxTheme.Radius.Lg
                   RadiusTopRight: =fxTheme.Radius.Lg
-                  Width: =300
+                  Width: =240
                 Children:
                   - bdgCrtLoadingPill:
                       Control: ModernBadge@1.0.0
@@ -882,7 +1205,7 @@ Screens:
                         Fill: =fxPalette.BadgeInfoBg
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Semibold
-                        Height: =30
+                        Height: =24
                         Intent: =BadgeIntent.Informative
                         Size: =fxTheme.Size.Caption
-                        Width: =250
+                        Width: =200

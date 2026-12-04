@@ -1,11 +1,3 @@
-# ************************************************************************************************
-# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
-# Use the maker portal to create and edit your Power Apps.
-# 
-# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
-# 
-# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
-# ************************************************************************************************
 Screens:
   scrAdmin:
     Properties:
@@ -18,7 +10,7 @@ Screens:
         UpdateContext({
             locSelectedSLA: Coalesce(locSelectedSLA, First(colSLAMatrix)),
             locThemeJson: Coalesce(locThemeJson, fxThemeDefaultJson),
-            locThemePrimaryHex: Coalesce(locThemePrimaryHex, "#5E6AD2"),
+            locThemePrimaryHex: Coalesce(locThemePrimaryHex, "#2563EB"),
             locThemeAccentHex: Coalesce(locThemeAccentHex, "#F5B82E")
         })
     Children:
@@ -86,8 +78,8 @@ Screens:
             Height: =Parent.Height
             LayoutAlignItems: =LayoutAlignItems.Stretch
             LayoutDirection: =LayoutDirection.Vertical
-            Width: =Parent.Width - If(cmpSideBar_Admin.Width > 0, cmpSideBar_Admin.Width, 70)
-            X: =If(cmpSideBar_Admin.Width > 0, cmpSideBar_Admin.Width, 70)
+            Width: =Parent.Width - If(cmpSideBar_Admin.Width > 0, cmpSideBar_Admin.Width, 56)
+            X: =If(cmpSideBar_Admin.Width > 0, cmpSideBar_Admin.Width, 56)
           Children:
             - conAdmHeader:
                 Control: GroupContainer@1.5.0
@@ -112,12 +104,12 @@ Screens:
                       Properties:
                         DropShadow: =DropShadow.None
                         Fill: =Color.Transparent
-                        Height: =52
+                        Height: =42
                         LayoutDirection: =LayoutDirection.Vertical
                         LayoutGap: =fxTheme.Space.Xxxs
                         LayoutJustifyContent: =LayoutJustifyContent.Center
-                        LayoutMinHeight: =52
-                        LayoutMinWidth: =240
+                        LayoutMinHeight: =42
+                        LayoutMinWidth: =192
                       Children:
                         - lblAdmCrumb:
                             Control: ModernText@1.0.0
@@ -125,28 +117,28 @@ Screens:
                               Color: =fxPalette.TextSecondary
                               Font: =fxTheme.Font.Family
                               FontWeight: =fxTheme.Weight.Semibold
-                              Height: =18
+                              Height: =14
                               PaddingBottom: =0
                               PaddingLeft: =0
                               PaddingRight: =0
                               PaddingTop: =0
                               Size: =fxTheme.Size.Caption
                               Text: ="IT Help Desk  /  Admin  /  " & varAdminTab
-                              Width: =380
+                              Width: =304
                         - lblAdmTitle:
                             Control: ModernText@1.0.0
                             Properties:
                               Color: =fxPalette.TextPrimary
                               Font: =fxTheme.Font.Family
                               FontWeight: =fxTheme.Weight.Bold
-                              Height: =28
+                              Height: =22
                               PaddingBottom: =0
                               PaddingLeft: =0
                               PaddingRight: =0
                               PaddingTop: =0
                               Size: =fxTheme.Size.PageTitle
-                              Text: ="Quản trị Cấu hình Hệ thống (Single Screen)"
-                              Width: =520
+                              Text: ="Quản trị Cấu hình Hệ thống"
+                              Width: =416
                   - bdgAdmRoleStatus:
                       Control: ModernBadge@1.0.0
                       Properties:
@@ -158,10 +150,10 @@ Screens:
                         Fill: =If(varUserRole = "Manager", fxPalette.BadgePositiveBg, fxPalette.BadgeCautionBg)
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Semibold
-                        Height: =28
+                        Height: =22
                         Intent: =If(varUserRole = "Manager", BadgeIntent.Positive, BadgeIntent.Caution)
                         Size: =fxTheme.Size.Caption
-                        Width: =195
+                        Width: =156
             - conAdmTabWrap:
                 Control: GroupContainer@1.5.0
                 Variant: AutoLayout
@@ -171,11 +163,11 @@ Screens:
                   DropShadow: =DropShadow.None
                   Fill: =fxPalette.Surface
                   FillPortions: =0
-                  Height: =48
+                  Height: =38
                   LayoutAlignItems: =LayoutAlignItems.Center
                   LayoutDirection: =LayoutDirection.Horizontal
                   LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
-                  LayoutMinHeight: =48
+                  LayoutMinHeight: =38
                   PaddingLeft: =fxTheme.Space.Xl
                   PaddingRight: =fxTheme.Space.Xl
                 Children:
@@ -197,7 +189,7 @@ Screens:
                         FillPortions: =1
                         Font: =fxTheme.Font.Family
                         FontWeight: =fxTheme.Weight.Semibold
-                        Height: =38
+                        Height: =30
                         ItemDisplayText: =ThisItem.Label
                         Items: |-
                           =Table(
@@ -207,7 +199,7 @@ Screens:
                               { Label: "Configuration", Key: "Configuration" },
                               { Label: "Design Tokens", Key: "ThemeTokens" }
                           )
-                        LayoutMinWidth: =440
+                        LayoutMinWidth: =352
                         OnChange: =Set(varAdminTab, Self.Selected.Key)
                         Size: =fxTheme.Size.Body
                         TabSize: =TabSize.Medium
@@ -243,17 +235,91 @@ Screens:
                             Properties:
                               BorderColor: =fxPalette.Border
                               BorderThickness: =fxTheme.Border.Thin
+                              DropShadow: =DropShadow.Light
                               Fill: =fxPalette.Surface
                               FillPortions: =3
                               LayoutAlignItems: =LayoutAlignItems.Stretch
                               LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =fxTheme.Space.Xs
                               LayoutMinHeight: =0
-                              LayoutMinWidth: =360
+                              LayoutMinWidth: =288
+                              PaddingBottom: =fxTheme.Space.Md
+                              PaddingLeft: =fxTheme.Space.Md
+                              PaddingRight: =fxTheme.Space.Md
+                              PaddingTop: =fxTheme.Space.Md
                               RadiusBottomLeft: =fxTheme.Radius.Card
                               RadiusBottomRight: =fxTheme.Radius.Card
                               RadiusTopLeft: =fxTheme.Radius.Card
                               RadiusTopRight: =fxTheme.Radius.Card
                             Children:
+                              - conAdmSLAListHdr:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    Fill: =Color.Transparent
+                                    FillPortions: =0
+                                    Height: =36
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                                    LayoutMinHeight: =36
+                                  Children:
+                                    - conAdmSLAListTitleGrp:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          DropShadow: =DropShadow.None
+                                          Fill: =Color.Transparent
+                                          FillPortions: =1
+                                          Height: =34
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =fxTheme.Space.Xxxs
+                                          LayoutJustifyContent: =LayoutJustifyContent.Center
+                                          LayoutMinHeight: =34
+                                        Children:
+                                          - lblAdmSLAListHead:
+                                              Control: ModernText@1.0.0
+                                              Properties:
+                                                Color: =fxPalette.TextPrimary
+                                                Font: =fxTheme.Font.Family
+                                                FontWeight: =fxTheme.Weight.Bold
+                                                Height: =18
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Size: =fxTheme.Size.Title
+                                                Text: ="Danh mục Định mức SLA (Service Level Agreement)"
+                                          - lblAdmSLAListSub:
+                                              Control: ModernText@1.0.0
+                                              Properties:
+                                                Color: =fxPalette.TextSecondary
+                                                Font: =fxTheme.Font.Family
+                                                FontWeight: =fxTheme.Weight.Normal
+                                                Height: =15
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Size: =fxTheme.Size.Caption
+                                                Text: ="Quy định thời gian phản hồi (Assign), giải quyết (Resolve) và tầng hỗ trợ"
+                                    - bdgAdmSLACount:
+                                        Control: ModernBadge@1.0.0
+                                        Properties:
+                                          AccessibleLabel: ="Số mức SLA"
+                                          BorderColor: =fxPalette.BadgeNeutralBorder
+                                          BorderThickness: =fxTheme.Border.Thin
+                                          Color: =fxPalette.BadgeNeutralFg
+                                          Content: =Text(CountRows(colSLAMatrix)) & " Mức độ ưu tiên"
+                                          Fill: =fxPalette.BadgeNeutralBg
+                                          Font: =fxTheme.Font.Family
+                                          FontWeight: =fxTheme.Weight.Semibold
+                                          Height: =20
+                                          Intent: =BadgeIntent.Neutral
+                                          Size: =fxTheme.Size.Caption
+                                          Width: =108
                               - galAdmSLA:
                                   Control: Gallery@2.15.0
                                   Variant: Vertical
@@ -262,11 +328,11 @@ Screens:
                                     BorderStyle: =BorderStyle.None
                                     Fill: =Color.Transparent
                                     Items: =colSLAMatrix
-                                    LayoutMinHeight: =180
+                                    LayoutMinHeight: =144
                                     TabIndex: =0
                                     TemplateFill: =Color.Transparent
                                     TemplatePadding: =fxTheme.Space.Xxs
-                                    TemplateSize: =74
+                                    TemplateSize: =62
                                   Children:
                                     - conAdmSLARow:
                                         Control: GroupContainer@1.5.0
@@ -309,7 +375,7 @@ Screens:
                                                       "Low", fxPalette.BadgeNeutralFg,
                                                       fxPalette.BadgeInfoFg
                                                   )
-                                                Content: =ThisItem.Severity
+                                                Content: ="● " & ThisItem.Severity & Switch(ThisItem.Severity, "Critical", " (P1)", "High", " (P2)", "Medium", " (P3)", " (P4)")
                                                 Fill: |-
                                                   =Switch(
                                                       ThisItem.Severity,
@@ -330,20 +396,20 @@ Screens:
                                                       BadgeIntent.Informative
                                                   )
                                                 Size: =fxTheme.Size.Caption
-                                                Width: =88
+                                                Width: =92
                                           - conAdmSLAInfo:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
                                                 DropShadow: =DropShadow.None
                                                 Fill: =Color.Transparent
-                                                Height: =50
+                                                Height: =40
                                                 LayoutAlignItems: =LayoutAlignItems.Stretch
                                                 LayoutDirection: =LayoutDirection.Vertical
                                                 LayoutGap: =fxTheme.Space.Xxxs
                                                 LayoutJustifyContent: =LayoutJustifyContent.Center
-                                                LayoutMinHeight: =50
-                                                LayoutMinWidth: =180
+                                                LayoutMinHeight: =40
+                                                LayoutMinWidth: =144
                                               Children:
                                                 - lblAdmSLATimes:
                                                     Control: ModernText@1.0.0
@@ -351,7 +417,7 @@ Screens:
                                                       Color: =fxPalette.TextPrimary
                                                       Font: =fxTheme.Font.Family
                                                       FontWeight: =fxTheme.Weight.Semibold
-                                                      Height: =24
+                                                      Height: =19
                                                       PaddingBottom: =0
                                                       PaddingLeft: =0
                                                       PaddingRight: =0
@@ -365,7 +431,7 @@ Screens:
                                                       Color: =fxPalette.TextSecondary
                                                       Font: =fxTheme.Font.Family
                                                       FontWeight: =fxTheme.Weight.Normal
-                                                      Height: =22
+                                                      Height: =18
                                                       PaddingBottom: =0
                                                       PaddingLeft: =0
                                                       PaddingRight: =0
@@ -376,11 +442,11 @@ Screens:
                                               Control: ModernButton@1.0.0
                                               Properties:
                                                 AccessibleLabel: ="Chọn mức SLA"
-                                                Appearance: =ButtonAppearance.Outline
+                                                Appearance: =If(ThisItem.Id = locSelectedSLA.Id, ButtonAppearance.Primary, ButtonAppearance.Outline)
                                                 BasePaletteColor: =fxPalette.Primary
-                                                BorderColor: =fxPalette.BorderStrong
+                                                BorderColor: =If(ThisItem.Id = locSelectedSLA.Id, fxPalette.Primary, fxPalette.BorderStrong)
                                                 BorderThickness: =fxTheme.Border.Thin
-                                                Color: =fxPalette.TextPrimary
+                                                Color: =If(ThisItem.Id = locSelectedSLA.Id, ColorValue("#FFFFFF"), fxPalette.TextPrimary)
                                                 Font: =fxTheme.Font.Family
                                                 FontWeight: =fxTheme.Weight.Semibold
                                                 Height: =fxTheme.Comp.Control.HeightSm
@@ -390,9 +456,9 @@ Screens:
                                                 RadiusBottomRight: =fxTheme.Radius.Md
                                                 RadiusTopLeft: =fxTheme.Radius.Md
                                                 RadiusTopRight: =fxTheme.Radius.Md
-                                                Size: =fxTheme.Size.Body
-                                                Text: ="Chọn"
-                                                Width: =74
+                                                Size: =fxTheme.Size.Caption
+                                                Text: =If(ThisItem.Id = locSelectedSLA.Id, "✓ Đang chọn", "Chọn")
+                                                Width: =82
                         - conAdmSLAEditCard:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -405,7 +471,7 @@ Screens:
                               LayoutDirection: =LayoutDirection.Vertical
                               LayoutGap: =fxTheme.Space.Sm
                               LayoutMinHeight: =0
-                              LayoutMinWidth: =280
+                              LayoutMinWidth: =224
                               PaddingBottom: =fxTheme.Space.Lg
                               PaddingLeft: =fxTheme.Space.Lg
                               PaddingRight: =fxTheme.Space.Lg
@@ -415,27 +481,89 @@ Screens:
                               RadiusTopLeft: =fxTheme.Radius.Card
                               RadiusTopRight: =fxTheme.Radius.Card
                             Children:
-                              - lblAdmSLAEditHead:
+                              - conAdmSLAEditHdr:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    Fill: =Color.Transparent
+                                    FillPortions: =0
+                                    Height: =22
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutGap: =fxTheme.Space.Xs
+                                    LayoutMinHeight: =22
+                                  Children:
+                                    - lblAdmSLAEditHead:
+                                        Control: ModernText@1.0.0
+                                        Properties:
+                                          Color: =fxPalette.TextPrimary
+                                          Font: =fxTheme.Font.Family
+                                          FontWeight: =fxTheme.Weight.Bold
+                                          Height: =18
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =fxTheme.Size.Title
+                                          Text: ="Edit SLA Target:"
+                                          Width: =104
+                                    - bdgAdmSLAEditSev:
+                                        Control: ModernBadge@1.0.0
+                                        Properties:
+                                          AccessibleLabel: ="Mức SLA đang sửa"
+                                          BorderColor: |-
+                                            =Switch(
+                                                Coalesce(locSelectedSLA.Severity, "Critical"),
+                                                "Critical", fxPalette.BadgeCriticalBorder,
+                                                "High", fxPalette.BadgeCautionBorder,
+                                                "Low", fxPalette.BadgeNeutralBorder,
+                                                fxPalette.BadgeInfoBorder
+                                            )
+                                          BorderThickness: =fxTheme.Border.Thin
+                                          Color: |-
+                                            =Switch(
+                                                Coalesce(locSelectedSLA.Severity, "Critical"),
+                                                "Critical", fxPalette.BadgeCriticalFg,
+                                                "High", fxPalette.BadgeCautionFg,
+                                                "Low", fxPalette.BadgeNeutralFg,
+                                                fxPalette.BadgeInfoFg
+                                            )
+                                          Content: =Coalesce(locSelectedSLA.Severity, "Critical")
+                                          Fill: |-
+                                            =Switch(
+                                                Coalesce(locSelectedSLA.Severity, "Critical"),
+                                                "Critical", fxPalette.BadgeCriticalBg,
+                                                "High", fxPalette.BadgeCautionBg,
+                                                "Low", fxPalette.BadgeNeutralBg,
+                                                fxPalette.BadgeInfoBg
+                                            )
+                                          Font: =fxTheme.Font.Family
+                                          FontWeight: =fxTheme.Weight.Semibold
+                                          Height: =19
+                                          Intent: =BadgeIntent.Informative
+                                          Size: =fxTheme.Size.Caption
+                                          Width: =70
+                              - lblAdmSLAEditSub:
                                   Control: ModernText@1.0.0
                                   Properties:
-                                    Color: =fxPalette.TextPrimary
+                                    Color: =fxPalette.TextSecondary
                                     Font: =fxTheme.Font.Family
-                                    FontWeight: =fxTheme.Weight.Bold
-                                    Height: =22
+                                    FontWeight: =fxTheme.Weight.Normal
+                                    Height: =16
                                     PaddingBottom: =0
                                     PaddingLeft: =0
                                     PaddingRight: =0
                                     PaddingTop: =0
-                                    Size: =fxTheme.Size.Title
-                                    Text: |-
-                                      ="Edit SLA Target: " & Coalesce(locSelectedSLA.Severity, "Critical")
+                                    Size: =fxTheme.Size.Caption
+                                    Text: ="Hiệu chỉnh ngưỡng cam kết thời gian cho mức sự cố đang chọn."
                               - lblAdmSLAAssignLbl:
                                   Control: ModernText@1.0.0
                                   Properties:
                                     Color: =fxPalette.TextLabel
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Semibold
-                                    Height: =22
+                                    Height: =18
                                     PaddingBottom: =0
                                     PaddingLeft: =0
                                     PaddingRight: =0
@@ -467,7 +595,7 @@ Screens:
                                     Color: =fxPalette.TextLabel
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Semibold
-                                    Height: =22
+                                    Height: =18
                                     PaddingBottom: =0
                                     PaddingLeft: =0
                                     PaddingRight: =0
@@ -499,7 +627,7 @@ Screens:
                                     Color: =fxPalette.TextLabel
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Semibold
-                                    Height: =22
+                                    Height: =18
                                     PaddingBottom: =0
                                     PaddingLeft: =0
                                     PaddingRight: =0
@@ -529,6 +657,42 @@ Screens:
                                     RadiusTopLeft: =fxTheme.Radius.Md
                                     RadiusTopRight: =fxTheme.Radius.Md
                                     Size: =fxTheme.Size.Body
+                              - conAdmSLANote:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    BorderColor: =fxPalette.BorderSoft
+                                    BorderThickness: =fxTheme.Border.Thin
+                                    DropShadow: =DropShadow.None
+                                    Fill: =fxPalette.SurfaceSubtle
+                                    FillPortions: =0
+                                    Height: =44
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutJustifyContent: =LayoutJustifyContent.Center
+                                    LayoutMinHeight: =44
+                                    PaddingBottom: =fxTheme.Space.Xs
+                                    PaddingLeft: =fxTheme.Space.Sm
+                                    PaddingRight: =fxTheme.Space.Sm
+                                    PaddingTop: =fxTheme.Space.Xs
+                                    RadiusBottomLeft: =fxTheme.Radius.Md
+                                    RadiusBottomRight: =fxTheme.Radius.Md
+                                    RadiusTopLeft: =fxTheme.Radius.Md
+                                    RadiusTopRight: =fxTheme.Radius.Md
+                                  Children:
+                                    - lblAdmSLANoteTxt:
+                                        Control: ModernText@1.0.0
+                                        Properties:
+                                          Color: =fxPalette.TextSecondary
+                                          Font: =fxTheme.Font.Family
+                                          FontWeight: =fxTheme.Weight.Normal
+                                          Height: =32
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =fxTheme.Size.Caption
+                                          Text: ="ⓘ Tự động cảnh báo khi đạt 80% thời lượng SLA và leo thang khi quá hạn."
                               - btnAdmSLASave:
                                   Control: ModernButton@1.0.0
                                   Properties:
@@ -559,7 +723,7 @@ Screens:
                                     RadiusTopLeft: =fxTheme.Radius.Md
                                     RadiusTopRight: =fxTheme.Radius.Md
                                     Size: =fxTheme.Size.Body
-                                    Text: ="Lưu định mức SLA"
+                                    Text: ="✓ Lưu định mức SLA"
                   - conAssignmentRules:
                       Control: GroupContainer@1.5.0
                       Variant: AutoLayout
@@ -583,7 +747,7 @@ Screens:
                               LayoutAlignItems: =LayoutAlignItems.Stretch
                               LayoutDirection: =LayoutDirection.Vertical
                               LayoutMinHeight: =0
-                              LayoutMinWidth: =360
+                              LayoutMinWidth: =288
                               RadiusBottomLeft: =fxTheme.Radius.Card
                               RadiusBottomRight: =fxTheme.Radius.Card
                               RadiusTopLeft: =fxTheme.Radius.Card
@@ -597,11 +761,11 @@ Screens:
                                     BorderStyle: =BorderStyle.None
                                     Fill: =Color.Transparent
                                     Items: =colAssignmentRules
-                                    LayoutMinHeight: =180
+                                    LayoutMinHeight: =144
                                     TabIndex: =0
                                     TemplateFill: =Color.Transparent
                                     TemplatePadding: =fxTheme.Space.Xxs
-                                    TemplateSize: =68
+                                    TemplateSize: =54
                                   Children:
                                     - conAdmRuleRow:
                                         Control: GroupContainer@1.5.0
@@ -629,13 +793,13 @@ Screens:
                                               Properties:
                                                 DropShadow: =DropShadow.None
                                                 Fill: =Color.Transparent
-                                                Height: =44
+                                                Height: =35
                                                 LayoutAlignItems: =LayoutAlignItems.Stretch
                                                 LayoutDirection: =LayoutDirection.Vertical
                                                 LayoutGap: =fxTheme.Space.Xxxs
                                                 LayoutJustifyContent: =LayoutJustifyContent.Center
-                                                LayoutMinHeight: =44
-                                                LayoutMinWidth: =200
+                                                LayoutMinHeight: =35
+                                                LayoutMinWidth: =160
                                               Children:
                                                 - lblAdmRuleTitle:
                                                     Control: ModernText@1.0.0
@@ -643,7 +807,7 @@ Screens:
                                                       Color: =fxPalette.TextPrimary
                                                       Font: =fxTheme.Font.Family
                                                       FontWeight: =fxTheme.Weight.Semibold
-                                                      Height: =24
+                                                      Height: =19
                                                       PaddingBottom: =0
                                                       PaddingLeft: =0
                                                       PaddingRight: =0
@@ -656,7 +820,7 @@ Screens:
                                                       Color: =fxPalette.TextSecondary
                                                       Font: =fxTheme.Font.Family
                                                       FontWeight: =fxTheme.Weight.Normal
-                                                      Height: =20
+                                                      Height: =16
                                                       PaddingBottom: =0
                                                       PaddingLeft: =0
                                                       PaddingRight: =0
@@ -683,7 +847,7 @@ Screens:
                                                 RadiusTopRight: =fxTheme.Radius.Md
                                                 Size: =fxTheme.Size.Body
                                                 Text: ="Sửa"
-                                                Width: =72
+                                                Width: =58
                         - conAdmRuleEditCard:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -696,7 +860,7 @@ Screens:
                               LayoutDirection: =LayoutDirection.Vertical
                               LayoutGap: =fxTheme.Space.Sm
                               LayoutMinHeight: =0
-                              LayoutMinWidth: =280
+                              LayoutMinWidth: =224
                               PaddingBottom: =fxTheme.Space.Lg
                               PaddingLeft: =fxTheme.Space.Lg
                               PaddingRight: =fxTheme.Space.Lg
@@ -712,7 +876,7 @@ Screens:
                                     Color: =fxPalette.TextPrimary
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Bold
-                                    Height: =22
+                                    Height: =18
                                     PaddingBottom: =0
                                     PaddingLeft: =0
                                     PaddingRight: =0
@@ -726,7 +890,7 @@ Screens:
                                     Color: =fxPalette.TextLabel
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Semibold
-                                    Height: =22
+                                    Height: =18
                                     PaddingBottom: =0
                                     PaddingLeft: =0
                                     PaddingRight: =0
@@ -758,7 +922,7 @@ Screens:
                                     Color: =fxPalette.TextLabel
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Semibold
-                                    Height: =22
+                                    Height: =18
                                     PaddingBottom: =0
                                     PaddingLeft: =0
                                     PaddingRight: =0
@@ -839,7 +1003,7 @@ Screens:
                               LayoutAlignItems: =LayoutAlignItems.Stretch
                               LayoutDirection: =LayoutDirection.Vertical
                               LayoutMinHeight: =0
-                              LayoutMinWidth: =360
+                              LayoutMinWidth: =288
                               RadiusBottomLeft: =fxTheme.Radius.Card
                               RadiusBottomRight: =fxTheme.Radius.Card
                               RadiusTopLeft: =fxTheme.Radius.Card
@@ -853,11 +1017,11 @@ Screens:
                                     BorderStyle: =BorderStyle.None
                                     Fill: =Color.Transparent
                                     Items: =colCategories
-                                    LayoutMinHeight: =180
+                                    LayoutMinHeight: =144
                                     TabIndex: =0
                                     TemplateFill: =Color.Transparent
                                     TemplatePadding: =fxTheme.Space.Xxs
-                                    TemplateSize: =60
+                                    TemplateSize: =48
                                   Children:
                                     - conAdmCatRow:
                                         Control: GroupContainer@1.5.0
@@ -893,7 +1057,7 @@ Screens:
                                                 Height: =fxTheme.Comp.Badge.Height
                                                 Intent: =BadgeIntent.Informative
                                                 Size: =fxTheme.Size.Caption
-                                                Width: =68
+                                                Width: =54
                                           - lblAdmCatName:
                                               Control: ModernText@1.0.0
                                               Properties:
@@ -901,8 +1065,8 @@ Screens:
                                                 FillPortions: =1
                                                 Font: =fxTheme.Font.Family
                                                 FontWeight: =fxTheme.Weight.Semibold
-                                                Height: =24
-                                                LayoutMinWidth: =140
+                                                Height: =19
+                                                LayoutMinWidth: =112
                                                 PaddingBottom: =0
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
@@ -923,7 +1087,7 @@ Screens:
                                                 Height: =fxTheme.Comp.Badge.Height
                                                 Intent: =If(ThisItem.RequiresApproval, BadgeIntent.Caution, BadgeIntent.Positive)
                                                 Size: =fxTheme.Size.Caption
-                                                Width: =110
+                                                Width: =88
                         - conAdmCatAddCard:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -936,7 +1100,7 @@ Screens:
                               LayoutDirection: =LayoutDirection.Vertical
                               LayoutGap: =fxTheme.Space.Sm
                               LayoutMinHeight: =0
-                              LayoutMinWidth: =280
+                              LayoutMinWidth: =224
                               PaddingBottom: =fxTheme.Space.Lg
                               PaddingLeft: =fxTheme.Space.Lg
                               PaddingRight: =fxTheme.Space.Lg
@@ -952,20 +1116,20 @@ Screens:
                                     Color: =fxPalette.TextPrimary
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Bold
-                                    Height: =22
+                                    Height: =18
                                     PaddingBottom: =0
                                     PaddingLeft: =0
                                     PaddingRight: =0
                                     PaddingTop: =0
                                     Size: =fxTheme.Size.Title
-                                    Text: ="Thêm Danh mục mới (colCategories)"
+                                    Text: ="Thêm Danh mục mới"
                               - lblAdmCatCodeLbl:
                                   Control: ModernText@1.0.0
                                   Properties:
                                     Color: =fxPalette.TextLabel
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Semibold
-                                    Height: =22
+                                    Height: =18
                                     PaddingBottom: =0
                                     PaddingLeft: =0
                                     PaddingRight: =0
@@ -998,7 +1162,7 @@ Screens:
                                     Color: =fxPalette.TextLabel
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Semibold
-                                    Height: =22
+                                    Height: =18
                                     PaddingBottom: =0
                                     PaddingLeft: =0
                                     PaddingRight: =0
@@ -1031,7 +1195,7 @@ Screens:
                                     Color: =fxPalette.TextLabel
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Semibold
-                                    Height: =22
+                                    Height: =18
                                     PaddingBottom: =0
                                     PaddingLeft: =0
                                     PaddingRight: =0
@@ -1113,7 +1277,7 @@ Screens:
                               LayoutAlignItems: =LayoutAlignItems.Stretch
                               LayoutDirection: =LayoutDirection.Vertical
                               LayoutMinHeight: =0
-                              LayoutMinWidth: =360
+                              LayoutMinWidth: =288
                               RadiusBottomLeft: =fxTheme.Radius.Card
                               RadiusBottomRight: =fxTheme.Radius.Card
                               RadiusTopLeft: =fxTheme.Radius.Card
@@ -1127,11 +1291,11 @@ Screens:
                                     BorderStyle: =BorderStyle.None
                                     Fill: =Color.Transparent
                                     Items: =colAppConfig
-                                    LayoutMinHeight: =180
+                                    LayoutMinHeight: =144
                                     TabIndex: =0
                                     TemplateFill: =Color.Transparent
                                     TemplatePadding: =fxTheme.Space.Xxs
-                                    TemplateSize: =64
+                                    TemplateSize: =51
                                   Children:
                                     - conAdmCfgRow:
                                         Control: GroupContainer@1.5.0
@@ -1159,13 +1323,13 @@ Screens:
                                               Properties:
                                                 DropShadow: =DropShadow.None
                                                 Fill: =Color.Transparent
-                                                Height: =44
+                                                Height: =35
                                                 LayoutAlignItems: =LayoutAlignItems.Stretch
                                                 LayoutDirection: =LayoutDirection.Vertical
                                                 LayoutGap: =fxTheme.Space.Xxxs
                                                 LayoutJustifyContent: =LayoutJustifyContent.Center
-                                                LayoutMinHeight: =44
-                                                LayoutMinWidth: =200
+                                                LayoutMinHeight: =35
+                                                LayoutMinWidth: =160
                                               Children:
                                                 - lblAdmCfgKey:
                                                     Control: ModernText@1.0.0
@@ -1173,7 +1337,7 @@ Screens:
                                                       Color: =fxPalette.TextPrimary
                                                       Font: =fxTheme.Font.Family
                                                       FontWeight: =fxTheme.Weight.Semibold
-                                                      Height: =24
+                                                      Height: =19
                                                       PaddingBottom: =0
                                                       PaddingLeft: =0
                                                       PaddingRight: =0
@@ -1186,7 +1350,7 @@ Screens:
                                                       Color: =fxPalette.TextSecondary
                                                       Font: =fxTheme.Font.Family
                                                       FontWeight: =fxTheme.Weight.Normal
-                                                      Height: =20
+                                                      Height: =16
                                                       PaddingBottom: =0
                                                       PaddingLeft: =0
                                                       PaddingRight: =0
@@ -1207,7 +1371,7 @@ Screens:
                                                 Height: =fxTheme.Comp.Badge.Height
                                                 Intent: =BadgeIntent.Neutral
                                                 Size: =fxTheme.Size.Caption
-                                                Width: =135
+                                                Width: =108
                         - conAdmThemeCard:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1220,7 +1384,7 @@ Screens:
                               LayoutDirection: =LayoutDirection.Vertical
                               LayoutGap: =fxTheme.Space.Sm
                               LayoutMinHeight: =0
-                              LayoutMinWidth: =280
+                              LayoutMinWidth: =224
                               LayoutOverflowY: =LayoutOverflow.Scroll
                               PaddingBottom: =fxTheme.Space.Lg
                               PaddingLeft: =fxTheme.Space.Lg
@@ -1237,7 +1401,7 @@ Screens:
                                     Color: =fxPalette.TextPrimary
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Bold
-                                    Height: =22
+                                    Height: =18
                                     PaddingBottom: =0
                                     PaddingLeft: =0
                                     PaddingRight: =0
@@ -1250,7 +1414,7 @@ Screens:
                                     Color: =fxPalette.TextLabel
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Semibold
-                                    Height: =22
+                                    Height: =18
                                     PaddingBottom: =0
                                     PaddingLeft: =0
                                     PaddingRight: =0
@@ -1286,7 +1450,7 @@ Screens:
                                     Color: =fxPalette.TextLabel
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Semibold
-                                    Height: =22
+                                    Height: =18
                                     PaddingBottom: =0
                                     PaddingLeft: =0
                                     PaddingRight: =0
@@ -1322,7 +1486,7 @@ Screens:
                                     Color: =fxPalette.TextLabel
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Semibold
-                                    Height: =22
+                                    Height: =18
                                     PaddingBottom: =0
                                     PaddingLeft: =0
                                     PaddingRight: =0
@@ -1336,28 +1500,28 @@ Screens:
                                     DropShadow: =DropShadow.None
                                     Fill: =Color.Transparent
                                     FillPortions: =0
-                                    Height: =36
+                                    Height: =29
                                     LayoutAlignItems: =LayoutAlignItems.Center
                                     LayoutDirection: =LayoutDirection.Horizontal
                                     LayoutGap: =fxTheme.Space.Xs
-                                    LayoutMinHeight: =36
+                                    LayoutMinHeight: =29
                                   Children:
                                     - btnAdmClrIndigo:
                                         Control: ModernButton@1.0.0
                                         Properties:
-                                          AccessibleLabel: ="Màu Indigo"
-                                          BasePaletteColor: =ColorValue("#5E6AD2")
+                                          AccessibleLabel: ="Màu Cobalt"
+                                          BasePaletteColor: =ColorValue("#2563EB")
                                           FillPortions: =1
                                           Font: =fxTheme.Font.Family
                                           FontWeight: =fxTheme.Weight.Semibold
                                           Height: =fxTheme.Comp.Control.Height
-                                          OnSelect: =Set(gblOverridePrimaryHex, "#5E6AD2")
+                                          OnSelect: =Set(gblOverridePrimaryHex, "#2563EB")
                                           RadiusBottomLeft: =fxTheme.Radius.Md
                                           RadiusBottomRight: =fxTheme.Radius.Md
                                           RadiusTopLeft: =fxTheme.Radius.Md
                                           RadiusTopRight: =fxTheme.Radius.Md
                                           Size: =fxTheme.Size.Body
-                                          Text: ="Indigo"
+                                          Text: ="Cobalt"
                                     - btnAdmClrBlue:
                                         Control: ModernButton@1.0.0
                                         Properties:
@@ -1396,7 +1560,7 @@ Screens:
                                     Color: =fxPalette.TextSecondary
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Normal
-                                    Height: =44
+                                    Height: =35
                                     PaddingBottom: =0
                                     PaddingLeft: =0
                                     PaddingRight: =0
@@ -1429,7 +1593,7 @@ Screens:
                               LayoutDirection: =LayoutDirection.Vertical
                               LayoutGap: =fxTheme.Space.Sm
                               LayoutMinHeight: =0
-                              LayoutMinWidth: =420
+                              LayoutMinWidth: =336
                               LayoutOverflowY: =LayoutOverflow.Scroll
                               PaddingBottom: =fxTheme.Space.Lg
                               PaddingLeft: =fxTheme.Space.Lg
@@ -1446,7 +1610,7 @@ Screens:
                                     Color: =fxPalette.TextPrimary
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Bold
-                                    Height: =24
+                                    Height: =19
                                     PaddingBottom: =0
                                     PaddingLeft: =0
                                     PaddingRight: =0
@@ -1459,7 +1623,7 @@ Screens:
                                     Color: =fxPalette.TextSecondary
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Normal
-                                    Height: =34
+                                    Height: =27
                                     PaddingBottom: =0
                                     PaddingLeft: =0
                                     PaddingRight: =0
@@ -1473,11 +1637,11 @@ Screens:
                                     DropShadow: =DropShadow.None
                                     Fill: =Color.Transparent
                                     FillPortions: =0
-                                    Height: =62
+                                    Height: =50
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutDirection: =LayoutDirection.Horizontal
                                     LayoutGap: =fxTheme.Space.Sm
-                                    LayoutMinHeight: =62
+                                    LayoutMinHeight: =50
                                   Children:
                                     - conAdmThmPrimaryBox:
                                         Control: GroupContainer@1.5.0
@@ -1488,8 +1652,8 @@ Screens:
                                           LayoutAlignItems: =LayoutAlignItems.Stretch
                                           LayoutDirection: =LayoutDirection.Vertical
                                           LayoutGap: =fxTheme.Space.Xxs
-                                          LayoutMinHeight: =58
-                                          LayoutMinWidth: =140
+                                          LayoutMinHeight: =46
+                                          LayoutMinWidth: =112
                                         Children:
                                           - lblAdmThmPrimary:
                                               Control: ModernText@1.0.0
@@ -1497,13 +1661,13 @@ Screens:
                                                 Color: =fxPalette.TextLabel
                                                 Font: =fxTheme.Font.Family
                                                 FontWeight: =fxTheme.Weight.Semibold
-                                                Height: =18
+                                                Height: =14
                                                 PaddingBottom: =0
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 Size: =fxTheme.Size.Label
-                                                Text: ="Primary Hex (#5E6AD2)"
+                                                Text: ="Primary Hex (#2563EB)"
                                           - txtAdmThmPrimary:
                                               Control: ModernTextInput@1.1.2
                                               Properties:
@@ -1512,13 +1676,13 @@ Screens:
                                                 BasePaletteColor: =fxPalette.Primary
                                                 BorderColor: =fxPalette.BorderStrong
                                                 Color: =fxPalette.TextPrimary
-                                                Default: =Coalesce(locThemePrimaryHex, "#5E6AD2")
+                                                Default: =Coalesce(locThemePrimaryHex, "#2563EB")
                                                 Fill: =fxPalette.InputBg
                                                 Font: =fxTheme.Font.Family
                                                 FontWeight: =fxTheme.Weight.Normal
                                                 Height: =fxTheme.Comp.Control.Height
-                                                LayoutMinWidth: =120
-                                                Placeholder: ="#5E6AD2"
+                                                LayoutMinWidth: =96
+                                                Placeholder: ="#2563EB"
                                                 RadiusBottomLeft: =fxTheme.Radius.Md
                                                 RadiusBottomRight: =fxTheme.Radius.Md
                                                 RadiusTopLeft: =fxTheme.Radius.Md
@@ -1533,8 +1697,8 @@ Screens:
                                           LayoutAlignItems: =LayoutAlignItems.Stretch
                                           LayoutDirection: =LayoutDirection.Vertical
                                           LayoutGap: =fxTheme.Space.Xxs
-                                          LayoutMinHeight: =58
-                                          LayoutMinWidth: =140
+                                          LayoutMinHeight: =46
+                                          LayoutMinWidth: =112
                                         Children:
                                           - lblAdmThmAccent:
                                               Control: ModernText@1.0.0
@@ -1542,7 +1706,7 @@ Screens:
                                                 Color: =fxPalette.TextLabel
                                                 Font: =fxTheme.Font.Family
                                                 FontWeight: =fxTheme.Weight.Semibold
-                                                Height: =18
+                                                Height: =14
                                                 PaddingBottom: =0
                                                 PaddingLeft: =0
                                                 PaddingRight: =0
@@ -1562,7 +1726,7 @@ Screens:
                                                 Font: =fxTheme.Font.Family
                                                 FontWeight: =fxTheme.Weight.Normal
                                                 Height: =fxTheme.Comp.Control.Height
-                                                LayoutMinWidth: =120
+                                                LayoutMinWidth: =96
                                                 Placeholder: ="#F5B82E"
                                                 RadiusBottomLeft: =fxTheme.Radius.Md
                                                 RadiusBottomRight: =fxTheme.Radius.Md
@@ -1575,7 +1739,7 @@ Screens:
                                     Color: =fxPalette.TextLabel
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Semibold
-                                    Height: =20
+                                    Height: =16
                                     PaddingBottom: =0
                                     PaddingLeft: =0
                                     PaddingRight: =0
@@ -1594,8 +1758,8 @@ Screens:
                                     Fill: =fxPalette.InputBg
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Normal
-                                    Height: =180
-                                    LayoutMinHeight: =180
+                                    Height: =144
+                                    LayoutMinHeight: =144
                                     RadiusBottomLeft: =fxTheme.Radius.Md
                                     RadiusBottomRight: =fxTheme.Radius.Md
                                     RadiusTopLeft: =fxTheme.Radius.Md
@@ -1609,11 +1773,11 @@ Screens:
                                     DropShadow: =DropShadow.None
                                     Fill: =Color.Transparent
                                     FillPortions: =0
-                                    Height: =40
+                                    Height: =32
                                     LayoutAlignItems: =LayoutAlignItems.Center
                                     LayoutDirection: =LayoutDirection.Horizontal
                                     LayoutGap: =fxTheme.Space.Xs
-                                    LayoutMinHeight: =40
+                                    LayoutMinHeight: =32
                                   Children:
                                     - btnAdmThmApply:
                                         Control: ModernButton@1.0.0
@@ -1638,7 +1802,7 @@ Screens:
                                           RadiusTopRight: =fxTheme.Radius.Md
                                           Size: =fxTheme.Size.Body
                                           Text: ="Áp dụng xem thử"
-                                          Width: =150
+                                          Width: =120
                                     - btnAdmThmReset:
                                         Control: ModernButton@1.0.0
                                         Properties:
@@ -1654,7 +1818,7 @@ Screens:
                                           OnSelect: |-
                                             =UpdateContext({
                                                 locThemeJson: fxThemeDefaultJson,
-                                                locThemePrimaryHex: "#5E6AD2",
+                                                locThemePrimaryHex: "#2563EB",
                                                 locThemeAccentHex: "#F5B82E"
                                             });
                                             Set(gblOverridePrimaryHex, "");
@@ -1666,7 +1830,7 @@ Screens:
                                           RadiusTopRight: =fxTheme.Radius.Md
                                           Size: =fxTheme.Size.Body
                                           Text: ="Khôi phục mặc định"
-                                          Width: =165
+                                          Width: =132
                                     - btnAdmThmSaveSP:
                                         Control: ModernButton@1.0.0
                                         Properties:
@@ -1687,7 +1851,7 @@ Screens:
                                           Size: =fxTheme.Size.Body
                                           Text: ="Lưu SharePoint (Chờ kết nối)"
                                           Tooltip: ="Tạo SharePoint List 'App Theme' và thêm vào Data Sources (qua ithd_env_app_theme) để bật nút Lưu trực tiếp."
-                                          Width: =215
+                                          Width: =172
                         - conAdmThmPreview:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1701,7 +1865,7 @@ Screens:
                               LayoutDirection: =LayoutDirection.Vertical
                               LayoutGap: =fxTheme.Space.Sm
                               LayoutMinHeight: =0
-                              LayoutMinWidth: =280
+                              LayoutMinWidth: =224
                               LayoutOverflowY: =LayoutOverflow.Scroll
                               PaddingBottom: =fxTheme.Space.Lg
                               PaddingLeft: =fxTheme.Space.Lg
@@ -1718,7 +1882,7 @@ Screens:
                                     Color: =fxPalette.TextPrimary
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Bold
-                                    Height: =24
+                                    Height: =19
                                     PaddingBottom: =0
                                     PaddingLeft: =0
                                     PaddingRight: =0
@@ -1731,7 +1895,7 @@ Screens:
                                     Color: =fxPalette.TextSecondary
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Normal
-                                    Height: =92
+                                    Height: =74
                                     PaddingBottom: =0
                                     PaddingLeft: =0
                                     PaddingRight: =0
@@ -1748,11 +1912,11 @@ Screens:
                                     DropShadow: =DropShadow.None
                                     Fill: =fxPalette.SurfaceSubtle
                                     FillPortions: =0
-                                    Height: =152
+                                    Height: =122
                                     LayoutAlignItems: =LayoutAlignItems.Stretch
                                     LayoutDirection: =LayoutDirection.Vertical
                                     LayoutGap: =fxTheme.Space.Xs
-                                    LayoutMinHeight: =152
+                                    LayoutMinHeight: =122
                                     PaddingBottom: =fxTheme.Space.Md
                                     PaddingLeft: =fxTheme.Space.Md
                                     PaddingRight: =fxTheme.Space.Md
@@ -1768,7 +1932,7 @@ Screens:
                                           Color: =fxPalette.TextPrimary
                                           Font: =fxTheme.Font.Family
                                           FontWeight: =fxTheme.Weight.Bold
-                                          Height: =22
+                                          Height: =18
                                           PaddingBottom: =0
                                           PaddingLeft: =0
                                           PaddingRight: =0
@@ -1781,7 +1945,7 @@ Screens:
                                           Color: =fxPalette.TextBody
                                           Font: =fxTheme.Font.Family
                                           FontWeight: =fxTheme.Weight.Normal
-                                          Height: =36
+                                          Height: =29
                                           PaddingBottom: =0
                                           PaddingLeft: =0
                                           PaddingRight: =0
@@ -1795,11 +1959,11 @@ Screens:
                                           DropShadow: =DropShadow.None
                                           Fill: =Color.Transparent
                                           FillPortions: =0
-                                          Height: =40
+                                          Height: =32
                                           LayoutAlignItems: =LayoutAlignItems.Center
                                           LayoutDirection: =LayoutDirection.Horizontal
                                           LayoutGap: =fxTheme.Space.Xs
-                                          LayoutMinHeight: =40
+                                          LayoutMinHeight: =32
                                         Children:
                                           - btnAdmThmPrevCta:
                                               Control: ModernButton@1.0.0
@@ -1815,7 +1979,7 @@ Screens:
                                                 RadiusTopRight: =fxTheme.Radius.Md
                                                 Size: =fxTheme.Size.Body
                                                 Text: ="Primary CTA"
-                                                Width: =125
+                                                Width: =100
                                           - bdgAdmThmPrevTag:
                                               Control: ModernBadge@1.0.0
                                               Properties:
@@ -1830,14 +1994,14 @@ Screens:
                                                 Height: =fxTheme.Comp.Badge.Height
                                                 Intent: =BadgeIntent.Informative
                                                 Size: =fxTheme.Size.Caption
-                                                Width: =120
+                                                Width: =96
                               - lblAdmThmSPNote:
                                   Control: ModernText@1.0.0
                                   Properties:
                                     Color: =fxPalette.TextSecondary
                                     Font: =fxTheme.Font.Family
                                     FontWeight: =fxTheme.Weight.Normal
-                                    Height: =54
+                                    Height: =43
                                     PaddingBottom: =0
                                     PaddingLeft: =0
                                     PaddingRight: =0
