@@ -1,5 +1,37 @@
 {
   "entries": [
-    { "path": "ai-architecture/skills" }
+    {
+      "path": "ai-architecture/skills"
+    },
+    {
+      "path": ".agents/skills/power-platform/canvas-apps/skills"
+    },
+    {
+      "path": ".agents/skills/power-platform/code-apps/skills"
+    },
+    {
+      "path": ".agents/skills/power-platform/mcp-apps/skills"
+    },
+    {
+      "path": ".agents/skills/power-platform/mobile-apps/skills"
+    },
+    {
+      "path": ".agents/skills/power-platform/model-apps/skills"
+    },
+    {
+      "path": ".agents/skills/power-platform/pcf/skills"
+    },
+    {
+      "path": ".agents/skills/power-platform/power-apps-mobile-extension/skills"
+    },
+    {
+      "path": ".agents/skills/power-platform/power-automate/skills"
+    },
+    {
+      "path": ".agents/skills/power-platform/power-pages/skills"
+    },
+    {
+      "path": ".agents/skills/power-platform/process-intelligence/skills"
+    }
   ]
 }
